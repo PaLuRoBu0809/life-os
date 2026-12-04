@@ -25,19 +25,27 @@ Spec: [`specs/001-fundaciones/`](../specs/001-fundaciones/spec.md).
 
 ## R1 · Núcleo diario
 
-- [ ] **R1.1** Migraciones del núcleo: `area`, `objetivo`, `habito`, `check_in`, `metrica_personalizada` (RLS + pruebas).
-- [ ] **R1.2** Contrato `TipoDeSeguimiento` y registro de tipos (ADR 0011).
-- [ ] **R1.3** Áreas (HU-14) y asistente de hábitos de 6 pasos (HU-07, HU-17).
-- [ ] **R1.4** Check-in en tres niveles con capas de datos, estado y reflexión (HU-08, ADR 0013).
-- [ ] **R1.5** Tipo Personalizado (HU-15) con vectores.
-- [ ] **R1.6** Tipo Fuerza: rutinas, series, 1RM, volumen, sugerencia, resumen de sesión (HU-19, 20, 21, 50) con `contracts/vectores-fuerza.json`.
-- [ ] **R1.7** Tipo Estudio: materias, temas, foco, recuerdo libre, autoevaluación, "qué aprendí", notas (HU-53, 24, 54, 25, 26, 28) con `contracts/vectores-estudio.json`.
+R1 se divide en **R1a (MVP: núcleo + Fuerza)** y **R1b** (propuesta de Pablo, 2026-12-04, pendiente de que Isaac la acepte). Cada tarea lleva su `specs/NNN-nombre/` con spec, plan y tareas.
+
+### R1a · MVP
+
+- [ ] **R1.1** Migraciones del núcleo: `area`, `objetivo`, `habito`, `check_in` (con `secuencia`, P-08), `metrica_personalizada` (RLS + pruebas). Spec `002-nucleo-datos`.
+- [ ] **R1.2** Contrato `TipoDeSeguimiento` y registro de tipos (ADR 0011); fuera del MVP se muestran como "Pronto". Spec `002-nucleo-datos`.
+- [ ] **R1.3** Áreas (HU-14) y asistente de hábitos de 6 pasos (HU-07, HU-17). Spec `003-areas-y-asistente`.
+- [ ] **R1.5** Tipo Personalizado (HU-15) con `contracts/vectores-personalizado.json` (P-10). Spec `003-areas-y-asistente`.
+- [ ] **R1.4** Check-in en tres niveles con capas de datos, estado y reflexión (HU-08, ADR 0013). Spec `004-check-in`.
+- [ ] **R1.6** Tipo Fuerza: rutinas, series, 1RM, volumen, sugerencia, resumen de sesión (HU-19, 20, 21, 50) con `contracts/vectores-fuerza.json` (P-09). Spec `005-fuerza`.
+- [ ] **R1.9** Constancia de 28 días (HU-39) con `contracts/vectores-constancia.json`. Spec `006-constancia`.
+- [ ] **R1.10** Pantalla Hoy en su versión R1a: KPIs, alerta, agenda de hábitos, vista Semana (HU-06, 43) con `contracts/vectores-kpis.json` y vectores de alertas (P-11 a P-14). Spec `007-hoy`.
+- [ ] **Cierre R1a (MVP)**: Isaac y Pablo usan la app instalada para sus hábitos reales.
+- [ ] **Gate R1a (14 días)**: uso diario 14 días seguidos. Si no, se corrige la fricción (RNF-01) antes de seguir. Anotar el resultado aquí.
+
+### R1b · Estudio, Lectura y recordatorios
+
+- [ ] **R1.7** Tipo Estudio: materias, temas, foco, recuerdo libre, autoevaluación con preguntas propias mínimas (P-15), "qué aprendí", notas (HU-53, 24, 54, 25, 26, 28) con `contracts/vectores-estudio.json`.
 - [ ] **R1.8** Tipo Lectura (HU-30, 31).
-- [ ] **R1.9** Constancia de 28 días (HU-39) con `contracts/vectores-constancia.json`.
-- [ ] **R1.10** Pantalla Hoy: KPIs, alerta, agenda, vista Semana (HU-06, 43) con `contracts/vectores-kpis.json`.
-- [ ] **R1.11** Push: suscripción, `recordatorios` + `pg_cron`, límite y silencio (HU-09, 10, ADR 0005).
-- [ ] **Cierre R1**: Isaac y Pablo usan la app para sus hábitos reales.
-- [ ] **Gate R1 (14 días)**: uso diario 14 días seguidos. Si no, se corrige la fricción (RNF-01) antes de R2. Anotar el resultado aquí.
+- [ ] **R1.11** Push: suscripción, `recordatorios` + `pg_cron`, límite y silencio (HU-09, 10, ADR 0005). Depende de P-01.
+- [ ] **Cierre R1**: R1b en uso real; luego R2.
 
 ## R2 · Más tipos
 
@@ -66,3 +74,4 @@ Spec: [`specs/001-fundaciones/`](../specs/001-fundaciones/spec.md).
 | Fecha | Quién | Qué se hizo | Qué sigue |
 |---|---|---|---|
 | 2026-12-04 | Isaac + Claude | Kit SDD inicial: CLAUDE.md, docs, ADR 0001–0014, hooks, plugin | Aprobar ADRs y empezar R0.1 |
+| 2026-12-04 | Pablo + Claude | Revisión de huecos de la spec; propuesta de MVP (R1a = núcleo + Fuerza) y P-08 a P-15 | Isaac revisa el PR `dev/alcance-mvp`; crear el repo en GitHub (R0.1) |
