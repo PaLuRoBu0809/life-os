@@ -1,0 +1,11 @@
+{
+  "name": "lifeos-dev",
+  "displayName": "Life OS Dev",
+  "version": "0.1.0",
+  "description": "Instrucciones para construir Life OS con SDD: flujo especificar → planear → implementar → revisar, arquitectura por features con dominio puro, tipos de seguimiento como módulos, Supabase con RLS, Web Push, IA con OpenRouter gratuito y estudio con FSRS.",
+  "author": {
+    "name": "Isaac Cano y Pablo Rodríguez"
+  },
+  "license": "UNLICENSED",
+  "keywords": ["life-os", "pwa", "react", "vite", "supabase", "sdd", "habitos"]
+}

@@ -1,0 +1,29 @@
+# Dependencias y builds
+node_modules/
+dist/
+build/
+coverage/
+.vite/
+dev-dist/
+
+# Secretos
+.env
+.env.*
+!.env.example
+*.pem
+
+# Supabase y Vercel locales
+supabase/.temp/
+supabase/.branches/
+.vercel/
+
+# Estado de los hooks de Claude Code
+.claude/.compuerta.json
+.claude/.compuerta-pausa
+.claude/settings.local.json
+
+# Editor y sistema
+.idea/
+.DS_Store
+Thumbs.db
+*.log

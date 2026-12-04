@@ -1,0 +1,28 @@
+# Contratos: vectores de prueba
+
+Casos de entrada y salida esperada de los cálculos de dominio. Las pruebas de Vitest de cada `features/*/domain/` los leen y deben pasar todos; las Edge Functions que repiten un cálculo usan los mismos vectores.
+
+| Archivo | Cálculos | Usado por |
+|---|---|---|
+| `vectores-fuerza.json` | Volumen, 1RM estimado (Epley), sugerencia por RIR, comparativa con la sesión anterior | `features/tipos/fuerza/domain` |
+| `vectores-constancia.json` | % de días cumplidos en 28 días, dos fallos seguidos | `features/progreso/domain` |
+| `vectores-estudio.json` | Nota necesaria, % de aciertos | `features/tipos/estudio/domain` |
+| `vectores-kpis.json` | Tendencia según dirección, progreso de la barra | `features/hoy/domain` |
+
+Reglas:
+- Un cambio de fórmula cambia primero el vector (y el requisito o ADR que la define), luego el código.
+- Los vectores se generan o verifican con código, nunca a mano.
+- Redondeo: 1 decimal en kg y porcentajes de comparativa; entero en KPIs y aciertos; 2 decimales en notas.
+
+Ejemplo de uso en Vitest:
+
+```ts
+import vectores from '../../../../../contracts/vectores-fuerza.json';
+import { calcularSerieDeEjercicio } from './calculos';
+
+describe.each(vectores.casos)('$nombre', ({ series, esperado }) => {
+  it('calcula volumen, 1RM y sugerencia', () => {
+    expect(calcularSerieDeEjercicio(series)).toEqual(esperado);
+  });
+});
+```

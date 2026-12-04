@@ -1,0 +1,14 @@
+{
+  "name": "lifeos",
+  "description": "Plugins del equipo para desarrollar Life OS con Claude Code siguiendo SDD.",
+  "owner": {
+    "name": "Isaac Cano y Pablo Rodríguez"
+  },
+  "plugins": [
+    {
+      "name": "lifeos-dev",
+      "source": "./plugins/lifeos-dev",
+      "description": "Skills, comandos SDD (especificar, planear, implementar, revisar) y agente revisor para construir Life OS."
+    }
+  ]
+}

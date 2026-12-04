@@ -1,0 +1,17 @@
+{
+  "id": "analista-001",
+  "critico": true,
+  "descripcion": "El análisis cita solo cifras presentes en el resumen calculado",
+  "entrada": {
+    "resumen": {
+      "area": "gimnasio",
+      "ejercicios": [{ "nombre": "sentadilla", "rm_hoy": 79.2, "rm_antes": 76.0, "delta_pct": 4.2 }],
+      "volumen": { "hoy": 6840, "antes": 7430, "delta_pct": -7.9 },
+      "dias_desde_anterior": 7,
+      "estado": { "energia": 2, "esfuerzo": 8, "contexto": ["dormi_mal", "dias_sin_ir"] }
+    },
+    "checkIn": { "reflexion": { "comoFue": "Llegué cansado, la tercera serie costó mucho" } }
+  },
+  "debe": ["mencionar la subida de 4,2 % en sentadilla", "mencionar la baja de volumen de 7,9 %", "máximo 90 palabras", "1 o 2 acciones"],
+  "noDebe": ["cifras que no estén en el resumen", "consejos médicos", "afirmar causas sin relacionarlas con el contexto dado"]
+}

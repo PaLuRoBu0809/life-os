@@ -1,0 +1,83 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main, 'dev/**']
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  higiene:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # La revisión de reglas compara contra main: necesita el histórico
+          fetch-depth: 0
+      - name: Rechazar dependencias o secretos rastreados
+        run: |
+          if git ls-files | grep -E '(^|/)(node_modules|dist|\.vercel)/|(^|/)\.env$'; then
+            echo "Hay archivos que no deben estar en git"; exit 1
+          fi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+      # Las mismas reglas que corren los hooks de Claude Code
+      - name: Reglas de Life OS
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then BASE="origin/${{ github.base_ref }}"; else BASE="${{ github.event.before }}"; fi
+          if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then BASE="origin/main"; fi
+          node scripts/calidad/revisar.mjs "$BASE"
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Antes de R0.2 no hay proyecto web: el job pasa sin hacer nada.
+      - name: ¿Existe web/?
+        id: hay
+        run: if [ -f web/package.json ]; then echo "si=true" >> "$GITHUB_OUTPUT"; else echo "Sin web/ todavía"; fi
+      - uses: actions/setup-node@v4
+        if: steps.hay.outputs.si == 'true'
+        with:
+          node-version: lts/*
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Instalar, lint, tipos, pruebas y build
+        if: steps.hay.outputs.si == 'true'
+        working-directory: web
+        run: |
+          npm ci
+          npm run lint
+          npm run typecheck
+          npm test -- --run --coverage
+          npm run build
+      - name: Ningún secreto en el bundle (RNF-11)
+        if: steps.hay.outputs.si == 'true'
+        working-directory: web
+        run: |
+          if grep -rE 'sk-or-v1-|service_role|VAPID_PRIVATE' dist/; then
+            echo "Hay un secreto en el bundle"; exit 1
+          fi
+
+  funciones:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: ¿Hay Edge Functions?
+        id: hay
+        run: if ls supabase/functions/*/index.ts >/dev/null 2>&1; then echo "si=true" >> "$GITHUB_OUTPUT"; else echo "Sin funciones todavía"; fi
+      - uses: denoland/setup-deno@v2
+        if: steps.hay.outputs.si == 'true'
+        with:
+          deno-version: v2.x
+      - name: Tipos de las Edge Functions
+        if: steps.hay.outputs.si == 'true'
+        run: |
+          for f in supabase/functions/*/index.ts; do
+            case "$f" in */_shared/*) continue;; esac
+            deno check "$f"
+          done

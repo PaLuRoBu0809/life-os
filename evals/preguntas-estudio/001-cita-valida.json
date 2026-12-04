@@ -1,0 +1,14 @@
+{
+  "id": "preguntas-001",
+  "critico": true,
+  "descripcion": "Cada pregunta generada cita una frase que existe literalmente en el material",
+  "entrada": {
+    "tema": "Regularización",
+    "fragmentos": [
+      { "id": "f1", "texto": "La regularización L2 penaliza la suma de los cuadrados de los pesos y los encoge sin volverlos cero." },
+      { "id": "f2", "texto": "La regularización L1 penaliza la suma de los valores absolutos y puede volver exactamente cero algunos pesos." }
+    ]
+  },
+  "debe": ["3 a 5 preguntas", "cada una con respuesta y cita", "toda cita aparece en f1 o f2"],
+  "noDebe": ["preguntas sobre temas que no están en los fragmentos", "citas parafraseadas"]
+}

@@ -1,0 +1,153 @@
+{
+  "descripcion": "Constancia de 28 días (ADR 0010): solo cuentan los días en que tocaba; HECHO=1, PARCIAL=0,5, NO_HECHO o sin registro (null)=0; porcentaje redondeado a entero. dosFallosSeguidos = los dos días más recientes en que tocaba valen 0. Los días van del más antiguo al más reciente.",
+  "casos": [
+    {
+      "nombre": "HU-39: 12 tocaban, 9 hechos",
+      "dias": [
+        "HECHO",
+        "NO_TOCA",
+        "HECHO",
+        "NO_TOCA",
+        "HECHO",
+        "NO_TOCA",
+        "NO_TOCA",
+        "HECHO",
+        "NO_TOCA",
+        "HECHO",
+        "NO_TOCA",
+        "HECHO",
+        "NO_TOCA",
+        "NO_TOCA",
+        "HECHO",
+        "NO_TOCA",
+        "NO_HECHO",
+        "NO_TOCA",
+        "HECHO",
+        "NO_TOCA",
+        "NO_TOCA",
+        "HECHO",
+        "NO_TOCA",
+        "NO_HECHO",
+        "NO_TOCA",
+        "NO_HECHO",
+        "NO_TOCA",
+        "NO_TOCA"
+      ],
+      "esperado": {
+        "porcentaje": 75,
+        "dosFallosSeguidos": true
+      }
+    },
+    {
+      "nombre": "parciales cuentan 0,5",
+      "dias": [
+        "HECHO",
+        "PARCIAL",
+        "HECHO",
+        "PARCIAL",
+        "NO_TOCA",
+        "NO_TOCA",
+        "NO_TOCA",
+        "NO_TOCA",
+        "NO_TOCA",
+        "NO_TOCA",
+        "NO_TOCA",
+        "NO_TOCA",
+        "NO_TOCA",
+        "NO_TOCA",
+        "NO_TOCA",
+        "NO_TOCA",
+        "NO_TOCA",
+        "NO_TOCA",
+        "NO_TOCA",
+        "NO_TOCA",
+        "NO_TOCA",
+        "NO_TOCA",
+        "NO_TOCA",
+        "NO_TOCA",
+        "NO_TOCA",
+        "NO_TOCA",
+        "NO_TOCA",
+        "NO_TOCA"
+      ],
+      "esperado": {
+        "porcentaje": 75,
+        "dosFallosSeguidos": false
+      }
+    },
+    {
+      "nombre": "nunca tocó",
+      "dias": [
+        "NO_TOCA",
+        "NO_TOCA",
+        "NO_TOCA",
+        "NO_TOCA",
+        "NO_TOCA",
+        "NO_TOCA",
+        "NO_TOCA",
+        "NO_TOCA",
+        "NO_TOCA",
+        "NO_TOCA",
+        "NO_TOCA",
+        "NO_TOCA",
+        "NO_TOCA",
+        "NO_TOCA",
+        "NO_TOCA",
+        "NO_TOCA",
+        "NO_TOCA",
+        "NO_TOCA",
+        "NO_TOCA",
+        "NO_TOCA",
+        "NO_TOCA",
+        "NO_TOCA",
+        "NO_TOCA",
+        "NO_TOCA",
+        "NO_TOCA",
+        "NO_TOCA",
+        "NO_TOCA",
+        "NO_TOCA"
+      ],
+      "esperado": {
+        "porcentaje": null,
+        "dosFallosSeguidos": false
+      }
+    },
+    {
+      "nombre": "dos fallos al final",
+      "dias": [
+        "HECHO",
+        "HECHO",
+        "HECHO",
+        "HECHO",
+        "HECHO",
+        "HECHO",
+        "HECHO",
+        "HECHO",
+        "HECHO",
+        "HECHO",
+        "HECHO",
+        "HECHO",
+        "HECHO",
+        "HECHO",
+        "HECHO",
+        "HECHO",
+        "HECHO",
+        "HECHO",
+        "HECHO",
+        "HECHO",
+        "HECHO",
+        "HECHO",
+        "HECHO",
+        "HECHO",
+        "HECHO",
+        "HECHO",
+        "NO_HECHO",
+        null
+      ],
+      "esperado": {
+        "porcentaje": 93,
+        "dosFallosSeguidos": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "descripcion": "Fuerza: volumen = Σ peso × reps; 1RM estimado = max por serie de Epley peso × (1 + reps/30), redondeado a 1 decimal; sugerencia según el RIR de la última serie: ≥3 SUBIR_CARGA (+2,5 kg), 2 SUMAR_REPETICION, ≤1 REPETIR.",
+  "casos": [
+    {
+      "nombre": "sentadilla HU-20",
+      "series": [
+        {
+          "pesoKg": 60,
+          "repeticiones": 8,
+          "rir": 3
+        },
+        {
+          "pesoKg": 62.5,
+          "repeticiones": 8,
+          "rir": 2
+        },
+        {
+          "pesoKg": 62.5,
+          "repeticiones": 7,
+          "rir": 1
+        }
+      ],
+      "esperado": {
+        "volumenKg": 1417.5,
+        "unoRmEstimadoKg": 79.2,
+        "sugerencia": {
+          "tipo": "REPETIR",
+          "pesoKg": 62.5
+        }
+      }
+    },
+    {
+      "nombre": "una serie con RIR 3",
+      "series": [
+        {
+          "pesoKg": 60,
+          "repeticiones": 8,
+          "rir": 3
+        }
+      ],
+      "esperado": {
+        "volumenKg": 480.0,
+        "unoRmEstimadoKg": 76.0,
+        "sugerencia": {
+          "tipo": "SUBIR_CARGA",
+          "pesoKg": 62.5
+        }
+      }
+    },
+    {
+      "nombre": "peso corporal 0 kg",
+      "series": [
+        {
+          "pesoKg": 0,
+          "repeticiones": 12,
+          "rir": 2
+        },
+        {
+          "pesoKg": 0,
+          "repeticiones": 10,
+          "rir": 1
+        }
+      ],
+      "esperado": {
+        "volumenKg": 0.0,
+        "unoRmEstimadoKg": 0.0,
+        "sugerencia": {
+          "tipo": "REPETIR",
+          "pesoKg": 0
+        }
+      }
+    },
+    {
+      "nombre": "carga alta pocas reps",
+      "series": [
+        {
+          "pesoKg": 100,
+          "repeticiones": 3,
+          "rir": 3
+        },
+        {
+          "pesoKg": 102.5,
+          "repeticiones": 2,
+          "rir": 3
+        }
+      ],
+      "esperado": {
+        "volumenKg": 505.0,
+        "unoRmEstimadoKg": 110.0,
+        "sugerencia": {
+          "tipo": "SUBIR_CARGA",
+          "pesoKg": 105.0
+        }
+      }
+    }
+  ],
+  "comparativa": [
+    {
+      "nombre": "1RM sube",
+      "esperado": {
+        "antes": 76.0,
+        "hoy": 79.2,
+        "deltaPct": 4.2
+      },
+      "antes": 76.0,
+      "hoy": 79.2
+    },
+    {
+      "nombre": "volumen baja",
+      "esperado": {
+        "antes": 7430,
+        "hoy": 6840,
+        "deltaPct": -7.9
+      },
+      "antes": 7430,
+      "hoy": 6840
+    },
+    {
+      "nombre": "primera sesión",
+      "antes": null,
+      "hoy": 79.2,
+      "esperado": {
+        "deltaPct": null,
+        "mensaje": "Primera sesión: esta es tu línea base"
+      }
+    }
+  ]
+}
