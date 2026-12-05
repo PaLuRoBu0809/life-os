@@ -3,6 +3,8 @@
 Diseño: mockup "Hoy · Día y Semana" (`diseno.md`). Cálculos: `web/src/features/hoy/domain/` con vectores en `contracts/vectores-kpis.json`.
 
 ## HU-06 Pantalla Hoy con 5 KPIs (Must · R1)
+
+**Versión R1a (MVP, P-11 a P-13):** los KPIs son el principal de cada hábito activo (máximo 5, por número de check-ins en 28 días); la alerta visible es la de mayor `prioridad`; la agenda muestra solo hábitos. Los criterios de comidas, tareas y repasos se cumplen cuando lleguen sus historias.
 Como usuario quiero ver en una sola pantalla el resumen de mi día, para saber cómo voy sin entrar a cada área.
 - Dado que tengo hábitos y registros de hoy
   Cuando abro la app
@@ -24,6 +26,8 @@ Como usuario quiero ver en una sola pantalla el resumen de mi día, para saber c
   Entonces Hoy se muestra en menos de 1 s (RNF-05)
 
 ## HU-43 Vista Semana con mapa de calor (Must · R1)
+
+**Versión R1a (P-14):** la intensidad del verde depende solo del estado (PARCIAL más claro que HECHO); KPIs semanales: % de la semana cumplida y sesiones vs meta.
 Como usuario quiero cambiar Hoy a Semana, para ver dónde se cae mi semana.
 - Dado que toco "Semana"
   Cuando cambia la vista

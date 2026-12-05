@@ -56,7 +56,7 @@ Revisado el 2026-12-04. Los IDs HU-01…HU-52 son los de la especificación v2; 
 | HU-22 | Récords y series por músculo | Should | R2 | 🔜 |
 | HU-23 | Peso corporal | Could | R2 | 🔜 |
 | HU-24 | Temporizador de foco | Must | R1 | ⬜ |
-| HU-25 | Autoevaluación sin apuntes | Must | R1 | ⬜ |
+| HU-25 | Autoevaluación sin apuntes | Must | R1b | 🔁 |
 | HU-26 | "Qué aprendí hoy" | Must | R1 | ⬜ |
 | HU-28 | Notas y nota necesaria | Must | R1 | ⬜ |
 | HU-53 | Temario por materia | Must | R1 | ⬜ |
@@ -83,6 +83,8 @@ Revisado el 2026-12-04. Los IDs HU-01…HU-52 son los de la especificación v2; 
 | HU-52 | Coach conversacional | Could | R3 | 🔜 |
 
 HU-12 (proyectos con tareas) quedó dentro de HU-47 (objetivos con hábitos y tareas).
+
+**MVP (R1a, propuesta del 2026-12-04):** HU-01..03, 07, 08, 14, 15, 17, 19, 20, 21, 50, 39, 06 y 43 (versiones R1a en `RF-HOY.md`). Estudio (HU-53, 24, 54, 25, 26, 28), Lectura (HU-30, 31) y push (HU-09, 10) pasan a R1b. Ver `tareas.md` y P-08 a P-15.
 
 ## Lista para construir
 
