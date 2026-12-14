@@ -1,26 +1,45 @@
 # Life OS
 
-App personal (PWA) para organizar la vida: la pantalla **Hoy** con KPIs del día y la semana, hábitos que se miden según su tipo, check-ins con reflexión y una IA gratuita que analiza el progreso sin inventar números.
+App personal (PWA) para organizar la vida en un solo lugar: la pantalla **Hoy** con lo que toca y cómo vas, hábitos que se miden según su tipo (gimnasio, estudio, lectura, proyectos, finanzas…), check-ins con reflexión y una IA que analiza el progreso sin inventar números. Se instala en el teléfono y en el PC.
 
 Equipo: Isaac Cano Orozco y Pablo Luis Rodríguez Burgos.
 
-## Cómo está organizado
+**Documentación completa:** [`docs/DOCUMENTACION.md`](docs/DOCUMENTACION.md). Explica el stack, las pantallas, los módulos, el despliegue y el roadmap.
 
-Se construye con **SDD (Spec-Driven Development)**: primero se especifica, luego se planea y luego se construye. Empieza por [`docs/README.md`](docs/README.md). Las instrucciones para Claude Code están en [`CLAUDE.md`](CLAUDE.md) y en el plugin [`plugins/lifeos-dev/`](plugins/lifeos-dev/).
+## Estado
+
+| Release | Estado |
+|---|---|
+| R0 · Fundaciones | 🟡 Hechos: web, PWA instalable, Supabase (perfil con RLS y Realtime), inicio de sesión con Google y enlace mágico. Falta: despliegue en Vercel y Supabase en la nube |
+| R1 · Núcleo diario | 🔜 Hábitos, check-ins, Fuerza, Estudio, Lectura, pantalla Hoy con KPIs |
+| R2 · Más tipos | 🔜 Proyecto, Habilidad, Finanzas, Bienestar, revisión semanal |
+| R3 · IA y offline | 🔜 IA gratuita, registro por voz, coach, modo sin conexión |
+
+## Stack
+
+React 19 + Vite 8 + TypeScript estricto · Tailwind CSS 4 + shadcn/ui · React Router · TanStack Query · Zustand · React Hook Form + Zod · vite-plugin-pwa · Vitest · oxlint · Supabase (PostgreSQL, Auth, Realtime, Edge Functions) · Vercel.
+
+## Cómo correrlo
+
+```bash
+cd web
+npm ci
+npm run db:start          # Supabase local (requiere Docker)
+npm run dev               # http://localhost:5173
+npm run lint && npm run typecheck && npm test
+```
+
+## Cómo está organizado
 
 | Carpeta | Contenido |
 |---|---|
+| `web/` | La PWA |
+| `supabase/` | Migraciones y Edge Functions |
 | `docs/` | Especificación, plan (ADRs, arquitectura, datos) y tareas |
 | `specs/` | Una carpeta por funcionalidad con `spec.md`, `plan.md` y `tasks.md` |
 | `contracts/` | Vectores de prueba de los cálculos |
 | `evals/` | Evaluación de los prompts de IA |
-| `web/` | La PWA (se crea en R0) |
-| `supabase/` | Migraciones y Edge Functions (se crea en R0) |
 | `scripts/calidad/` | Reglas que comparten los hooks de Claude Code y la CI |
-| `plugins/lifeos-dev/` | Skills, agente revisor y comandos SDD para Claude Code |
+| `plugins/lifeos-dev/` | Skills, agente revisor y comandos para Claude Code |
 
-## Primeros pasos
-
-1. Abre la carpeta en VS Code con la extensión de Claude Code.
-2. Instala el plugin del proyecto: `/plugin marketplace add ./` y `/plugin install lifeos-dev@lifeos`.
-3. Pídele a Claude: "Lee CLAUDE.md y arranca la tarea R0.1 de docs/tareas.md".
+Se construye con **SDD (Spec-Driven Development)**: ver [`docs/README.md`](docs/README.md) y [`CLAUDE.md`](CLAUDE.md).

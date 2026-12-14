@@ -63,6 +63,37 @@ jobs:
             echo "Hay un secreto en el bundle"; exit 1
           fi
 
+  # Migraciones desde cero + pruebas de integración (RLS con dos usuarios, triggers, Realtime)
+  datos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: ¿Hay migraciones?
+        id: hay
+        run: if ls supabase/migrations/*.sql >/dev/null 2>&1; then echo "si=true" >> "$GITHUB_OUTPUT"; else echo "Sin migraciones todavía"; fi
+      - uses: actions/setup-node@v4
+        if: steps.hay.outputs.si == 'true'
+        with:
+          node-version: lts/*
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Instalar
+        if: steps.hay.outputs.si == 'true'
+        working-directory: web
+        run: npm ci
+      - name: Supabase local (aplica todas las migraciones)
+        if: steps.hay.outputs.si == 'true'
+        working-directory: web
+        run: |
+          npx supabase start --workdir .. -x studio,imgproxy,edge-runtime,logflare,vector,supavisor
+          npx supabase status --workdir .. -o env \
+            | sed -n 's/^API_URL=/VITE_SUPABASE_URL=/p; s/^PUBLISHABLE_KEY=/VITE_SUPABASE_ANON_KEY=/p' \
+            | tr -d '"' > .env.local
+      - name: Pruebas de integración
+        if: steps.hay.outputs.si == 'true'
+        working-directory: web
+        run: npm run test:integracion
+
   funciones:
     runs-on: ubuntu-latest
     steps:

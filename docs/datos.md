@@ -29,7 +29,7 @@ erDiagram
 
 | Tabla | Columnas principales | Notas |
 |---|---|---|
-| `perfil` | `user_id` (PK), `nombre_visible`, `zona_horaria` (IANA), `limite_notificaciones` (4), `silencio_desde` (22:00), `silencio_hasta` (07:00), `kpis_elegidos text[]` | Se crea al primer inicio de sesión |
+| `perfil` | `user_id` (PK), `nombre_visible` (1–60), `zona_horaria` (IANA, null hasta que el navegador la informe), `limite_notificaciones` (4), `silencio_desde` (22:00), `silencio_hasta` (07:00), `kpis_elegidos text[]` (máx. 5), `creado_en`, `actualizado_en` | La crea el trigger `crear_perfil_al_registrarse` (nombre desde los metadatos de Google o la parte local del correo; zona desde los metadatos del enlace mágico). El cliente solo lee y actualiza; sin insert ni delete. En Realtime |
 | `area` | `id`, `user_id`, `nombre`, `icono`, `color`, `archivada_en` | HU-14, HU-18 |
 | `objetivo` | `id`, `user_id`, `area_id`, `resultado`, `fecha_limite`, `kpi_ref jsonb` | HU-47 |
 | `habito` | `id`, `user_id`, `area_id`, `objetivo_id?`, `tipo` (`check` contra las claves de tipos), `disparador`, `accion`, `dias smallint[]` (0=domingo), `hora time`, `meta jsonb`, `nivel_por_defecto` (`RAPIDO`/`ESTANDAR`/`PROFUNDO`), `config jsonb` (métricas del tipo Personalizado, rutina, materia), `activo` | HU-07 |
