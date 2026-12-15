@@ -1,19 +1,21 @@
 # Plan de construcción (tareas)
 
-Tercera capa del SDD: **qué falta construir, en qué orden y cómo se verifica**. Cada tarea enlaza su historia o ADR. Se marca `[x]` cuando su PR se fusiona con pruebas y CI en verde. Creado el 2026-12-04.
+Tercera capa del SDD: **qué falta construir, en qué orden y cómo se verifica**. Cada tarea enlaza su historia o ADR. Se marca `[x]` cuando su PR se fusiona con pruebas y CI en verde. Creado el 2026-12-04; reordenado el 2026-12-14 según [`mi-vida.md`](mi-vida.md) (ADR 0015).
 
-**Release actual: R0 · Fundaciones.** Siguiente tarea: **R0.1**.
+**Release actual: R0 · Fundaciones** (falta el despliegue, R0.8). Siguiente: cerrar R0 y luego **R1.1** (spec [`002-nucleo-datos`](../specs/002-nucleo-datos/spec.md)).
+
+**Prioridad de módulos (ADR 0015):** Gimnasio → Lectura y mindset → Notas → Proyectos → Habilidades → Metas por niveles → Calendario. Universidad (Estudio) y Finanzas quedan **aplazadas**.
 
 ## Antes de R0 (decisiones del equipo)
 
-- [ ] Isaac y Pablo revisan y aceptan (o cambian) los ADR 0001–0014; se actualiza su estado.
-- [ ] Responder las preguntas abiertas P-01 a P-04 (`preguntas-abiertas.md`).
+- [ ] Isaac y Pablo revisan y aceptan (o cambian) los ADR 0001–0014; se actualiza su estado. (Los ADR 0015–0020 se aceptaron el 2026-12-14.)
+- [ ] Responder las preguntas abiertas P-01 a P-07 y las propuestas P-08 a P-15 (`preguntas-abiertas.md`).
 
 ## R0 · Fundaciones (HU-01, 02, 03 · ADR 0001–0003, 0008)
 
 Spec: [`specs/001-fundaciones/`](../specs/001-fundaciones/spec.md).
 
-- [ ] **R0.1** Repo `life-os` en GitHub con este kit, rama `main` protegida, CI (`higiene` + `web`) en verde.
+- [ ] **R0.1** Repo `life-os` en GitHub con este kit, rama `main` protegida, CI (`higiene` + `web` + `datos`) en verde.
 - [ ] **R0.2** `web/` con Vite + React + TS estricto, oxlint (ADR 0002), Vitest, Tailwind, shadcn/ui, React Router, TanStack Query; versiones anotadas en ADR 0002.
 - [ ] **R0.3** PWA instalable: `vite-plugin-pwa` (injectManifest), manifiesto, íconos, guía de instalación en iOS (HU-02).
 - [ ] **R0.4** Proyecto Supabase (región São Paulo), `supabase/` inicializado, migración `perfil` con RLS, tipos generados.
@@ -21,50 +23,73 @@ Spec: [`specs/001-fundaciones/`](../specs/001-fundaciones/spec.md).
 - [ ] **R0.6** Prueba de RLS con dos usuarios (plantilla reutilizable para cada tabla).
 - [ ] **R0.7** Realtime: una tabla de prueba sincronizada entre dos pestañas en < 5 s (HU-03).
 - [ ] **R0.8** Despliegue en Vercel (`web/` como raíz), vistas previas por PR.
-- [ ] **Cierre R0**: la PWA instalada en el teléfono de Isaac muestra "Hola, <nombre>" tras iniciar sesión con Google; CI en verde.
+- [ ] **Cierre R0**: la PWA instalada en el teléfono muestra "Hola, <nombre>" tras iniciar sesión con Google; CI en verde.
 
-## R1 · Núcleo diario
+## R1a · Núcleo + Gimnasio (MVP)
 
-- [ ] **R1.1** Migraciones del núcleo: `area`, `objetivo`, `habito`, `check_in`, `metrica_personalizada` (RLS + pruebas).
-- [ ] **R1.2** Contrato `TipoDeSeguimiento` y registro de tipos (ADR 0011).
-- [ ] **R1.3** Áreas (HU-14) y asistente de hábitos de 6 pasos (HU-07, HU-17).
-- [ ] **R1.4** Check-in en tres niveles con capas de datos, estado y reflexión (HU-08, ADR 0013).
-- [ ] **R1.5** Tipo Personalizado (HU-15) con vectores.
-- [ ] **R1.6** Tipo Fuerza: rutinas, series, 1RM, volumen, sugerencia, resumen de sesión (HU-19, 20, 21, 50) con `contracts/vectores-fuerza.json`.
-- [ ] **R1.7** Tipo Estudio: materias, temas, foco, recuerdo libre, autoevaluación, "qué aprendí", notas (HU-53, 24, 54, 25, 26, 28) con `contracts/vectores-estudio.json`.
-- [ ] **R1.8** Tipo Lectura (HU-30, 31).
-- [ ] **R1.9** Constancia de 28 días (HU-39) con `contracts/vectores-constancia.json`.
-- [ ] **R1.10** Pantalla Hoy: KPIs, alerta, agenda, vista Semana (HU-06, 43) con `contracts/vectores-kpis.json`.
-- [ ] **R1.11** Push: suscripción, `recordatorios` + `pg_cron`, límite y silencio (HU-09, 10, ADR 0005).
-- [ ] **Cierre R1**: Isaac y Pablo usan la app para sus hábitos reales.
-- [ ] **Gate R1 (14 días)**: uso diario 14 días seguidos. Si no, se corrige la fricción (RNF-01) antes de R2. Anotar el resultado aquí.
+Cada tarea lleva su `specs/NNN-nombre/` con spec, plan y tareas.
 
-## R2 · Más tipos
+- [ ] **R1.1** Migraciones del núcleo: `area`, `objetivo` (con `horizonte` y `objetivo_padre_id`, ADR 0017), `habito`, `check_in` (con `secuencia`, P-08), `metrica_personalizada`, `nota` (ADR 0018). RLS + pruebas con dos usuarios. Spec `002-nucleo-datos`.
+- [ ] **R1.2** Contrato `TipoDeSeguimiento` y registro de tipos (ADR 0011); los tipos que aún no existen se muestran como "Pronto". Spec `002-nucleo-datos`.
+- [ ] **R1.3** Áreas (HU-14) y asistente de hábitos de 6 pasos (HU-07, HU-17). Spec `003-areas-y-asistente`.
+- [ ] **R1.5** Tipo Personalizado (HU-15) con `contracts/vectores-personalizado.json` (P-10). Spec `003-areas-y-asistente`.
+- [ ] **R1.4** Check-in en tres niveles con capas de datos, estado y reflexión (HU-08, ADR 0013). Spec `004-check-in`.
+- [ ] **R1.6** Tipo Fuerza con el método de plan escrito: rutinas, series con descanso, plan de la próxima sesión, real vs. plan, 1RM, volumen, resumen de sesión (HU-19, 20, 58, 59, 60, 50; HU-21 como apoyo) con `contracts/vectores-fuerza.json` (P-09). Spec [`005-fuerza`](../specs/005-fuerza/spec.md).
+- [ ] **R1.9** Constancia de 28 días (HU-39) con `contracts/vectores-constancia.json`. Spec `006-constancia`.
+- [ ] **R1.10** Pantalla Hoy en su versión R1a: KPIs, alerta, agenda de hábitos, vista Semana (HU-06, 43) con `contracts/vectores-kpis.json` y vectores de alertas (P-11 a P-14). Spec `007-hoy`.
+- [ ] **Cierre R1a**: Isaac y Pablo registran el gimnasio en la app instalada.
+- [ ] **Gate R1a (14 días)**: uso diario 14 días seguidos. Si no, se corrige la fricción (RNF-01) antes de seguir. Anotar el resultado aquí.
 
-- [ ] **R2.1** Tipos Cardio, Nutrición (HU-37), Proyecto (HU-33..36), Habilidad, Bienestar, Dejar, Finanzas.
-- [ ] **R2.2** Packs de inicio (HU-49).
-- [ ] **R2.3** "No lo hice" con motivo y ranking (HU-46); objetivos con avance (HU-47).
-- [ ] **R2.4** Banco de preguntas propias y FSRS (HU-55, 56, 27); subir material y extraer fragmentos (función `material`).
-- [ ] **R2.5** Revisión semanal (HU-40); detalle y elección de KPIs (HU-44, 45).
-- [ ] **R2.6** Récords, series por músculo, peso corporal (HU-22, 23); fecha estimada de lectura (HU-32); predicción de nota (HU-29).
-- [ ] **R2.7** Posponer tareas (HU-11); resumen matutino (HU-13); archivar (HU-18).
+## R1b · Lectura, mindset y notas
 
-## R3 · IA y offline
+- [ ] **R1.8** Tipo Lectura con idea clave, "cómo lo aplico" y enlaces (HU-30, 31, 69).
+- [ ] **R1.12** Mindset en menos de 1 minuto, tipo Bienestar (HU-70).
+- [ ] **R1.13** Notas transversales y búsqueda global (HU-73, 74; ADR 0018).
+- [ ] **R1.11** Push: suscripción, `recordatorios` + `pg_cron`, límite y silencio (HU-09, 10, ADR 0005). Depende de P-01.
+
+## R1c · Proyectos, habilidades y metas
+
+- [ ] **R1.14** Tipo Proyecto ampliado: check-in de construcción, OKR trimestral, Scorecard semanal (HU-62, 63, 64).
+- [ ] **R1.15** Tipo Habilidad con grafo de conocimientos y % dentro del roadmap (HU-65, 66, 68; ADR 0020).
+- [ ] **R1.16** Repaso con FSRS: preguntas desde notas, "Repasos de hoy", retención por habilidad (HU-75, 56, 27, 67).
+- [ ] **R1.17** Metas por niveles con avance automático (HU-71, 72; ADR 0017) y revisión semanal (HU-40).
+- [ ] **Cierre R1**: los cuatro módulos prioritarios (Gimnasio, Proyectos, Habilidades, Lectura y mindset) y Notas en uso real.
+
+## R2 · Calendario, cuerpo y datos
+
+- [ ] **R2.1** Plantilla semanal por franjas, ajuste del día, planeado vs. hecho (HU-76, 77, 79).
+- [ ] **R2.2** Sincronización con Google Calendar (HU-78; ADR 0016).
+- [ ] **R2.3** Nutrición en modo ligero y Cardio (HU-61).
+- [ ] **R2.4** Récords, series por músculo, peso corporal (HU-22, 23).
+- [ ] **R2.5** "Exportar mi semana" (HU-80) y conector MCP de solo lectura para Claude (HU-81; ADR 0019).
+- [ ] **R2.6** "No lo hice" con motivo y ranking (HU-46); detalle y elección de KPIs (HU-44, 45); archivar (HU-18).
+- [ ] **R2.7** Packs de inicio (HU-49); posponer tareas (HU-11); resumen matutino (HU-13); fecha estimada de lectura (HU-32).
+
+## R3 · IA en la app y offline
 
 - [ ] **R3.1** Cliente OpenRouter con respaldo y tope diario; `uso_ia`; configuración de privacidad en OpenRouter (ADR 0007).
 - [ ] **R3.2** Calculadora de resúmenes + `validar-cifras.ts` + evals del analista (ADR 0012).
-- [ ] **R3.3** `ia-lote` con intérprete, analista y revisor; memoria semanal (HU-42, 51).
+- [ ] **R3.3** `ia-lote` con intérprete, analista y revisor; memoria semanal (HU-42, 51); propuesta del plan del siguiente entreno.
 - [ ] **R3.4** Registro por voz (HU-41) e IA que sugiere el tipo (HU-48).
-- [ ] **R3.5** Preguntas desde el material con cita verificada (HU-57) + evals.
-- [ ] **R3.6** Foto del plato (HU-38).
-- [ ] **R3.7** Coach con funciones de consulta (HU-52).
-- [ ] **R3.8** Cola offline (HU-04, ADR 0006) y exportación (HU-05).
-- [ ] **Gate R3 (66 días)**: con datos reales, decidir si se comercializa o sigue personal. Registrar la decisión en un ADR.
+- [ ] **R3.5** Coach con funciones de consulta (HU-52).
+- [ ] **R3.6** Cola offline (HU-04, ADR 0006) y exportación completa (HU-05).
+- [ ] **Revisión de uso (66 días)**: con datos reales, revisar qué se usa y qué sobra (ADR 0015). Ya no es una decisión de venta.
+
+## Aplazado (ADR 0015)
+
+Se retoma cuando Isaac o Pablo lo pidan:
+
+- **Universidad:** tipo Estudio (HU-53, 24, 54, 25, 26, 28, 55, 29, 57), material y preguntas desde el material (ADR 0014), foto del plato (HU-38).
+- **Finanzas:** tipo `FINANZAS`, presupuesto y patrimonio.
+- **Validación de clientes (Mom Test):** HU-33..36, como parte opcional del tipo Proyecto.
+- **Tipo Dejar un hábito.**
 
 ## Bitácora
 
 | Fecha | Quién | Qué se hizo | Qué sigue |
 |---|---|---|---|
 | 2026-12-04 | Isaac + Claude | Kit SDD inicial: CLAUDE.md, docs, ADR 0001–0014, hooks, plugin | Aprobar ADRs y empezar R0.1 |
+| 2026-12-04 | Pablo + Claude | Revisión de huecos de la spec; propuesta de MVP (R1a = núcleo + Fuerza) y P-08 a P-15 | Isaac revisa el PR `dev/alcance-mvp`; crear el repo en GitHub (R0.1) |
 | 2026-12-09 | Pablo + Claude | R0.2/R0.3 en `dev/fundaciones`: `web/` con app mínima (Hoy + navegación), `sw.ts` con precaché, guía de instalación iOS, tokens de diseño, shadcn configurado; lint, typecheck, pruebas y build en verde; oxlint en lugar de ESLint (ADR 0002) | Probar la instalación en el teléfono (criterios 5 y 6), abrir PR; R0.4 Supabase |
 | 2026-12-09 | Pablo + Claude | R0.4–R0.7 en `dev/fundaciones`: `supabase/` (puertos 5543x), migración `perfil` con RLS, trigger y Realtime; tipos generados; portada con Google y enlace mágico (P-02 según la propuesta: ambos), cerrar sesión que limpia la caché, pantalla Cuenta; ayudante `web/src/test/rls.ts`; 10 pruebas de integración (RLS con dos usuarios, Realtime < 5 s) y job `datos` en la CI | Probar en local; crear el proyecto Supabase en la nube (São Paulo) y las credenciales de Google; R0.8 Vercel |
+| 2026-12-15 | Pablo + Claude | Visión personal (`mi-vida.md`, de Isaac) llevada a `docs/`: ADR 0015–0020 aceptados, HU-58..81, P-16..P-25 decididas, R1 reordenado (R1a gimnasio, R1b lectura/mindset/notas, R1c proyectos/habilidades/metas), Universidad y Finanzas aplazadas; integra el PR #1; specs 002 y 005 | Cerrar R0 (Supabase en la nube, Google, Vercel); construir R1.1 |

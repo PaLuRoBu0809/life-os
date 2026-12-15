@@ -30,7 +30,10 @@ Como estudiante quiero escribir todo lo que recuerdo del tema sin mirar, para co
   Cuando guardo el recuerdo libre
   Entonces veo los conceptos del material que no mencioné, cada uno con su fragmento de origen
 
-## HU-25 Autoevaluación sin apuntes (Must · R1)
+## HU-25 Autoevaluación sin apuntes (Must · R1b)
+
+Las preguntas del tema salen de lo mínimo de HU-55 (preguntas propias), que se adelanta a R1b (P-15).
+
 Como estudiante quiero responder preguntas del tema sin apuntes y calificarme, para medir si aprendí.
 - Dado que el tema tiene preguntas
   Cuando cierro el bloque

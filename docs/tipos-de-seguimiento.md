@@ -18,6 +18,10 @@ Revisado el 2026-12-04. Decisión: ADR 0011. Cada tipo es un módulo en `web/src
 | `DEJAR` | Dejar un hábito | R2 | Ocurrencia o impulso resistido; disparador; cantidad | Días sin ocurrencia; disparadores más frecuentes | % de días sin ocurrencia en 28 | Mismo disparador 3 veces en la semana |
 | `FINANZAS` | Finanzas | R2 | Monto; categoría; ingreso o gasto | Ahorro del mes; gasto por categoría | Ahorro acumulado vs meta del mes | Categoría supera su presupuesto |
 
+Disponibilidad por fase: en **R1a (MVP)** están Fuerza y Personalizado; Estudio y Lectura llegan en **R1b**. El resto aparece como "Pronto" en el catálogo.
+
+Cada `ReglaAlerta` lleva `prioridad: number`; Hoy muestra solo la de mayor prioridad (P-12).
+
 ## Preguntas de reflexión por tipo
 
 Vienen del tipo y de reglas condicionales; la IA no inventa preguntas (ADR 0013).
