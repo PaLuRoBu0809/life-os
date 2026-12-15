@@ -39,18 +39,26 @@ describe('perfil (spec 001)', () => {
     const recibido = new Promise<string>((resolver) => {
       alRecibir = resolver;
     });
-    const canal = otroDispositivo.channel(`perfil:${usuario.userId}`).on(
-      'postgres_changes',
-      { event: 'UPDATE', schema: 'public', table: 'perfil', filter: `user_id=eq.${usuario.userId}` },
-      (cambio) => alRecibir(String((cambio.new as { nombre_visible: string }).nombre_visible)),
-    );
     // La suscripción inicial no cuenta en el criterio: se mide desde el cambio hasta que llega.
-    await new Promise<void>((listo, fallo) =>
-      canal.subscribe((estado, error) => {
-        if (estado === 'SUBSCRIBED') listo();
-        if (error) fallo(error);
-      }),
-    );
+    // `SUBSCRIBED` solo confirma el canal; la escucha de postgres_changes está lista cuando
+    // Realtime manda el evento `system` con status `ok` (en un servidor recién iniciado, como la CI, tarda más).
+    await new Promise<void>((listo, fallo) => {
+      otroDispositivo
+        .channel(`perfil:${usuario.userId}`)
+        .on(
+          'postgres_changes',
+          { event: 'UPDATE', schema: 'public', table: 'perfil', filter: `user_id=eq.${usuario.userId}` },
+          (cambio) => alRecibir(String((cambio.new as { nombre_visible: string }).nombre_visible)),
+        )
+        .on('system', {}, (mensaje: { extension?: string; status?: string; message?: string }) => {
+          if (mensaje.extension !== 'postgres_changes') return;
+          if (mensaje.status === 'ok') listo();
+          else fallo(new Error(mensaje.message ?? 'Realtime no pudo escuchar los cambios'));
+        })
+        .subscribe((_estado, error) => {
+          if (error) fallo(error);
+        });
+    });
 
     const inicio = performance.now();
     await usuario.cliente.from('perfil').update({ nombre_visible: 'Nombre nuevo' }).eq('user_id', usuario.userId).throwOnError();
