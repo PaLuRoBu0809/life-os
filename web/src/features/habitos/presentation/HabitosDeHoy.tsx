@@ -1,19 +1,23 @@
 import { Clock, Plus } from 'lucide-react';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { InsigniaDeArea, useAreas } from '@/features/areas';
 import { useHabitos } from '../application/useHabitos.ts';
-import { fraseDelPlan, tocaEnFecha } from '../domain/habito.ts';
+import { fraseDelPlan, tocaEnFecha, type Habito } from '../domain/habito.ts';
 
 interface Props {
   readonly userId: string;
   readonly enlaceNuevoHabito: string;
   /** Para las pruebas; por defecto, ahora. */
   readonly hoy?: Date;
+  /** Camino del registro del hábito (check-in, spec 004). */
+  readonly enlaceDelHabito?: (habito: Habito) => string;
+  /** Lo que va a la derecha de cada hábito (el botón de un toque). */
+  readonly accionDelHabito?: (habito: Habito) => ReactNode;
 }
 
 /** Los hábitos que tocan hoy, escritos como frase (HU-07, criterio 8). Versión mínima de la agenda de Hoy (R1.10). */
-export function HabitosDeHoy({ userId, enlaceNuevoHabito, hoy }: Props) {
+export function HabitosDeHoy({ userId, enlaceNuevoHabito, hoy, enlaceDelHabito, accionDelHabito }: Props) {
   // La fecha se fija al montar: no cambia entre renders.
   const [fecha] = useState(() => hoy ?? new Date());
   const habitos = useHabitos(userId);
@@ -44,15 +48,24 @@ export function HabitosDeHoy({ userId, enlaceNuevoHabito, hoy }: Props) {
           {deHoy.map((habito) => {
             const area = areaPorId.get(habito.areaId);
             return (
-              <li key={habito.id} className="flex items-center gap-3 rounded-2xl border border-borde bg-superficie p-4">
+              <li key={habito.id} className="relative flex items-center gap-3 rounded-2xl border border-borde bg-superficie p-4">
                 {area && <InsigniaDeArea icono={area.icono} color={area.color} tamano="pequeno" />}
-                <span className="flex-1 text-tinta">{fraseDelPlan(habito)}</span>
-                {habito.hora && (
-                  <span className="flex items-center gap-1 text-[13px] text-tinta-suave">
-                    <Clock aria-hidden="true" className="size-3.5" />
-                    {habito.hora}
-                  </span>
-                )}
+                <div className="min-w-0 flex-1">
+                  {enlaceDelHabito ? (
+                    <Link to={enlaceDelHabito(habito)} className="block text-tinta after:absolute after:inset-0">
+                      {fraseDelPlan(habito)}
+                    </Link>
+                  ) : (
+                    <span className="block text-tinta">{fraseDelPlan(habito)}</span>
+                  )}
+                  {habito.hora && (
+                    <span className="flex items-center gap-1 text-[13px] text-tinta-suave">
+                      <Clock aria-hidden="true" className="size-3.5" />
+                      {habito.hora}
+                    </span>
+                  )}
+                </div>
+                {accionDelHabito && <div className="relative z-10">{accionDelHabito(habito)}</div>}
               </li>
             );
           })}
