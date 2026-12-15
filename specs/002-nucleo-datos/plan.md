@@ -4,14 +4,16 @@
 
 | Archivo | Qué hace |
 |---|---|
-| `supabase/migrations/<ts>_crear_nucleo.sql` | `area`, `objetivo`, `habito`, `check_in`, `metrica_personalizada`, `nota`; RLS, checks, índices, triggers |
+| `supabase/migrations/20261215180000_crear_nucleo.sql` | `area`, `objetivo`, `habito`, `check_in`, `metrica_personalizada`, `nota`; RLS, checks, índices, triggers, RPC `buscar_notas` |
 | `web/src/shared/supabase/tipos.ts` | Regenerado con `npm run db:tipos` |
-| `web/src/features/tipos/contrato.ts` | Interfaz `TipoDeSeguimiento`, `ReglaAlerta` (con `prioridad`), `PreguntaDeReflexion` |
-| `web/src/features/tipos/registro.ts` | Catálogo de claves (`CLAVES_DE_TIPO`), tipos disponibles por release, `obtenerTipo(clave)` |
-| `web/src/features/tipos/personalizado/` | Lo mínimo para probar el contrato: esquema `{ valores: { [metricaId]: valor } }` (P-10). El formulario es de la spec 003 |
-| `web/src/features/tipos/index.ts` | Exporta contrato y registro |
-| `web/src/features/nucleo/infrastructure/*.rls.test.ts` | Pruebas de RLS por tabla con `web/src/test/rls.ts` |
-| `web/src/features/nucleo/infrastructure/nucleo.integracion.test.ts` | Unicidad de check-in, trigger de horizonte, `on delete set null`, búsqueda de notas |
+| `web/src/features/tipos/domain/claves.ts` | `CLAVES_DE_TIPO` (mismas que el `check` de `habito.tipo`) y `CATALOGO_DE_TIPOS` con nombre y release |
+| `web/src/features/tipos/domain/contrato.ts` | `TipoDeSeguimiento`, `ReglaAlerta` (con `prioridad`), `PreguntaDeReflexion`, `evaluarAlertas` (P-12). Sin `Formulario` (P-26) |
+| `web/src/features/tipos/domain/registro.ts` | `crearRegistro(implementados)` con `obtenerTipo(clave)` y `listar()`; `registroDeTipos` de la app (hoy vacío: todo "Pronto") |
+| `web/src/features/tipos/personalizado/domain/esquema.ts` | Esquema `{ valores: { [metricaId]: valor } }` (P-10). El módulo completo y su registro son de R1.5 |
+| `web/src/features/tipos/index.ts` | Exporta contrato, catálogo, registro y el esquema de Personalizado |
+| `web/src/test/nucleo.ts`, `web/src/test/rlsDeTabla.ts` | Filas mínimas del núcleo y plantilla de RLS por tabla (sobre `web/src/test/rls.ts`) |
+| `web/src/features/nucleo/infrastructure/*.rls.test.ts` | Una por tabla con `probarRlsDeTabla` |
+| `web/src/features/nucleo/infrastructure/nucleo.integracion.test.ts` | Unicidad de check-in, trigger de horizonte, `on delete set null`, búsqueda de notas, `actualizado_en` |
 
 ## Datos
 
@@ -39,10 +41,15 @@ Ninguna Edge Function.
 | 5, 6, 7 | `nucleo.integracion.test.ts › objetivo: padre, horizonte y periodo` | integración |
 | 8, 9 | `nucleo.integracion.test.ts › nota: búsqueda y enlaces` | integración |
 | 10 | `nucleo.integracion.test.ts › actualizado_en` | integración |
-| 11 | `tipos/registro.test.ts`, `tipos/personalizado/esquema.test.ts` | unitaria |
+| 11 | `tipos/domain/registro.test.ts`, `tipos/domain/claves.test.ts`, `tipos/personalizado/domain/esquema.test.ts` | unitaria |
 | 12 | `npm run typecheck` en la CI | automática |
 
 ## Riesgos y decisiones provisionales
 
 - `unaccent` no es inmutable: por eso la función envoltorio marcada `immutable` (patrón conocido de PostgreSQL); si Supabase cambia el `search_path`, la función fija `public.unaccent` y `search_path = ''`.
 - El enlace polimórfico de `nota` no tiene clave foránea (ADR 0018): lo cubren el trigger de limpieza y la RLS de la tabla enlazada.
+- `unaccent` se instala en el esquema `extensions` (convención de Supabase) y el envoltorio llama a `extensions.unaccent('extensions.unaccent', …)`.
+- La búsqueda se hace con la RPC `buscar_notas(consulta)` (`security invoker`): así la consulta pasa por el mismo `unaccent` que el texto y "sesión" = "sesion". `textSearch` directo desde el cliente no quitaría las tildes.
+- Las FK no miran la RLS: una fila podría colgarse de un `area_id` ajeno. Se evita con `exists (...)` en el `with check` de cada política (la subconsulta sí pasa por la RLS). Probado en cada `*.rls.test.ts`.
+- Realtime (provisional): `area`, `habito` y `check_in` entran a `supabase_realtime` para sincronizar entre dispositivos (HU-03); `objetivo` y `nota` cuando sus pantallas lo pidan.
+- `motivo_no_hecho` usa la lista de HU-46 y `metrica_personalizada.periodo` los horizontes `DIARIO`/`SEMANAL`/`MENSUAL` (provisional hasta la spec 003).

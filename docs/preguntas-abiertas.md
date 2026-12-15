@@ -19,6 +19,7 @@ Revisado el 2026-12-15. Una pregunta abierta bloquea las historias que afecta. A
 | P-13 | HU-06 pide comidas, tareas y repasos, que son de R2 | R1.10 | En R1a la agenda muestra solo hábitos; comidas, tareas y repasos entran con sus historias | Propuesta |
 | P-14 | ¿Qué es "más intenso con más volumen" en el mapa de calor y cómo se calculan "horas de foco" y "días en meta"? | R1.10, HU-43 | En R1a la intensidad depende solo del estado (HECHO, PARCIAL, NO_HECHO); KPIs semanales: % de la semana cumplida y sesiones vs meta. Volumen y foco llegan con Estudio y R2 | Propuesta |
 | P-15 | HU-25 (Must R1) usa "las preguntas del tema", pero el banco (HU-55) es de R2 | R1.7, HU-25 | HU-25 pasa a R1b con Estudio y adelanta lo mínimo de HU-55: escribir preguntas propias del tema | Propuesta |
+| P-26 | El contrato de ADR 0011 incluye `Formulario: ComponentType`, pero la spec 002 (criterio 11) no lo pide y `domain` no puede importar React | R1.2, ADR 0011, specs 003/004 | `TipoDeSeguimiento` vive en `features/tipos/domain/contrato.ts` sin `Formulario` y con `esquemaDatos`, `esquemaConfig`, `release` y `calcularKpiPrincipal` (en vez de `calcular` + `kpiPrincipal`); el formulario de cada tipo se registra en `presentation` con la spec 003/004. Si se acepta, se actualiza el bloque de código de ADR 0011 | Propuesta (PR `dev/nucleo-datos`) |
 
 ## Decididas
 
