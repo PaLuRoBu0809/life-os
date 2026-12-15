@@ -4,7 +4,7 @@ Resumen de todo el proyecto en un solo lugar: qué es, con qué está hecho, qu�
 
 - **Repositorio:** https://github.com/PaLuRoBu0809/life-os
 - **Rama con el código construido:** `dev/fundaciones`. `main` todavía solo tiene el kit de documentos.
-- **Estado al 2026-12-14:** release R0 (Fundaciones) casi completo. Faltan el despliegue en la nube y la prueba en el teléfono.
+- **Estado al 2026-12-15:** release R0 (Fundaciones) casi completo: faltan el despliegue en la nube y la prueba en el teléfono. La visión personal ([`mi-vida.md`](mi-vida.md)) ya está en la especificación (ADR 0015–0020, HU-58..81).
 
 ---
 
@@ -133,37 +133,36 @@ npm run test:integracion  # requiere Supabase local
 
 ## 8. Lo planeado (roadmap)
 
+Orden decidido el 2026-12-14 según [`mi-vida.md`](mi-vida.md) (ADR 0015). Detalle en `docs/tareas.md`.
+
 | Release | Contenido | Estado |
 |---|---|---|
 | **R0 · Fundaciones** | Repo, web, PWA, Supabase, Auth, RLS, Realtime, Vercel | 🟡 Todo hecho salvo el despliegue (R0.8) y la prueba en el teléfono |
-| **R1 · Núcleo diario** | Áreas → Objetivos → Hábitos → Check-ins. Check-in en 3 niveles. Tipos Personalizado, **Fuerza** (1RM, volumen), **Estudio** (temas, recuerdo libre) y **Lectura**. Constancia de 28 días. Pantalla Hoy con KPIs. Recordatorios push | 🔜 |
-| **R2 · Más tipos** | Cardio, Nutrición, **Proyecto**, **Habilidad**, Bienestar, Dejar un hábito, **Finanzas**. Packs de inicio. "No lo hice" con motivo. Repaso con FSRS. Revisión semanal. Récords. Predicción de nota | 🔜 |
-| **R3 · IA y offline** | IA con OpenRouter gratis en lote nocturno (intérprete → analista → revisor). Registro por voz. Preguntas desde tu material. Foto del plato. Coach. Cola offline. Exportación | 🔜 |
+| **R1a · Núcleo + Gimnasio** | Áreas → Metas → Hábitos → Check-ins; check-in en 3 niveles; tipo Personalizado; **Fuerza con plan escrito** (real vs. plan, doble progresión, descanso); constancia de 28 días; pantalla Hoy | 🔜 Siguiente. Specs `002-nucleo-datos` y `005-fuerza` listas |
+| **R1b · Lectura, mindset y notas** | Lectura con idea clave y "cómo lo aplico"; mindset en < 1 min; **notas transversales** con búsqueda; recordatorios push | 🔜 |
+| **R1c · Proyectos, habilidades y metas** | Proyecto: check-in de construcción, **OKR trimestral**, **Scorecard semanal**; Habilidad: **grafo de conocimientos**, retención con FSRS, % dentro del roadmap; **metas por niveles** con avance automático; revisión semanal | 🔜 |
+| **R2 · Calendario, cuerpo y datos** | Plantilla semanal + **Google Calendar**; nutrición en modo ligero y cardio; récords y peso; **Exportar mi semana** y **conector MCP para Claude** | 🔜 |
+| **R3 · IA en la app y offline** | OpenRouter gratis en lote nocturno (intérprete → analista → revisor); registro por voz; Coach; cola offline; exportación completa | 🔜 |
+| **Aplazado** | Universidad (Estudio), Finanzas, validación de clientes (Mom Test), Dejar un hábito | ⏸️ |
 
-Detalle: `docs/tareas.md`, `docs/requisitos/`, `docs/tipos-de-seguimiento.md`, `docs/ia.md`.
+## 9. Visión personal (aceptada el 2026-12-14)
 
-## 9. Nueva dirección propuesta (en discusión)
+Life OS es una **herramienta personal** de Isaac y Pablo, no un producto para vender (ADR 0015). Un "Notion con esteroides": al abrirla muestra cómo van, registrar es rápido y todo se conecta. El documento completo con el porqué, ejemplos de registro y la investigación que lo respalda es [`mi-vida.md`](mi-vida.md).
 
-> Pablo propuso el 2026-12-14 enfocar Life OS como **herramienta 100 % personal**: un "Notion con esteroides" hecho a su medida. Quedaría fuera lo pensado para vender (comercialización, gates de 66 días, varios usuarios). No es una decisión cerrada: falta hablarlo con Isaac y registrarlo en un ADR.
+| Módulo | Prioridad | Qué registra | Qué muestra | Dónde quedó |
+|---|---|---|---|---|
+| **Gimnasio** | 🔴 R1a | Series con peso, reps y descanso; **plan de la próxima sesión** escrito por la persona; nota rápida | Anterior + plan de hoy + propuesta; real vs. plan; 1RM, volumen, récords | RF-FUE (HU-58..60) |
+| **Lectura y mindset** | 🔴 R1b | Idea clave sin mirar, "cómo lo aplico", citas; ánimo, energía, enfoque, lección | Ritmo de lectura, ideas por capítulo, estado en el tiempo | RF-LEC (HU-69, 70) |
+| **Notas** | 🔴 R1b | Nota con título, idea, cuerpo, etiquetas, enlazada a cualquier cosa | Búsqueda global | RF-NOT · ADR 0018 |
+| **Proyectos** | 🔴 R1c | Check-in de construcción (avance, bloqueos, siguiente paso, horas profundas) | OKR trimestral, Scorecard de 13 semanas, "¿falla la disciplina o la estrategia?" | RF-PRO (HU-62..64) |
+| **Habilidades** | 🔴 R1c | Qué aprendí, fuente, minutos, dificultad; conexiones del grafo | Grafo coloreado por retención (FSRS), % del tiempo dentro del roadmap | RF-HBL · ADR 0020 |
+| **Metas por niveles** | 🔴 R1c | Metas diarias → semestrales enlazadas | Avance calculado desde los check-ins, sin checklist | RF-MET · ADR 0017 |
+| **Calendario** | R2 | Plantilla semanal por franjas y ajustes del día | Eventos en Google Calendar; planeado vs. hecho | RF-CAL · ADR 0016 |
+| **Alimentación ligera** | R2 | Peso, porción menos/normal/más, cardio, fase | Promedio semanal y sugerencia por tendencia | RF-NUT (HU-61) |
+| **Agente IA** | R2 · R3 | — | Capa 1: OpenRouter gratis en la app. Capa 2: **Claude con tus datos por MCP** de solo lectura | RF-IA (HU-80, 81) · ADR 0019 |
+| Universidad, Finanzas | ⏸️ | — | — | Aplazados (ADR 0015) |
 
-Módulos que describe, y cómo encajan con lo que ya está planeado:
-
-| Módulo | Qué registra | Qué muestra | Ya planeado como |
-|---|---|---|---|
-| **Gimnasio** | Ejercicios, series, reps, peso, peso corporal | Progreso por ejercicio, récords, volumen | Tipo Fuerza (R1.6) + récords y peso (R2.6) |
-| **Proyectos personales** (Swiby, Super RP, agentes de IA…) | Avances, horas, próximos pasos, bloqueos | Qué avanza y qué está estancado | Tipo Proyecto (R2.1) |
-| **Universidad** | Materias, tareas, laboratorios, entregas, notas | Qué vence, % cumplido, nota necesaria | Tipo Estudio (R1.7) + predicción de nota (R2.6) |
-| **Habilidades y roadmap** (Python, Java, agentes IA, React…) | Lo aprendido cada día, nivel por habilidad | Avance frente a la meta, qué quedó pendiente | Tipo Habilidad (R2.1). El roadmap por habilidad es nuevo |
-| **Lectura y mindset** | Libros, páginas, ideas clave, estado emocional | Ritmo de lectura, notas, ánimo en el tiempo | Tipos Lectura (R1.8) y Bienestar (R2.1) |
-| **Finanzas y patrimonio** | Ingresos, gastos, presupuesto, inversiones | Presupuesto vs real, ahorro, patrimonio, fuentes de ingreso | Tipo Finanzas (R2.1). Patrimonio e inversiones son nuevos |
-| **Notas** | Notas enlazadas a cualquier módulo | Todo buscable | Nuevo (hoy solo hay reflexión en el check-in) |
-| **Hoy** | — | Tablero del día y avance por área | Pantalla Hoy (R1.10) |
-| **Agente IA personal** | — | Recomendaciones con tus datos reales | IA (R3). Alternativa: conectar los datos a Claude en vez de construir la IA dentro de la app |
-
-Siguientes pasos de esta dirección:
-1. Escribir un documento corto, `mi-vida.md`, con las metas reales de cada área, un ejemplo de registro por módulo y la semana típica.
-2. Elegir el módulo que más falta hace hoy y construirlo primero.
-3. Decidir cuánto del proceso SDD (ADRs, hooks, gates) se mantiene para un proyecto personal.
+**Criterios de éxito:** usar la app ≥ 25 de 30 días; check-in estándar < 60 s en el celular; revisión del domingo ≤ 15 min; poder responder con datos **¿estoy más fuerte?, ¿mis proyectos avanzan?, ¿retengo lo que aprendo?**
 
 ## 10. Índice de la documentación
 
@@ -172,14 +171,15 @@ Siguientes pasos de esta dirección:
 | `CLAUDE.md` | Instrucciones para Claude Code: alcance, stack, reglas, convenciones |
 | `docs/README.md` | Cómo se trabaja con SDD y la verificación automática |
 | `docs/constitucion.md` | Principios no negociables |
+| `docs/mi-vida.md` | Visión personal: cómo se usa la app día a día y por qué |
 | `docs/producto.md` | Visión del producto |
-| `docs/requisitos/` | Historias de usuario con criterios Dado/Cuando/Entonces, por área (Cuenta, Hoy, Hábitos, Fuerza, Estudio, Lectura, Nutrición, Proyecto, IA…) |
+| `docs/requisitos/` | Historias de usuario con criterios Dado/Cuando/Entonces, por área (Cuenta, Hoy, Hábitos, Fuerza, Lectura y mindset, Notas, Proyecto, Habilidades, Metas, Calendario, Nutrición, IA…) |
 | `docs/rnf.md` | Requisitos no funcionales (rendimiento, privacidad, fricción) |
-| `docs/adr/` | 14 decisiones de arquitectura con sus razones |
+| `docs/adr/` | 20 decisiones de arquitectura con sus razones |
 | `docs/arquitectura.md` | Capas, carpetas y flujos |
 | `docs/datos.md` | Modelo de datos y tablas |
 | `docs/funciones.md` | Edge Functions planeadas |
-| `docs/tipos-de-seguimiento.md` | Los 11 tipos de seguimiento y su contrato |
+| `docs/tipos-de-seguimiento.md` | Los tipos de seguimiento, su contrato y en qué release entra cada uno |
 | `docs/ia.md` | Diseño de la IA y sus reglas |
 | `docs/diseno.md` | Sistema visual |
 | `docs/tareas.md` | Plan de construcción y bitácora |

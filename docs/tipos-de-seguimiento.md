@@ -1,24 +1,25 @@
 # Tipos de seguimiento
 
-Revisado el 2026-12-04. Decisión: ADR 0011. Cada tipo es un módulo en `web/src/features/tipos/<tipo>/` que implementa `TipoDeSeguimiento` y trae: qué se registra (esquema Zod), qué calcula (funciones puras), KPI principal, preguntas de reflexión, reglas de alerta y manual del agente.
+Revisado el 2026-12-15 (ADR 0015, 0020; P-18 a P-21). Decisión: ADR 0011. Cada tipo es un módulo en `web/src/features/tipos/<tipo>/` que implementa `TipoDeSeguimiento` y trae: qué se registra (esquema Zod), qué calcula (funciones puras), KPI principal, preguntas de reflexión, reglas de alerta y manual del agente.
 
 ## Catálogo
 
 | Clave | Tipo | Release | Qué se registra | Qué calcula | KPI principal | Alertas |
 |---|---|---|---|---|---|---|
-| `FUERZA` | Fuerza / gimnasio | R1 | Rutina; peso, reps y RIR por serie; duración | Volumen, 1RM (Epley), series por grupo muscular, récords | 1RM estimado de 3 ejercicios clave y volumen semanal | 1RM cae > 3 % en 3 sesiones; grupo sin estímulo 10 días; > 7 días sin entrenar |
-| `ESTUDIO` | Estudio / aprendizaje | R1 | Materia y tema; minutos de foco; recuerdo libre; autoevaluación; "qué aprendí" | Minutos por materia; % aciertos; repasos al día; nota necesaria | % de aciertos sin apuntes (con minutos de foco al lado) | Aciertos < 60 % dos semanas; > 3 repasos atrasados; examen en 7 días con cobertura baja |
-| `LECTURA` | Lectura | R1 | Libro; minutos; página final; resumen; idea aplicable | Días leídos de 7; ritmo; fecha estimada | Días leídos en la semana | 3 días seguidos sin leer; libro estancado 14 días |
-| `PERSONALIZADO` | Personalizado | R1 | Métricas libres (número, duración, sí/no, escala, texto, lista) | % de cumplimiento; tendencia por métrica | La métrica marcada como principal | Las que defina el usuario (umbral, días sin registro) |
+| `FUERZA` | Fuerza / gimnasio | R1a | Rutina; peso, reps, descanso y RIR opcional por serie; **plan de la próxima sesión** por ejercicio; nota rápida; duración | Volumen, 1RM (Epley), **diferencia real vs. plan**, **% de series que cumplen el plan**, propuesta de doble progresión, series por grupo muscular, récords | 1RM estimado de 3 ejercicios clave y volumen semanal; avance: sesiones/semana y % de series que cumplen el plan | 1RM cae > 3 % en 3 sesiones; grupo sin estímulo 10 días; > 7 días sin entrenar |
+| `ESTUDIO` | Estudio / aprendizaje | Aplazado | Materia y tema; minutos de foco; recuerdo libre; autoevaluación; "qué aprendí" | Minutos por materia; % aciertos; repasos al día; nota necesaria | % de aciertos sin apuntes (con minutos de foco al lado) | Aciertos < 60 % dos semanas; > 3 repasos atrasados; examen en 7 días con cobertura baja |
+| `LECTURA` | Lectura | R1b | Libro; minutos; página final; idea clave sin mirar; "cómo lo aplico"; citas; enlace a habilidad o proyecto | Días leídos de 7; ritmo; fecha estimada | Días leídos en la semana | 3 días seguidos sin leer; libro estancado 14 días |
+| `PERSONALIZADO` | Personalizado | R1a | Métricas libres (número, duración, sí/no, escala, texto, lista) | % de cumplimiento; tendencia por métrica | La métrica marcada como principal | Las que defina el usuario (umbral, días sin registro) |
 | `CARDIO` | Cardio / deporte | R2 | Actividad; duración; distancia; esfuerzo o FC media | Ritmo medio; km o minutos por semana; cambio semanal de carga | Minutos o km semanales vs meta | Carga semanal sube > 10–15 % de golpe; 2 semanas sin sesión |
-| `NUTRICION` | Nutrición | R2 | Comida (plantilla, texto; foto en R3); kcal y macros; hambre 1–5 | Kcal y proteína del día; días con meta | Proteína diaria vs meta y kcal en rango | Meta de proteína fallada 3 días; días sin registrar |
-| `PROYECTO` | Proyecto / pipeline | R2 | Entidad; etapa; ficha Mom Test; compromiso | Conversaciones por semana; conversión; ranking de problemas | Compromisos reales por semana | Semana sin conversaciones; hipótesis sin evidencia 30 días |
-| `HABILIDAD` | Práctica de habilidad | R2 | Habilidad y ejercicio; minutos deliberados; dificultad 1–5; errores | Minutos por semana; dificultad media | Minutos con dificultad ≥ 3 | Dificultad estancada 3 semanas |
-| `BIENESTAR` | Bienestar | R2 | Horas y calidad de sueño; meditación; ánimo 1–5 | Promedios de 7 días; relación con otras áreas | Horas de sueño promedio de 7 días | Sueño < 6 h tres noches |
-| `DEJAR` | Dejar un hábito | R2 | Ocurrencia o impulso resistido; disparador; cantidad | Días sin ocurrencia; disparadores más frecuentes | % de días sin ocurrencia en 28 | Mismo disparador 3 veces en la semana |
-| `FINANZAS` | Finanzas | R2 | Monto; categoría; ingreso o gasto | Ahorro del mes; gasto por categoría | Ahorro acumulado vs meta del mes | Categoría supera su presupuesto |
+| `NUTRICION` | Nutrición, variante **`LIGERO`** (por defecto) | R2 | Peso varias veces por semana; porción por comida (menos/normal/más) con nota; fase (volumen, definición, mantenimiento); minutos de cardio | Promedio semanal de peso y su tendencia de 2–3 semanas | Promedio semanal de peso vs. dirección de la fase | Tendencia contraria a la fase 2 semanas → sugerencia de porción o cardio (la persona decide) |
+| `NUTRICION` | Nutrición, variante `COMPLETO` | Aplazado | Comida (plantilla, texto; foto en R3); kcal y macros; hambre 1–5 | Kcal y proteína del día; días con meta | Proteína diaria vs meta y kcal en rango | Meta de proteína fallada 3 días; días sin registrar |
+| `PROYECTO` | Proyecto (construcción y negocio) | R1c | Check-in de construcción (avance, aprendizaje, bloqueos, siguiente paso, horas profundas, ¿me acerca?); OKR trimestral; indicadores de avance; ficha Mom Test opcional (aplazada) | Indicadores de avance semanales (verde/rojo, 13 semanas); % del OKR; horas profundas | Indicadores de avance en verde esta semana (x de n) | Indicador en rojo 2 semanas; avance en verde 4 semanas sin mover el resultado ("revisa la estrategia"); > 5 días sin check-in |
+| `HABILIDAD` | Habilidad y roadmap | R1c | Habilidad; qué aprendí; fuente; nuevo o repaso; ¿funciona?; minutos deliberados; dificultad 1–5; nivel percibido; conexiones del grafo | Minutos por semana; **retención por FSRS** (% de aciertos en 28 días); **% del tiempo dentro del roadmap** | Retención de las habilidades del roadmap | Habilidad del roadmap en rojo (< 50 %); > 5 repasos atrasados; < 50 % del tiempo en el roadmap 2 semanas |
+| `BIENESTAR` | Bienestar / mindset | R1b | Ánimo 1–5 + una palabra; energía y enfoque 1–5; qué funcionó / qué no; lección; (sueño y meditación opcionales) | Promedios de 7 días; relación con otras áreas | Horas de sueño promedio de 7 días | Sueño < 6 h tres noches |
+| `DEJAR` | Dejar un hábito | Aplazado | Ocurrencia o impulso resistido; disparador; cantidad | Días sin ocurrencia; disparadores más frecuentes | % de días sin ocurrencia en 28 | Mismo disparador 3 veces en la semana |
+| `FINANZAS` | Finanzas | Aplazado | Monto; categoría; ingreso o gasto | Ahorro del mes; gasto por categoría | Ahorro acumulado vs meta del mes | Categoría supera su presupuesto |
 
-Disponibilidad por fase: en **R1a (MVP)** están Fuerza y Personalizado; Estudio y Lectura llegan en **R1b**. El resto aparece como "Pronto" en el catálogo.
+Disponibilidad por fase (ADR 0015): **R1a** Fuerza y Personalizado · **R1b** Lectura y Bienestar · **R1c** Proyecto y Habilidad · **R2** Nutrición ligera y Cardio. Estudio, Dejar y Finanzas están **aplazados**. Los que aún no existen aparecen como "Pronto" en el catálogo.
 
 Cada `ReglaAlerta` lleva `prioridad: number`; Hoy muestra solo la de mayor prioridad (P-12).
 

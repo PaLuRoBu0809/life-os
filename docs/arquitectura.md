@@ -49,15 +49,24 @@ web/src/
     fechas/                 zona horaria, "hoy" local, semanas
     pwa/                    registro del service worker, suscripción push
   features/
-    cuenta/                 HU-01..05
+    cuenta/                 HU-01..05, token personal para MCP
     hoy/                    HU-06, 43..45  (KPIs, agenda, mapa de calor)
-    habitos/                HU-07..11, 46, 47 (asistente, check-in, recordatorios)
+    habitos/                HU-07..11, 46 (asistente, check-in, recordatorios)
+    metas/                  HU-47, 71, 72 (metas por niveles, avance automático; ADR 0017)
+    notas/                  HU-73..75 (componente de notas, búsqueda; ADR 0018)
+    habilidades/            HU-65..68 (grafo con React Flow cargado en diferido; ADR 0020)
+    proyectos/              HU-62..64 (check-in de construcción, OKR, Scorecard)
+    calendario/             HU-76..79 (plantilla semanal, ajustes, conexión con Google; ADR 0016)
     tipos/
       registro.ts           tipos disponibles por release
       contrato.ts           interfaz TipoDeSeguimiento (ADR 0011)
-      fuerza/  estudio/  lectura/  personalizado/   (R1)
-      cardio/  nutricion/  proyecto/  habilidad/  bienestar/  dejar/  finanzas/  (R2)
-    estudio/                materias, temas, material, preguntas, FSRS
+      fuerza/  personalizado/                       (R1a)
+      lectura/  bienestar/                          (R1b)
+      proyecto/  habilidad/                         (R1c)
+      nutricion/ (LIGERO)  cardio/                  (R2)
+      estudio/  dejar/  finanzas/                   (aplazados, ADR 0015)
+    repaso/                 preguntas y FSRS (desde notas y habilidades; R1c)
+    estudio/                materias, temas, material (aplazado)
     progreso/               constancia, revisión semanal
     coach/                  R3
   sw.ts                     service worker (vite-plugin-pwa, estrategia injectManifest)
@@ -81,6 +90,7 @@ supabase/
     _shared/
       cors.ts  supabase.ts  zona-horaria.ts
       esquemas/                 esquemas Zod de los tipos (copiados o importados de web/)
+      resumenes/                calculadora de resúmenes (la usan exportar-semana, mcp e ia-lote)
       ia/
         cliente-openrouter.ts   lista de modelos, respaldo, tope diario
         prompts/                interprete.md, analista.md, revisor.md, preguntas-estudio.md
@@ -90,6 +100,9 @@ supabase/
     coach/                      R3
     material/                   extrae texto y fragmentos de un PDF (ADR 0014)
     exportar/                   HU-05
+    exportar-semana/            HU-80
+    mcp/                        servidor MCP de solo lectura (ADR 0019)
+    calendario/                 sincronización con Google Calendar (ADR 0016)
 ```
 
 ## Flujos clave

@@ -1,6 +1,17 @@
 # IA en Life OS
 
-Revisado el 2026-12-04. Decisiones: ADR 0007 (OpenRouter `:free`), ADR 0012 (flujo), ADR 0014 (estudio). Reglas no negociables: `CLAUDE.md` §8.
+Revisado el 2026-12-15. Decisiones: ADR 0007 (OpenRouter `:free`), ADR 0012 (flujo), ADR 0014 (estudio), ADR 0019 (Claude por MCP). Reglas no negociables: `CLAUDE.md` §8.
+
+## Dos capas
+
+La app **funciona completa sin IA** (P4). Primero van registro, tablero y metas; la IA es una capa encima.
+
+| Capa | Qué es | Cuándo | Release |
+|---|---|---|---|
+| **1. Agente básico dentro de la app** | OpenRouter `:free` (este documento): intérprete de notas y check-ins, preguntas de repaso desde notas o material (la persona confirma), propuesta del plan del siguiente entreno (la persona confirma), resúmenes cortos diarios y semanales | Lote nocturno y acciones puntuales | R3 |
+| **2. Claude para análisis profundo** | La persona abre Claude con su propio plan; Claude lee sus datos por "Exportar mi semana" (HU-80) o por el conector MCP de solo lectura (HU-81, función `mcp`) | Cuando la persona quiera una retrospectiva | R2 |
+
+Las dos capas reciben **solo cifras ya calculadas** por el código y nunca nombre, correo ni `user_id`. La capa 2 no tiene prompts propios en el repo: el control está en qué datos expone la función `mcp`.
 
 ## Qué hace la IA y qué no
 
