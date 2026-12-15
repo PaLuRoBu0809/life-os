@@ -23,7 +23,127 @@ export type Database = {
           }
         },"public": {
           Tables: {
-            "perfil": {
+            "area": {
+                  Row: {
+                    "actualizado_en": string,"archivada_en": string | null,"color": string | null,"creado_en": string,"icono": string | null,"id": string,"nombre": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "actualizado_en"?: string,"archivada_en"?: string | null,"color"?: string | null,"creado_en"?: string,"icono"?: string | null,"id"?: string,"nombre": string,"user_id"?: string
+                  }
+                  Update: {
+                    "actualizado_en"?: string,"archivada_en"?: string | null,"color"?: string | null,"creado_en"?: string,"icono"?: string | null,"id"?: string,"nombre"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"check_in": {
+                  Row: {
+                    "actualizado_en": string,"contexto": (string)[],"datos": NonNullable<Json>,"energia": number | null,"esfuerzo": number | null,"estado": string,"fecha": string,"habito_id": string,"id": string,"motivo_no_hecho": string | null,"nivel": string,"reflexion": NonNullable<Json>,"registrado_en": string,"secuencia": number,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "actualizado_en"?: string,"contexto"?: (string)[],"datos"?: NonNullable<Json>,"energia"?: number | null,"esfuerzo"?: number | null,"estado": string,"fecha": string,"habito_id": string,"id"?: string,"motivo_no_hecho"?: string | null,"nivel"?: string,"reflexion"?: NonNullable<Json>,"registrado_en"?: string,"secuencia"?: number,"user_id"?: string
+                  }
+                  Update: {
+                    "actualizado_en"?: string,"contexto"?: (string)[],"datos"?: NonNullable<Json>,"energia"?: number | null,"esfuerzo"?: number | null,"estado"?: string,"fecha"?: string,"habito_id"?: string,"id"?: string,"motivo_no_hecho"?: string | null,"nivel"?: string,"reflexion"?: NonNullable<Json>,"registrado_en"?: string,"secuencia"?: number,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "check_in_habito_id_fkey"
+      columns: ["habito_id"]
+isOneToOne: false
+      referencedRelation: "habito"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"habito": {
+                  Row: {
+                    "accion": string,"activo": boolean,"actualizado_en": string,"area_id": string,"config": NonNullable<Json>,"creado_en": string,"dias": (number)[],"disparador": string | null,"hora": string | null,"id": string,"meta": Json | null,"nivel_por_defecto": string,"objetivo_id": string | null,"tipo": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "accion": string,"activo"?: boolean,"actualizado_en"?: string,"area_id": string,"config"?: NonNullable<Json>,"creado_en"?: string,"dias"?: (number)[],"disparador"?: string | null,"hora"?: string | null,"id"?: string,"meta"?: Json | null,"nivel_por_defecto"?: string,"objetivo_id"?: string | null,"tipo": string,"user_id"?: string
+                  }
+                  Update: {
+                    "accion"?: string,"activo"?: boolean,"actualizado_en"?: string,"area_id"?: string,"config"?: NonNullable<Json>,"creado_en"?: string,"dias"?: (number)[],"disparador"?: string | null,"hora"?: string | null,"id"?: string,"meta"?: Json | null,"nivel_por_defecto"?: string,"objetivo_id"?: string | null,"tipo"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "habito_area_id_fkey"
+      columns: ["area_id"]
+isOneToOne: false
+      referencedRelation: "area"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "habito_objetivo_id_fkey"
+      columns: ["objetivo_id"]
+isOneToOne: false
+      referencedRelation: "objetivo"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"metrica_personalizada": {
+                  Row: {
+                    "actualizado_en": string,"creado_en": string,"direccion": string | null,"forma": string,"habito_id": string,"id": string,"meta": number | null,"nombre": string,"opciones": (string)[],"periodo": string | null,"unidad": string | null,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "actualizado_en"?: string,"creado_en"?: string,"direccion"?: string | null,"forma": string,"habito_id": string,"id"?: string,"meta"?: number | null,"nombre": string,"opciones"?: (string)[],"periodo"?: string | null,"unidad"?: string | null,"user_id"?: string
+                  }
+                  Update: {
+                    "actualizado_en"?: string,"creado_en"?: string,"direccion"?: string | null,"forma"?: string,"habito_id"?: string,"id"?: string,"meta"?: number | null,"nombre"?: string,"opciones"?: (string)[],"periodo"?: string | null,"unidad"?: string | null,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "metrica_personalizada_habito_id_fkey"
+      columns: ["habito_id"]
+isOneToOne: false
+      referencedRelation: "habito"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"nota": {
+                  Row: {
+                    "actualizado_en": string,"busqueda": unknown,"creado_en": string,"cuerpo": string | null,"entidad": string | null,"entidad_id": string | null,"etiquetas": (string)[],"explicalo_simple": string | null,"id": string,"idea": string | null,"resumen": string | null,"titulo": string | null,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "actualizado_en"?: string,"busqueda"?: never,"creado_en"?: string,"cuerpo"?: string | null,"entidad"?: string | null,"entidad_id"?: string | null,"etiquetas"?: (string)[],"explicalo_simple"?: string | null,"id"?: string,"idea"?: string | null,"resumen"?: string | null,"titulo"?: string | null,"user_id"?: string
+                  }
+                  Update: {
+                    "actualizado_en"?: string,"busqueda"?: never,"creado_en"?: string,"cuerpo"?: string | null,"entidad"?: string | null,"entidad_id"?: string | null,"etiquetas"?: (string)[],"explicalo_simple"?: string | null,"id"?: string,"idea"?: string | null,"resumen"?: string | null,"titulo"?: string | null,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"objetivo": {
+                  Row: {
+                    "actualizado_en": string,"archivado_en": string | null,"area_id": string,"avance_final": number | null,"cerrado_en": string | null,"creado_en": string,"horizonte": string,"id": string,"medicion": Json | null,"objetivo_padre_id": string | null,"periodo_fin": string,"periodo_inicio": string,"resultado": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "actualizado_en"?: string,"archivado_en"?: string | null,"area_id": string,"avance_final"?: number | null,"cerrado_en"?: string | null,"creado_en"?: string,"horizonte": string,"id"?: string,"medicion"?: Json | null,"objetivo_padre_id"?: string | null,"periodo_fin": string,"periodo_inicio": string,"resultado": string,"user_id"?: string
+                  }
+                  Update: {
+                    "actualizado_en"?: string,"archivado_en"?: string | null,"area_id"?: string,"avance_final"?: number | null,"cerrado_en"?: string | null,"creado_en"?: string,"horizonte"?: string,"id"?: string,"medicion"?: Json | null,"objetivo_padre_id"?: string | null,"periodo_fin"?: string,"periodo_inicio"?: string,"resultado"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "objetivo_area_id_fkey"
+      columns: ["area_id"]
+isOneToOne: false
+      referencedRelation: "area"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "objetivo_objetivo_padre_id_fkey"
+      columns: ["objetivo_padre_id"]
+isOneToOne: false
+      referencedRelation: "objetivo"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"perfil": {
                   Row: {
                     "actualizado_en": string,"creado_en": string,"kpis_elegidos": (string)[],"limite_notificaciones": number,"nombre_visible": string,"silencio_desde": string,"silencio_hasta": string,"user_id": string,"zona_horaria": string | null
                   }
@@ -43,7 +163,34 @@ export type Database = {
             [_ in never]: never
           }
           Functions: {
-            [_ in never]: never
+            "buscar_notas":
+{ Args: { "consulta": string }; Returns: {
+              "actualizado_en": string,
+"busqueda": unknown,
+"creado_en": string,
+"cuerpo": string | null,
+"entidad": string | null,
+"entidad_id": string | null,
+"etiquetas": (string)[],
+"explicalo_simple": string | null,
+"id": string,
+"idea": string | null,
+"resumen": string | null,
+"titulo": string | null,
+"user_id": string
+            }[]
+                          SetofOptions: {
+        from: "*"
+        to: "nota"
+        isOneToOne: false
+        isSetofReturn: true
+      } },
+"orden_horizonte":
+{ Args: { "horizonte": string }; Returns: number
+                           },
+"texto_busqueda":
+{ Args: { "texto": string }; Returns: string
+                           }
           }
           Enums: {
             [_ in never]: never
