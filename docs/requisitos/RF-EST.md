@@ -1,5 +1,7 @@
 # RF-EST — Estudio
 
+> **Aplazado (ADR 0015, 2026-12-14):** hoy no se cursan materias. Las historias se conservan para retomarlas; lo mínimo de preguntas propias y FSRS entra por Habilidades y Notas (HU-75, R1c).
+
 Decisión: ADR 0014 (preguntas solo desde el material del usuario y repaso por pregunta con FSRS). Diseño: mockup "Área · Estudio".
 
 El estudio se mide en tres capas: **esfuerzo** (minutos de foco), **aprendizaje** (% de aciertos sin apuntes, recuerdo libre, repasos al día) y **resultado** (notas).
@@ -30,7 +32,10 @@ Como estudiante quiero escribir todo lo que recuerdo del tema sin mirar, para co
   Cuando guardo el recuerdo libre
   Entonces veo los conceptos del material que no mencioné, cada uno con su fragmento de origen
 
-## HU-25 Autoevaluación sin apuntes (Must · R1)
+## HU-25 Autoevaluación sin apuntes (Must · R1b)
+
+Las preguntas del tema salen de lo mínimo de HU-55 (preguntas propias), que se adelanta a R1b (P-15).
+
 Como estudiante quiero responder preguntas del tema sin apuntes y calificarme, para medir si aprendí.
 - Dado que el tema tiene preguntas
   Cuando cierro el bloque

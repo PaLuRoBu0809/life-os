@@ -26,7 +26,7 @@ El detalle operativo vive en el plugin `lifeos-dev` (`plugins/lifeos-dev/`). Cá
 
 PWA personal para organizar la vida en un solo lugar: tareas del día, hábitos que se miden **según su tipo** (fuerza, estudio, lectura, nutrición, proyecto, etc.), check-ins que registran **qué se hizo, cómo y qué se aprendió**, una pantalla **Hoy** con KPIs del día y la semana, y una IA gratuita que analiza el progreso **sin inventar números**.
 
-Primero es para dos usuarios (Isaac y Pablo, cada uno con sus datos). Se decide si se comercializa después de **66 días de uso real** (gate del roadmap). Especificación interactiva v2 y mockups: ver enlaces en `docs/README.md`.
+Es una **herramienta personal** para dos usuarios (Isaac y Pablo, cada uno con sus datos); **no se comercializa** (ADR 0015). Cómo se usa día a día y por qué: [`docs/mi-vida.md`](docs/mi-vida.md). Prioridad de módulos: Gimnasio → Lectura y mindset → Notas → Proyectos → Habilidades → Metas por niveles → Calendario. **Universidad y Finanzas están aplazadas.** Especificación interactiva v2 y mockups: ver enlaces en `docs/README.md`.
 
 ## 2. Alcance de la v1
 
@@ -34,14 +34,15 @@ Primero es para dos usuarios (Isaac y Pablo, cada uno con sus datos). Se decide 
 1. Cuentas con Supabase Auth (Google y correo con enlace mágico); datos aislados por usuario con RLS.
 2. PWA instalable en Android, iOS y escritorio; sincronización en tiempo real; cola offline.
 3. **Pantalla Hoy**: hasta 5 KPIs (valor vs meta, barra, tendencia), alerta del día, agenda por hora, última comida y calorías; vista Semana con mapa de calor.
-4. **Áreas → Objetivos → Hábitos → Check-ins** (ADR 0011).
-5. **Tipos de seguimiento** como módulos: Fuerza, Cardio, Estudio, Lectura, Nutrición, Proyecto, Habilidad, Bienestar, Dejar un hábito, Finanzas y Personalizado.
+4. **Áreas → Objetivos (metas por niveles: diaria a semestral, ADR 0017) → Hábitos → Check-ins** (ADR 0011), con **notas transversales** enlazables a todo (ADR 0018).
+5. **Tipos de seguimiento** como módulos: Fuerza (con plan escrito por el usuario), Lectura, Bienestar/mindset, Proyecto (check-in de construcción, OKR, Scorecard), Habilidad (grafo y retención, ADR 0020), Nutrición en modo ligero, Cardio y Personalizado. Estudio, Dejar un hábito y Finanzas están aplazados.
 6. **Check-in en tres niveles** (rápido, estándar, profundo) con datos del tipo, estado y reflexión; "No lo hice" con motivo (ADR 0013).
 7. Recordatorios Web Push programados desde el servidor, con límite diario y horas de silencio (ADR 0005).
-8. Estudio con preguntas **solo desde el material del usuario**, recuerdo libre y repaso por pregunta con FSRS (ADR 0014).
-9. Revisión semanal; IA con OpenRouter `:free` en lote nocturno (ADR 0007, ADR 0012); Coach conversacional (R3).
+8. Repaso por pregunta con FSRS desde notas y habilidades; preguntas de IA **solo desde el material del usuario** y confirmadas (ADR 0014).
+9. Plantilla semanal por franjas sincronizada con **Google Calendar** (ADR 0016).
+10. Revisión semanal; IA con OpenRouter `:free` en lote nocturno (ADR 0007, ADR 0012); **Claude con acceso de solo lectura por MCP** y "Exportar mi semana" (ADR 0019); Coach conversacional (R3).
 
-**No entra** (no lo construyas sin que el equipo lo pida): pagos, funciones sociales, app nativa, widgets, integración con relojes o Health Connect, modelos de IA de pago, publicación en Play Store.
+**No entra** (no lo construyas sin que el equipo lo pida): pagos, comercialización, funciones sociales, relaciones personales, app nativa, widgets, integración con relojes o Health Connect, modelos de IA de pago por API, publicación en Play Store. **Aplazado:** Universidad (Estudio), Finanzas, validación de clientes (Mom Test).
 
 ## 3. Stack y estructura del repo
 
@@ -61,7 +62,7 @@ Despliegue: `web/` en **Vercel** (ADR 0008), base de datos y funciones en **Supa
 
 ## 4. Orden de construcción
 
-El plan vivo está en **`docs/tareas.md`**: R0 Fundaciones → R1 Núcleo diario → R2 Más tipos → R3 IA y offline. No saltes de release sin cerrar el anterior (pruebas y CI en verde). Gates: **14 días de uso diario** tras R1 y **66 días** tras R3.
+El plan vivo está en **`docs/tareas.md`**: R0 Fundaciones → R1a Núcleo + Gimnasio → R1b Lectura, mindset y notas → R1c Proyectos, habilidades y metas → R2 Calendario, cuerpo y datos → R3 IA en la app y offline. No saltes de release sin cerrar el anterior (pruebas y CI en verde). Gates: **14 días de uso diario** tras R1a y **revisión de uso a los 66 días** (qué se usa y qué sobra; ya no es decisión de venta).
 
 ## 5. Comandos (una vez creados los proyectos)
 

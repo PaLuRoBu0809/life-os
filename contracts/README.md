@@ -4,7 +4,8 @@ Casos de entrada y salida esperada de los cálculos de dominio. Las pruebas de V
 
 | Archivo | Cálculos | Usado por |
 |---|---|---|
-| `vectores-fuerza.json` | Volumen, 1RM estimado (Epley), sugerencia por RIR, comparativa con la sesión anterior | `features/tipos/fuerza/domain` |
+| `vectores-fuerza.json` | Volumen, 1RM estimado (Epley), sugerencia por RIR (apoyo, HU-21), comparativa con la sesión anterior | `features/tipos/fuerza/domain` |
+| `vectores-plan-fuerza.json` | Real vs. plan por serie, % de series que cumplen, propuesta del siguiente plan (doble progresión; HU-58, 59) | `features/tipos/fuerza/domain` |
 | `vectores-constancia.json` | % de días cumplidos en 28 días, dos fallos seguidos | `features/progreso/domain` |
 | `vectores-estudio.json` | Nota necesaria, % de aciertos | `features/tipos/estudio/domain` |
 | `vectores-kpis.json` | Tendencia según dirección, progreso de la barra | `features/hoy/domain` |

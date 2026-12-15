@@ -1,6 +1,6 @@
 # Life OS
 
-App personal (PWA) para organizar la vida en un solo lugar: la pantalla **Hoy** con lo que toca y cómo vas, hábitos que se miden según su tipo (gimnasio, estudio, lectura, proyectos, finanzas…), check-ins con reflexión y una IA que analiza el progreso sin inventar números. Se instala en el teléfono y en el PC.
+Herramienta personal (PWA) para organizar la vida en un solo lugar: la pantalla **Hoy** con lo que toca y cómo vas, hábitos que se miden según su tipo (gimnasio, proyectos, habilidades, lectura y mindset), metas por niveles, notas conectadas y una IA que analiza el progreso sin inventar números. Se instala en el teléfono y en el PC.
 
 Equipo: Isaac Cano Orozco y Pablo Luis Rodríguez Burgos.
 
@@ -10,10 +10,14 @@ Equipo: Isaac Cano Orozco y Pablo Luis Rodríguez Burgos.
 
 | Release | Estado |
 |---|---|
-| R0 · Fundaciones | 🟡 Hechos: web, PWA instalable, Supabase (perfil con RLS y Realtime), inicio de sesión con Google y enlace mágico. Falta: despliegue en Vercel y Supabase en la nube |
-| R1 · Núcleo diario | 🔜 Hábitos, check-ins, Fuerza, Estudio, Lectura, pantalla Hoy con KPIs |
-| R2 · Más tipos | 🔜 Proyecto, Habilidad, Finanzas, Bienestar, revisión semanal |
-| R3 · IA y offline | 🔜 IA gratuita, registro por voz, coach, modo sin conexión |
+| R0 · Fundaciones | 🟡 Desplegada en https://life-os-bice-mu.vercel.app: PWA instalable, Supabase (perfil con RLS y Realtime), inicio de sesión con Google. Falta: probar la instalación en el teléfono |
+| R1a · Núcleo + Gimnasio | 🔜 Metas, hábitos, check-ins, Fuerza con plan escrito, constancia, pantalla Hoy |
+| R1b · Lectura, mindset y notas | 🔜 Ideas clave de libros, estado personal, notas con búsqueda, recordatorios |
+| R1c · Proyectos, habilidades y metas | 🔜 OKR y Scorecard, grafo de habilidades con repaso FSRS, metas por niveles |
+| R2 · Calendario, cuerpo y datos | 🔜 Google Calendar, alimentación ligera, Claude por MCP |
+| R3 · IA en la app y offline | 🔜 IA gratuita, registro por voz, coach, modo sin conexión |
+
+Visión personal y prioridades: [`docs/mi-vida.md`](docs/mi-vida.md). Universidad y Finanzas están aplazadas (ADR 0015).
 
 ## Stack
 

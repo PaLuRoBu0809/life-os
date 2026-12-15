@@ -1,6 +1,6 @@
 # Preguntas abiertas
 
-Revisado el 2026-12-04. Una pregunta abierta bloquea las historias que afecta. Al decidirla se anota la respuesta, la fecha y, si es difícil de revertir, un ADR.
+Revisado el 2026-12-15. Una pregunta abierta bloquea las historias que afecta. Al decidirla se anota la respuesta, la fecha y, si es difícil de revertir, un ADR.
 
 | ID | Pregunta | Afecta | Propuesta | Estado |
 |---|---|---|---|---|
@@ -11,9 +11,27 @@ Revisado el 2026-12-04. Una pregunta abierta bloquea las historias que afecta. A
 | P-05 | ¿Cuál es la meta de calorías y proteína y quién la define? | HU-37, KPI de calorías | El usuario la escribe; la app no calcula metas nutricionales | Abierta |
 | P-06 | ¿Se suben PDF de material protegidos por derechos (diapositivas del curso)? | HU-57 | Solo para uso personal, en un bucket privado; nunca se comparten | Abierta |
 | P-07 | ¿A qué hora corre el lote nocturno? | R3.3 | 03:00 en la zona horaria del usuario | Abierta |
+| P-08 | ¿Cómo se aplica "un check-in por hábito y día" si la excepción (`config.variasPorDia`) vive en `habito` y un índice único no puede leerla? | R1.1, HU-08 | Columna `check_in.secuencia smallint default 1` y `unique (habito_id, fecha, secuencia)`; solo los hábitos con varias sesiones al día usan `secuencia > 1` (lo valida la app) | Propuesta (PR `dev/alcance-mvp`) |
+| P-09 | En Fuerza, ¿las series viven en `serie` o en `check_in.datos`? | R1.6, ADR 0004 | `serie` es la fuente de verdad; `check_in.datos` de Fuerza guarda solo `{ rutinaId, duracionMinutos }` | Propuesta |
+| P-10 | ¿Qué forma tiene `check_in.datos` en el tipo Personalizado? | R1.5, HU-15 | `{ valores: { [metricaId]: valor } }`, validado con un esquema Zod armado desde `metrica_personalizada` | Propuesta |
+| P-11 | ¿Qué KPIs muestra Hoy en R1a si HU-45 (elegir KPIs) es de R2? | R1.10, HU-06 | KPI principal de cada hábito activo, máximo 5, ordenados por número de check-ins en 28 días | Propuesta |
+| P-12 | ¿Cuál es "la alerta de mayor prioridad"? | R1.10, HU-06 | `ReglaAlerta` gana `prioridad: number` (mayor gana; empate: la más reciente); vectores en `contracts/vectores-alertas.json` | Propuesta |
+| P-13 | HU-06 pide comidas, tareas y repasos, que son de R2 | R1.10 | En R1a la agenda muestra solo hábitos; comidas, tareas y repasos entran con sus historias | Propuesta |
+| P-14 | ¿Qué es "más intenso con más volumen" en el mapa de calor y cómo se calculan "horas de foco" y "días en meta"? | R1.10, HU-43 | En R1a la intensidad depende solo del estado (HECHO, PARCIAL, NO_HECHO); KPIs semanales: % de la semana cumplida y sesiones vs meta. Volumen y foco llegan con Estudio y R2 | Propuesta |
+| P-15 | HU-25 (Must R1) usa "las preguntas del tema", pero el banco (HU-55) es de R2 | R1.7, HU-25 | HU-25 pasa a R1b con Estudio y adelanta lo mínimo de HU-55: escribir preguntas propias del tema | Propuesta |
+| P-26 | El contrato de ADR 0011 incluye `Formulario: ComponentType`, pero la spec 002 (criterio 11) no lo pide y `domain` no puede importar React | R1.2, ADR 0011, specs 003/004 | `TipoDeSeguimiento` vive en `features/tipos/domain/contrato.ts` sin `Formulario` y con `esquemaDatos`, `esquemaConfig`, `release` y `calcularKpiPrincipal` (en vez de `calcular` + `kpiPrincipal`); el formulario de cada tipo se registra en `presentation` con la spec 003/004. Si se acepta, se actualiza el bloque de código de ADR 0011 | Propuesta (PR `dev/nucleo-datos`) |
 
 ## Decididas
 
 | ID | Decisión | Fecha |
 |---|---|---|
-| — | — | — |
+| P-16 | **Enfoque del producto:** Life OS es una herramienta personal de Isaac y Pablo (dos usuarios, datos aislados), sin comercialización; el gate de 66 días pasa a ser revisión de uso. ADR 0015 | 2026-12-14 |
+| P-17 | **Calendario:** la plantilla semanal se sincroniza con Google Calendar (Life OS → Google, calendario dedicado, alcance `calendar.app.created`); Web Push sigue para hábitos. ADR 0016, RF-CAL | 2026-12-14 |
+| P-18 | **Fuerza:** manda el plan de la próxima sesión escrito por el usuario, con real vs. plan; la sugerencia automática (HU-21) queda como apoyo. HU-58, 59, 60 | 2026-12-14 |
+| P-19 | **Nutrición:** variante `LIGERO` (peso promedio semanal, porción menos/normal/más, cardio, fase) sin contar calorías; P-05 no aplica en este modo. HU-61 | 2026-12-14 |
+| P-20 | **Proyecto:** check-in de construcción, OKR trimestral y Scorecard semanal, adelantados a R1c; Mom Test queda opcional y aplazado. HU-62, 63, 64 | 2026-12-14 |
+| P-21 | **Habilidad:** grafo de conocimientos propio, retención por FSRS y % dentro del roadmap. ADR 0020, RF-HBL | 2026-12-14 |
+| P-22 | **Metas:** cinco horizontes enlazados con avance automático, extendiendo la tabla `objetivo`. ADR 0017, RF-MET | 2026-12-14 |
+| P-23 | **Notas:** tabla `nota` transversal con enlace polimórfico y búsqueda en español. ADR 0018, RF-NOT | 2026-12-14 |
+| P-24 | **IA:** además de OpenRouter `:free`, Claude por un servidor MCP propio de solo lectura; primero "Exportar mi semana". ADR 0019, HU-80, 81 | 2026-12-14 |
+| P-25 | **Universidad y Finanzas:** aplazadas; relaciones personales fuera de alcance. ADR 0015, sección "Aplazado" de `tareas.md` | 2026-12-14 |

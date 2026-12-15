@@ -58,7 +58,9 @@ export default defineConfig(({ mode }) => {
       : { env: { VITE_SUPABASE_URL: 'https://supabase.prueba', VITE_SUPABASE_ANON_KEY: 'llave-de-prueba' } }),
     coverage: {
       provider: 'v8',
-      include: ['src/features/*/domain/**'],
+      // Incluye los dominios de cada tipo (features/tipos/<tipo>/domain).
+      include: ['src/features/**/domain/**'],
+      exclude: ['src/features/**/*.test.ts'],
       thresholds: { lines: 80, functions: 80, branches: 80, statements: 80 },
     },
   },

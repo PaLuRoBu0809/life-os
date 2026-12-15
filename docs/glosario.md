@@ -17,7 +17,7 @@
 | Recuerdo libre | Escribir todo lo que se recuerda de un tema sin mirar |
 | FSRS | Algoritmo de repaso espaciado que programa cada pregunta según su estado de memoria |
 | Lote nocturno | Corrida diaria de la IA por usuario (ADR 0012) |
-| Gate | Punto de control del roadmap (14 y 66 días de uso) |
+| Gate | Punto de control del roadmap: 14 días de uso tras R1a y revisión de uso a los 66 días (ADR 0015) |
 
 ## Formatos
 

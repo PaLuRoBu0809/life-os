@@ -17,7 +17,10 @@ Como usuario quiero registrar cada serie con peso, repeticiones y RIR, para medi
   Cuando guardo
   Entonces veo el error en esa serie
 
-## HU-21 Última sesión y sugerencia (Should · R1)
+## HU-21 Última sesión y sugerencia (Should · R1) 🔁
+
+Desde el 2026-12-14 (P-18) la sugerencia automática es **apoyo**: lo que manda es el plan que escribe el usuario (HU-58). La sugerencia se muestra junto al plan, nunca en su lugar.
+
 Como usuario quiero ver mi última sesión y una sugerencia de carga mientras entreno, para aplicar sobrecarga progresiva.
 - Dado que la última vez hice 60 kg × 8 con RIR 3
   Cuando abro el ejercicio
@@ -47,3 +50,44 @@ Como usuario quiero saber si gané, perdí o mantuve fuerza y volumen frente a l
 - Dado que registro mi peso varios días
   Cuando veo la gráfica
   Entonces muestra la media móvil de 7 días además de los puntos
+
+## HU-58 Plan de la próxima sesión escrito por el usuario (Must · R1)
+Como usuario quiero escribir, al terminar un ejercicio, el peso y las reps que creo que haré la próxima vez, para entrenar con sobrecarga progresiva autorregulada (`mi-vida.md` §3.1).
+- Dado que termino press de banca con 45 kg × 10
+  Cuando escribo el plan "47,5 kg × 5" para la próxima sesión
+  Entonces queda guardado para ese ejercicio en esa rutina
+- Dado que abro el ejercicio en la siguiente sesión
+  Cuando se muestra
+  Entonces veo "Anterior: 45 kg × 10", "Plan de hoy: 47,5 kg × 5" y, aparte, la propuesta de la app
+- Dado que no escribí plan
+  Cuando abro el ejercicio
+  Entonces veo "Anterior" y la propuesta de la app, y un toque la convierte en el plan de hoy
+- Dado que escribo un peso negativo o 0 reps en el plan
+  Cuando guardo
+  Entonces veo el error en el plan y no se guarda
+
+## HU-59 Real vs. plan y propuesta del siguiente plan (Must · R1)
+Como usuario quiero ver cuánto me desvié del plan en cada serie y recibir una propuesta para la siguiente sesión, para ajustar mi predicción.
+- Dado que el plan es 47,5 × 5 y hago 47,5 × 7, 47,5 × 6 y 47,5 × 5
+  Cuando guardo la sesión
+  Entonces cada serie muestra su diferencia (+2, +1 y 0 reps) y el 100 % de las series cumplió o superó el plan
+- Dado ese mismo resultado y el rango de reps del ejercicio 6–12
+  Cuando se calcula la propuesta (doble progresión)
+  Entonces la app propone "47,5 × 8" (mejor serie + 1 rep, mismo peso) y la guarda como plan solo si confirmo o la edito
+- Dado que la mejor serie llega al tope del rango (12 reps)
+  Cuando se calcula la propuesta
+  Entonces propone subir el peso un incremento (2,5 kg por defecto) con las reps del mínimo del rango
+- Dado que ninguna serie llegó a las reps del plan
+  Cuando se calcula la propuesta
+  Entonces propone repetir el plan
+- Dado que una serie usa un peso distinto al del plan
+  Cuando se compara
+  Entonces la diferencia se muestra en peso y en reps, y esa serie cuenta como cumplida si peso ≥ plan y reps ≥ plan
+
+## HU-60 Temporizador de descanso (Should · R1)
+- Dado que guardo una serie
+  Cuando empieza el descanso
+  Entonces corre un temporizador con el descanso por defecto del ejercicio (2:30 si no hay otro) y el tiempo real queda en la serie
+- Dado que la pantalla se bloquea durante el descanso
+  Cuando vuelvo a la app
+  Entonces el temporizador muestra el tiempo correcto (se calcula desde la hora de inicio, no por conteo)

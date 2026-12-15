@@ -20,3 +20,9 @@ Estados: **propuesta** (falta que Isaac y Pablo la aprueben) · **aceptada** · 
 | [0012](0012-flujo-de-agentes.md) | Flujo de agentes: código + 3 roles de LLM | propuesta |
 | [0013](0013-check-in-tres-niveles.md) | Check-in en tres niveles | propuesta |
 | [0014](0014-estudio-desde-material.md) | Preguntas de estudio solo desde el material del usuario | propuesta |
+| [0015](0015-herramienta-personal.md) | Life OS como herramienta personal; Universidad y Finanzas aplazadas | aceptada |
+| [0016](0016-google-calendar.md) | Sincronizar la plantilla semanal con Google Calendar | aceptada |
+| [0017](0017-metas-por-niveles.md) | Metas por niveles extendiendo `objetivo` | aceptada |
+| [0018](0018-notas-transversales.md) | Notas transversales con enlace a cualquier entidad | aceptada |
+| [0019](0019-claude-por-mcp.md) | Claude con acceso de solo lectura por un servidor MCP propio | aceptada |
+| [0020](0020-grafo-de-habilidades.md) | Grafo de habilidades con retención por FSRS | aceptada |

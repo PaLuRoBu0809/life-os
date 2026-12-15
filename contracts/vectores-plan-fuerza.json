@@ -1,0 +1,242 @@
+{
+  "descripcion": "Fuerza, plan escrito por el usuario (HU-58, HU-59, P-18). Por serie: diferencia de peso (1 decimal) y de reps contra el plan; una serie cumple si peso >= plan y reps >= plan. porcentajeSeriesQueCumplen: entero. Propuesta (doble progresión) desde la mejor serie que cumple (más reps; empate, más peso): si sus reps >= repeticionesMax, SUBIR_PESO (peso + incremento, reps = repeticionesMin); si no, SUMAR_REPETICION (mismo peso, reps + 1). Si ninguna cumple, REPETIR_PLAN. La propuesta solo se guarda como plan si la persona la confirma. Generado con código el 2026-12-15.",
+  "casos": [
+    {
+      "nombre": "mi-vida §3.3: press de banca supera el plan",
+      "plan": {
+        "pesoKg": 47.5,
+        "repeticiones": 5
+      },
+      "rango": {
+        "repeticionesMin": 6,
+        "repeticionesMax": 12
+      },
+      "incrementoKg": 2.5,
+      "series": [
+        {
+          "pesoKg": 47.5,
+          "repeticiones": 7
+        },
+        {
+          "pesoKg": 47.5,
+          "repeticiones": 6
+        },
+        {
+          "pesoKg": 47.5,
+          "repeticiones": 5
+        }
+      ],
+      "esperado": {
+        "series": [
+          {
+            "diferenciaPesoKg": 0.0,
+            "diferenciaRepeticiones": 2,
+            "cumplePlan": true
+          },
+          {
+            "diferenciaPesoKg": 0.0,
+            "diferenciaRepeticiones": 1,
+            "cumplePlan": true
+          },
+          {
+            "diferenciaPesoKg": 0.0,
+            "diferenciaRepeticiones": 0,
+            "cumplePlan": true
+          }
+        ],
+        "porcentajeSeriesQueCumplen": 100,
+        "propuesta": {
+          "tipo": "SUMAR_REPETICION",
+          "pesoKg": 47.5,
+          "repeticiones": 8
+        }
+      }
+    },
+    {
+      "nombre": "llega al tope del rango: sube el peso",
+      "plan": {
+        "pesoKg": 40,
+        "repeticiones": 11
+      },
+      "rango": {
+        "repeticionesMin": 6,
+        "repeticionesMax": 12
+      },
+      "incrementoKg": 2.5,
+      "series": [
+        {
+          "pesoKg": 40,
+          "repeticiones": 12
+        },
+        {
+          "pesoKg": 40,
+          "repeticiones": 11
+        },
+        {
+          "pesoKg": 40,
+          "repeticiones": 10
+        }
+      ],
+      "esperado": {
+        "series": [
+          {
+            "diferenciaPesoKg": 0,
+            "diferenciaRepeticiones": 1,
+            "cumplePlan": true
+          },
+          {
+            "diferenciaPesoKg": 0,
+            "diferenciaRepeticiones": 0,
+            "cumplePlan": true
+          },
+          {
+            "diferenciaPesoKg": 0,
+            "diferenciaRepeticiones": -1,
+            "cumplePlan": false
+          }
+        ],
+        "porcentajeSeriesQueCumplen": 67,
+        "propuesta": {
+          "tipo": "SUBIR_PESO",
+          "pesoKg": 42.5,
+          "repeticiones": 6
+        }
+      }
+    },
+    {
+      "nombre": "ninguna serie llega al plan: repite",
+      "plan": {
+        "pesoKg": 50,
+        "repeticiones": 8
+      },
+      "rango": {
+        "repeticionesMin": 6,
+        "repeticionesMax": 12
+      },
+      "incrementoKg": 2.5,
+      "series": [
+        {
+          "pesoKg": 50,
+          "repeticiones": 7
+        },
+        {
+          "pesoKg": 50,
+          "repeticiones": 6
+        },
+        {
+          "pesoKg": 50,
+          "repeticiones": 6
+        }
+      ],
+      "esperado": {
+        "series": [
+          {
+            "diferenciaPesoKg": 0,
+            "diferenciaRepeticiones": -1,
+            "cumplePlan": false
+          },
+          {
+            "diferenciaPesoKg": 0,
+            "diferenciaRepeticiones": -2,
+            "cumplePlan": false
+          },
+          {
+            "diferenciaPesoKg": 0,
+            "diferenciaRepeticiones": -2,
+            "cumplePlan": false
+          }
+        ],
+        "porcentajeSeriesQueCumplen": 0,
+        "propuesta": {
+          "tipo": "REPETIR_PLAN",
+          "pesoKg": 50,
+          "repeticiones": 8
+        }
+      }
+    },
+    {
+      "nombre": "series con peso distinto al plan",
+      "plan": {
+        "pesoKg": 47.5,
+        "repeticiones": 5
+      },
+      "rango": {
+        "repeticionesMin": 6,
+        "repeticionesMax": 12
+      },
+      "incrementoKg": 2.5,
+      "series": [
+        {
+          "pesoKg": 50,
+          "repeticiones": 5
+        },
+        {
+          "pesoKg": 45,
+          "repeticiones": 8
+        }
+      ],
+      "esperado": {
+        "series": [
+          {
+            "diferenciaPesoKg": 2.5,
+            "diferenciaRepeticiones": 0,
+            "cumplePlan": true
+          },
+          {
+            "diferenciaPesoKg": -2.5,
+            "diferenciaRepeticiones": 3,
+            "cumplePlan": false
+          }
+        ],
+        "porcentajeSeriesQueCumplen": 50,
+        "propuesta": {
+          "tipo": "SUMAR_REPETICION",
+          "pesoKg": 50,
+          "repeticiones": 6
+        }
+      }
+    },
+    {
+      "nombre": "incremento de 1 kg (mancuernas)",
+      "plan": {
+        "pesoKg": 14,
+        "repeticiones": 12
+      },
+      "rango": {
+        "repeticionesMin": 6,
+        "repeticionesMax": 12
+      },
+      "incrementoKg": 1,
+      "series": [
+        {
+          "pesoKg": 14,
+          "repeticiones": 12
+        },
+        {
+          "pesoKg": 14,
+          "repeticiones": 12
+        }
+      ],
+      "esperado": {
+        "series": [
+          {
+            "diferenciaPesoKg": 0,
+            "diferenciaRepeticiones": 0,
+            "cumplePlan": true
+          },
+          {
+            "diferenciaPesoKg": 0,
+            "diferenciaRepeticiones": 0,
+            "cumplePlan": true
+          }
+        ],
+        "porcentajeSeriesQueCumplen": 100,
+        "propuesta": {
+          "tipo": "SUBIR_PESO",
+          "pesoKg": 15,
+          "repeticiones": 6
+        }
+      }
+    }
+  ]
+}

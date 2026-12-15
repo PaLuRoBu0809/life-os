@@ -39,3 +39,27 @@ Como usuario quiero hablar con un Coach que consulta mis datos, para preguntar q
 - Dado que el cupo diario de IA está por agotarse
   Cuando abro el Coach
   Entonces veo cuántas consultas quedan hoy
+
+## HU-80 Exportar mi semana (Must · R2)
+Como usuario quiero exportar el resumen de mi semana en Markdown o JSON, para pegarlo en Claude y pedir una retrospectiva (ADR 0019).
+- Dado que toco "Exportar mi semana"
+  Cuando elijo Markdown
+  Entonces se copia un resumen con las cifras ya calculadas por módulo (gimnasio, proyectos, habilidades, lectura, mindset, metas) y sin nombre, correo ni identificadores
+- Dado que una semana no tiene datos de un módulo
+  Cuando exporto
+  Entonces ese módulo dice "Sin registros" en vez de omitirse
+
+## HU-81 Conector MCP de solo lectura para Claude (Should · R2)
+Como usuario quiero agregar Life OS como conector en Claude, para que Claude analice mis datos sin copiar y pegar (ADR 0019).
+- Dado que genero un token personal en Cuenta
+  Cuando lo agrego en Claude como conector personalizado
+  Entonces Claude puede llamar `obtener_resumen_semanal`, `obtener_gimnasio`, `obtener_proyectos`, `obtener_habilidades`, `obtener_notas` y `obtener_metas`, y solo ve mis datos
+- Dado que el token de Isaac llama a la función
+  Cuando pide datos
+  Entonces nunca recibe datos de Pablo (RLS)
+- Dado que Claude intenta escribir o borrar
+  Cuando llama al servidor
+  Entonces no existe ninguna herramienta que lo permita
+- Dado que revoco el token
+  Cuando Claude vuelve a llamar
+  Entonces recibe un error de autorización

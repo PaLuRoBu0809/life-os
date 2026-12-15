@@ -1,8 +1,8 @@
 import type { RouteObject } from 'react-router-dom';
 import { CompuertaDeSesion, PantallaCuenta } from '@/features/cuenta';
-import { PantallaHoy } from '@/features/hoy';
 import { CAMINOS } from './caminos.ts';
 import { Disposicion } from './Disposicion.tsx';
+import { RutaAreas, RutaHoy, RutaNuevoHabito } from './pantallas.tsx';
 
 export const rutas: RouteObject[] = [
   {
@@ -13,7 +13,9 @@ export const rutas: RouteObject[] = [
       </CompuertaDeSesion>
     ),
     children: [
-      { index: true, element: <PantallaHoy /> },
+      { index: true, element: <RutaHoy /> },
+      { path: CAMINOS.AREAS, element: <RutaAreas /> },
+      { path: CAMINOS.NUEVO_HABITO, element: <RutaNuevoHabito /> },
       { path: CAMINOS.CUENTA, element: <PantallaCuenta /> },
     ],
   },

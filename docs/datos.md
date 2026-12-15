@@ -1,8 +1,8 @@
 # Modelo de datos
 
-Revisado el 2026-12-04. PostgreSQL en Supabase. Decisión: ADR 0004 (híbrido). **Toda tabla lleva `user_id uuid not null references auth.users on delete cascade`, RLS activo y la política `propietario`** (salvo las tablas de solo lectura del sistema, marcadas).
+Revisado el 2026-12-15 (ADR 0015–0020). PostgreSQL en Supabase. Decisión: ADR 0004 (híbrido). **Toda tabla lleva `user_id uuid not null references auth.users on delete cascade`, RLS activo y la política `propietario`** (salvo las tablas de solo lectura del sistema, marcadas).
 
-Convenciones: nombres en español y singular; `id uuid primary key` generado **en el cliente** (idempotencia, ADR 0006); `creado_en timestamptz default now()`; enums como `text` con `check` (más fácil de migrar que `create type`).
+Convenciones: nombres en español y singular; `id uuid primary key` generado **en el cliente** (idempotencia, ADR 0006); `creado_en timestamptz default now()`; enums como `text` con `check` (más fácil de migrar que `create type`). Las referencias a filas propias (`area_id`, `habito_id`, `objetivo_id`) se validan en el `with check` de la política con un `exists` que pasa por la RLS de la tabla referida: nadie cuelga una fila suya de una fila ajena. `truncate` se revoca a `authenticated` (no pasa por RLS).
 
 ```mermaid
 erDiagram
@@ -23,6 +23,12 @@ erDiagram
   check_in ||--o| sesion_estudio : "detalle Estudio"
   libro ||--o{ sesion_lectura : registra
   check_in ||--o| analisis : "IA (R3)"
+  objetivo ||--o{ objetivo : "meta padre (ADR 0017)"
+  ejercicio ||--o{ plan_ejercicio : "plan escrito"
+  habilidad ||--o{ habilidad_relacion : conecta
+  nota }o--o| check_in : "enlace polimórfico (ADR 0018)"
+  pregunta }o--o| nota : "nace de"
+  bloque_semanal ||--o{ ajuste_bloque : "cambios del día"
 ```
 
 ## Núcleo
@@ -30,12 +36,13 @@ erDiagram
 | Tabla | Columnas principales | Notas |
 |---|---|---|
 | `perfil` | `user_id` (PK), `nombre_visible` (1–60), `zona_horaria` (IANA, null hasta que el navegador la informe), `limite_notificaciones` (4), `silencio_desde` (22:00), `silencio_hasta` (07:00), `kpis_elegidos text[]` (máx. 5), `creado_en`, `actualizado_en` | La crea el trigger `crear_perfil_al_registrarse` (nombre desde los metadatos de Google o la parte local del correo; zona desde los metadatos del enlace mágico). El cliente solo lee y actualiza; sin insert ni delete. En Realtime |
-| `area` | `id`, `user_id`, `nombre`, `icono`, `color`, `archivada_en` | HU-14, HU-18 |
-| `objetivo` | `id`, `user_id`, `area_id`, `resultado`, `fecha_limite`, `kpi_ref jsonb` | HU-47 |
-| `habito` | `id`, `user_id`, `area_id`, `objetivo_id?`, `tipo` (`check` contra las claves de tipos), `disparador`, `accion`, `dias smallint[]` (0=domingo), `hora time`, `meta jsonb`, `nivel_por_defecto` (`RAPIDO`/`ESTANDAR`/`PROFUNDO`), `config jsonb` (métricas del tipo Personalizado, rutina, materia), `activo` | HU-07 |
-| `check_in` | `id`, `user_id`, `habito_id`, `fecha date` (local), `estado` (`HECHO`/`PARCIAL`/`NO_HECHO`), `motivo_no_hecho?`, `nivel`, `energia smallint?` (1–5), `esfuerzo smallint?` (RPE 1–10), `contexto text[]`, `reflexion jsonb` (`{comoFue, porQue, ajuste, nota}`), `datos jsonb` (validado con el esquema del tipo), `registrado_en` | HU-08, HU-46. Único (`habito_id`, `fecha`) salvo tipos con varias sesiones al día (`config.variasPorDia`) |
+| `area` | `id`, `user_id`, `nombre` (1–40), `icono`, `color`, `archivada_en` | HU-14, HU-18. En Realtime. Migración `crear_nucleo` (spec 002) para esta tabla y las cinco siguientes del núcleo |
+| `objetivo` | `id`, `user_id`, `area_id`, `resultado`, `horizonte` (`DIARIO`/`SEMANAL`/`MENSUAL`/`TRIMESTRAL`/`SEMESTRAL`), `periodo_inicio date`, `periodo_fin date`, `objetivo_padre_id?` (mismo usuario y horizonte mayor; lo valida el trigger `validar_objetivo_padre` con `hint` en español, también al cambiar el horizonte), `medicion jsonb` (KPI de un hábito o conteo de check-ins con meta), `cerrado_en?`, `avance_final numeric?`, `archivado_en?` | HU-47, HU-71, 72 (ADR 0017). Un OKR es un `TRIMESTRAL` con resultados clave como hijos (HU-63). Al borrar o archivar el padre, los hijos quedan con `objetivo_padre_id` nulo |
+| `habito` | `id`, `user_id`, `area_id`, `objetivo_id?`, `tipo` (`check` contra las claves de tipos), `disparador`, `accion`, `dias smallint[]` (0=domingo), `hora time`, `meta jsonb`, `nivel_por_defecto` (`RAPIDO`/`ESTANDAR`/`PROFUNDO`), `config jsonb` (métricas del tipo Personalizado, rutina, materia), `activo` | HU-07. `tipo` usa las mismas claves que `CLAVES_DE_TIPO` (`web/src/features/tipos/domain/claves.ts`; una prueba lo verifica). En Realtime |
+| `check_in` | `id`, `user_id`, `habito_id`, `fecha date` (local), `estado` (`HECHO`/`PARCIAL`/`NO_HECHO`), `motivo_no_hecho?` (`CANSANCIO`/`TIEMPO`/`OLVIDO`/`CLIMA`/`SIN_GANAS`/`OTRO`, HU-46; obligatorio si `NO_HECHO`), `nivel`, `energia smallint?` (1–5), `esfuerzo smallint?` (RPE 1–10), `contexto text[]`, `reflexion jsonb` (`{comoFue, porQue, ajuste, nota}`), `datos jsonb` (validado con el esquema del tipo), `registrado_en`, `actualizado_en` | HU-08, HU-46. En Realtime. `secuencia smallint not null default 1`; único (`habito_id`, `fecha`, `secuencia`). Solo los hábitos con `config.variasPorDia` usan `secuencia > 1` (lo valida la app, P-08). En Fuerza, `datos` = `{ rutinaId, duracionMinutos }` y las series viven en `serie` (P-09); en Personalizado, `datos` = `{ valores: { [metricaId]: valor } }` (P-10) |
 | `tarea` | `id`, `user_id`, `objetivo_id?`, `titulo`, `fecha`, `aplazamientos smallint`, `hecha_en` | HU-11 |
-| `metrica_personalizada` | `id`, `user_id`, `habito_id`, `nombre`, `forma` (`NUMERO`/`DURACION`/`SI_NO`/`ESCALA`/`TEXTO`/`LISTA`), `unidad`, `meta`, `periodo`, `direccion` (`MAS`/`MENOS`/`RANGO`), `opciones text[]` | HU-15 |
+| `nota` | `id`, `user_id`, `titulo`, `idea`, `cuerpo` (Markdown), `resumen?`, `explicalo_simple?`, `etiquetas text[]`, `entidad?` (`CHECK_IN`/`HABITO`/`OBJETIVO`/`HABILIDAD`/`LIBRO`/`PROYECTO`), `entidad_id uuid?`, `busqueda tsvector` (generada, `spanish` sobre `public.texto_busqueda` = `unaccent` inmutable, índice GIN), `actualizado_en` | HU-73..75 (ADR 0018). Un trigger en cada tabla enlazable (`check_in`, `habito`, `objetivo`; las demás al crearse) pone `entidad_id` en nulo al borrar. Buscar con la RPC `buscar_notas(consulta)`, que quita las tildes de la consulta igual que del texto |
+| `metrica_personalizada` | `id`, `user_id`, `habito_id`, `nombre`, `forma` (`NUMERO`/`DURACION`/`SI_NO`/`ESCALA`/`TEXTO`/`LISTA`), `unidad`, `meta`, `periodo` (`DIARIO`/`SEMANAL`/`MENSUAL`), `direccion` (`MAS`/`MENOS`/`RANGO`), `opciones text[]` | HU-15 |
 
 ## Fuerza
 
@@ -43,10 +50,12 @@ erDiagram
 |---|---|---|
 | `ejercicio` | `id`, `user_id`, `nombre`, `grupo_muscular` | |
 | `rutina` / `ejercicio_rutina` | `id`, `user_id`, `nombre` / `rutina_id`, `ejercicio_id`, `orden` | HU-19 |
-| `serie` | `id`, `user_id`, `check_in_id`, `ejercicio_id`, `orden`, `peso_kg numeric(6,2) check (>= 0)`, `repeticiones smallint check (> 0)`, `rir smallint check (0..10)` | HU-20. Volumen y 1RM se calculan, no se guardan |
+| `ejercicio` (config) | + `reps_min smallint` (6), `reps_max smallint` (12), `incremento_kg numeric(4,2)` (2,5), `descanso_segundos smallint` (150) | Rango de la doble progresión (HU-59) y descanso por defecto (HU-60) |
+| `serie` | `id`, `user_id`, `check_in_id`, `ejercicio_id`, `orden`, `peso_kg numeric(6,2) check (>= 0)`, `repeticiones smallint check (> 0)`, `rir smallint? check (0..10)`, `descanso_segundos smallint?` | HU-20, HU-60. Volumen, 1RM y diferencia con el plan se calculan, no se guardan |
+| `plan_ejercicio` | `id`, `user_id`, `ejercicio_id`, `rutina_id`, `peso_kg numeric(6,2) check (> 0)`, `repeticiones smallint check (> 0)`, `origen` (`USUARIO`/`PROPUESTA_CONFIRMADA`), `creado_en`, `usado_en_check_in_id?` | HU-58, 59. Un plan vigente por (`ejercicio_id`, `rutina_id`): el más reciente sin `usado_en_check_in_id` |
 | `medida_corporal` | `id`, `user_id`, `fecha`, `peso_kg`, `medidas jsonb` | HU-23 |
 
-## Estudio (ADR 0014)
+## Estudio (ADR 0014) · aplazado (ADR 0015)
 
 | Tabla | Columnas | Notas |
 |---|---|---|
@@ -55,17 +64,51 @@ erDiagram
 | `sesion_estudio` | `id`, `user_id`, `check_in_id`, `tema_id`, `minutos`, `recuerdo_libre text`, `aprendido text`, `aciertos numeric`, `preguntas_respondidas smallint` | HU-24..26, 54 |
 | `material` | `id`, `user_id`, `tema_id`, `nombre`, `ruta_storage`, `estado` (`PROCESANDO`/`LISTO`/`ERROR`) | Archivo en Supabase Storage (bucket privado por usuario) |
 | `fragmento_material` | `id`, `user_id`, `material_id`, `orden`, `texto` | Para el contexto cerrado y la verificación de citas |
-| `pregunta` | `id`, `user_id`, `tema_id`, `enunciado`, `respuesta`, `origen` (`PROPIA`/`IA`/`FALLADA`), `fragmento_id?`, `cita?`, `estado` (`PENDIENTE`/`APROBADA`/`DESCARTADA`) | HU-55, 57 |
+| `pregunta` | `id`, `user_id`, `tema_id?`, `nota_id?`, `habilidad_id?`, `enunciado`, `respuesta`, `origen` (`PROPIA`/`IA`/`FALLADA`), `fragmento_id?`, `cita?`, `estado` (`PENDIENTE`/`APROBADA`/`DESCARTADA`) | HU-55, 57 |
 | `repaso` | `pregunta_id` (PK), `user_id`, `estado_fsrs jsonb`, `vence_en timestamptz`, `ultima_calificacion` | HU-56 |
-| `nota` | `id`, `user_id`, `materia_id`, `nombre`, `porcentaje numeric`, `valor numeric?`, `prediccion numeric?` | HU-28, 29 |
+| `calificacion` | `id`, `user_id`, `materia_id`, `nombre`, `porcentaje numeric`, `valor numeric?`, `prediccion numeric?` | HU-28, 29. Antes se llamaba `nota`; se renombró porque `nota` es la tabla de notas transversales (ADR 0018) |
+
+## Habilidades (ADR 0020)
+
+| Tabla | Columnas | Notas |
+|---|---|---|
+| `habilidad` | `id`, `user_id`, `area_id?`, `nombre`, `nivel_percibido smallint (1..5)`, `en_roadmap boolean` | HU-65..68. Retención y % dentro del roadmap se calculan |
+| `habilidad_relacion` | `id`, `user_id`, `origen_id`, `destino_id`, único (`origen_id`, `destino_id`), `check (origen_id <> destino_id)` | HU-66 |
+| `sesion_habilidad` | `id`, `user_id`, `check_in_id`, `habilidad_id`, `minutos`, `dificultad (1..5)`, `aprendido`, `fuente`, `es_repaso boolean`, `funciona` (`SI`/`PARCIAL`/`NO`) | HU-65 |
+
+## Proyectos (HU-62..64)
+
+| Tabla | Columnas | Notas |
+|---|---|---|
+| `proyecto` | `id`, `user_id`, `area_id`, `nombre`, `estado` (`ACTIVO`/`PAUSADO`/`TERMINADO`) | |
+| `check_in_proyecto` | `id`, `user_id`, `check_in_id`, `proyecto_id`, `avance`, `aprendido`, `bloqueos`, `siguiente_paso`, `horas_profundas numeric(4,1)`, `acerca_meta` (`SI`/`PARCIAL`/`NO`), `por_que` | HU-62 |
+| `indicador_avance` | `id`, `user_id`, `proyecto_id`, `objetivo_id` (el OKR), `nombre`, `formula jsonb` (qué suma de qué check-ins), `meta numeric`, `direccion` (`MAS`/`MENOS`) | HU-64. El valor semanal se calcula |
+| `problema` | `id`, `user_id`, `proyecto_id`, `indicador_id?`, `semana`, `causa`, `accion`, `resuelto_en?` | HU-64 |
+
+## Mindset y cuerpo
+
+| Tabla | Columnas | Notas |
+|---|---|---|
+| (en `check_in.datos` del tipo `BIENESTAR`) | `{ animo 1–5, palabra, energia 1–5, enfoque 1–5, funciono, noFunciono, leccion }` | HU-70. Sin tabla propia |
+| `comida_ligera` | `id`, `user_id`, `fecha`, `momento` (`DESAYUNO`/`ALMUERZO`/`CENA`/`OTRO`), `porcion` (`MENOS`/`NORMAL`/`MAS`), `nota?` | HU-61. El peso usa `medida_corporal`; la fase vive en `habito.config` |
+
+## Calendario (ADR 0016)
+
+| Tabla | Columnas | Notas |
+|---|---|---|
+| `bloque_semanal` | `id`, `user_id`, `nombre`, `franja` (`MANANA`/`TARDE`/`NOCHE`), `dias smallint[]`, `desde time`, `hasta time`, `habito_id?` | HU-76 |
+| `ajuste_bloque` | `id`, `user_id`, `bloque_id?`, `fecha`, `accion` (`MOVER`/`SALTAR`/`AGREGAR`), `desde?`, `hasta?`, `nombre?` | HU-77 |
+| `calendario_conexion` | `user_id` (PK), `refresh_token_cifrado`, `calendario_id`, `estado` (`ACTIVA`/`CAIDA`) | Solo la lee la función `calendario` (`service_role`); el cliente ve solo `estado` por una vista |
+| `evento_sincronizado` | `id`, `user_id`, `bloque_id?`, `ajuste_id?`, `fecha`, `google_event_id` | HU-78 |
+| `token_personal` | `id`, `user_id`, `nombre`, `hash`, `ultimo_uso?`, `vence_en`, `revocado_en?` | ADR 0019. El token en claro se muestra una sola vez |
 
 ## Lectura, proyecto, nutrición
 
 | Tabla | Columnas | Notas |
 |---|---|---|
 | `libro` | `id`, `user_id`, `titulo`, `autor`, `paginas_total`, `terminado_en` | HU-30 |
-| `sesion_lectura` | `id`, `user_id`, `check_in_id`, `libro_id`, `minutos`, `pagina_final`, `resumen`, `idea_aplicable` | HU-31 |
-| `conversacion_cliente` | `id`, `user_id`, `check_in_id?`, `negocio`, `ciudad`, `persona_rol`, `problema`, `solucion_actual`, `costo`, `intentos_previos`, `compromiso` (`NINGUNO`/`REUNION`/`REFERIDO`/`PILOTO`/`PAGO`), `citas text[]`, `senal smallint`, `etiquetas text[]` | HU-33..35 |
+| `sesion_lectura` | `id`, `user_id`, `check_in_id`, `libro_id`, `minutos`, `pagina_final`, `capitulo?`, `resumen` (idea clave), `idea_aplicable` ("cómo lo aplico"), `citas text[]` | HU-31, 69. El enlace a habilidad o proyecto va en una `nota` (ADR 0018) |
+| `conversacion_cliente` (aplazada) | `id`, `user_id`, `check_in_id?`, `negocio`, `ciudad`, `persona_rol`, `problema`, `solucion_actual`, `costo`, `intentos_previos`, `compromiso` (`NINGUNO`/`REUNION`/`REFERIDO`/`PILOTO`/`PAGO`), `citas text[]`, `senal smallint`, `etiquetas text[]` | HU-33..35 |
 | `decision` | `id`, `user_id`, `area_id`, `hipotesis`, `a_favor`, `en_contra`, `decision`, `autor`, `reemplaza_id?` | HU-36. Sin `update`: política solo `insert`/`select` |
 | `comida_plantilla` / `comida` | `nombre`, `kcal`, `proteina_g`, `carbohidratos_g`, `grasa_g` / + `fecha`, `hora`, `origen` (`MANUAL`/`PLANTILLA`/`IA`) | HU-37, 38 |
 
