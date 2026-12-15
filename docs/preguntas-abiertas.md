@@ -1,6 +1,6 @@
 # Preguntas abiertas
 
-Revisado el 2026-12-04. Una pregunta abierta bloquea las historias que afecta. Al decidirla se anota la respuesta, la fecha y, si es difícil de revertir, un ADR.
+Revisado el 2026-12-15. Una pregunta abierta bloquea las historias que afecta. Al decidirla se anota la respuesta, la fecha y, si es difícil de revertir, un ADR.
 
 | ID | Pregunta | Afecta | Propuesta | Estado |
 |---|---|---|---|---|
@@ -24,4 +24,13 @@ Revisado el 2026-12-04. Una pregunta abierta bloquea las historias que afecta. A
 
 | ID | Decisión | Fecha |
 |---|---|---|
-| — | — | — |
+| P-16 | **Enfoque del producto:** Life OS es una herramienta personal de Isaac y Pablo (dos usuarios, datos aislados), sin comercialización; el gate de 66 días pasa a ser revisión de uso. ADR 0015 | 2026-12-14 |
+| P-17 | **Calendario:** la plantilla semanal se sincroniza con Google Calendar (Life OS → Google, calendario dedicado, alcance `calendar.app.created`); Web Push sigue para hábitos. ADR 0016, RF-CAL | 2026-12-14 |
+| P-18 | **Fuerza:** manda el plan de la próxima sesión escrito por el usuario, con real vs. plan; la sugerencia automática (HU-21) queda como apoyo. HU-58, 59, 60 | 2026-12-14 |
+| P-19 | **Nutrición:** variante `LIGERO` (peso promedio semanal, porción menos/normal/más, cardio, fase) sin contar calorías; P-05 no aplica en este modo. HU-61 | 2026-12-14 |
+| P-20 | **Proyecto:** check-in de construcción, OKR trimestral y Scorecard semanal, adelantados a R1c; Mom Test queda opcional y aplazado. HU-62, 63, 64 | 2026-12-14 |
+| P-21 | **Habilidad:** grafo de conocimientos propio, retención por FSRS y % dentro del roadmap. ADR 0020, RF-HBL | 2026-12-14 |
+| P-22 | **Metas:** cinco horizontes enlazados con avance automático, extendiendo la tabla `objetivo`. ADR 0017, RF-MET | 2026-12-14 |
+| P-23 | **Notas:** tabla `nota` transversal con enlace polimórfico y búsqueda en español. ADR 0018, RF-NOT | 2026-12-14 |
+| P-24 | **IA:** además de OpenRouter `:free`, Claude por un servidor MCP propio de solo lectura; primero "Exportar mi semana". ADR 0019, HU-80, 81 | 2026-12-14 |
+| P-25 | **Universidad y Finanzas:** aplazadas; relaciones personales fuera de alcance. ADR 0015, sección "Aplazado" de `tareas.md` | 2026-12-14 |
