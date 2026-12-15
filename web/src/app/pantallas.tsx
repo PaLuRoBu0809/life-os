@@ -1,13 +1,15 @@
 // Conectan las pantallas de cada feature con la navegación (las features no conocen las rutas).
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useState } from 'react';
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { PantallaAreas } from '@/features/areas';
+import { PantallaCheckIn, fechaLocal, useCheckInsDeFecha } from '@/features/check-in';
 import { useUsuarioActual } from '@/features/cuenta';
-import { AsistenteHabito } from '@/features/habitos';
+import { AsistenteHabito, fraseDelPlan, useHabitos } from '@/features/habitos';
 import { PantallaHoy } from '@/features/hoy';
-import { CAMINOS, PARAMETRO_AREA, caminoNuevoHabito } from './caminos.ts';
+import { CAMINOS, PARAMETRO_AREA, caminoCheckIn, caminoNuevoHabito } from './caminos.ts';
 
 export function RutaHoy() {
-  return <PantallaHoy enlaceNuevoHabito={caminoNuevoHabito()} />;
+  return <PantallaHoy enlaceNuevoHabito={caminoNuevoHabito()} enlaceDelHabito={caminoCheckIn} />;
 }
 
 export function RutaAreas() {
@@ -23,6 +25,35 @@ export function RutaNuevoHabito() {
     <AsistenteHabito
       userId={userId}
       areaInicial={parametros.get(PARAMETRO_AREA)}
+      alTerminar={() => navegar(CAMINOS.HOY)}
+      alCancelar={() => navegar(-1)}
+    />
+  );
+}
+
+export function RutaCheckIn() {
+  const userId = useUsuarioActual();
+  const navegar = useNavigate();
+  const { habitoId } = useParams();
+  const [fecha] = useState(() => fechaLocal(new Date()));
+  const habitos = useHabitos(userId);
+  const checkIns = useCheckInsDeFecha(userId, fecha);
+
+  if (habitos.isPending || checkIns.isPending) return <p className="text-tinta-suave">Cargando…</p>;
+  const habito = habitos.data?.find((candidato) => candidato.id === habitoId);
+  if (!habito || checkIns.isError) {
+    return (
+      <p role="alert" className="text-accion">
+        No encontramos ese hábito. Vuelve a Hoy e inténtalo otra vez.
+      </p>
+    );
+  }
+  return (
+    <PantallaCheckIn
+      userId={userId}
+      habito={{ id: habito.id, frase: fraseDelPlan(habito), tipo: habito.tipo, nivelPorDefecto: habito.nivelPorDefecto }}
+      fecha={fecha}
+      existente={checkIns.data.find((checkIn) => checkIn.habitoId === habito.id) ?? null}
       alTerminar={() => navegar(CAMINOS.HOY)}
       alCancelar={() => navegar(-1)}
     />

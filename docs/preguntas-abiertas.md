@@ -4,7 +4,7 @@ Revisado el 2026-12-15. Una pregunta abierta bloquea las historias que afecta. A
 
 | ID | Pregunta | Afecta | Propuesta | Estado |
 |---|---|---|---|---|
-| P-01 | ¿Pablo usa iPhone o Android? | HU-02, HU-09 (esfuerzo en la guía de iOS) | Hacer la guía de iOS en R0 de todos modos | Abierta |
+| P-01 | ¿Pablo usa iPhone o Android? | HU-02, HU-09 (esfuerzo en la guía de iOS) | Hacer la guía de iOS en R0 de todos modos | **Decidida (2026-12-15):** por ahora solo Android; los avisos push se prueban en Android y la guía de iOS queda como está |
 | P-02 | ¿Login con Google, enlace mágico o ambos? | HU-01 | Ambos | Abierta |
 | P-03 | ¿Se compran los 10 USD de créditos de OpenRouter? | R3, RNF-15 | Sí, antes de R3 | Abierta |
 | P-04 | ¿Nombre definitivo de la app y del repo? | R0.1 | "Life OS" / `life-os` | Abierta |
