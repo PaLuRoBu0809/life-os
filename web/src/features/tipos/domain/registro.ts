@@ -1,33 +1,37 @@
-// Registro de tipos (ADR 0011, spec 002 criterio 11): para cada clave del catálogo dice si el módulo
-// existe o si se muestra como "Pronto". Agregar un tipo = sumarlo a TIPOS_IMPLEMENTADOS, sin migración.
-import { CATALOGO_DE_TIPOS, CLAVES_DE_TIPO, type ClaveTipo, type EntradaDelCatalogo } from './claves.ts';
+// Registro de tipos (ADR 0011, spec 002 criterio 11; spec 003 criterio 4).
+// `disponible`: el tipo se puede elegir en el asistente (su release está abierto); si no, "Pronto".
+// `modulo`: los cálculos, KPI y alertas del tipo, cuando su módulo existe (Fuerza: spec 005; Personalizado: R1.5).
+import { CATALOGO_DE_TIPOS, CLAVES_DE_TIPO, estaAbierto, type ClaveTipo, type EntradaDelCatalogo } from './claves.ts';
 import type { TipoDeSeguimiento } from './contrato.ts';
 
 export type TipoRegistrado = TipoDeSeguimiento<unknown, unknown>;
 
-export type EstadoDelTipo =
-  | (EntradaDelCatalogo & { readonly disponible: true; readonly tipo: TipoRegistrado })
-  | (EntradaDelCatalogo & { readonly disponible: false });
+export interface EstadoDelTipo extends EntradaDelCatalogo {
+  readonly disponible: boolean;
+  readonly modulo: TipoRegistrado | null;
+}
 
 export interface RegistroDeTipos {
   obtenerTipo(clave: ClaveTipo): EstadoDelTipo;
   listar(): readonly EstadoDelTipo[];
 }
 
-export function crearRegistro(implementados: readonly TipoRegistrado[]): RegistroDeTipos {
+export function crearRegistro(
+  implementados: readonly TipoRegistrado[],
+  abierto: (entrada: EntradaDelCatalogo) => boolean = (entrada) => estaAbierto(entrada.release),
+): RegistroDeTipos {
   const porClave = new Map(implementados.map((tipo) => [tipo.clave, tipo] as const));
   if (porClave.size !== implementados.length) throw new Error('Hay dos módulos con la misma clave de tipo');
 
   const obtenerTipo = (clave: ClaveTipo): EstadoDelTipo => {
     const entrada = CATALOGO_DE_TIPOS[clave];
-    const tipo = porClave.get(clave);
-    return tipo ? { ...entrada, disponible: true, tipo } : { ...entrada, disponible: false };
+    return { ...entrada, disponible: abierto(entrada), modulo: porClave.get(clave) ?? null };
   };
 
   return { obtenerTipo, listar: () => CLAVES_DE_TIPO.map(obtenerTipo) };
 }
 
-// Fuerza (spec 005) y Personalizado (R1.5, spec 003) se suman aquí cuando estén completos.
+// Fuerza (spec 005) y Personalizado (R1.5) suman aquí su módulo de cálculos cuando estén completos.
 const TIPOS_IMPLEMENTADOS: readonly TipoRegistrado[] = [];
 
 export const registroDeTipos = crearRegistro(TIPOS_IMPLEMENTADOS);

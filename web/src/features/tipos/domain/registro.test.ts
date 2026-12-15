@@ -35,26 +35,37 @@ const tipoDePrueba: TipoDeSeguimiento<DatosDePrueba, ConfigDePrueba> = {
 };
 
 describe('registro de tipos', () => {
-  it('lista todas las claves del catálogo, en orden, con nombre y release', () => {
+  it('lista todas las claves del catálogo, en orden, con lo que pide HU-17', () => {
     const lista = crearRegistro([]).listar();
     expect(lista.map((estado) => estado.clave)).toEqual([...CLAVES_DE_TIPO]);
-    expect(lista.every((estado) => estado.nombre.length > 0 && estado.release.length > 0)).toBe(true);
+    for (const estado of lista) {
+      expect(estado.queRegistra && estado.queCalcula && estado.kpiPrincipal).toBeTruthy();
+      expect(estado.preguntas.length).toBeGreaterThan(0);
+    }
   });
 
-  it('un tipo implementado aparece disponible y los demás como "Pronto"', () => {
-    const registro = crearRegistro([tipoDePrueba]);
-    const lectura = registro.obtenerTipo('LECTURA');
-    expect(lectura.disponible).toBe(true);
-    if (lectura.disponible) expect(lectura.tipo.nombre).toBe('Lectura');
-    expect(registro.obtenerTipo('FUERZA')).toEqual({ clave: 'FUERZA', nombre: 'Fuerza', release: 'R1a', disponible: false });
+  it('en R1a se eligen Fuerza y Personalizado; el resto es "Pronto" (spec 003, criterio 4)', () => {
+    const disponibles = registroDeTipos.listar().filter((estado) => estado.disponible);
+    expect(disponibles.map((estado) => estado.clave)).toEqual(['FUERZA', 'PERSONALIZADO']);
+  });
+
+  it('Fuerza trae la meta de 3 sesiones por semana (HU-07)', () => {
+    expect(registroDeTipos.obtenerTipo('FUERZA').metaPorDefecto).toEqual({
+      descripcion: 'Sesiones por semana',
+      valor: 3,
+      unidad: 'sesiones',
+    });
+  });
+
+  it('expone el módulo de cálculos cuando existe', () => {
+    const registro = crearRegistro([tipoDePrueba], () => true);
+    expect(registro.obtenerTipo('LECTURA').modulo?.nombre).toBe('Lectura');
+    expect(registro.obtenerTipo('FUERZA').modulo).toBeNull();
+    expect(registro.obtenerTipo('FINANZAS').disponible).toBe(true);
   });
 
   it('rechaza dos módulos con la misma clave', () => {
     expect(() => crearRegistro([tipoDePrueba, tipoDePrueba])).toThrow();
-  });
-
-  it('hoy ningún tipo está completo: todos se muestran como "Pronto"', () => {
-    expect(registroDeTipos.listar().every((estado) => !estado.disponible)).toBe(true);
   });
 });
 
