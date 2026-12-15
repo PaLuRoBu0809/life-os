@@ -3,8 +3,9 @@
 Resumen de todo el proyecto en un solo lugar: qué es, con qué está hecho, qué existe hoy, dónde se despliega y qué falta. El detalle de cada tema vive en los demás archivos de `docs/` (índice al final).
 
 - **Repositorio:** https://github.com/PaLuRoBu0809/life-os
-- **Rama con el código construido:** `dev/fundaciones`. `main` todavía solo tiene el kit de documentos.
-- **Estado al 2026-12-15:** release R0 (Fundaciones) casi completo: faltan el despliegue en la nube y la prueba en el teléfono. La visión personal ([`mi-vida.md`](mi-vida.md)) ya está en la especificación (ADR 0015–0020, HU-58..81).
+- **App en producción:** https://life-os-bice-mu.vercel.app (Vercel, rama `main`).
+- **Base de datos:** Supabase, proyecto `life-os` en São Paulo (`vbjsanjajovaixlhthhv`).
+- **Estado al 2026-12-15:** R0 desplegado: se inicia sesión con Google en producción. Falta probar la PWA instalada en el teléfono. La visión personal ([`mi-vida.md`](mi-vida.md)) ya está en la especificación (ADR 0015–0020, HU-58..81). Siguiente: R1a (núcleo + gimnasio).
 
 ---
 
@@ -98,9 +99,9 @@ Diseño: tipografías Inter y Outfit, paleta verde oscuro (`#0F3B2E`) sobre fond
 
 | Qué | Dónde | Estado |
 |---|---|---|
-| Web (PWA) | **Vercel**, con `web/` como carpeta raíz y vistas previas por PR | ⬜ Pendiente (R0.8) |
-| Base de datos, Auth, Realtime | **Supabase**, región São Paulo | ⬜ Pendiente: falta crear el proyecto en la nube |
-| Inicio con Google | Credenciales OAuth en Google Cloud, configuradas en Supabase Auth | ⬜ Pendiente |
+| Web (PWA) | **Vercel**, con `web/` como carpeta raíz y vistas previas por PR: https://life-os-bice-mu.vercel.app | ✅ |
+| Base de datos, Auth, Realtime | **Supabase**, proyecto `life-os`, región São Paulo, migración `perfil` aplicada | ✅ |
+| Inicio con Google | Cliente OAuth en Google Cloud (modo prueba: solo los usuarios de prueba pueden entrar) | ✅ |
 | Local | `supabase start` (puertos 5543x) + `npm run dev` | ✅ Funciona |
 
 Pasos para desplegar:
@@ -137,7 +138,7 @@ Orden decidido el 2026-12-14 según [`mi-vida.md`](mi-vida.md) (ADR 0015). Detal
 
 | Release | Contenido | Estado |
 |---|---|---|
-| **R0 · Fundaciones** | Repo, web, PWA, Supabase, Auth, RLS, Realtime, Vercel | 🟡 Todo hecho salvo el despliegue (R0.8) y la prueba en el teléfono |
+| **R0 · Fundaciones** | Repo, web, PWA, Supabase, Auth, RLS, Realtime, Vercel | 🟡 Desplegado; falta la prueba en el teléfono |
 | **R1a · Núcleo + Gimnasio** | Áreas → Metas → Hábitos → Check-ins; check-in en 3 niveles; tipo Personalizado; **Fuerza con plan escrito** (real vs. plan, doble progresión, descanso); constancia de 28 días; pantalla Hoy | 🔜 Siguiente. Specs `002-nucleo-datos` y `005-fuerza` listas |
 | **R1b · Lectura, mindset y notas** | Lectura con idea clave y "cómo lo aplico"; mindset en < 1 min; **notas transversales** con búsqueda; recordatorios push | 🔜 |
 | **R1c · Proyectos, habilidades y metas** | Proyecto: check-in de construcción, **OKR trimestral**, **Scorecard semanal**; Habilidad: **grafo de conocimientos**, retención con FSRS, % dentro del roadmap; **metas por niveles** con avance automático; revisión semanal | 🔜 |

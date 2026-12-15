@@ -32,9 +32,9 @@ Releases según `../tareas.md`: **R1a** núcleo + gimnasio · **R1b** lectura, m
 
 | ID | Historia | Prioridad | Release | Estado |
 |---|---|---|---|---|
-| HU-01 | Iniciar sesión | Must | R0 | 🟡 |
-| HU-02 | Instalar la PWA | Must | R0 | 🟡 |
-| HU-03 | Sincronizar teléfono y PC | Must | R0 | 🟡 |
+| HU-01 | Iniciar sesión | Must | R0 | ✅ |
+| HU-02 | Instalar la PWA | Must | R0 | 🟡 (falta probar en el teléfono) |
+| HU-03 | Sincronizar teléfono y PC | Must | R0 | ✅ |
 | HU-04 | Registrar sin internet | Should | R3 | 🔜 |
 | HU-05 | Exportar mis datos | Should | R3 | 🔜 |
 | HU-06 | Pantalla Hoy con 5 KPIs | Must | R1a | ⬜ |

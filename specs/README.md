@@ -17,7 +17,7 @@ Plantillas en [`_plantillas/`](_plantillas/). Reglas:
 
 | Spec | Release | Estado |
 |---|---|---|
-| [001-fundaciones](001-fundaciones/spec.md) | R0 | 🟡 (falta el despliegue) |
+| [001-fundaciones](001-fundaciones/spec.md) | R0 | 🟡 (desplegada; falta la prueba en el teléfono) |
 | [002-nucleo-datos](002-nucleo-datos/spec.md) | R1a | ⬜ lista para construir |
 | 003-areas-y-asistente | R1a | por escribir |
 | 004-check-in | R1a | por escribir |

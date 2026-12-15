@@ -2,7 +2,7 @@
 
 Tercera capa del SDD: **qué falta construir, en qué orden y cómo se verifica**. Cada tarea enlaza su historia o ADR. Se marca `[x]` cuando su PR se fusiona con pruebas y CI en verde. Creado el 2026-12-04; reordenado el 2026-12-14 según [`mi-vida.md`](mi-vida.md) (ADR 0015).
 
-**Release actual: R0 · Fundaciones** (falta el despliegue, R0.8). Siguiente: cerrar R0 y luego **R1.1** (spec [`002-nucleo-datos`](../specs/002-nucleo-datos/spec.md)).
+**Release actual: R0 · Fundaciones**: R0.1–R0.8 hechas; falta la prueba en el teléfono (cierre). Siguiente: **R1.1** (spec [`002-nucleo-datos`](../specs/002-nucleo-datos/spec.md)).
 
 **Prioridad de módulos (ADR 0015):** Gimnasio → Lectura y mindset → Notas → Proyectos → Habilidades → Metas por niveles → Calendario. Universidad (Estudio) y Finanzas quedan **aplazadas**.
 
@@ -15,14 +15,14 @@ Tercera capa del SDD: **qué falta construir, en qué orden y cómo se verifica*
 
 Spec: [`specs/001-fundaciones/`](../specs/001-fundaciones/spec.md).
 
-- [ ] **R0.1** Repo `life-os` en GitHub con este kit, rama `main` protegida, CI (`higiene` + `web` + `datos`) en verde.
-- [ ] **R0.2** `web/` con Vite + React + TS estricto, oxlint (ADR 0002), Vitest, Tailwind, shadcn/ui, React Router, TanStack Query; versiones anotadas en ADR 0002.
-- [ ] **R0.3** PWA instalable: `vite-plugin-pwa` (injectManifest), manifiesto, íconos, guía de instalación en iOS (HU-02).
-- [ ] **R0.4** Proyecto Supabase (región São Paulo), `supabase/` inicializado, migración `perfil` con RLS, tipos generados.
-- [ ] **R0.5** Auth con Google y enlace mágico; portada; cierre de sesión que limpia la caché (HU-01).
-- [ ] **R0.6** Prueba de RLS con dos usuarios (plantilla reutilizable para cada tabla).
-- [ ] **R0.7** Realtime: una tabla de prueba sincronizada entre dos pestañas en < 5 s (HU-03).
-- [ ] **R0.8** Despliegue en Vercel (`web/` como raíz), vistas previas por PR.
+- [x] **R0.1** Repo `life-os` en GitHub con este kit, rama `main` protegida, CI (`higiene` + `web` + `datos`) en verde.
+- [x] **R0.2** `web/` con Vite + React + TS estricto, oxlint (ADR 0002), Vitest, Tailwind, shadcn/ui, React Router, TanStack Query; versiones anotadas en ADR 0002.
+- [x] **R0.3** PWA instalable: `vite-plugin-pwa` (injectManifest), manifiesto, íconos, guía de instalación en iOS (HU-02).
+- [x] **R0.4** Proyecto Supabase `life-os` (región São Paulo, `vbjsanjajovaixlhthhv`), `supabase/` inicializado, migración `perfil` con RLS, tipos generados.
+- [x] **R0.5** Auth con Google y enlace mágico; portada; cierre de sesión que limpia la caché (HU-01).
+- [x] **R0.6** Prueba de RLS con dos usuarios (plantilla reutilizable para cada tabla).
+- [x] **R0.7** Realtime: una tabla de prueba sincronizada entre dos pestañas en < 5 s (HU-03).
+- [x] **R0.8** Despliegue en Vercel (`web/` como raíz), vistas previas por PR. Producción: https://life-os-bice-mu.vercel.app
 - [ ] **Cierre R0**: la PWA instalada en el teléfono muestra "Hola, <nombre>" tras iniciar sesión con Google; CI en verde.
 
 ## R1a · Núcleo + Gimnasio (MVP)
@@ -93,3 +93,4 @@ Se retoma cuando Isaac o Pablo lo pidan:
 | 2026-12-09 | Pablo + Claude | R0.2/R0.3 en `dev/fundaciones`: `web/` con app mínima (Hoy + navegación), `sw.ts` con precaché, guía de instalación iOS, tokens de diseño, shadcn configurado; lint, typecheck, pruebas y build en verde; oxlint en lugar de ESLint (ADR 0002) | Probar la instalación en el teléfono (criterios 5 y 6), abrir PR; R0.4 Supabase |
 | 2026-12-09 | Pablo + Claude | R0.4–R0.7 en `dev/fundaciones`: `supabase/` (puertos 5543x), migración `perfil` con RLS, trigger y Realtime; tipos generados; portada con Google y enlace mágico (P-02 según la propuesta: ambos), cerrar sesión que limpia la caché, pantalla Cuenta; ayudante `web/src/test/rls.ts`; 10 pruebas de integración (RLS con dos usuarios, Realtime < 5 s) y job `datos` en la CI | Probar en local; crear el proyecto Supabase en la nube (São Paulo) y las credenciales de Google; R0.8 Vercel |
 | 2026-12-15 | Pablo + Claude | Visión personal (`mi-vida.md`, de Isaac) llevada a `docs/`: ADR 0015–0020 aceptados, HU-58..81, P-16..P-25 decididas, R1 reordenado (R1a gimnasio, R1b lectura/mindset/notas, R1c proyectos/habilidades/metas), Universidad y Finanzas aplazadas; integra el PR #1; specs 002 y 005 | Cerrar R0 (Supabase en la nube, Google, Vercel); construir R1.1 |
+| 2026-12-15 | Pablo + Claude | R0.1–R0.8: PR #3 fusionado en `main` (con admin, falta la aprobación de Isaac); proyecto Supabase `life-os` en São Paulo con la migración `perfil`; Vercel en https://life-os-bice-mu.vercel.app; Google OAuth en modo prueba; inicio de sesión con Google verificado en producción; prueba de Realtime de la CI corregida (espera el `system ok` de `postgres_changes`) | Instalar la PWA en el teléfono (cierre R0); desactivar las llaves heredadas de Supabase; construir R1.1 |

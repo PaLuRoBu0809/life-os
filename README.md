@@ -10,7 +10,7 @@ Equipo: Isaac Cano Orozco y Pablo Luis Rodríguez Burgos.
 
 | Release | Estado |
 |---|---|
-| R0 · Fundaciones | 🟡 Hechos: web, PWA instalable, Supabase (perfil con RLS y Realtime), inicio de sesión con Google y enlace mágico. Falta: despliegue en Vercel y Supabase en la nube |
+| R0 · Fundaciones | 🟡 Desplegada en https://life-os-bice-mu.vercel.app: PWA instalable, Supabase (perfil con RLS y Realtime), inicio de sesión con Google. Falta: probar la instalación en el teléfono |
 | R1a · Núcleo + Gimnasio | 🔜 Metas, hábitos, check-ins, Fuerza con plan escrito, constancia, pantalla Hoy |
 | R1b · Lectura, mindset y notas | 🔜 Ideas clave de libros, estado personal, notas con búsqueda, recordatorios |
 | R1c · Proyectos, habilidades y metas | 🔜 OKR y Scorecard, grafo de habilidades con repaso FSRS, metas por niveles |
