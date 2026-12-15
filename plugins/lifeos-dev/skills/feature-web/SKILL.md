@@ -13,7 +13,7 @@ Fuentes: `docs/arquitectura.md`, `docs/diseno.md` (tokens DR-01…DR-10 y trazab
 npm create vite@latest web -- --template react-ts
 cd web
 npm i @supabase/supabase-js @tanstack/react-query react-router-dom zustand react-hook-form zod @hookform/resolvers ts-fsrs recharts lucide-react
-npm i -D vitest @testing-library/react @testing-library/jest-dom jsdom vite-plugin-pwa eslint typescript-eslint tailwindcss @tailwindcss/vite
+npm i -D vitest @testing-library/react @testing-library/jest-dom jsdom vite-plugin-pwa oxlint tailwindcss @tailwindcss/vite
 npx shadcn@latest init
 ```
 

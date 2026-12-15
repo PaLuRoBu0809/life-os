@@ -1,0 +1,64 @@
+@import 'tailwindcss';
+
+/* Tokens de docs/diseno.md (ADR 0009). Claro por defecto; oscuro según el sistema. */
+:root {
+  --fondo: #f4f8f5;
+  --superficie: #ffffff;
+  --borde: #dfe7e2;
+  --tinta: #13201a;
+  --tinta-suave: #4b5d54;
+  --verde: #0f3b2e;
+  --menta: #d4f3e1;
+  --bien: #11804f;
+  --accion: #cc3d1f;
+  --alerta-fondo: #fff1ec;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #0c1411;
+    --superficie: #13201a;
+    --borde: #24342c;
+    --tinta: #e6efe9;
+    --tinta-suave: #a8bbb0;
+    --menta: #173a2c;
+    --bien: #4fd18f;
+    --accion: #ff6b4a;
+    --alerta-fondo: #3a1a12;
+  }
+}
+
+@theme inline {
+  --color-fondo: var(--fondo);
+  --color-superficie: var(--superficie);
+  --color-borde: var(--borde);
+  --color-tinta: var(--tinta);
+  --color-tinta-suave: var(--tinta-suave);
+  --color-verde: var(--verde);
+  --color-menta: var(--menta);
+  --color-bien: var(--bien);
+  --color-accion: var(--accion);
+  --color-alerta-fondo: var(--alerta-fondo);
+
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-titulo: 'Outfit Variable', system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-fondo font-sans text-base text-tinta antialiased;
+  }
+
+  /* DR-05: inputs a 16 px para evitar el zoom en iPhone. */
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}

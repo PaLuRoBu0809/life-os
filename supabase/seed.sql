@@ -1,0 +1,1 @@
+-- Datos de ejemplo para `supabase db reset` (vacío en R0).

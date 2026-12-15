@@ -27,14 +27,25 @@ React + Vite + TypeScript estricto, con:
 | PWA | `vite-plugin-pwa` (Workbox) |
 | Repaso espaciado | `ts-fsrs` |
 | Pruebas | Vitest + Testing Library |
+| Lint | oxlint (`--deny-warnings`, plugins react, typescript, jsx-a11y); se eligió sobre ESLint por velocidad y cero configuración de plugins |
 
 Versiones: las que generen `npm create vite@latest` y `npm i` el día de R0; se anotan en la tabla de abajo en ese PR.
 
 | Paquete | Versión fijada en R0 |
 |---|---|
-| vite | (por anotar) |
-| react | (por anotar) |
-| typescript | (por anotar) |
+| vite | 8.4.1 |
+| react / react-dom | 19.3.1 |
+| typescript | 7.0.2 |
+| react-router-dom | 7.18.7 |
+| @tanstack/react-query | 5.108.5 |
+| zustand | 5.1.0 |
+| react-hook-form / zod | 7.92.0 / 4.6.7 |
+| tailwindcss | 4.3.5 |
+| vite-plugin-pwa | 2.0.0 |
+| vitest | 5.1.2 |
+| oxlint | 1.96.0 |
+
+Anotadas el 2026-12-09 (PR de R0.2/R0.3, rama `dev/fundaciones`).
 
 ## Consecuencias
 

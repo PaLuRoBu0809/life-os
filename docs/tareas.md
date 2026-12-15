@@ -14,7 +14,7 @@ Tercera capa del SDD: **qué falta construir, en qué orden y cómo se verifica*
 Spec: [`specs/001-fundaciones/`](../specs/001-fundaciones/spec.md).
 
 - [ ] **R0.1** Repo `life-os` en GitHub con este kit, rama `main` protegida, CI (`higiene` + `web`) en verde.
-- [ ] **R0.2** `web/` con Vite + React + TS estricto, ESLint, Vitest, Tailwind, shadcn/ui, React Router, TanStack Query; versiones anotadas en ADR 0002.
+- [ ] **R0.2** `web/` con Vite + React + TS estricto, oxlint (ADR 0002), Vitest, Tailwind, shadcn/ui, React Router, TanStack Query; versiones anotadas en ADR 0002.
 - [ ] **R0.3** PWA instalable: `vite-plugin-pwa` (injectManifest), manifiesto, íconos, guía de instalación en iOS (HU-02).
 - [ ] **R0.4** Proyecto Supabase (región São Paulo), `supabase/` inicializado, migración `perfil` con RLS, tipos generados.
 - [ ] **R0.5** Auth con Google y enlace mágico; portada; cierre de sesión que limpia la caché (HU-01).
@@ -66,3 +66,5 @@ Spec: [`specs/001-fundaciones/`](../specs/001-fundaciones/spec.md).
 | Fecha | Quién | Qué se hizo | Qué sigue |
 |---|---|---|---|
 | 2026-12-04 | Isaac + Claude | Kit SDD inicial: CLAUDE.md, docs, ADR 0001–0014, hooks, plugin | Aprobar ADRs y empezar R0.1 |
+| 2026-12-09 | Pablo + Claude | R0.2/R0.3 en `dev/fundaciones`: `web/` con app mínima (Hoy + navegación), `sw.ts` con precaché, guía de instalación iOS, tokens de diseño, shadcn configurado; lint, typecheck, pruebas y build en verde; oxlint en lugar de ESLint (ADR 0002) | Probar la instalación en el teléfono (criterios 5 y 6), abrir PR; R0.4 Supabase |
+| 2026-12-09 | Pablo + Claude | R0.4–R0.7 en `dev/fundaciones`: `supabase/` (puertos 5543x), migración `perfil` con RLS, trigger y Realtime; tipos generados; portada con Google y enlace mágico (P-02 según la propuesta: ambos), cerrar sesión que limpia la caché, pantalla Cuenta; ayudante `web/src/test/rls.ts`; 10 pruebas de integración (RLS con dos usuarios, Realtime < 5 s) y job `datos` en la CI | Probar en local; crear el proyecto Supabase en la nube (São Paulo) y las credenciales de Google; R0.8 Vercel |
