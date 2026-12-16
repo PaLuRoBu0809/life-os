@@ -10,6 +10,7 @@ Casos de entrada y salida esperada de los cálculos de dominio. Las pruebas de V
 | `vectores-estudio.json` | Nota necesaria, % de aciertos | `features/tipos/estudio/domain` |
 | `vectores-personalizado.json` | Valor del periodo de una métrica y % de cumplimiento por dirección (HU-15, P-10) | `features/tipos/personalizado/domain` |
 | `vectores-kpis.json` | Tendencia según dirección, progreso de la barra | `features/hoy/domain` |
+| `vectores-alertas.json` | Alerta de mayor prioridad del día; desempate por registro más reciente (P-12) | `features/hoy/domain` |
 
 Reglas:
 - Un cambio de fórmula cambia primero el vector (y el requisito o ADR que la define), luego el código.

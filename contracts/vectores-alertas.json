@@ -1,0 +1,34 @@
+{
+  "descripcion": "Alerta visible en Hoy (HU-06, P-12): de todas las alertas disparadas por las reglas de los tipos, gana la de mayor prioridad; en empate, la del hábito con el registro más reciente; si tampoco se distingue, la primera en el orden de los hábitos. Sin alertas: null.",
+  "casos": [
+    {
+      "nombre": "gana la de mayor prioridad",
+      "alertas": [
+        { "mensaje": "Llevas 8 días sin registrar este hábito", "prioridad": 2, "ultimoRegistro": "2026-12-10" },
+        { "mensaje": "Llevas 9 días sin entrenar. Una sesión corta también cuenta.", "prioridad": 3, "ultimoRegistro": "2026-12-01" }
+      ],
+      "esperado": "Llevas 9 días sin entrenar. Una sesión corta también cuenta."
+    },
+    {
+      "nombre": "empate: la del registro más reciente",
+      "alertas": [
+        { "mensaje": "A", "prioridad": 2, "ultimoRegistro": "2026-12-01" },
+        { "mensaje": "B", "prioridad": 2, "ultimoRegistro": "2026-12-12" }
+      ],
+      "esperado": "B"
+    },
+    {
+      "nombre": "empate sin registros: la primera",
+      "alertas": [
+        { "mensaje": "A", "prioridad": 2, "ultimoRegistro": null },
+        { "mensaje": "B", "prioridad": 2, "ultimoRegistro": null }
+      ],
+      "esperado": "A"
+    },
+    {
+      "nombre": "sin alertas",
+      "alertas": [],
+      "esperado": null
+    }
+  ]
+}
