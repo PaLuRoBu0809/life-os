@@ -15,6 +15,7 @@ const nota = (cambios: Partial<Nota>): Nota => ({
   idea: 'Probar RLS con dos usuarios',
   cuerpo: '',
   resumen: '',
+  explicaloSimple: '',
   etiquetas: ['supabase'],
   entidad: null,
   entidadId: null,
@@ -49,6 +50,20 @@ describe('PantallaNotas (HU-73, 74)', () => {
     expect((await within(lista).findAllByText('Probar RLS con dos usuarios')).length).toBeGreaterThan(0);
     expect(within(lista).getByRole('link', { name: 'Libro: Hábitos atómicos' })).toHaveAttribute('href', '/lectura/libros/l1');
     expect(within(lista).getByText('Sin enlace')).toBeInTheDocument();
+  });
+
+  it('HU-75: "Explícalo simple" aparece destacado y la app puede agregar acciones a cada nota', async () => {
+    infraestructura.leerNotas.mockResolvedValue([nota({ explicaloSimple: 'Copiar dimensiones para operar arreglos distintos' })]);
+    render(
+      <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
+        <MemoryRouter>
+          <PantallaNotas userId="u" describirEnlace={() => null} accionesDeNota={(actual) => <button type="button">Acción de {actual.id}</button>} />
+        </MemoryRouter>
+      </QueryClientProvider>,
+    );
+    expect(await screen.findByText('Copiar dimensiones para operar arreglos distintos')).toBeInTheDocument();
+    expect(screen.getByText('Explícalo simple:')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Acción de n1' })).toBeInTheDocument();
   });
 
   it('busca y resalta lo encontrado (HU-74)', async () => {

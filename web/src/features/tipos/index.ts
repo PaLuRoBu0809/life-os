@@ -41,5 +41,5 @@ export { PantallaProyecto } from './proyecto/presentation/PantallaProyecto.tsx';
 export { useProyectos } from './proyecto/application/useProyectos.ts';
 export { PantallaHabilidades } from './habilidad/presentation/PantallaHabilidades.tsx';
 export { useHabilidades } from './habilidad/application/useHabilidades.ts';
-export { calcularRetencion, COLORES_DE_RETENCION, SIN_RETENCION } from './habilidad/domain/retencion.ts';
+export { calcularRetencion, COLORES_DE_RETENCION, DIAS_DE_RETENCION, SIN_RETENCION } from './habilidad/domain/retencion.ts';
 export type { ColorDeRetencion, RepasoRespondido, Retencion } from './habilidad/domain/retencion.ts';

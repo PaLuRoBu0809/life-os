@@ -7,8 +7,8 @@ import { crearClienteDePrueba, crearUsuariosDePrueba, type UsuarioDePrueba } fro
 
 const PERMISO_DENEGADO = '42501';
 
-// Tablas con `id` propio (perfil usa user_id como clave y tiene su propia prueba).
-type NombreDeTabla = Exclude<keyof Database['public']['Tables'], 'perfil'>;
+// Tablas con `id` propio. `perfil` (clave user_id) y `repaso` (clave pregunta_id) tienen su propia prueba.
+type NombreDeTabla = Exclude<keyof Database['public']['Tables'], 'perfil' | 'repaso'>;
 
 interface ResultadoDeEscritura {
   readonly error: { readonly code: string } | null;

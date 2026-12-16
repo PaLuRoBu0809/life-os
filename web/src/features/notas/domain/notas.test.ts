@@ -26,7 +26,7 @@ describe('resaltar (vectores-notas.json)', () => {
 });
 
 describe('nota (HU-73)', () => {
-  const vacia = { titulo: '', idea: '', cuerpo: '', resumen: '', etiquetas: [] };
+  const vacia = { titulo: '', idea: '', cuerpo: '', resumen: '', explicaloSimple: '', etiquetas: [] };
 
   it('exige al menos idea, título o cuerpo', () => {
     expect(esquemaNota.safeParse(vacia).success).toBe(false);

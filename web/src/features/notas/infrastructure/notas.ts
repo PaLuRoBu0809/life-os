@@ -1,7 +1,7 @@
 import { supabase } from '@/shared/supabase/cliente.ts';
 import { ENTIDADES_DE_NOTA, type Enlace, type EntidadDeNota, type Nota, type NotaPorGuardar } from '../domain/nota.ts';
 
-const COLUMNAS = 'id, titulo, idea, cuerpo, resumen, etiquetas, entidad, entidad_id, actualizado_en' as const;
+const COLUMNAS = 'id, titulo, idea, cuerpo, resumen, explicalo_simple, etiquetas, entidad, entidad_id, actualizado_en' as const;
 
 interface FilaNota {
   readonly id: string;
@@ -9,6 +9,7 @@ interface FilaNota {
   readonly idea: string | null;
   readonly cuerpo: string | null;
   readonly resumen: string | null;
+  readonly explicalo_simple: string | null;
   readonly etiquetas: string[];
   readonly entidad: string | null;
   readonly entidad_id: string | null;
@@ -24,6 +25,7 @@ const aDominio = (fila: FilaNota): Nota => ({
   idea: fila.idea ?? '',
   cuerpo: fila.cuerpo ?? '',
   resumen: fila.resumen ?? '',
+  explicaloSimple: fila.explicalo_simple ?? '',
   etiquetas: fila.etiquetas,
   entidad: esEntidad(fila.entidad) ? fila.entidad : null,
   entidadId: fila.entidad_id,
@@ -52,6 +54,7 @@ export async function guardarNota(id: string | null, nota: NotaPorGuardar, enlac
     idea: vacioANulo(nota.idea),
     cuerpo: vacioANulo(nota.cuerpo),
     resumen: vacioANulo(nota.resumen),
+    explicalo_simple: vacioANulo(nota.explicaloSimple),
     etiquetas: [...nota.etiquetas],
   };
   const consulta =

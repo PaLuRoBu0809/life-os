@@ -13,6 +13,7 @@ export const CAMINOS = {
   PROYECTOS: '/proyectos',
   PROYECTO: '/proyectos/:proyectoId',
   HABILIDADES: '/habilidades',
+  REPASOS: '/repasos',
   BIBLIOTECA: '/lectura/libros',
   LIBRO: '/lectura/libros/:libroId',
 } as const;

@@ -66,8 +66,9 @@ Migración `crear_fuerza` (R1.6): las cinco tablas con RLS `propietario_*` (las 
 | `sesion_estudio` | `id`, `user_id`, `check_in_id`, `tema_id`, `minutos`, `recuerdo_libre text`, `aprendido text`, `aciertos numeric`, `preguntas_respondidas smallint` | HU-24..26, 54 |
 | `material` | `id`, `user_id`, `tema_id`, `nombre`, `ruta_storage`, `estado` (`PROCESANDO`/`LISTO`/`ERROR`) | Archivo en Supabase Storage (bucket privado por usuario) |
 | `fragmento_material` | `id`, `user_id`, `material_id`, `orden`, `texto` | Para el contexto cerrado y la verificación de citas |
-| `pregunta` | `id`, `user_id`, `tema_id?`, `nota_id?`, `habilidad_id?`, `enunciado`, `respuesta`, `origen` (`PROPIA`/`IA`/`FALLADA`), `fragmento_id?`, `cita?`, `estado` (`PENDIENTE`/`APROBADA`/`DESCARTADA`) | HU-55, 57 |
-| `repaso` | `pregunta_id` (PK), `user_id`, `estado_fsrs jsonb`, `vence_en timestamptz`, `ultima_calificacion` | HU-56 |
+| `pregunta` | `id`, `user_id`, `tema_id?`, `nota_id?`, `habilidad_id?`, `enunciado`, `respuesta`, `origen` (`PROPIA`/`IA`/`FALLADA`), `fragmento_id?`, `cita?`, `estado` (`PENDIENTE`/`APROBADA`/`DESCARTADA`) | HU-55, 57, 75. Migración `crear_repaso` (R1.16) crea `nota_id`, `habilidad_id`, `enunciado`, `respuesta`, `origen` y `estado` (las propias entran `APROBADA`); `tema_id`, `fragmento_id` y `cita` llegan con Estudio |
+| `repaso` | `pregunta_id` (PK), `user_id`, `estado_fsrs jsonb?` (tarjeta de `ts-fsrs`; null = nueva), `vence_en timestamptz`, `ultima_calificacion? (1..4)` | HU-56. Nace con cada pregunta (trigger `pregunta_crear_repaso`); se responde con la RPC `responder_repaso`, que también escribe `registro_repaso` |
+| `registro_repaso` | `id`, `user_id`, `pregunta_id`, `calificacion (1..4)`, `fecha date` (local), `respondido_en` | HU-67. Historial para la retención de 28 días (P-29) |
 | `calificacion` | `id`, `user_id`, `materia_id`, `nombre`, `porcentaje numeric`, `valor numeric?`, `prediccion numeric?` | HU-28, 29. Antes se llamaba `nota`; se renombró porque `nota` es la tabla de notas transversales (ADR 0018) |
 
 ## Habilidades (ADR 0020)

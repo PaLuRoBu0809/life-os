@@ -1,5 +1,5 @@
 import { Plus, Search } from 'lucide-react';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useBuscarNotas, useNotas } from '../application/useNotas.ts';
 import type { Nota } from '../domain/nota.ts';
 import { EditorDeNota } from './EditorDeNota.tsx';
@@ -9,10 +9,12 @@ import { TarjetaNota } from './TarjetaNota.tsx';
 interface Props {
   readonly userId: string;
   readonly describirEnlace: DescribirEnlace;
+  /** Acciones que la app agrega a cada nota (p. ej. "Crear preguntas", HU-75). */
+  readonly accionesDeNota?: (nota: Nota) => ReactNode;
 }
 
 /** Notas: búsqueda global (HU-74), notas sueltas y edición (HU-73). */
-export function PantallaNotas({ userId, describirEnlace }: Props) {
+export function PantallaNotas({ userId, describirEnlace, accionesDeNota }: Props) {
   const [consulta, setConsulta] = useState('');
   const [editando, setEditando] = useState<Nota | 'nueva' | null>(null);
   const notas = useNotas(userId);
@@ -65,7 +67,7 @@ export function PantallaNotas({ userId, describirEnlace }: Props) {
       <ul aria-label={buscando ? 'Resultados' : 'Tus notas'} className="space-y-2">
         {lista?.map((nota) => (
           <li key={nota.id}>
-            <TarjetaNota nota={nota} consulta={buscando ? consulta : ''} describirEnlace={describirEnlace} alAbrir={() => setEditando(nota)} />
+            <TarjetaNota nota={nota} consulta={buscando ? consulta : ''} describirEnlace={describirEnlace} alAbrir={() => setEditando(nota)} acciones={accionesDeNota?.(nota)} />
           </li>
         ))}
       </ul>

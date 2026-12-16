@@ -381,6 +381,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"pregunta": {
+                  Row: {
+                    "actualizado_en": string,"creado_en": string,"enunciado": string,"estado": string,"habilidad_id": string | null,"id": string,"nota_id": string | null,"origen": string,"respuesta": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "actualizado_en"?: string,"creado_en"?: string,"enunciado": string,"estado"?: string,"habilidad_id"?: string | null,"id"?: string,"nota_id"?: string | null,"origen"?: string,"respuesta": string,"user_id"?: string
+                  }
+                  Update: {
+                    "actualizado_en"?: string,"creado_en"?: string,"enunciado"?: string,"estado"?: string,"habilidad_id"?: string | null,"id"?: string,"nota_id"?: string | null,"origen"?: string,"respuesta"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "pregunta_habilidad_id_fkey"
+      columns: ["habilidad_id"]
+isOneToOne: false
+      referencedRelation: "habilidad"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "pregunta_nota_id_fkey"
+      columns: ["nota_id"]
+isOneToOne: false
+      referencedRelation: "nota"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"problema": {
                   Row: {
                     "accion": string | null,"actualizado_en": string,"causa": string | null,"creado_en": string,"descripcion": string,"id": string,"indicador_id": string | null,"proyecto_id": string,"resuelto_en": string | null,"semana": string,"user_id": string
@@ -430,6 +456,46 @@ isOneToOne: false
       columns: ["okr_id"]
 isOneToOne: false
       referencedRelation: "objetivo"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"registro_repaso": {
+                  Row: {
+                    "calificacion": number,"fecha": string,"id": string,"pregunta_id": string,"respondido_en": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "calificacion": number,"fecha": string,"id"?: string,"pregunta_id": string,"respondido_en"?: string,"user_id"?: string
+                  }
+                  Update: {
+                    "calificacion"?: number,"fecha"?: string,"id"?: string,"pregunta_id"?: string,"respondido_en"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "registro_repaso_pregunta_id_fkey"
+      columns: ["pregunta_id"]
+isOneToOne: false
+      referencedRelation: "pregunta"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"repaso": {
+                  Row: {
+                    "actualizado_en": string,"estado_fsrs": Json | null,"pregunta_id": string,"ultima_calificacion": number | null,"user_id": string,"vence_en": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "actualizado_en"?: string,"estado_fsrs"?: Json | null,"pregunta_id": string,"ultima_calificacion"?: number | null,"user_id"?: string,"vence_en"?: string
+                  }
+                  Update: {
+                    "actualizado_en"?: string,"estado_fsrs"?: Json | null,"pregunta_id"?: string,"ultima_calificacion"?: number | null,"user_id"?: string,"vence_en"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "repaso_pregunta_id_fkey"
+      columns: ["pregunta_id"]
+isOneToOne: true
+      referencedRelation: "pregunta"
       referencedColumns: ["id"]
     }
                   ]
@@ -575,6 +641,9 @@ isOneToOne: false
                            },
 "orden_horizonte":
 { Args: { "horizonte": string }; Returns: number
+                           },
+"responder_repaso":
+{ Args: { "p_calificacion": number,"p_estado_fsrs": Json,"p_fecha": string,"p_pregunta_id": string,"p_vence_en": string }; Returns: undefined
                            },
 "texto_busqueda":
 { Args: { "texto": string }; Returns: string

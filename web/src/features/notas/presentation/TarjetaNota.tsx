@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ESTADOS_DE_ENLACE, NOMBRE_DE_ENTIDAD, estadoDeEnlace, tituloDeNota, type Nota } from '../domain/nota.ts';
 import { fragmentoConCoincidencia } from '../domain/resaltado.ts';
@@ -9,6 +10,8 @@ interface Props {
   readonly consulta: string;
   readonly describirEnlace: DescribirEnlace;
   readonly alAbrir: () => void;
+  /** Acciones extra que pone la app (p. ej. "Crear preguntas", HU-75). */
+  readonly acciones?: ReactNode;
 }
 
 function EnlaceDeNota({ nota, describirEnlace }: Pick<Props, 'nota' | 'describirEnlace'>) {
@@ -27,7 +30,7 @@ function EnlaceDeNota({ nota, describirEnlace }: Pick<Props, 'nota' | 'describir
 }
 
 /** Una nota en la lista o en los resultados, con la coincidencia resaltada (HU-74). */
-export function TarjetaNota({ nota, consulta, describirEnlace, alAbrir }: Props) {
+export function TarjetaNota({ nota, consulta, describirEnlace, alAbrir, acciones }: Props) {
   const texto = [nota.idea, nota.cuerpo].filter((parte) => parte !== '').join(' · ');
   return (
     <article className="space-y-1 rounded-2xl border border-borde bg-superficie p-4">
@@ -41,8 +44,15 @@ export function TarjetaNota({ nota, consulta, describirEnlace, alAbrir }: Props)
           </span>
         )}
       </button>
+      {nota.explicaloSimple && (
+        <p className="rounded-xl bg-alerta-fondo px-3 py-2 text-[14px] text-tinta">
+          <span className="font-semibold">Explícalo simple: </span>
+          {nota.explicaloSimple}
+        </p>
+      )}
       {nota.etiquetas.length > 0 && <p className="text-[13px] text-tinta-suave">{nota.etiquetas.map((etiqueta) => `#${etiqueta}`).join(' ')}</p>}
       <EnlaceDeNota nota={nota} describirEnlace={describirEnlace} />
+      {acciones}
     </article>
   );
 }

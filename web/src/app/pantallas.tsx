@@ -8,11 +8,14 @@ import { AsistenteHabito, configDelHabito, fraseDelPlan, useHabitos } from '@/fe
 import { PantallaHoy } from '@/features/hoy';
 import { PantallaMindset, PantallaProgreso } from '@/features/progreso';
 import { PantallaNotas, type DescribirEnlace } from '@/features/notas';
-import { PantallaBiblioteca, PantallaHabilidades, PantallaLibro, PantallaProyecto, PantallaProyectos, PantallaRutinas, PantallaSesion, useLibros, useProyectos } from '@/features/tipos';
+import { CrearPreguntas, PantallaRepasos, TarjetaRepasosDeHoy, useRetenciones } from '@/features/repaso';
+import { PantallaBiblioteca, PantallaHabilidades, PantallaLibro, PantallaProyecto, PantallaProyectos, PantallaRutinas, PantallaSesion, useHabilidades, useLibros, useProyectos } from '@/features/tipos';
 import { CAMINOS, PARAMETRO_AREA, caminoCheckIn, caminoLibro, caminoNuevoHabito, caminoProyecto, caminoSesionFuerza } from './caminos.ts';
 
 export function RutaHoy() {
-  return <PantallaHoy enlaceNuevoHabito={caminoNuevoHabito()} enlaceDelHabito={caminoCheckIn} />;
+  const userId = useUsuarioActual();
+  const [hoy] = useState(() => fechaLocal(new Date()));
+  return <PantallaHoy enlaceNuevoHabito={caminoNuevoHabito()} enlaceDelHabito={caminoCheckIn} encabezado={<TarjetaRepasosDeHoy userId={userId} hoy={hoy} enlace={CAMINOS.REPASOS} />} />;
 }
 
 export function RutaAreas() {
@@ -137,6 +140,7 @@ export function RutaNotas() {
   const habitos = useHabitos(userId);
   const libros = useLibros(userId);
   const proyectos = useProyectos(userId);
+  const habilidades = useHabilidades(userId);
   // Nombre y camino de lo que enlaza cada nota (HU-74). Los que aún no tienen pantalla muestran solo su tipo.
   const describirEnlace: DescribirEnlace = ({ entidad, entidadId }) => {
     if (entidad === 'LIBRO') {
@@ -151,9 +155,23 @@ export function RutaNotas() {
       const habito = habitos.data?.find((actual) => actual.id === entidadId);
       return habito ? { texto: fraseDelPlan(habito), camino: caminoCheckIn(habito.id) } : null;
     }
+    if (entidad === 'HABILIDAD') {
+      const habilidad = habilidades.data?.find((actual) => actual.id === entidadId);
+      return habilidad ? { texto: habilidad.nombre, camino: CAMINOS.HABILIDADES } : null;
+    }
     return null;
   };
-  return <PantallaNotas userId={userId} describirEnlace={describirEnlace} />;
+  // "Crear preguntas" en cada nota (HU-75): la app une notas, repaso y habilidades sin que se importen entre sí.
+  const listaDeHabilidades = (habilidades.data ?? []).map(({ id, nombre }) => ({ id, nombre }));
+  return (
+    <PantallaNotas
+      userId={userId}
+      describirEnlace={describirEnlace}
+      accionesDeNota={(nota) => (
+        <CrearPreguntas userId={userId} notaId={nota.id} habilidadInicial={nota.entidad === 'HABILIDAD' ? nota.entidadId : null} habilidades={listaDeHabilidades} />
+      )}
+    />
+  );
 }
 
 export function RutaProyectos() {
@@ -173,7 +191,13 @@ export function RutaProyecto() {
 export function RutaHabilidades() {
   const userId = useUsuarioActual();
   const [hoy] = useState(() => fechaLocal(new Date()));
-  return <PantallaHabilidades userId={userId} hoy={hoy} />;
+  const retenciones = useRetenciones(userId, hoy);
+  return <PantallaHabilidades userId={userId} hoy={hoy} {...(retenciones.data ? { retenciones: retenciones.data } : {})} />;
+}
+
+export function RutaRepasos() {
+  const userId = useUsuarioActual();
+  return <PantallaRepasos userId={userId} />;
 }
 
 export function RutaProgreso() {

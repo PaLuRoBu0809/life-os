@@ -35,6 +35,8 @@ export const esquemaNota = z
     idea: z.string().trim().max(500, 'La idea va en máximo 500 caracteres'),
     cuerpo: z.string().trim().max(20000, 'Máximo 20 000 caracteres'),
     resumen: z.string().trim().max(1000, 'Máximo 1000 caracteres'),
+    /** "Explícalo simple" (HU-75): se ve destacado al abrir la nota. */
+    explicaloSimple: z.string().trim().max(1000, 'Máximo 1000 caracteres'),
     etiquetas: z.array(z.string()).max(MAXIMO_DE_ETIQUETAS, `Máximo ${MAXIMO_DE_ETIQUETAS} etiquetas`),
   })
   .refine((nota) => nota.titulo !== '' || nota.idea !== '' || nota.cuerpo !== '', { message: 'Escribe al menos la idea', path: ['idea'] });

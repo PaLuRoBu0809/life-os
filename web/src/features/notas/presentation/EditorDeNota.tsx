@@ -20,6 +20,7 @@ export function EditorDeNota({ userId, nota, enlace, alTerminar, alCancelar }: P
   const [idea, setIdea] = useState(nota?.idea ?? '');
   const [cuerpo, setCuerpo] = useState(nota?.cuerpo ?? '');
   const [resumen, setResumen] = useState(nota?.resumen ?? '');
+  const [explicaloSimple, setExplicaloSimple] = useState(nota?.explicaloSimple ?? '');
   const [etiquetas, setEtiquetas] = useState(nota?.etiquetas.join(', ') ?? '');
   const [error, setError] = useState<string | null>(null);
   const guardar = useGuardarNota(userId);
@@ -27,7 +28,7 @@ export function EditorDeNota({ userId, nota, enlace, alTerminar, alCancelar }: P
   const prefijo = nota?.id ?? 'nueva';
 
   const enviar = () => {
-    const resultado = esquemaNota.safeParse({ titulo, idea, cuerpo, resumen, etiquetas: leerEtiquetas(etiquetas) });
+    const resultado = esquemaNota.safeParse({ titulo, idea, cuerpo, resumen, explicaloSimple, etiquetas: leerEtiquetas(etiquetas) });
     if (!resultado.success) {
       setError(resultado.error.issues[0]?.message ?? 'Revisa la nota');
       return;
@@ -65,6 +66,12 @@ export function EditorDeNota({ userId, nota, enlace, alTerminar, alCancelar }: P
           Resumen (opcional)
         </label>
         <textarea id={`${prefijo}-resumen`} value={resumen} onChange={(evento) => setResumen(evento.target.value)} className={cn(claseCampo, 'min-h-16 py-2')} />
+      </div>
+      <div className="space-y-1">
+        <label htmlFor={`${prefijo}-explicalo`} className={claseEtiqueta}>
+          Explícalo simple (como a alguien que empieza)
+        </label>
+        <textarea id={`${prefijo}-explicalo`} value={explicaloSimple} onChange={(evento) => setExplicaloSimple(evento.target.value)} className={cn(claseCampo, 'min-h-16 py-2')} />
       </div>
       <div className="space-y-1">
         <label htmlFor={`${prefijo}-etiquetas`} className={claseEtiqueta}>

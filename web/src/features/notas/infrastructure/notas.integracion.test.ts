@@ -6,7 +6,7 @@ import { crearLibroDePrueba } from '@/test/lectura.ts';
 import type { NotaPorGuardar } from '../domain/nota.ts';
 import { buscarNotas, guardarNota, leerNotas } from './notas.ts';
 
-const VACIA: NotaPorGuardar = { titulo: '', idea: '', cuerpo: '', resumen: '', etiquetas: [] };
+const VACIA: NotaPorGuardar = { titulo: '', idea: '', cuerpo: '', resumen: '', explicaloSimple: '', etiquetas: [] };
 
 describe('Notas en Supabase (spec 010)', () => {
   beforeAll(async () => {

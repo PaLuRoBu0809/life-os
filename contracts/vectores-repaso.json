@@ -1,0 +1,37 @@
+{
+  "descripcion": "Repaso (HU-56, 27, 67, 75; spec 014): acierto = toda calificación menos 'Otra vez' (1); atrasado = vencido hace más de 2 días; de 1 a 3 preguntas por vez; retención por habilidad con las respuestas de sus preguntas en 28 días.",
+  "acierto": [
+    { "calificacion": 1, "acierto": false },
+    { "calificacion": 2, "acierto": true },
+    { "calificacion": 3, "acierto": true },
+    { "calificacion": 4, "acierto": true }
+  ],
+  "atrasado": [
+    { "nombre": "vence hoy", "vence": "2026-12-16", "hoy": "2026-12-16", "atrasado": false },
+    { "nombre": "hace 2 días todavía no", "vence": "2026-12-14", "hoy": "2026-12-16", "atrasado": false },
+    { "nombre": "HU-27: hace 3 días es Atrasado", "vence": "2026-12-13", "hoy": "2026-12-16", "atrasado": true }
+  ],
+  "preguntas": [
+    { "nombre": "una basta", "preguntas": [["¿Qué hace NumPy broadcasting?", "Extiende dimensiones compatibles"]], "error": null },
+    { "nombre": "ninguna", "preguntas": [], "error": "Escribe al menos una pregunta" },
+    { "nombre": "más de tres", "preguntas": [["a", "1"], ["b", "2"], ["c", "3"], ["d", "4"]], "error": "Escribe de 1 a 3 preguntas" },
+    { "nombre": "sin respuesta", "preguntas": [["¿Qué es un tensor?", "  "]], "error": "Escribe la respuesta" }
+  ],
+  "retencionPorHabilidad": {
+    "hoy": "2026-12-16",
+    "respuestas": [
+      { "habilidadId": "python", "fecha": "2026-12-01", "calificacion": 3 },
+      { "habilidadId": "python", "fecha": "2026-12-02", "calificacion": 4 },
+      { "habilidadId": "python", "fecha": "2026-12-03", "calificacion": 2 },
+      { "habilidadId": "python", "fecha": "2026-12-04", "calificacion": 1 },
+      { "habilidadId": "numpy", "fecha": "2026-12-10", "calificacion": 1 },
+      { "habilidadId": "numpy", "fecha": "2026-12-11", "calificacion": 3 },
+      { "habilidadId": "numpy", "fecha": "2026-11-01", "calificacion": 3 },
+      { "habilidadId": null, "fecha": "2026-12-12", "calificacion": 1 }
+    ],
+    "esperado": {
+      "python": { "repasos": 4, "porcentaje": 75, "color": "AMBAR" },
+      "numpy": { "repasos": 2, "porcentaje": 50, "color": "AMBAR" }
+    }
+  }
+}
