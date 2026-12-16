@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { borrarDatosLocales } from '@/shared/almacenLocal.ts';
 import { cerrarSesionEnSupabase } from '../infrastructure/autenticacion.ts';
 import { borrarNombreGuardado } from './nombreGuardado.ts';
 
@@ -10,6 +11,7 @@ export function useCerrarSesion() {
     onSettled: () => {
       clienteDeConsultas.clear();
       borrarNombreGuardado();
+      borrarDatosLocales();
     },
   });
 }

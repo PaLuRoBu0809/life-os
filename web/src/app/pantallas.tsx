@@ -1,12 +1,13 @@
 // Conectan las pantallas de cada feature con la navegación (las features no conocen las rutas).
 import { useState } from 'react';
-import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { PantallaAreas } from '@/features/areas';
 import { PantallaCheckIn, fechaLocal, useCheckInsDeFecha } from '@/features/check-in';
 import { useUsuarioActual } from '@/features/cuenta';
 import { AsistenteHabito, configDelHabito, fraseDelPlan, useHabitos } from '@/features/habitos';
 import { PantallaHoy } from '@/features/hoy';
-import { CAMINOS, PARAMETRO_AREA, caminoCheckIn, caminoNuevoHabito } from './caminos.ts';
+import { PantallaRutinas, PantallaSesion } from '@/features/tipos';
+import { CAMINOS, PARAMETRO_AREA, caminoCheckIn, caminoNuevoHabito, caminoSesionFuerza } from './caminos.ts';
 
 export function RutaHoy() {
   return <PantallaHoy enlaceNuevoHabito={caminoNuevoHabito()} enlaceDelHabito={caminoCheckIn} />;
@@ -25,6 +26,39 @@ export function RutaNuevoHabito() {
     <AsistenteHabito
       userId={userId}
       areaInicial={parametros.get(PARAMETRO_AREA)}
+      alTerminar={() => navegar(CAMINOS.HOY)}
+      alCancelar={() => navegar(-1)}
+    />
+  );
+}
+
+export function RutaRutinas() {
+  const userId = useUsuarioActual();
+  return <PantallaRutinas userId={userId} />;
+}
+
+export function RutaSesionFuerza() {
+  const userId = useUsuarioActual();
+  const navegar = useNavigate();
+  const { habitoId } = useParams();
+  const [fecha] = useState(() => fechaLocal(new Date()));
+  const habitos = useHabitos(userId);
+  if (habitos.isPending) return <p className="text-tinta-suave">Cargando…</p>;
+  const habito = habitos.data?.find((candidato) => candidato.id === habitoId);
+  if (!habito) {
+    return (
+      <p role="alert" className="text-accion">
+        No encontramos ese hábito. Vuelve a Hoy e inténtalo otra vez.
+      </p>
+    );
+  }
+  return (
+    <PantallaSesion
+      userId={userId}
+      habitoId={habito.id}
+      frase={fraseDelPlan(habito)}
+      fecha={fecha}
+      enlaceRutinas={CAMINOS.RUTINAS}
       alTerminar={() => navegar(CAMINOS.HOY)}
       alCancelar={() => navegar(-1)}
     />
@@ -62,6 +96,16 @@ export function RutaCheckIn() {
       existente={checkIns.data.find((checkIn) => checkIn.habitoId === habito.id) ?? null}
       alTerminar={() => navegar(CAMINOS.HOY)}
       alCancelar={() => navegar(-1)}
+      contenidoDelTipo={
+        habito.tipo === 'FUERZA' ? (
+          <Link
+            to={caminoSesionFuerza(habito.id)}
+            className="flex min-h-12 items-center justify-center rounded-xl border-2 border-verde font-semibold text-verde dark:text-bien"
+          >
+            Registrar la sesión de gimnasio
+          </Link>
+        ) : undefined
+      }
     />
   );
 }

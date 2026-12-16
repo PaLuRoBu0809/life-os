@@ -64,6 +64,7 @@ describe('registro de tipos', () => {
     const registro = crearRegistro([tipoDePrueba], () => true);
     expect(registro.obtenerTipo('LECTURA').modulo?.nombre).toBe('Lectura');
     expect(registro.obtenerTipo('FUERZA').modulo).toBeNull();
+    expect(registroDeTipos.obtenerTipo('FUERZA').modulo?.clave).toBe('FUERZA');
     expect(registroDeTipos.obtenerTipo('PERSONALIZADO').modulo?.clave).toBe('PERSONALIZADO');
     expect(registro.obtenerTipo('FINANZAS').disponible).toBe(true);
   });

@@ -53,7 +53,9 @@ erDiagram
 | `ejercicio` (config) | + `reps_min smallint` (6), `reps_max smallint` (12), `incremento_kg numeric(4,2)` (2,5), `descanso_segundos smallint` (150) | Rango de la doble progresión (HU-59) y descanso por defecto (HU-60) |
 | `serie` | `id`, `user_id`, `check_in_id`, `ejercicio_id`, `orden`, `peso_kg numeric(6,2) check (>= 0)`, `repeticiones smallint check (> 0)`, `rir smallint? check (0..10)`, `descanso_segundos smallint?` | HU-20, HU-60. Volumen, 1RM y diferencia con el plan se calculan, no se guardan |
 | `plan_ejercicio` | `id`, `user_id`, `ejercicio_id`, `rutina_id`, `peso_kg numeric(6,2) check (> 0)`, `repeticiones smallint check (> 0)`, `origen` (`USUARIO`/`PROPUESTA_CONFIRMADA`), `creado_en`, `usado_en_check_in_id?` | HU-58, 59. Un plan vigente por (`ejercicio_id`, `rutina_id`): el más reciente sin `usado_en_check_in_id` |
-| `medida_corporal` | `id`, `user_id`, `fecha`, `peso_kg`, `medidas jsonb` | HU-23 |
+| `medida_corporal` | `id`, `user_id`, `fecha`, `peso_kg`, `medidas jsonb` | HU-23 (R2) |
+
+Migración `crear_fuerza` (R1.6): las cinco tablas con RLS `propietario_*` (las hijas comprueban que el padre sea del usuario), `grupo_muscular` en (`PECHO`, `ESPALDA`, `PIERNA`, `GLUTEO`, `HOMBRO`, `BRAZO`, `CORE`, `OTRO`), `ejercicio_rutina` único (`rutina_id`, `orden`) diferible, y la función `guardar_sesion_fuerza(sesion jsonb) returns uuid` (`security invoker`): crea o reemplaza el check-in del día, reemplaza sus series, marca los planes usados y crea los confirmados, todo en una transacción.
 
 ## Estudio (ADR 0014) · aplazado (ADR 0015)
 

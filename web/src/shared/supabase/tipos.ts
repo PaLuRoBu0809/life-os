@@ -57,6 +57,46 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"ejercicio": {
+                  Row: {
+                    "actualizado_en": string,"creado_en": string,"descanso_segundos": number,"grupo_muscular": string,"id": string,"incremento_kg": number,"nombre": string,"reps_max": number,"reps_min": number,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "actualizado_en"?: string,"creado_en"?: string,"descanso_segundos"?: number,"grupo_muscular": string,"id"?: string,"incremento_kg"?: number,"nombre": string,"reps_max"?: number,"reps_min"?: number,"user_id"?: string
+                  }
+                  Update: {
+                    "actualizado_en"?: string,"creado_en"?: string,"descanso_segundos"?: number,"grupo_muscular"?: string,"id"?: string,"incremento_kg"?: number,"nombre"?: string,"reps_max"?: number,"reps_min"?: number,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"ejercicio_rutina": {
+                  Row: {
+                    "actualizado_en": string,"creado_en": string,"ejercicio_id": string,"id": string,"orden": number,"rutina_id": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "actualizado_en"?: string,"creado_en"?: string,"ejercicio_id": string,"id"?: string,"orden": number,"rutina_id": string,"user_id"?: string
+                  }
+                  Update: {
+                    "actualizado_en"?: string,"creado_en"?: string,"ejercicio_id"?: string,"id"?: string,"orden"?: number,"rutina_id"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "ejercicio_rutina_ejercicio_id_fkey"
+      columns: ["ejercicio_id"]
+isOneToOne: false
+      referencedRelation: "ejercicio"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "ejercicio_rutina_rutina_id_fkey"
+      columns: ["rutina_id"]
+isOneToOne: false
+      referencedRelation: "rutina"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"habito": {
                   Row: {
                     "accion": string,"activo": boolean,"actualizado_en": string,"area_id": string,"config": NonNullable<Json>,"creado_en": string,"dias": (number)[],"disparador": string | null,"hora": string | null,"id": string,"meta": Json | null,"nivel_por_defecto": string,"objetivo_id": string | null,"tipo": string,"user_id": string
@@ -157,6 +197,78 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"plan_ejercicio": {
+                  Row: {
+                    "actualizado_en": string,"creado_en": string,"ejercicio_id": string,"id": string,"origen": string,"peso_kg": number,"repeticiones": number,"rutina_id": string,"usado_en_check_in_id": string | null,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "actualizado_en"?: string,"creado_en"?: string,"ejercicio_id": string,"id"?: string,"origen": string,"peso_kg": number,"repeticiones": number,"rutina_id": string,"usado_en_check_in_id"?: string | null,"user_id"?: string
+                  }
+                  Update: {
+                    "actualizado_en"?: string,"creado_en"?: string,"ejercicio_id"?: string,"id"?: string,"origen"?: string,"peso_kg"?: number,"repeticiones"?: number,"rutina_id"?: string,"usado_en_check_in_id"?: string | null,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "plan_ejercicio_ejercicio_id_fkey"
+      columns: ["ejercicio_id"]
+isOneToOne: false
+      referencedRelation: "ejercicio"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "plan_ejercicio_rutina_id_fkey"
+      columns: ["rutina_id"]
+isOneToOne: false
+      referencedRelation: "rutina"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "plan_ejercicio_usado_en_check_in_id_fkey"
+      columns: ["usado_en_check_in_id"]
+isOneToOne: false
+      referencedRelation: "check_in"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"rutina": {
+                  Row: {
+                    "actualizado_en": string,"creado_en": string,"id": string,"nombre": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "actualizado_en"?: string,"creado_en"?: string,"id"?: string,"nombre": string,"user_id"?: string
+                  }
+                  Update: {
+                    "actualizado_en"?: string,"creado_en"?: string,"id"?: string,"nombre"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"serie": {
+                  Row: {
+                    "actualizado_en": string,"check_in_id": string,"creado_en": string,"descanso_segundos": number | null,"ejercicio_id": string,"id": string,"orden": number,"peso_kg": number,"repeticiones": number,"rir": number | null,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "actualizado_en"?: string,"check_in_id": string,"creado_en"?: string,"descanso_segundos"?: number | null,"ejercicio_id": string,"id"?: string,"orden": number,"peso_kg": number,"repeticiones": number,"rir"?: number | null,"user_id"?: string
+                  }
+                  Update: {
+                    "actualizado_en"?: string,"check_in_id"?: string,"creado_en"?: string,"descanso_segundos"?: number | null,"ejercicio_id"?: string,"id"?: string,"orden"?: number,"peso_kg"?: number,"repeticiones"?: number,"rir"?: number | null,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "serie_check_in_id_fkey"
+      columns: ["check_in_id"]
+isOneToOne: false
+      referencedRelation: "check_in"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "serie_ejercicio_id_fkey"
+      columns: ["ejercicio_id"]
+isOneToOne: false
+      referencedRelation: "ejercicio"
+      referencedColumns: ["id"]
+    }
+                  ]
                 }
           }
           Views: {
@@ -185,6 +297,9 @@ isOneToOne: false
         isOneToOne: false
         isSetofReturn: true
       } },
+"guardar_sesion_fuerza":
+{ Args: { "sesion": Json }; Returns: string
+                           },
 "orden_horizonte":
 { Args: { "horizonte": string }; Returns: number
                            },
