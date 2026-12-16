@@ -75,8 +75,8 @@ Migración `crear_fuerza` (R1.6): las cinco tablas con RLS `propietario_*` (las 
 | Tabla | Columnas | Notas |
 |---|---|---|
 | `habilidad` | `id`, `user_id`, `area_id?`, `nombre`, `nivel_percibido smallint (1..5)`, `en_roadmap boolean` | HU-65..68. Retención y % dentro del roadmap se calculan |
-| `habilidad_relacion` | `id`, `user_id`, `origen_id`, `destino_id`, único (`origen_id`, `destino_id`), `check (origen_id <> destino_id)` | HU-66 |
-| `sesion_habilidad` | `id`, `user_id`, `check_in_id`, `habilidad_id`, `minutos`, `dificultad (1..5)`, `aprendido`, `fuente`, `es_repaso boolean`, `funciona` (`SI`/`PARCIAL`/`NO`) | HU-65 |
+| `habilidad_relacion` | `id`, `user_id`, `origen_id`, `destino_id`, único (`origen_id`, `destino_id`), `check (origen_id <> destino_id)` | HU-66. Sin ciclos: trigger `validar_relacion_sin_ciclo` (P-32) |
+| `sesion_habilidad` | `id`, `user_id`, `check_in_id` (único), `habilidad_id`, `minutos (0..1440)`, `dificultad? (1..5)`, `aprendido?`, `fuente?` (`CURSO`/`DOCUMENTACION`/`PROYECTO`/`LIBRO`/`VIDEO`/`OTRA`), `es_repaso boolean`, `funciona?` (`SI`/`PARCIAL`/`NO`), `en_roadmap boolean` | HU-65, 68. **Proyección** de `check_in.datos` (trigger `sincronizar_sesion_habilidad`); `en_roadmap` es la foto de la habilidad al guardar (false = desvío) |
 
 ## Proyectos (HU-62..64)
 

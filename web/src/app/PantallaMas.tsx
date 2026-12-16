@@ -1,4 +1,4 @@
-import { BookOpen, ChevronRight, CircleUser, Dumbbell, FolderKanban, Smile, type LucideIcon } from 'lucide-react';
+import { BookOpen, ChevronRight, CircleUser, Dumbbell, FolderKanban, Network, Smile, type LucideIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { CAMINOS } from './caminos.ts';
 
@@ -13,6 +13,7 @@ interface Modulo {
 const MODULOS: readonly Modulo[] = [
   { camino: CAMINOS.RUTINAS, nombre: 'Rutinas de gimnasio', detalle: 'Ejercicios y orden de cada rutina', Icono: Dumbbell },
   { camino: CAMINOS.PROYECTOS, nombre: 'Proyectos', detalle: 'Siguiente paso, OKR y Scorecard', Icono: FolderKanban },
+  { camino: CAMINOS.HABILIDADES, nombre: 'Habilidades', detalle: 'Tu mapa, retención y % dentro del roadmap', Icono: Network },
   { camino: CAMINOS.BIBLIOTECA, nombre: 'Biblioteca', detalle: 'Tus libros, avance e ideas clave', Icono: BookOpen },
   { camino: CAMINOS.MINDSET, nombre: 'Mindset', detalle: 'Ánimo, energía y lecciones de la semana', Icono: Smile },
   { camino: CAMINOS.CUENTA, nombre: 'Cuenta', detalle: 'Tu nombre, instalar la app y cerrar sesión', Icono: CircleUser },

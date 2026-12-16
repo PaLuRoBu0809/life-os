@@ -8,7 +8,7 @@ import { AsistenteHabito, configDelHabito, fraseDelPlan, useHabitos } from '@/fe
 import { PantallaHoy } from '@/features/hoy';
 import { PantallaMindset, PantallaProgreso } from '@/features/progreso';
 import { PantallaNotas, type DescribirEnlace } from '@/features/notas';
-import { PantallaBiblioteca, PantallaLibro, PantallaProyecto, PantallaProyectos, PantallaRutinas, PantallaSesion, useLibros, useProyectos } from '@/features/tipos';
+import { PantallaBiblioteca, PantallaHabilidades, PantallaLibro, PantallaProyecto, PantallaProyectos, PantallaRutinas, PantallaSesion, useLibros, useProyectos } from '@/features/tipos';
 import { CAMINOS, PARAMETRO_AREA, caminoCheckIn, caminoLibro, caminoNuevoHabito, caminoProyecto, caminoSesionFuerza } from './caminos.ts';
 
 export function RutaHoy() {
@@ -168,6 +168,12 @@ export function RutaProyecto() {
   const { proyectoId = '' } = useParams();
   const [hoy] = useState(() => fechaLocal(new Date()));
   return <PantallaProyecto userId={userId} proyectoId={proyectoId} hoy={hoy} alVolver={() => navegar(CAMINOS.PROYECTOS)} />;
+}
+
+export function RutaHabilidades() {
+  const userId = useUsuarioActual();
+  const [hoy] = useState(() => fechaLocal(new Date()));
+  return <PantallaHabilidades userId={userId} hoy={hoy} />;
 }
 
 export function RutaProgreso() {

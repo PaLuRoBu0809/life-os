@@ -47,6 +47,8 @@ Versiones: las que generen `npm create vite@latest` y `npm i` el día de R0; se 
 
 Anotadas el 2026-12-09 (PR de R0.2/R0.3, rama `dev/fundaciones`).
 
+Agregadas después: `@xyflow/react` 13.1.0 (R1.15, grafo de habilidades, ADR 0020; carga diferida).
+
 ## Consecuencias
 
 - Despliegue estático simple en Vercel.

@@ -1,0 +1,73 @@
+{
+  "descripcion": "Habilidad (HU-66, 67, 68; ADR 0020; spec 013): retención = % entero de aciertos en los repasos de los 28 días que terminan hoy (verde ≥ 80, ámbar 50–79, rojo < 50, gris sin repasos); % dentro del roadmap = minutos en el roadmap / minutos totales; conexiones sin bucles, repetidas ni ciclos; niveles = camino más largo desde una habilidad sin flechas de entrada.",
+  "retencion": [
+    {
+      "nombre": "HU-67: 8 de 10 aciertos → 80 % verde",
+      "hoy": "2026-12-16",
+      "repasos": [
+        ["2026-12-01", true], ["2026-12-02", true], ["2026-12-03", false], ["2026-12-05", true], ["2026-12-07", true],
+        ["2026-12-09", true], ["2026-12-11", false], ["2026-12-13", true], ["2026-12-15", true], ["2026-12-16", true]
+      ],
+      "porcentaje": 80,
+      "color": "VERDE"
+    },
+    { "nombre": "la mitad exacta es ámbar", "hoy": "2026-12-16", "repasos": [["2026-12-10", true], ["2026-12-11", false]], "porcentaje": 50, "color": "AMBAR" },
+    { "nombre": "dos de tres redondea a 67 → ámbar", "hoy": "2026-12-16", "repasos": [["2026-12-10", true], ["2026-12-11", true], ["2026-12-12", false]], "porcentaje": 67, "color": "AMBAR" },
+    { "nombre": "menos de la mitad es rojo", "hoy": "2026-12-16", "repasos": [["2026-12-10", true], ["2026-12-11", false], ["2026-12-12", false]], "porcentaje": 33, "color": "ROJO" },
+    { "nombre": "sin repasos es gris", "hoy": "2026-12-16", "repasos": [], "porcentaje": null, "color": "GRIS" },
+    {
+      "nombre": "el repaso de hace 28 días ya no cuenta; el de hace 27 sí",
+      "hoy": "2026-12-16",
+      "repasos": [["2026-11-18", false], ["2026-11-19", true]],
+      "porcentaje": 100,
+      "color": "VERDE"
+    },
+    { "nombre": "solo repasos viejos es gris", "hoy": "2026-12-16", "repasos": [["2026-10-01", true]], "porcentaje": null, "color": "GRIS" }
+  ],
+  "roadmap": [
+    {
+      "nombre": "HU-68: 240 de 300 minutos → 80 %",
+      "desde": "2026-12-14",
+      "hasta": "2026-12-20",
+      "sesiones": [
+        { "fecha": "2026-12-14", "minutos": 120, "enRoadmap": true },
+        { "fecha": "2026-12-15", "minutos": 60, "enRoadmap": false },
+        { "fecha": "2026-12-16", "minutos": 120, "enRoadmap": true }
+      ],
+      "minutos": 300,
+      "minutosEnRoadmap": 240,
+      "porcentaje": 80
+    },
+    {
+      "nombre": "lo de fuera del periodo no cuenta",
+      "desde": "2026-12-14",
+      "hasta": "2026-12-20",
+      "sesiones": [
+        { "fecha": "2026-12-13", "minutos": 500, "enRoadmap": false },
+        { "fecha": "2026-12-15", "minutos": 45, "enRoadmap": true }
+      ],
+      "minutos": 45,
+      "minutosEnRoadmap": 45,
+      "porcentaje": 100
+    },
+    { "nombre": "sin minutos no hay porcentaje", "desde": "2026-12-14", "hasta": "2026-12-20", "sesiones": [], "minutos": 0, "minutosEnRoadmap": 0, "porcentaje": null }
+  ],
+  "conexion": [
+    { "nombre": "HU-66: conectar una habilidad consigo misma", "relaciones": [], "origen": "Python", "destino": "Python", "error": "MISMA" },
+    { "nombre": "HU-66: repetir una conexión", "relaciones": [["Python", "NumPy"]], "origen": "Python", "destino": "NumPy", "error": "REPETIDA" },
+    { "nombre": "cerrar un ciclo de tres", "relaciones": [["Python", "NumPy"], ["NumPy", "PyTorch"]], "origen": "PyTorch", "destino": "Python", "error": "CICLO" },
+    { "nombre": "la flecha inversa directa es un ciclo", "relaciones": [["Python", "NumPy"]], "origen": "NumPy", "destino": "Python", "error": "CICLO" },
+    { "nombre": "un atajo hacia adelante es válido", "relaciones": [["Python", "NumPy"], ["NumPy", "PyTorch"]], "origen": "Python", "destino": "PyTorch", "error": null }
+  ],
+  "niveles": [
+    { "nombre": "HU-66: Python → NumPy → PyTorch", "habilidades": ["PyTorch", "Python", "NumPy"], "relaciones": [["Python", "NumPy"], ["NumPy", "PyTorch"]], "niveles": [["Python"], ["NumPy"], ["PyTorch"]] },
+    {
+      "nombre": "rombo y una suelta",
+      "habilidades": ["A", "B", "C", "D", "E"],
+      "relaciones": [["A", "B"], ["A", "C"], ["B", "D"], ["C", "D"]],
+      "niveles": [["A", "E"], ["B", "C"], ["D"]]
+    },
+    { "nombre": "manda el camino más largo", "habilidades": ["A", "B", "C"], "relaciones": [["A", "B"], ["B", "C"], ["A", "C"]], "niveles": [["A"], ["B"], ["C"]] },
+    { "nombre": "sin habilidades", "habilidades": [], "relaciones": [], "niveles": [] }
+  ]
+}

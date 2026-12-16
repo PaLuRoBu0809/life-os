@@ -16,6 +16,7 @@ Casos de entrada y salida esperada de los cálculos de dominio. Las pruebas de V
 | `vectores-kpis.json` | Tendencia según dirección, progreso de la barra | `features/hoy/domain` |
 | `vectores-alertas.json` | Alerta de mayor prioridad del día; desempate por registro más reciente (P-12) | `features/hoy/domain` |
 | `vectores-proyecto.json` | % de resultado clave y de OKR, trimestre, valor y color semanal de un indicador (HU-63, 64) | `features/tipos/proyecto/domain` |
+| `vectores-habilidades.json` | Retención de 28 días y su color, % dentro del roadmap, conexiones válidas y niveles del grafo (HU-66, 67, 68) | `features/tipos/habilidad/domain` |
 
 Reglas:
 - Un cambio de fórmula cambia primero el vector (y el requisito o ADR que la define), luego el código.

@@ -143,6 +143,52 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"habilidad": {
+                  Row: {
+                    "actualizado_en": string,"area_id": string | null,"creado_en": string,"en_roadmap": boolean,"id": string,"nivel_percibido": number,"nombre": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "actualizado_en"?: string,"area_id"?: string | null,"creado_en"?: string,"en_roadmap"?: boolean,"id"?: string,"nivel_percibido"?: number,"nombre": string,"user_id"?: string
+                  }
+                  Update: {
+                    "actualizado_en"?: string,"area_id"?: string | null,"creado_en"?: string,"en_roadmap"?: boolean,"id"?: string,"nivel_percibido"?: number,"nombre"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "habilidad_area_id_fkey"
+      columns: ["area_id"]
+isOneToOne: false
+      referencedRelation: "area"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"habilidad_relacion": {
+                  Row: {
+                    "creado_en": string,"destino_id": string,"id": string,"origen_id": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "creado_en"?: string,"destino_id": string,"id"?: string,"origen_id": string,"user_id"?: string
+                  }
+                  Update: {
+                    "creado_en"?: string,"destino_id"?: string,"id"?: string,"origen_id"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "habilidad_relacion_destino_id_fkey"
+      columns: ["destino_id"]
+isOneToOne: false
+      referencedRelation: "habilidad"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "habilidad_relacion_origen_id_fkey"
+      columns: ["origen_id"]
+isOneToOne: false
+      referencedRelation: "habilidad"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"habito": {
                   Row: {
                     "accion": string,"activo": boolean,"actualizado_en": string,"area_id": string,"config": NonNullable<Json>,"creado_en": string,"dias": (number)[],"disparador": string | null,"hora": string | null,"id": string,"meta": Json | null,"nivel_por_defecto": string,"objetivo_id": string | null,"tipo": string,"user_id": string
@@ -424,6 +470,32 @@ isOneToOne: false
       columns: ["ejercicio_id"]
 isOneToOne: false
       referencedRelation: "ejercicio"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"sesion_habilidad": {
+                  Row: {
+                    "actualizado_en": string,"aprendido": string | null,"check_in_id": string,"creado_en": string,"dificultad": number | null,"en_roadmap": boolean,"es_repaso": boolean,"fuente": string | null,"funciona": string | null,"habilidad_id": string,"id": string,"minutos": number,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "actualizado_en"?: string,"aprendido"?: string | null,"check_in_id": string,"creado_en"?: string,"dificultad"?: number | null,"en_roadmap"?: boolean,"es_repaso"?: boolean,"fuente"?: string | null,"funciona"?: string | null,"habilidad_id": string,"id"?: string,"minutos": number,"user_id"?: string
+                  }
+                  Update: {
+                    "actualizado_en"?: string,"aprendido"?: string | null,"check_in_id"?: string,"creado_en"?: string,"dificultad"?: number | null,"en_roadmap"?: boolean,"es_repaso"?: boolean,"fuente"?: string | null,"funciona"?: string | null,"habilidad_id"?: string,"id"?: string,"minutos"?: number,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "sesion_habilidad_check_in_id_fkey"
+      columns: ["check_in_id"]
+isOneToOne: true
+      referencedRelation: "check_in"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "sesion_habilidad_habilidad_id_fkey"
+      columns: ["habilidad_id"]
+isOneToOne: false
+      referencedRelation: "habilidad"
       referencedColumns: ["id"]
     }
                   ]
