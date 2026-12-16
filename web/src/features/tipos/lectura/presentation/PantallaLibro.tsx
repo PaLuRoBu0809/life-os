@@ -1,4 +1,5 @@
 import { ArrowLeft } from 'lucide-react';
+import { NotasEnlazadas } from '@/features/notas';
 import { claseBotonSecundario } from '../../fuerza/presentation/estilos.ts';
 import { useLibros, useMarcarTerminado } from '../application/useLectura.ts';
 import { ideasPorCapitulo, paginaActual, porcentajeLeido } from '../domain/calculos.ts';
@@ -86,6 +87,8 @@ export function PantallaLibro({ userId, libroId, hoy, alVolver }: Props) {
           ))}
         </ol>
       </section>
+
+      <NotasEnlazadas userId={userId} enlace={{ entidad: 'LIBRO', entidadId: libro.id }} />
 
       <button
         type="button"

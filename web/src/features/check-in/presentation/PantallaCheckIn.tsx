@@ -9,6 +9,7 @@ import {
   type EstadoCheckIn,
   type NivelCheckIn,
 } from '@/features/tipos';
+import { NotasEnlazadas } from '@/features/notas';
 import { cn } from '@/shared/ui/cn.ts';
 import { useGuardarCheckIn } from '../application/useCheckIns.ts';
 import {
@@ -291,6 +292,7 @@ export function PantallaCheckIn({ userId, habito, fecha, existente, alTerminar, 
       >
         {guardar.isPending ? 'Guardando…' : 'Guardar'}
       </button>
+      {existente && <NotasEnlazadas userId={userId} enlace={{ entidad: 'CHECK_IN', entidadId: existente.id }} />}
     </section>
   );
 }

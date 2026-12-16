@@ -7,7 +7,8 @@ import { useUsuarioActual } from '@/features/cuenta';
 import { AsistenteHabito, configDelHabito, fraseDelPlan, useHabitos } from '@/features/habitos';
 import { PantallaHoy } from '@/features/hoy';
 import { PantallaMindset, PantallaProgreso } from '@/features/progreso';
-import { PantallaBiblioteca, PantallaLibro, PantallaRutinas, PantallaSesion } from '@/features/tipos';
+import { PantallaNotas, type DescribirEnlace } from '@/features/notas';
+import { PantallaBiblioteca, PantallaLibro, PantallaRutinas, PantallaSesion, useLibros } from '@/features/tipos';
 import { CAMINOS, PARAMETRO_AREA, caminoCheckIn, caminoLibro, caminoNuevoHabito, caminoSesionFuerza } from './caminos.ts';
 
 export function RutaHoy() {
@@ -129,6 +130,25 @@ export function RutaMindset() {
   const navegar = useNavigate();
   const [hoy] = useState(() => fechaLocal(new Date()));
   return <PantallaMindset userId={userId} hoy={hoy} alVolver={() => navegar(CAMINOS.PROGRESO)} />;
+}
+
+export function RutaNotas() {
+  const userId = useUsuarioActual();
+  const habitos = useHabitos(userId);
+  const libros = useLibros(userId);
+  // Nombre y camino de lo que enlaza cada nota (HU-74). Los que aún no tienen pantalla muestran solo su tipo.
+  const describirEnlace: DescribirEnlace = ({ entidad, entidadId }) => {
+    if (entidad === 'LIBRO') {
+      const libro = libros.data?.find((actual) => actual.id === entidadId);
+      return libro ? { texto: libro.titulo, camino: caminoLibro(libro.id) } : null;
+    }
+    if (entidad === 'HABITO') {
+      const habito = habitos.data?.find((actual) => actual.id === entidadId);
+      return habito ? { texto: fraseDelPlan(habito), camino: caminoCheckIn(habito.id) } : null;
+    }
+    return null;
+  };
+  return <PantallaNotas userId={userId} describirEnlace={describirEnlace} />;
 }
 
 export function RutaProgreso() {

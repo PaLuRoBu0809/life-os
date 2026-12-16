@@ -11,6 +11,7 @@ Casos de entrada y salida esperada de los cálculos de dominio. Las pruebas de V
 | `vectores-personalizado.json` | Valor del periodo de una métrica y % de cumplimiento por dirección (HU-15, P-10) | `features/tipos/personalizado/domain` |
 | `vectores-lectura.json` | % leído, validación de la página final, libros estancados 14 días (HU-30, 31) | `features/tipos/lectura/domain` |
 | `vectores-bienestar.json` | Promedio de 7 días y relación energía–rendimiento (Pearson, mínimo 8 pares; HU-70, P-30) | `features/tipos/bienestar/domain` |
+| `vectores-notas.json` | Título por defecto de una nota y resaltado de la búsqueda sin tildes (HU-73, 74) | `features/notas/domain` |
 | `vectores-kpis.json` | Tendencia según dirección, progreso de la barra | `features/hoy/domain` |
 | `vectores-alertas.json` | Alerta de mayor prioridad del día; desempate por registro más reciente (P-12) | `features/hoy/domain` |
 

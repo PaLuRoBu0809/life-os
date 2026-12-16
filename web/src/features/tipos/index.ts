@@ -34,3 +34,4 @@ export { FUERZAS_DE_RELACION, MINIMO_DE_PARES, calcularRelacion, promedio as pro
 export type { FuerzaDeRelacion, Relacion } from './bienestar/domain/calculos.ts';
 export { esquemaDatosBienestar } from './bienestar/domain/tipo.ts';
 export type { DatosBienestar } from './bienestar/domain/tipo.ts';
+export { useLibros } from './lectura/application/useLectura.ts';

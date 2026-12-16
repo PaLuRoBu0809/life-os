@@ -9,6 +9,7 @@ export const CAMINOS = {
   PROGRESO: '/progreso',
   MAS: '/mas',
   MINDSET: '/progreso/mindset',
+  NOTAS: '/notas',
   BIBLIOTECA: '/lectura/libros',
   LIBRO: '/lectura/libros/:libroId',
 } as const;

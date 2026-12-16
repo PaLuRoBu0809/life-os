@@ -1,4 +1,4 @@
-import { ChartNoAxesColumn, CircleUser, House, LayoutGrid, Menu } from 'lucide-react';
+import { ChartNoAxesColumn, CircleUser, House, LayoutGrid, Menu, NotebookPen } from 'lucide-react';
 import { Link, NavLink, Outlet } from 'react-router-dom';
 import { cn } from '@/shared/ui/cn.ts';
 import { CAMINOS } from './caminos.ts';
@@ -7,6 +7,7 @@ import { CAMINOS } from './caminos.ts';
 const PESTANAS = [
   { camino: CAMINOS.HOY, nombre: 'Hoy', Icono: House },
   { camino: CAMINOS.PROGRESO, nombre: 'Progreso', Icono: ChartNoAxesColumn },
+  { camino: CAMINOS.NOTAS, nombre: 'Notas', Icono: NotebookPen },
   { camino: CAMINOS.AREAS, nombre: 'Áreas', Icono: LayoutGrid },
   { camino: CAMINOS.MAS, nombre: 'Más', Icono: Menu },
 ] as const;
