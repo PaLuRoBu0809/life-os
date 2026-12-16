@@ -37,3 +37,4 @@ Revisado el 2026-12-15. Una pregunta abierta bloquea las historias que afecta. A
 | P-23 | **Notas:** tabla `nota` transversal con enlace polimórfico y búsqueda en español. ADR 0018, RF-NOT | 2026-12-14 |
 | P-24 | **IA:** además de OpenRouter `:free`, Claude por un servidor MCP propio de solo lectura; primero "Exportar mi semana". ADR 0019, HU-80, 81 | 2026-12-14 |
 | P-25 | **Universidad y Finanzas:** aplazadas; relaciones personales fuera de alcance. ADR 0015, sección "Aplazado" de `tareas.md` | 2026-12-14 |
+| P-30 | `tipos-de-seguimiento.md` pone como KPI de Bienestar las horas de sueño, pero HU-70 no registra sueño; y HU-70 no define "rendimiento" | R1.12, HU-70 | KPI = ánimo promedio de 7 días; el sueño es opcional y mantiene su alerta (< 6 h tres noches). Rendimiento de un día = % de los otros hábitos que tocaban y se cumplieron (PARCIAL = 0,5); relación por Pearson con ≥ 8 pares, hoy no cuenta | Propuesta |

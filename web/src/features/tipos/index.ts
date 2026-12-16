@@ -30,3 +30,7 @@ export { PantallaRutinas } from './fuerza/presentation/PantallaRutinas.tsx';
 export { PantallaSesion } from './fuerza/presentation/PantallaSesion.tsx';
 export { PantallaBiblioteca } from './lectura/presentation/PantallaBiblioteca.tsx';
 export { PantallaLibro } from './lectura/presentation/PantallaLibro.tsx';
+export { FUERZAS_DE_RELACION, MINIMO_DE_PARES, calcularRelacion, promedio as promedioBienestar } from './bienestar/domain/calculos.ts';
+export type { FuerzaDeRelacion, Relacion } from './bienestar/domain/calculos.ts';
+export { esquemaDatosBienestar } from './bienestar/domain/tipo.ts';
+export type { DatosBienestar } from './bienestar/domain/tipo.ts';

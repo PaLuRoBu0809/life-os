@@ -8,6 +8,7 @@ export const CAMINOS = {
   SESION_FUERZA: '/fuerza/sesion/:habitoId',
   PROGRESO: '/progreso',
   MAS: '/mas',
+  MINDSET: '/progreso/mindset',
   BIBLIOTECA: '/lectura/libros',
   LIBRO: '/lectura/libros/:libroId',
 } as const;

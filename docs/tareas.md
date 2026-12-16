@@ -43,7 +43,7 @@ Cada tarea lleva su `specs/NNN-nombre/` con spec, plan y tareas.
 ## R1b · Lectura, mindset y notas
 
 - [ ] **R1.8** Tipo Lectura con idea clave, "cómo lo aplico" y enlaces (HU-30, 31, 69). Spec [`008-lectura`](../specs/008-lectura/spec.md). *Construida en `dev/r1`; se marca al fusionar.*
-- [ ] **R1.12** Mindset en menos de 1 minuto, tipo Bienestar (HU-70).
+- [ ] **R1.12** Mindset en menos de 1 minuto, tipo Bienestar (HU-70). Spec [`009-bienestar`](../specs/009-bienestar/spec.md). *Construida en `dev/r1`; se marca al fusionar.*
 - [ ] **R1.13** Notas transversales y búsqueda global (HU-73, 74; ADR 0018).
 - [ ] **R1.11** Push: suscripción, `recordatorios` + `pg_cron`, límite y silencio (HU-09, 10, ADR 0005). Depende de P-01.
 
@@ -102,3 +102,4 @@ Se retoma cuando Isaac o Pablo lo pidan:
 | 2026-12-16 | Pablo + Claude | R1.9 en `dev/r1`: spec 006, `features/progreso` con constancia de 28 días (`vectores-constancia.json`), días antes de crear el hábito y hoy sin registro no cuentan, pantalla Progreso con 28 puntos y "No falles dos veces seguidas"; navegación con Progreso y Más | R1.10 Hoy |
 | 2026-12-16 | Pablo + Claude | R1.10 en `dev/r1`: spec 007, `features/hoy` con KPIs (máximo 5, tendencia y barra), alerta única por prioridad (`vectores-alertas.json`), agenda con constancia y aviso de dos fallos, vista Semana con mapa de calor y KPIs semanales | R1.8 Lectura |
 | 2026-12-16 | Pablo + Claude | R1.8 en `dev/r1`: spec 008, migración `crear_lectura` (`libro`, `sesion_lectura` proyectada desde `check_in.datos` por trigger, libro terminado al llegar a la última página), `vectores-lectura.json`, formulario en el check-in con libro nuevo en línea, Biblioteca e ideas clave por capítulo; R1b abierto en el asistente | R1.12 Bienestar |
+| 2026-12-16 | Pablo + Claude | R1.12 en `dev/r1`: spec 009, tipo Bienestar sin migración (ánimo obligatorio, energía, enfoque, sueño, lección en `check_in.datos`), KPI ánimo promedio de 7 días y relación energía–rendimiento con ≥ 8 pares (P-30, `vectores-bienestar.json`), vista Mindset | R1.13 Notas |

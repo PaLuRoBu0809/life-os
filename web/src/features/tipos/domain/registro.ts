@@ -3,6 +3,7 @@
 // `modulo`: los cálculos, KPI y alertas del tipo, cuando su módulo existe (Fuerza: spec 005; Personalizado: R1.5).
 import { CATALOGO_DE_TIPOS, CLAVES_DE_TIPO, estaAbierto, type ClaveTipo, type EntradaDelCatalogo } from './claves.ts';
 import type { TipoDeSeguimiento } from './contrato.ts';
+import { tipoBienestar } from '../bienestar/domain/tipo.ts';
 import { tipoFuerza } from '../fuerza/domain/tipo.ts';
 import { tipoLectura } from '../lectura/domain/tipo.ts';
 import { tipoPersonalizado } from '../personalizado/domain/tipo.ts';
@@ -39,6 +40,7 @@ const TIPOS_IMPLEMENTADOS: readonly TipoRegistrado[] = [
   tipoFuerza as TipoRegistrado,
   tipoPersonalizado as TipoRegistrado,
   tipoLectura as TipoRegistrado,
+  tipoBienestar as TipoRegistrado,
 ];
 
 export const registroDeTipos = crearRegistro(TIPOS_IMPLEMENTADOS);

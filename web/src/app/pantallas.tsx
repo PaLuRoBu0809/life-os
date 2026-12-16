@@ -6,7 +6,7 @@ import { PantallaCheckIn, fechaLocal, useCheckInsDeFecha } from '@/features/chec
 import { useUsuarioActual } from '@/features/cuenta';
 import { AsistenteHabito, configDelHabito, fraseDelPlan, useHabitos } from '@/features/habitos';
 import { PantallaHoy } from '@/features/hoy';
-import { PantallaProgreso } from '@/features/progreso';
+import { PantallaMindset, PantallaProgreso } from '@/features/progreso';
 import { PantallaBiblioteca, PantallaLibro, PantallaRutinas, PantallaSesion } from '@/features/tipos';
 import { CAMINOS, PARAMETRO_AREA, caminoCheckIn, caminoLibro, caminoNuevoHabito, caminoSesionFuerza } from './caminos.ts';
 
@@ -122,6 +122,13 @@ export function RutaCheckIn() {
       }
     />
   );
+}
+
+export function RutaMindset() {
+  const userId = useUsuarioActual();
+  const navegar = useNavigate();
+  const [hoy] = useState(() => fechaLocal(new Date()));
+  return <PantallaMindset userId={userId} hoy={hoy} alVolver={() => navegar(CAMINOS.PROGRESO)} />;
 }
 
 export function RutaProgreso() {

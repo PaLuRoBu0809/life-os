@@ -60,6 +60,11 @@ describe('registro de tipos', () => {
     });
   });
 
+  it('Lectura y Bienestar tienen módulo (R1b)', () => {
+    expect(registroDeTipos.obtenerTipo('LECTURA').modulo?.clave).toBe('LECTURA');
+    expect(registroDeTipos.obtenerTipo('BIENESTAR').modulo?.clave).toBe('BIENESTAR');
+  });
+
   it('expone el módulo de cálculos cuando existe', () => {
     const registro = crearRegistro([tipoDePrueba], () => true);
     expect(registro.obtenerTipo('LECTURA').modulo?.nombre).toBe('Lectura');
