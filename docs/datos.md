@@ -118,8 +118,8 @@ Migración `crear_fuerza` (R1.6): las cinco tablas con RLS `propietario_*` (las 
 
 | Tabla | Columnas | Notas |
 |---|---|---|
-| `suscripcion_push` | `id`, `user_id`, `endpoint` (único), `p256dh`, `auth`, `dispositivo` | ADR 0005 |
-| `envio_notificacion` | `id`, `user_id`, `habito_id?`, `programado_para`, `enviado_en`, `resultado` | RNF-07 |
+| `suscripcion_push` | `id`, `user_id`, `endpoint` (único), `p256dh`, `auth`, `dispositivo?` | ADR 0005. Migración `crear_push` |
+| `envio_notificacion` | `id`, `user_id`, `habito_id?`, `fecha_local`, `programado_para`, `enviado_en?`, `resultado` (`ENVIADO`/`SIN_SUSCRIPCION`/`FALLO`/`LIMITE`/`SILENCIO`) | RNF-07. Único por (`habito_id`, `fecha_local`): un recordatorio por hábito y día. El usuario solo lee; escribe la Edge Function |
 | `revision_semanal` | `id`, `user_id`, `semana` (lunes), `funciono`, `no_funciono`, `prioridades text[3]` | HU-40 |
 | `analisis` | `id`, `user_id`, `check_in_id?`, `tipo` (`CHECK_IN`/`ALERTA`/`SEMANA`), `texto`, `cifras_citadas jsonb`, `modelo`, `aprobado bool` | HU-42, 51 |
 | `memoria_semanal` | `user_id`, `semana`, `resumen` (~200 tokens) | ADR 0012 |

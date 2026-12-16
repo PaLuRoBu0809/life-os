@@ -12,6 +12,7 @@ Casos de entrada y salida esperada de los cálculos de dominio. Las pruebas de V
 | `vectores-lectura.json` | % leído, validación de la página final, libros estancados 14 días (HU-30, 31) | `features/tipos/lectura/domain` |
 | `vectores-bienestar.json` | Promedio de 7 días y relación energía–rendimiento (Pearson, mínimo 8 pares; HU-70, P-30) | `features/tipos/bienestar/domain` |
 | `vectores-notas.json` | Título por defecto de una nota y resaltado de la búsqueda sin tildes (HU-73, 74) | `features/notas/domain` |
+| `vectores-recordatorios.json` | Qué recordatorios salen en un minuto: ventana de 2 min en hora local, silencio y límite diario (HU-09, 10) | `supabase/functions/_shared/recordatorios` (probado desde `features/recordatorios/domain`) |
 | `vectores-kpis.json` | Tendencia según dirección, progreso de la barra | `features/hoy/domain` |
 | `vectores-alertas.json` | Alerta de mayor prioridad del día; desempate por registro más reciente (P-12) | `features/hoy/domain` |
 

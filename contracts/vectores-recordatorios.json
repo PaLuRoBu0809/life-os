@@ -1,0 +1,563 @@
+{
+  "descripcion": "Recordatorios (HU-09, 10; ADR 0005; spec 011): ventana de 2 minutos en la hora local, sin check-in ni decisión previa; silencio que puede cruzar la medianoche; límite diario de enviados.",
+  "casos": [
+    {
+      "nombre": "HU-09: 14:15 en Bogotá sin check-in se envía",
+      "ahora": "2026-12-16T19:15:30Z",
+      "usuarios": [
+        {
+          "userId": "u1",
+          "zonaHoraria": "America/Bogota",
+          "limiteDiario": 4,
+          "silencioDesde": "22:00",
+          "silencioHasta": "07:00"
+        }
+      ],
+      "habitos": [
+        {
+          "id": "h1",
+          "userId": "u1",
+          "hora": "14:15:00",
+          "dias": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "titulo": "Gimnasio",
+          "cuerpo": "Si salgo de clase, entonces voy al gimnasio"
+        }
+      ],
+      "checkIns": [],
+      "yaDecididos": [],
+      "enviadosHoy": {},
+      "esperado": [
+        {
+          "habitoId": "h1",
+          "resultado": "ENVIAR",
+          "fechaLocal": "2026-12-16",
+          "programadoPara": "2026-12-16T19:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "nombre": "HU-09: con check-in no se envía nada",
+      "ahora": "2026-12-16T19:15:30Z",
+      "usuarios": [
+        {
+          "userId": "u1",
+          "zonaHoraria": "America/Bogota",
+          "limiteDiario": 4,
+          "silencioDesde": "22:00",
+          "silencioHasta": "07:00"
+        }
+      ],
+      "habitos": [
+        {
+          "id": "h1",
+          "userId": "u1",
+          "hora": "14:15:00",
+          "dias": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "titulo": "Gimnasio",
+          "cuerpo": "Si salgo de clase, entonces voy al gimnasio"
+        }
+      ],
+      "checkIns": [
+        "h1|2026-12-16"
+      ],
+      "yaDecididos": [],
+      "enviadosHoy": {},
+      "esperado": []
+    },
+    {
+      "nombre": "cron atrasado un minuto: sale igual",
+      "ahora": "2026-12-16T19:16:40Z",
+      "usuarios": [
+        {
+          "userId": "u1",
+          "zonaHoraria": "America/Bogota",
+          "limiteDiario": 4,
+          "silencioDesde": "22:00",
+          "silencioHasta": "07:00"
+        }
+      ],
+      "habitos": [
+        {
+          "id": "h1",
+          "userId": "u1",
+          "hora": "14:15",
+          "dias": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "titulo": "Gimnasio",
+          "cuerpo": "Si salgo de clase, entonces voy al gimnasio"
+        }
+      ],
+      "checkIns": [],
+      "yaDecididos": [],
+      "enviadosHoy": {},
+      "esperado": [
+        {
+          "habitoId": "h1",
+          "resultado": "ENVIAR",
+          "fechaLocal": "2026-12-16",
+          "programadoPara": "2026-12-16T19:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "nombre": "dos minutos tarde: ya no",
+      "ahora": "2026-12-16T19:17:00Z",
+      "usuarios": [
+        {
+          "userId": "u1",
+          "zonaHoraria": "America/Bogota",
+          "limiteDiario": 4,
+          "silencioDesde": "22:00",
+          "silencioHasta": "07:00"
+        }
+      ],
+      "habitos": [
+        {
+          "id": "h1",
+          "userId": "u1",
+          "hora": "14:15",
+          "dias": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "titulo": "Gimnasio",
+          "cuerpo": "Si salgo de clase, entonces voy al gimnasio"
+        }
+      ],
+      "checkIns": [],
+      "yaDecididos": [],
+      "enviadosHoy": {},
+      "esperado": []
+    },
+    {
+      "nombre": "antes de la hora: no",
+      "ahora": "2026-12-16T19:14:59Z",
+      "usuarios": [
+        {
+          "userId": "u1",
+          "zonaHoraria": "America/Bogota",
+          "limiteDiario": 4,
+          "silencioDesde": "22:00",
+          "silencioHasta": "07:00"
+        }
+      ],
+      "habitos": [
+        {
+          "id": "h1",
+          "userId": "u1",
+          "hora": "14:15",
+          "dias": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "titulo": "Gimnasio",
+          "cuerpo": "Si salgo de clase, entonces voy al gimnasio"
+        }
+      ],
+      "checkIns": [],
+      "yaDecididos": [],
+      "enviadosHoy": {},
+      "esperado": []
+    },
+    {
+      "nombre": "el día no toca (miércoles)",
+      "ahora": "2026-12-16T19:15:30Z",
+      "usuarios": [
+        {
+          "userId": "u1",
+          "zonaHoraria": "America/Bogota",
+          "limiteDiario": 4,
+          "silencioDesde": "22:00",
+          "silencioHasta": "07:00"
+        }
+      ],
+      "habitos": [
+        {
+          "id": "h1",
+          "userId": "u1",
+          "hora": "14:15",
+          "dias": [
+            1,
+            5
+          ],
+          "titulo": "Gimnasio",
+          "cuerpo": "Si salgo de clase, entonces voy al gimnasio"
+        }
+      ],
+      "checkIns": [],
+      "yaDecididos": [],
+      "enviadosHoy": {},
+      "esperado": []
+    },
+    {
+      "nombre": "sin hora no recuerda",
+      "ahora": "2026-12-16T19:15:30Z",
+      "usuarios": [
+        {
+          "userId": "u1",
+          "zonaHoraria": "America/Bogota",
+          "limiteDiario": 4,
+          "silencioDesde": "22:00",
+          "silencioHasta": "07:00"
+        }
+      ],
+      "habitos": [
+        {
+          "id": "h1",
+          "userId": "u1",
+          "hora": null,
+          "dias": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "titulo": "Gimnasio",
+          "cuerpo": "Si salgo de clase, entonces voy al gimnasio"
+        }
+      ],
+      "checkIns": [],
+      "yaDecididos": [],
+      "enviadosHoy": {},
+      "esperado": []
+    },
+    {
+      "nombre": "ya decidido en este día: no se repite",
+      "ahora": "2026-12-16T19:16:10Z",
+      "usuarios": [
+        {
+          "userId": "u1",
+          "zonaHoraria": "America/Bogota",
+          "limiteDiario": 4,
+          "silencioDesde": "22:00",
+          "silencioHasta": "07:00"
+        }
+      ],
+      "habitos": [
+        {
+          "id": "h1",
+          "userId": "u1",
+          "hora": "14:15",
+          "dias": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "titulo": "Gimnasio",
+          "cuerpo": "Si salgo de clase, entonces voy al gimnasio"
+        }
+      ],
+      "checkIns": [],
+      "yaDecididos": [
+        "h1|2026-12-16"
+      ],
+      "enviadosHoy": {},
+      "esperado": []
+    },
+    {
+      "nombre": "HU-10: en la franja de silencio no se envía",
+      "ahora": "2026-12-17T03:30:10Z",
+      "usuarios": [
+        {
+          "userId": "u1",
+          "zonaHoraria": "America/Bogota",
+          "limiteDiario": 4,
+          "silencioDesde": "22:00",
+          "silencioHasta": "07:00"
+        }
+      ],
+      "habitos": [
+        {
+          "id": "h1",
+          "userId": "u1",
+          "hora": "22:30",
+          "dias": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "titulo": "Gimnasio",
+          "cuerpo": "Si salgo de clase, entonces voy al gimnasio"
+        }
+      ],
+      "checkIns": [],
+      "yaDecididos": [],
+      "enviadosHoy": {},
+      "esperado": [
+        {
+          "habitoId": "h1",
+          "resultado": "SILENCIO",
+          "fechaLocal": "2026-12-16",
+          "programadoPara": "2026-12-17T03:30:00.000Z"
+        }
+      ]
+    },
+    {
+      "nombre": "silencio que no cruza medianoche",
+      "ahora": "2026-12-16T19:15:30Z",
+      "usuarios": [
+        {
+          "userId": "u1",
+          "zonaHoraria": "America/Bogota",
+          "limiteDiario": 4,
+          "silencioDesde": "13:00",
+          "silencioHasta": "15:00"
+        }
+      ],
+      "habitos": [
+        {
+          "id": "h1",
+          "userId": "u1",
+          "hora": "14:15",
+          "dias": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "titulo": "Gimnasio",
+          "cuerpo": "Si salgo de clase, entonces voy al gimnasio"
+        }
+      ],
+      "checkIns": [],
+      "yaDecididos": [],
+      "enviadosHoy": {},
+      "esperado": [
+        {
+          "habitoId": "h1",
+          "resultado": "SILENCIO",
+          "fechaLocal": "2026-12-16",
+          "programadoPara": "2026-12-16T19:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "nombre": "HU-10: con 4 enviados no se envían más",
+      "ahora": "2026-12-16T19:15:30Z",
+      "usuarios": [
+        {
+          "userId": "u1",
+          "zonaHoraria": "America/Bogota",
+          "limiteDiario": 4,
+          "silencioDesde": "22:00",
+          "silencioHasta": "07:00"
+        }
+      ],
+      "habitos": [
+        {
+          "id": "h1",
+          "userId": "u1",
+          "hora": "14:15",
+          "dias": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "titulo": "Gimnasio",
+          "cuerpo": "Si salgo de clase, entonces voy al gimnasio"
+        }
+      ],
+      "checkIns": [],
+      "yaDecididos": [],
+      "enviadosHoy": {
+        "u1|2026-12-16": 4
+      },
+      "esperado": [
+        {
+          "habitoId": "h1",
+          "resultado": "LIMITE",
+          "fechaLocal": "2026-12-16",
+          "programadoPara": "2026-12-16T19:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "nombre": "con 3 enviados y dos a la vez: uno sale y el otro no",
+      "ahora": "2026-12-16T19:15:30Z",
+      "usuarios": [
+        {
+          "userId": "u1",
+          "zonaHoraria": "America/Bogota",
+          "limiteDiario": 4,
+          "silencioDesde": "22:00",
+          "silencioHasta": "07:00"
+        }
+      ],
+      "habitos": [
+        {
+          "id": "h2",
+          "userId": "u1",
+          "hora": "14:15",
+          "dias": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "titulo": "Gimnasio",
+          "cuerpo": "Si salgo de clase, entonces voy al gimnasio"
+        },
+        {
+          "id": "h1",
+          "userId": "u1",
+          "hora": "14:15",
+          "dias": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "titulo": "Gimnasio",
+          "cuerpo": "Si salgo de clase, entonces voy al gimnasio"
+        }
+      ],
+      "checkIns": [],
+      "yaDecididos": [],
+      "enviadosHoy": {
+        "u1|2026-12-16": 3
+      },
+      "esperado": [
+        {
+          "habitoId": "h1",
+          "resultado": "ENVIAR",
+          "fechaLocal": "2026-12-16",
+          "programadoPara": "2026-12-16T19:15:00.000Z"
+        },
+        {
+          "habitoId": "h2",
+          "resultado": "LIMITE",
+          "fechaLocal": "2026-12-16",
+          "programadoPara": "2026-12-16T19:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "nombre": "sin zona horaria no se recuerda",
+      "ahora": "2026-12-16T19:15:30Z",
+      "usuarios": [
+        {
+          "userId": "u1",
+          "zonaHoraria": null,
+          "limiteDiario": 4,
+          "silencioDesde": "22:00",
+          "silencioHasta": "07:00"
+        }
+      ],
+      "habitos": [
+        {
+          "id": "h1",
+          "userId": "u1",
+          "hora": "14:15",
+          "dias": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "titulo": "Gimnasio",
+          "cuerpo": "Si salgo de clase, entonces voy al gimnasio"
+        }
+      ],
+      "checkIns": [],
+      "yaDecididos": [],
+      "enviadosHoy": {},
+      "esperado": []
+    },
+    {
+      "nombre": "la fecha local manda: 23:50 en Bogotá es otro día en UTC",
+      "ahora": "2026-12-17T04:50:05Z",
+      "usuarios": [
+        {
+          "userId": "u1",
+          "zonaHoraria": "America/Bogota",
+          "limiteDiario": 4,
+          "silencioDesde": "22:00",
+          "silencioHasta": "07:00"
+        }
+      ],
+      "habitos": [
+        {
+          "id": "h1",
+          "userId": "u1",
+          "hora": "23:50",
+          "dias": [
+            3
+          ],
+          "titulo": "Gimnasio",
+          "cuerpo": "Si salgo de clase, entonces voy al gimnasio"
+        }
+      ],
+      "checkIns": [],
+      "yaDecididos": [],
+      "enviadosHoy": {},
+      "esperado": [
+        {
+          "habitoId": "h1",
+          "resultado": "SILENCIO",
+          "fechaLocal": "2026-12-16",
+          "programadoPara": "2026-12-17T04:50:00.000Z"
+        }
+      ]
+    }
+  ]
+}

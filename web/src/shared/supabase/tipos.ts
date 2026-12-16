@@ -97,6 +97,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"envio_notificacion": {
+                  Row: {
+                    "creado_en": string,"enviado_en": string | null,"fecha_local": string,"habito_id": string | null,"id": string,"programado_para": string,"resultado": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "creado_en"?: string,"enviado_en"?: string | null,"fecha_local": string,"habito_id"?: string | null,"id"?: string,"programado_para": string,"resultado": string,"user_id": string
+                  }
+                  Update: {
+                    "creado_en"?: string,"enviado_en"?: string | null,"fecha_local"?: string,"habito_id"?: string | null,"id"?: string,"programado_para"?: string,"resultado"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "envio_notificacion_habito_id_fkey"
+      columns: ["habito_id"]
+isOneToOne: false
+      referencedRelation: "habito"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"habito": {
                   Row: {
                     "accion": string,"activo": boolean,"actualizado_en": string,"area_id": string,"config": NonNullable<Json>,"creado_en": string,"dias": (number)[],"disparador": string | null,"hora": string | null,"id": string,"meta": Json | null,"nivel_por_defecto": string,"objetivo_id": string | null,"tipo": string,"user_id": string
@@ -309,6 +329,20 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"suscripcion_push": {
+                  Row: {
+                    "actualizado_en": string,"auth": string,"creado_en": string,"dispositivo": string | null,"endpoint": string,"id": string,"p256dh": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "actualizado_en"?: string,"auth": string,"creado_en"?: string,"dispositivo"?: string | null,"endpoint": string,"id"?: string,"p256dh": string,"user_id"?: string
+                  }
+                  Update: {
+                    "actualizado_en"?: string,"auth"?: string,"creado_en"?: string,"dispositivo"?: string | null,"endpoint"?: string,"id"?: string,"p256dh"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 }
           }
           Views: {
@@ -339,6 +373,9 @@ isOneToOne: false
       } },
 "guardar_sesion_fuerza":
 { Args: { "sesion": Json }; Returns: string
+                           },
+"invocar_recordatorios":
+{ Args: Record<PropertyKey, never>; Returns: undefined
                            },
 "orden_horizonte":
 { Args: { "horizonte": string }; Returns: number
