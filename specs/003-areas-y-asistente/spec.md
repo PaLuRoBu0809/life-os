@@ -20,6 +20,14 @@ La persona crea sus áreas y, con un asistente de 6 pasos, sus hábitos medidos 
 8. (HU-07) CUANDO termino y guardo, EL SISTEMA DEBE crear el hábito y mostrarlo en Hoy los días elegidos como "Si salgo de clase, entonces voy al gimnasio".
 9. SI la acción está vacía o no elegí ningún día, ENTONCES EL SISTEMA NO DEBE dejar pasar del paso 3.
 
+### Segunda entrega · R1.5 Personalizado (HU-15, P-10)
+
+12. CUANDO la persona elige Personalizado, el paso "Métrica y meta" DEBE pedir una o varias métricas (máximo 8) con nombre, forma (número, duración, sí/no, escala 1–5, texto o lista), unidad, dirección (más, menos o rango), periodo (día, semana, mes) y meta; la primera queda como principal y se puede cambiar.
+13. SI falta el nombre, una lista tiene menos de 2 opciones, un rango no tiene mínimo y máximo (o el máximo es menor), o no hay exactamente una principal, ENTONCES el paso no avanza y dice qué falta.
+14. CUANDO se registra un check-in Estándar o Profundo de un hábito Personalizado, EL SISTEMA DEBE mostrar un campo por métrica según su forma y guardar `check_in.datos = { valores: { [metricaId]: valor } }` validado contra la forma de cada métrica (una duración negativa o una opción fuera de la lista no se guarda y se dice cuál).
+15. El KPI del hábito es su métrica principal agregada en su periodo (suma, promedio o conteo según la forma) y su % de cumplimiento según la dirección, con `contracts/vectores-personalizado.json`.
+16. La base impide dos métricas principales en el mismo hábito y un rango incompleto.
+
 ## Qué pasa cuando algo falla
 
 - Sin conexión o la base rechaza: el asistente conserva lo escrito y muestra "No pudimos guardar. Inténtalo de nuevo."; nada se pierde.
@@ -27,7 +35,6 @@ La persona crea sus áreas y, con un asistente de 6 pasos, sus hábitos medidos 
 
 ## Fuera de alcance
 
-- Métricas del tipo Personalizado (HU-15, R1.5) y su check-in.
 - Avisos push (R1.11): el paso 6 solo guarda la hora en `habito.hora`.
 - Crear metas desde el asistente (metas por niveles, R1c): el paso 2 solo enlaza metas que ya existan.
 - Editar y archivar hábitos y áreas (HU-18, R2).

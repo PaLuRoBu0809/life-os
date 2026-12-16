@@ -18,6 +18,8 @@ const infraestructuraPerfil = vi.hoisted(() => ({
 const autenticacion = vi.hoisted(() => ({ cerrarSesionEnSupabase: vi.fn() }));
 vi.mock('../infrastructure/perfil.ts', () => infraestructuraPerfil);
 vi.mock('../infrastructure/autenticacion.ts', () => autenticacion);
+// Los recordatorios tienen su propia prueba (TarjetaRecordatorios.test.tsx).
+vi.mock('@/features/recordatorios', () => ({ TarjetaRecordatorios: () => null }));
 
 const renderizar = (clienteDeConsultas: QueryClient) =>
   render(

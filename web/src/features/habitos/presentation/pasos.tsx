@@ -2,7 +2,7 @@
 import { Check } from 'lucide-react';
 import { useState } from 'react';
 import { FormularioArea, InsigniaDeArea, type Area } from '@/features/areas';
-import { NIVELES_DE_CHECK_IN, registroDeTipos, type ClaveTipo, type NivelCheckIn } from '@/features/tipos';
+import { EditorDeMetricas, NIVELES_DE_CHECK_IN, registroDeTipos, type ClaveTipo, type Metrica, type NivelCheckIn } from '@/features/tipos';
 import { cn } from '@/shared/ui/cn.ts';
 import { DIAS_DE_LA_SEMANA, fraseDelPlan, type MetaDeHabito, type ObjetivoResumido } from '../domain/habito.ts';
 
@@ -16,6 +16,8 @@ export interface Borrador {
   readonly meta: MetaDeHabito | null;
   readonly nivelPorDefecto: NivelCheckIn;
   readonly hora: string;
+  /** Solo Personalizado (HU-15). */
+  readonly metricas: readonly Metrica[];
 }
 
 export interface PropsPaso {
@@ -257,6 +259,7 @@ export function PasoMeta({ borrador, cambiar }: PropsPaso) {
           <span className="text-tinta-suave">{meta.unidad} por semana</span>
         </div>
       </div>
+      {borrador.tipo === 'PERSONALIZADO' && <EditorDeMetricas metricas={borrador.metricas} alCambiar={(metricas) => cambiar({ metricas })} />}
     </div>
   );
 }

@@ -40,10 +40,11 @@ describe('AsistenteHabito (spec 003)', () => {
   });
   afterEach(() => vi.clearAllMocks());
 
-  it('los tipos de R1a se eligen y muestran qué registran y calculan; los demás dicen "Pronto" (criterios 3 y 4)', async () => {
+  it('los tipos de releases abiertos se eligen y muestran qué registran y calculan; los demás dicen "Pronto" (criterios 3 y 4)', async () => {
     const usuario = renderizar();
-    expect(screen.getByRole('radio', { name: /Lectura/ })).toBeDisabled();
-    expect(screen.getAllByText('Pronto')).toHaveLength(9);
+    expect(screen.getByRole('radio', { name: /Lectura/ })).toBeEnabled();
+    expect(screen.getByRole('radio', { name: /Estudio/ })).toBeDisabled();
+    expect(screen.getAllByText('Pronto')).toHaveLength(5);
 
     await usuario.click(screen.getByRole('radio', { name: /Fuerza/ }));
     expect(screen.getByText('Qué registras')).toBeInTheDocument();
@@ -101,6 +102,7 @@ describe('AsistenteHabito (spec 003)', () => {
       meta: { descripcion: 'Sesiones por semana', valor: 3, unidad: 'sesiones', periodo: 'SEMANAL' },
       nivelPorDefecto: 'PROFUNDO',
       hora: '18:30',
+      metricas: [],
     });
   });
 

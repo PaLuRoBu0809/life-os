@@ -140,12 +140,7 @@ export function recortarPorNivel(borrador: BorradorCheckIn): BorradorCheckIn {
 }
 
 /** Fecha local AAAA-MM-DD (check_in.fecha es la fecha del usuario, no la UTC). */
-export function fechaLocal(fecha: Date): string {
-  const anio = fecha.getFullYear();
-  const mes = String(fecha.getMonth() + 1).padStart(2, '0');
-  const dia = String(fecha.getDate()).padStart(2, '0');
-  return `${anio}-${mes}-${dia}`;
-}
+export { fechaLocal } from '@/shared/fechas.ts';
 
 /** El check-in de un toque desde Hoy (RNF-01). */
 export const registroDeUnToque = (): RegistroCheckIn => ({

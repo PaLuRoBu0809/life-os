@@ -1,0 +1,38 @@
+{
+  "descripcion": "Notas (HU-73, 74; spec 010): título por defecto y resaltado sin tildes ni mayúsculas, por raíz, como buscar_notas.",
+  "titulo": [
+    { "nombre": "título escrito", "nota": { "titulo": "RLS", "idea": "Probar con dos usuarios", "cuerpo": "" }, "esperado": "RLS" },
+    { "nombre": "HU-73: sin título usa la primera línea de la idea", "nota": { "titulo": "  ", "idea": "Probar RLS con dos usuarios\nY Realtime", "cuerpo": "" }, "esperado": "Probar RLS con dos usuarios" },
+    { "nombre": "sin título ni idea usa el cuerpo", "nota": { "titulo": "", "idea": "", "cuerpo": "\nPrimera línea\nSegunda" }, "esperado": "Primera línea" }
+  ],
+  "resaltado": [
+    {
+      "nombre": "HU-74: rls usuarios",
+      "texto": "Probar RLS con dos usuarios",
+      "consulta": "rls usuarios",
+      "esperado": [
+        { "texto": "Probar ", "resaltado": false },
+        { "texto": "RLS", "resaltado": true },
+        { "texto": " con dos ", "resaltado": false },
+        { "texto": "usuarios", "resaltado": true }
+      ]
+    },
+    {
+      "nombre": "sin tildes y por raíz",
+      "texto": "La búsqueda del usuario",
+      "consulta": "busqueda usuarios",
+      "esperado": [
+        { "texto": "La ", "resaltado": false },
+        { "texto": "búsqueda", "resaltado": true },
+        { "texto": " del ", "resaltado": false },
+        { "texto": "usuario", "resaltado": true }
+      ]
+    },
+    {
+      "nombre": "sin coincidencias",
+      "texto": "Nada que ver",
+      "consulta": "gimnasio",
+      "esperado": [{ "texto": "Nada que ver", "resaltado": false }]
+    }
+  ]
+}

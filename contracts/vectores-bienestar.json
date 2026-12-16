@@ -1,0 +1,322 @@
+{
+  "descripcion": "Bienestar (HU-70; spec 009): promedio de 1 decimal y relación (Pearson, 2 decimales) solo con 8 pares o más; fuerza: |r| >= 0,6 fuerte, >= 0,3 moderada, si no débil.",
+  "promedio": [
+    {
+      "nombre": "ánimo de la semana",
+      "valores": [
+        3,
+        4,
+        4,
+        5,
+        2
+      ],
+      "esperado": 3.6
+    },
+    {
+      "nombre": "sin registros",
+      "valores": [],
+      "esperado": null
+    },
+    {
+      "nombre": "redondeo a 1 decimal",
+      "valores": [
+        4,
+        4,
+        5
+      ],
+      "esperado": 4.3
+    }
+  ],
+  "relacion": [
+    {
+      "nombre": "positiva perfecta",
+      "pares": [
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          20
+        ],
+        [
+          3,
+          30
+        ],
+        [
+          4,
+          40
+        ],
+        [
+          5,
+          50
+        ],
+        [
+          6,
+          60
+        ],
+        [
+          7,
+          70
+        ],
+        [
+          8,
+          80
+        ]
+      ],
+      "esperado": {
+        "r": 1.0,
+        "pares": 8,
+        "fuerza": "FUERTE"
+      }
+    },
+    {
+      "nombre": "negativa perfecta",
+      "pares": [
+        [
+          1,
+          90
+        ],
+        [
+          2,
+          80
+        ],
+        [
+          3,
+          70
+        ],
+        [
+          4,
+          60
+        ],
+        [
+          5,
+          50
+        ],
+        [
+          6,
+          40
+        ],
+        [
+          7,
+          30
+        ],
+        [
+          8,
+          20
+        ]
+      ],
+      "esperado": {
+        "r": -1.0,
+        "pares": 8,
+        "fuerza": "FUERTE"
+      }
+    },
+    {
+      "nombre": "HU-70: 7 pares no alcanzan",
+      "pares": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ]
+      ],
+      "esperado": null
+    },
+    {
+      "nombre": "energía constante no permite relación",
+      "pares": [
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          50
+        ],
+        [
+          3,
+          100
+        ],
+        [
+          3,
+          50
+        ],
+        [
+          3,
+          100
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          50
+        ],
+        [
+          3,
+          100
+        ]
+      ],
+      "esperado": null
+    },
+    {
+      "nombre": "energía y % de hábitos cumplidos, 10 días",
+      "pares": [
+        [
+          2,
+          50
+        ],
+        [
+          3,
+          67
+        ],
+        [
+          4,
+          100
+        ],
+        [
+          1,
+          33
+        ],
+        [
+          5,
+          100
+        ],
+        [
+          3,
+          50
+        ],
+        [
+          4,
+          67
+        ],
+        [
+          2,
+          33
+        ],
+        [
+          5,
+          83
+        ],
+        [
+          3,
+          67
+        ]
+      ],
+      "esperado": {
+        "r": 0.88,
+        "pares": 10,
+        "fuerza": "FUERTE"
+      }
+    },
+    {
+      "nombre": "relación débil",
+      "pares": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          100
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          100
+        ],
+        [
+          3,
+          50
+        ],
+        [
+          2,
+          50
+        ],
+        [
+          4,
+          70
+        ],
+        [
+          3,
+          60
+        ]
+      ],
+      "esperado": {
+        "r": 0.05,
+        "pares": 8,
+        "fuerza": "DEBIL"
+      }
+    },
+    {
+      "nombre": "relación moderada",
+      "pares": [
+        [
+          1,
+          40
+        ],
+        [
+          2,
+          60
+        ],
+        [
+          3,
+          20
+        ],
+        [
+          4,
+          80
+        ],
+        [
+          5,
+          60
+        ],
+        [
+          2,
+          20
+        ],
+        [
+          4,
+          40
+        ],
+        [
+          3,
+          60
+        ]
+      ],
+      "esperado": {
+        "r": 0.41,
+        "pares": 8,
+        "fuerza": "MODERADA"
+      }
+    }
+  ]
+}

@@ -21,7 +21,7 @@ export const RELEASES = { R1A: 'R1a', R1B: 'R1b', R1C: 'R1c', R2: 'R2', APLAZADO
 export type Release = (typeof RELEASES)[keyof typeof RELEASES];
 
 /** Releases cuyos tipos ya se pueden elegir en el asistente. Se amplía al abrir cada release. */
-export const RELEASES_ABIERTOS: readonly Release[] = [RELEASES.R1A];
+export const RELEASES_ABIERTOS: readonly Release[] = [RELEASES.R1A, RELEASES.R1B, RELEASES.R1C];
 
 /** Meta con la que el asistente precarga el paso "Métrica y meta" (HU-07). */
 export interface MetaPorDefecto {
@@ -134,8 +134,8 @@ export const CATALOGO_DE_TIPOS: Readonly<Record<ClaveTipo, EntradaDelCatalogo>> 
     nombre: 'Bienestar',
     release: RELEASES.R1B,
     queRegistra: 'Ánimo, energía, enfoque, qué funcionó y una lección',
-    queCalcula: 'Promedios de 7 días',
-    kpiPrincipal: 'Horas de sueño promedio de 7 días',
+    queCalcula: 'Promedios de 7 días y relación de la energía con lo que cumples',
+    kpiPrincipal: 'Ánimo promedio de 7 días',
     preguntas: ['¿Qué funcionó hoy?'],
     metaPorDefecto: VECES_POR_SEMANA(7, 'días'),
   },

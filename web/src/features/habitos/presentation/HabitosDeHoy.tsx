@@ -14,10 +14,12 @@ interface Props {
   readonly enlaceDelHabito?: (habito: Habito) => string;
   /** Lo que va a la derecha de cada hábito (el botón de un toque). */
   readonly accionDelHabito?: (habito: Habito) => ReactNode;
+  /** Línea extra bajo la frase (constancia, aviso de dos fallos). */
+  readonly detalleDelHabito?: (habito: Habito) => ReactNode;
 }
 
 /** Los hábitos que tocan hoy, escritos como frase (HU-07, criterio 8). Versión mínima de la agenda de Hoy (R1.10). */
-export function HabitosDeHoy({ userId, enlaceNuevoHabito, hoy, enlaceDelHabito, accionDelHabito }: Props) {
+export function HabitosDeHoy({ userId, enlaceNuevoHabito, hoy, enlaceDelHabito, accionDelHabito, detalleDelHabito }: Props) {
   // La fecha se fija al montar: no cambia entre renders.
   const [fecha] = useState(() => hoy ?? new Date());
   const habitos = useHabitos(userId);
@@ -64,6 +66,7 @@ export function HabitosDeHoy({ userId, enlaceNuevoHabito, hoy, enlaceDelHabito, 
                       {habito.hora}
                     </span>
                   )}
+                  {detalleDelHabito?.(habito)}
                 </div>
                 {accionDelHabito && <div className="relative z-10">{accionDelHabito(habito)}</div>}
               </li>

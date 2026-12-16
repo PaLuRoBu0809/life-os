@@ -2,12 +2,14 @@ import { ArrowLeft } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import {
   CATALOGO_DE_TIPOS,
+  FORMULARIOS_DE_TIPO,
   ESTADOS_DE_CHECK_IN,
   NIVELES_DE_CHECK_IN,
   type ClaveTipo,
   type EstadoCheckIn,
   type NivelCheckIn,
 } from '@/features/tipos';
+import { NotasEnlazadas } from '@/features/notas';
 import { cn } from '@/shared/ui/cn.ts';
 import { useGuardarCheckIn } from '../application/useCheckIns.ts';
 import {
@@ -27,12 +29,15 @@ import {
   type Reflexion,
 } from '../domain/checkIn.ts';
 import type { CheckInGuardado } from '../infrastructure/checkIns.ts';
+import type { Json } from '@/shared/supabase/tipos.ts';
 
 export interface HabitoDelCheckIn {
   readonly id: string;
   readonly frase: string;
   readonly tipo: ClaveTipo;
   readonly nivelPorDefecto: NivelCheckIn;
+  /** Config del hábito para el formulario del tipo (`configDelHabito`). */
+  readonly config: unknown;
 }
 
 interface Props {
@@ -42,15 +47,11 @@ interface Props {
   readonly existente: CheckInGuardado | null;
   readonly alTerminar: () => void;
   readonly alCancelar: () => void;
+  /** Contenido propio del tipo en lugar del formulario (p. ej. "Empezar sesión" de Fuerza). */
+  readonly contenidoDelTipo?: ReactNode;
 }
 
 const NOMBRE_DE_NIVEL: Readonly<Record<NivelCheckIn, string>> = { RAPIDO: 'Rápido', ESTANDAR: 'Estándar', PROFUNDO: 'Profundo' };
-
-// Los datos propios de cada tipo (series de Fuerza, métricas de Personalizado) llegan con su módulo.
-const DATOS_DEL_TIPO_PRONTO: Readonly<Partial<Record<ClaveTipo, string>>> = {
-  FUERZA: 'Las series, pesos y el plan de la próxima sesión llegan con el módulo de Fuerza.',
-  PERSONALIZADO: 'Tus métricas propias llegan en la próxima versión.',
-};
 
 const claseEtiqueta = 'block text-[13px] font-medium text-tinta-suave';
 const claseTexto = 'min-h-20 w-full rounded-xl border border-borde bg-fondo p-3 text-tinta';
@@ -109,11 +110,12 @@ function CampoTexto({ id, etiqueta, valor, alCambiar }: { readonly id: string; r
 }
 
 /** Check-in en tres niveles (HU-08, ADR 0013, spec 004). Se abre en el nivel por defecto del hábito. */
-export function PantallaCheckIn({ userId, habito, fecha, existente, alTerminar, alCancelar }: Props) {
+export function PantallaCheckIn({ userId, habito, fecha, existente, alTerminar, alCancelar, contenidoDelTipo }: Props) {
   const [borrador, setBorrador] = useState<BorradorCheckIn>(() =>
     existente ? desdeExistente(existente) : borradorVacio(habito.nivelPorDefecto),
   );
   const [errores, setErrores] = useState<Readonly<Record<string, string>>>({});
+  const [datos, setDatos] = useState<{ readonly valor: unknown; readonly error: string | null } | null>(null);
   const guardar = useGuardarCheckIn(userId);
   const tipo = CATALOGO_DE_TIPOS[habito.tipo];
 
@@ -137,13 +139,23 @@ export function PantallaCheckIn({ userId, habito, fecha, existente, alTerminar, 
       setErrores(Object.fromEntries(resultado.error.issues.map((issue) => [String(issue.path[0] ?? 'general'), issue.message])));
       return;
     }
-    guardar.mutate({ id: existente?.id ?? null, habitoId: habito.id, fecha, registro: resultado.data }, { onSuccess: alTerminar });
+    // Los datos del tipo solo se guardan si se vieron (Estándar o más) y se hizo; si no, se conservan los que había.
+    const conDatos = datos !== null && incluyeNivel(resultado.data.nivel, NIVELES_DE_CHECK_IN.ESTANDAR) && resultado.data.estado !== ESTADOS_DE_CHECK_IN.NO_HECHO;
+    if (conDatos && datos.error) {
+      setErrores({ datos: datos.error });
+      return;
+    }
+    guardar.mutate(
+      { id: existente?.id ?? null, habitoId: habito.id, fecha, registro: resultado.data, datos: conDatos ? (datos.valor as NonNullable<Json>) : undefined },
+      { onSuccess: alTerminar },
+    );
   };
 
   const estandar = incluyeNivel(borrador.nivel, NIVELES_DE_CHECK_IN.ESTANDAR);
   const profundo = incluyeNivel(borrador.nivel, NIVELES_DE_CHECK_IN.PROFUNDO);
   const condicionales = preguntasCondicionales(borrador);
-  const datosPronto = DATOS_DEL_TIPO_PRONTO[habito.tipo];
+  const Formulario = FORMULARIOS_DE_TIPO[habito.tipo];
+  const muestraDatos = estandar && borrador.estado !== ESTADOS_DE_CHECK_IN.NO_HECHO;
 
   return (
     <section aria-labelledby="titulo-check-in" className="space-y-6">
@@ -208,7 +220,23 @@ export function PantallaCheckIn({ userId, habito, fecha, existente, alTerminar, 
         </fieldset>
       )}
 
-      {estandar && datosPronto && <p className="rounded-xl bg-fondo p-3 text-[14px] text-tinta-suave">{datosPronto}</p>}
+      {muestraDatos && contenidoDelTipo}
+      {muestraDatos && Formulario && (
+        <section aria-label={`Datos de ${tipo.nombre}`} className="space-y-2 rounded-2xl border border-borde bg-superficie p-4">
+          <Formulario
+            userId={userId}
+            habitoId={habito.id}
+            config={habito.config}
+            fecha={fecha}
+            datos={datos?.valor ?? existente?.datos ?? null}
+            alCambiar={(valor, error) => {
+              setErrores({});
+              setDatos({ valor, error });
+            }}
+          />
+          {errores.datos && <p className="text-[13px] text-accion">{errores.datos}</p>}
+        </section>
+      )}
 
       {estandar && (
         <>
@@ -264,6 +292,7 @@ export function PantallaCheckIn({ userId, habito, fecha, existente, alTerminar, 
       >
         {guardar.isPending ? 'Guardando…' : 'Guardar'}
       </button>
+      {existente && <NotasEnlazadas userId={userId} enlace={{ entidad: 'CHECK_IN', entidadId: existente.id }} />}
     </section>
   );
 }

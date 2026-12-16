@@ -18,10 +18,12 @@ Errores en formato Problem Details (RFC 9457): `{ "type", "title", "status", "de
 
 ## `recordatorios` (ADR 0005)
 
-- Entrada: ninguna (cron).
-- Proceso: hábitos con `hora` en el último minuto de la zona horaria de cada usuario, `dias` incluye hoy, sin `check_in` hoy → aplicar límite diario y franja de silencio → Web Push a cada `suscripcion_push`.
-- Carga del push: `{ "titulo": "Gimnasio · Pierna", "cuerpo": "Si salgo de clase, entonces voy al gimnasio", "url": "/check-in/<habitoId>" }`.
-- Efectos: fila en `envio_notificacion`; borra suscripciones que respondan 404/410.
+- Entrada: `POST {}` desde `pg_cron` (`public.invocar_recordatorios()` con `pg_net`) con `Authorization: Bearer <service_role>`; cualquier otra llave → `401`. Sin VAPID → `503`.
+- Proceso: hábitos activos con `hora` en los últimos 2 minutos de la zona horaria de cada usuario, `dias` incluye el día local, sin `check_in` ni envío previo ese día → silencio y límite diario (`decidirRecordatorios`, puro, en `_shared/recordatorios/decidir.ts`, con `contracts/vectores-recordatorios.json`) → Web Push a cada `suscripcion_push`.
+- Carga del push: `{ "titulo": "Gimnasio", "cuerpo": "Si salgo de clase, entonces voy al gimnasio", "url": "/check-in/<habitoId>" }`.
+- Efectos: reclama la fila de `envio_notificacion` (único por hábito y `fecha_local`) antes de enviar; resultado `ENVIADO`, `SIN_SUSCRIPCION`, `FALLO`, `LIMITE` o `SILENCIO`; borra suscripciones que respondan 404/410.
+- Secretos: `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` (`mailto:`) en la función; en Vault, `recordatorios_url` (URL de la función) y `recordatorios_llave` (llave `service_role`). Sin los de Vault el cron no llama a nada. La PWA usa `VITE_VAPID_PUBLIC_KEY`.
+- Revisión de tipos: `npx deno check --config supabase/functions/recordatorios/deno.json supabase/functions/recordatorios/index.ts`.
 
 ## `material` (ADR 0014)
 

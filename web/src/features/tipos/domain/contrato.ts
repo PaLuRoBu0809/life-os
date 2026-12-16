@@ -16,19 +16,33 @@ export interface CheckInDelTipo<Datos> {
   readonly estado: EstadoCheckIn;
   readonly energia: number | null;
   readonly esfuerzo: number | null;
-  readonly datos: Datos;
+  /** `null` si el check-in no trae datos del tipo (p. ej. el de un toque) o no cumplen el esquema. */
+  readonly datos: Datos | null;
 }
 
-/** Entrada de los cálculos: check-ins del hábito y su `habito.config` ya validada. */
+/**
+ * Entrada de los cálculos: check-ins del hábito (de más antiguo a más reciente), su config ya validada,
+ * la fecha local de referencia y la meta semanal del hábito (`habito.meta.valor`).
+ */
 export interface EntradaDelTipo<Datos, Config> {
   readonly checkIns: readonly CheckInDelTipo<Datos>[];
   readonly config: Config;
+  readonly hoy: string;
+  readonly metaSemanal: number | null;
 }
 
+/** Más es mejor, menos es mejor, o dentro de un rango (vectores-kpis.json). */
+export const DIRECCIONES_DE_KPI = { MAS: 'MAS', MENOS: 'MENOS', RANGO: 'RANGO' } as const;
+export type DireccionKpi = (typeof DIRECCIONES_DE_KPI)[keyof typeof DIRECCIONES_DE_KPI];
+
 export interface ValorKpi {
+  readonly nombre: string;
   readonly valor: number | null;
   readonly meta: number | null;
   readonly unidad: string;
+  readonly direccion: DireccionKpi;
+  /** Solo con dirección RANGO: [mínimo, máximo]. */
+  readonly rango: readonly [number, number] | null;
 }
 
 export interface PreguntaDeReflexion {

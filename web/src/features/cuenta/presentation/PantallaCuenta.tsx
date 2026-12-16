@@ -3,6 +3,7 @@ import { LogOut } from 'lucide-react';
 import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
+import { TarjetaRecordatorios } from '@/features/recordatorios';
 import { esquemaNombreVisible } from '../domain/perfil.ts';
 import { useCerrarSesion } from '../application/useCerrarSesion.ts';
 import { useGuardarNombre, usePerfil, useSincronizarPerfil } from '../application/usePerfil.ts';
@@ -74,6 +75,8 @@ export function PantallaCuenta() {
           {guardar.isPending ? 'Guardando…' : 'Guardar'}
         </button>
       </form>
+
+      <TarjetaRecordatorios userId={userId} />
 
       <button
         type="button"

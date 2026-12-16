@@ -1,0 +1,22 @@
+{
+  "descripcion": "Tipo Personalizado (HU-15, P-10). agregado: valor del periodo de una métrica. NUMERO y DURACION suman (promedian con dirección RANGO); ESCALA promedia; SI_NO cuenta los sí; TEXTO y LISTA cuentan registros no vacíos. Promedio sin valores = null. 1 decimal. cumplimiento: MAS = min(100, valor/meta × 100); MENOS = 100 si valor ≤ meta, si no meta/valor × 100; RANGO = 100 dentro, 0 fuera. Entero; null sin valor o sin meta.",
+  "agregado": [
+    { "nombre": "minutos de meditación suman", "forma": "DURACION", "direccion": "MAS", "valores": [10, 15, 20], "esperado": 45 },
+    { "nombre": "peso en rango promedia", "forma": "NUMERO", "direccion": "RANGO", "valores": [70.2, 70.6, 71.1], "esperado": 70.6 },
+    { "nombre": "sí/no cuenta los sí", "forma": "SI_NO", "direccion": "MAS", "valores": [true, false, true, true], "esperado": 3 },
+    { "nombre": "escala promedia", "forma": "ESCALA", "direccion": "MAS", "valores": [3, 4, 4], "esperado": 3.7 },
+    { "nombre": "texto cuenta registros no vacíos", "forma": "TEXTO", "direccion": "MAS", "valores": ["leí", "", "escribí"], "esperado": 2 },
+    { "nombre": "escala sin valores", "forma": "ESCALA", "direccion": "MAS", "valores": [], "esperado": null },
+    { "nombre": "número sin valores suma cero", "forma": "NUMERO", "direccion": "MENOS", "valores": [], "esperado": 0 }
+  ],
+  "cumplimiento": [
+    { "nombre": "más: 45 de 60", "direccion": "MAS", "meta": 60, "rango": null, "valor": 45, "esperado": 75 },
+    { "nombre": "más: pasa la meta", "direccion": "MAS", "meta": 60, "rango": null, "valor": 90, "esperado": 100 },
+    { "nombre": "menos: se pasó", "direccion": "MENOS", "meta": 60, "rango": null, "valor": 90, "esperado": 67 },
+    { "nombre": "menos: dentro de la meta", "direccion": "MENOS", "meta": 60, "rango": null, "valor": 30, "esperado": 100 },
+    { "nombre": "rango: dentro", "direccion": "RANGO", "meta": null, "rango": [70, 72], "valor": 70.6, "esperado": 100 },
+    { "nombre": "rango: fuera", "direccion": "RANGO", "meta": null, "rango": [70, 72], "valor": 73, "esperado": 0 },
+    { "nombre": "sin meta", "direccion": "MAS", "meta": null, "rango": null, "valor": 5, "esperado": null },
+    { "nombre": "sin valor", "direccion": "MAS", "meta": 10, "rango": null, "valor": null, "esperado": null }
+  ]
+}

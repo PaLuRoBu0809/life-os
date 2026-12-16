@@ -1,6 +1,16 @@
+import { fechaLocal } from '@/shared/fechas.ts';
 import { supabase } from '@/shared/supabase/cliente.ts';
 import type { Json } from '@/shared/supabase/tipos.ts';
-import { CATALOGO_DE_TIPOS, NIVELES_DE_CHECK_IN, esClaveTipo, type NivelCheckIn } from '@/features/tipos';
+import {
+  CATALOGO_DE_TIPOS,
+  COLUMNAS_METRICA,
+  NIVELES_DE_CHECK_IN,
+  esClaveTipo,
+  guardarMetricas,
+  metricasDesdeFilas,
+  type FilaMetrica,
+  type NivelCheckIn,
+} from '@/features/tipos';
 import {
   esquemaMeta,
   NIVEL_POR_DEFECTO,
@@ -10,7 +20,8 @@ import {
   type ObjetivoResumido,
 } from '../domain/habito.ts';
 
-const COLUMNAS = 'id, area_id, objetivo_id, tipo, disparador, accion, dias, hora, meta, nivel_por_defecto' as const;
+const COLUMNAS =
+  `id, area_id, objetivo_id, tipo, disparador, accion, dias, hora, meta, nivel_por_defecto, config, creado_en, metrica_personalizada(${COLUMNAS_METRICA})` as const;
 
 interface FilaHabito {
   readonly id: string;
@@ -23,6 +34,9 @@ interface FilaHabito {
   readonly hora: string | null;
   readonly meta: Json | null;
   readonly nivel_por_defecto: string;
+  readonly config: Json;
+  readonly creado_en: string;
+  readonly metrica_personalizada: FilaMetrica[];
 }
 
 const leerNivel = (valor: string): NivelCheckIn =>
@@ -45,6 +59,9 @@ function aDominio(fila: FilaHabito): Habito | null {
     hora: fila.hora ? fila.hora.slice(0, 5) : null,
     meta: metaGuardada.success ? metaGuardada.data : { ...metaDelTipo, periodo: PERIODOS_DE_META.SEMANAL },
     nivelPorDefecto: leerNivel(fila.nivel_por_defecto),
+    metricas: metricasDesdeFilas(fila.metrica_personalizada),
+    config: fila.config,
+    creadoEn: fechaLocal(new Date(fila.creado_en)),
   };
 }
 
@@ -59,24 +76,24 @@ export async function leerHabitosActivos(): Promise<readonly Habito[]> {
   return data.flatMap((fila) => aDominio(fila) ?? []);
 }
 
-/** El id se genera en el cliente (ADR 0006): reintentar no duplica. */
+/** El id se genera en el cliente (ADR 0006): reintentar no duplica. Las métricas de Personalizado van después. */
 export async function crearHabito(nuevo: NuevoHabito): Promise<Habito> {
-  const { data, error } = await supabase
-    .from('habito')
-    .insert({
-      id: crypto.randomUUID(),
-      area_id: nuevo.areaId,
-      objetivo_id: nuevo.objetivoId,
-      tipo: nuevo.tipo,
-      disparador: nuevo.disparador.trim() || null,
-      accion: nuevo.accion.trim(),
-      dias: [...nuevo.dias],
-      hora: nuevo.hora,
-      meta: { ...nuevo.meta },
-      nivel_por_defecto: nuevo.nivelPorDefecto,
-    })
-    .select(COLUMNAS)
-    .single();
+  const id = crypto.randomUUID();
+  const { error: errorHabito } = await supabase.from('habito').insert({
+    id,
+    area_id: nuevo.areaId,
+    objetivo_id: nuevo.objetivoId,
+    tipo: nuevo.tipo,
+    disparador: nuevo.disparador.trim() || null,
+    accion: nuevo.accion.trim(),
+    dias: [...nuevo.dias],
+    hora: nuevo.hora,
+    meta: { ...nuevo.meta },
+    nivel_por_defecto: nuevo.nivelPorDefecto,
+  });
+  if (errorHabito) throw errorHabito;
+  await guardarMetricas(id, nuevo.metricas);
+  const { data, error } = await supabase.from('habito').select(COLUMNAS).eq('id', id).single();
   if (error) throw error;
   const habito = aDominio(data);
   if (!habito) throw new Error('El hábito guardado tiene un tipo desconocido');

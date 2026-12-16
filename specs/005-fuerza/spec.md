@@ -4,7 +4,7 @@
 - **ADRs:** 0004, 0011, 0013 (check-in en tres niveles), 0015
 - **Decisiones:** P-09 (series en `serie`), P-18 (manda el plan escrito)
 - **Vectores:** `contracts/vectores-fuerza.json` (volumen, 1RM, sugerencia por RIR) y `contracts/vectores-plan-fuerza.json` (real vs. plan y propuesta)
-- **Release:** R1a (tarea R1.6) · **Depende de:** spec 002 (núcleo) y 004 (check-in) · **Estado:** lista para construir
+- **Release:** R1a (tarea R1.6) · **Depende de:** spec 002 (núcleo) y 004 (check-in) · **Estado:** en construcción (`dev/r1`; falta T7 en el teléfono)
 
 ## Objetivo
 

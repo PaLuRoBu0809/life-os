@@ -1,0 +1,64 @@
+{
+  "descripcion": "Proyecto (HU-63, 64; spec 012): % de un resultado clave (0–100, sirve si la meta baja), % del OKR = promedio con 1 decimal, trimestre de una fecha, valor semanal de un indicador y su color.",
+  "resultado": [
+    { "nombre": "a mitad de camino", "inicial": 0, "meta": 10, "actual": 5, "esperado": 50 },
+    { "nombre": "meta que baja", "inicial": 90, "meta": 80, "actual": 85, "esperado": 50 },
+    { "nombre": "pasado de la meta no supera 100", "inicial": 0, "meta": 10, "actual": 14, "esperado": 100 },
+    { "nombre": "peor que el inicio no baja de 0", "inicial": 10, "meta": 20, "actual": 8, "esperado": 0 },
+    { "nombre": "redondeo al entero", "inicial": 0, "meta": 3, "actual": 1, "esperado": 33 }
+  ],
+  "okr": [
+    { "nombre": "HU-63: promedio de tres resultados clave", "resultados": [[0, 10, 5], [0, 4, 4], [0, 3, 1]], "esperado": 61 },
+    { "nombre": "un decimal", "resultados": [[0, 3, 1], [0, 3, 2]], "esperado": 50 },
+    { "nombre": "sin resultados", "resultados": [], "esperado": null }
+  ],
+  "trimestre": [
+    { "fecha": "2026-12-16", "inicio": "2026-10-01", "fin": "2026-12-31" },
+    { "fecha": "2027-02-28", "inicio": "2027-01-01", "fin": "2027-03-31" },
+    { "fecha": "2028-05-01", "inicio": "2028-04-01", "fin": "2028-06-30" }
+  ],
+  "indicador": [
+    {
+      "nombre": "HU-64: horas profundas 6,5 contra meta 8 → rojo",
+      "fuente": "HORAS_PROFUNDAS",
+      "meta": 8,
+      "direccion": "MAS",
+      "semana": "2026-12-07",
+      "checkIns": [
+        { "fecha": "2026-12-07", "horasProfundas": 2, "acercaMeta": "SI" },
+        { "fecha": "2026-12-09", "horasProfundas": 3, "acercaMeta": "PARCIAL" },
+        { "fecha": "2026-12-13", "horasProfundas": 1.5, "acercaMeta": "SI" },
+        { "fecha": "2026-12-14", "horasProfundas": 4, "acercaMeta": "SI" }
+      ],
+      "valor": 6.5,
+      "color": "ROJO"
+    },
+    {
+      "nombre": "días con avance (días distintos)",
+      "fuente": "DIAS_CON_AVANCE",
+      "meta": 3,
+      "direccion": "MAS",
+      "semana": "2026-12-07",
+      "checkIns": [
+        { "fecha": "2026-12-07", "horasProfundas": 1, "acercaMeta": null },
+        { "fecha": "2026-12-08", "horasProfundas": 1, "acercaMeta": null },
+        { "fecha": "2026-12-12", "horasProfundas": 1, "acercaMeta": null }
+      ],
+      "valor": 3,
+      "color": "VERDE"
+    },
+    {
+      "nombre": "check-ins que acercan, dirección MENOS",
+      "fuente": "ACERCA_META",
+      "meta": 1,
+      "direccion": "MENOS",
+      "semana": "2026-12-07",
+      "checkIns": [
+        { "fecha": "2026-12-07", "horasProfundas": 1, "acercaMeta": "SI" },
+        { "fecha": "2026-12-08", "horasProfundas": 1, "acercaMeta": "SI" }
+      ],
+      "valor": 2,
+      "color": "ROJO"
+    }
+  ]
+}

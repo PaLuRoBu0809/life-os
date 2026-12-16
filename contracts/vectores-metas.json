@@ -1,0 +1,88 @@
+{
+  "descripcion": "Metas (HU-71, 72, 40; ADR 0017; spec 015): periodo de cada horizonte; avance de 0 a 100 entero = check-ins HECHO del hábito en el periodo (días distintos) / meta, o promedio de las hijas no archivadas con avance; cerrada = su % final; semana a revisar = la que termina el domingo o, otro día, la anterior.",
+  "periodo": [
+    { "horizonte": "DIARIO", "fecha": "2026-12-16", "inicio": "2026-12-16", "fin": "2026-12-16" },
+    { "horizonte": "SEMANAL", "fecha": "2026-12-16", "inicio": "2026-12-14", "fin": "2026-12-20" },
+    { "horizonte": "SEMANAL", "fecha": "2026-12-20", "inicio": "2026-12-14", "fin": "2026-12-20" },
+    { "horizonte": "MENSUAL", "fecha": "2027-02-10", "inicio": "2027-02-01", "fin": "2027-02-28" },
+    { "horizonte": "MENSUAL", "fecha": "2028-02-10", "inicio": "2028-02-01", "fin": "2028-02-29" },
+    { "horizonte": "TRIMESTRAL", "fecha": "2026-12-16", "inicio": "2026-10-01", "fin": "2026-12-31" },
+    { "horizonte": "SEMESTRAL", "fecha": "2026-12-16", "inicio": "2026-07-01", "fin": "2026-12-31" },
+    { "horizonte": "SEMESTRAL", "fecha": "2027-03-01", "inicio": "2027-01-01", "fin": "2027-06-30" }
+  ],
+  "avance": [
+    {
+      "nombre": "HU-72: 3 check-ins HECHO de 4 → 75 %",
+      "meta": "semanal",
+      "metas": [{ "id": "semanal", "horizonte": "SEMANAL", "inicio": "2026-12-14", "fin": "2026-12-20", "medicion": { "tipo": "CONTEO_CHECK_INS", "habitoId": "gym", "meta": 4 } }],
+      "checkIns": [
+        ["gym", "2026-12-14", "HECHO"],
+        ["gym", "2026-12-15", "NO_HECHO"],
+        ["gym", "2026-12-16", "HECHO"],
+        ["gym", "2026-12-17", "HECHO"],
+        ["gym", "2026-12-13", "HECHO"],
+        ["otro", "2026-12-18", "HECHO"]
+      ],
+      "esperado": 75
+    },
+    {
+      "nombre": "pasarse de la meta no supera 100",
+      "meta": "semanal",
+      "metas": [{ "id": "semanal", "horizonte": "SEMANAL", "inicio": "2026-12-14", "fin": "2026-12-20", "medicion": { "tipo": "CONTEO_CHECK_INS", "habitoId": "gym", "meta": 2 } }],
+      "checkIns": [["gym", "2026-12-14", "HECHO"], ["gym", "2026-12-15", "HECHO"], ["gym", "2026-12-16", "HECHO"]],
+      "esperado": 100
+    },
+    {
+      "nombre": "HU-72: sin medición propia es el promedio de sus hijas",
+      "meta": "mensual",
+      "metas": [
+        { "id": "mensual", "horizonte": "MENSUAL", "inicio": "2026-12-01", "fin": "2026-12-31", "medicion": { "tipo": "PROMEDIO_DE_HIJAS" } },
+        { "id": "s1", "padreId": "mensual", "horizonte": "SEMANAL", "inicio": "2026-12-07", "fin": "2026-12-13", "medicion": { "tipo": "CONTEO_CHECK_INS", "habitoId": "gym", "meta": 4 }, "cerradoEn": "2026-12-14T05:00:00Z", "avanceFinal": 100 },
+        { "id": "s2", "padreId": "mensual", "horizonte": "SEMANAL", "inicio": "2026-12-14", "fin": "2026-12-20", "medicion": { "tipo": "CONTEO_CHECK_INS", "habitoId": "gym", "meta": 4 } },
+        { "id": "archivada", "padreId": "mensual", "horizonte": "SEMANAL", "inicio": "2026-12-14", "fin": "2026-12-20", "medicion": { "tipo": "CONTEO_CHECK_INS", "habitoId": "gym", "meta": 100 }, "archivadoEn": "2026-12-15T05:00:00Z" }
+      ],
+      "checkIns": [["gym", "2026-12-14", "HECHO"], ["gym", "2026-12-16", "HECHO"]],
+      "esperado": 75
+    },
+    {
+      "nombre": "HU-72: cerrada conserva su % final aunque cambien los check-ins",
+      "meta": "cerrada",
+      "metas": [{ "id": "cerrada", "horizonte": "SEMANAL", "inicio": "2026-12-07", "fin": "2026-12-13", "medicion": { "tipo": "CONTEO_CHECK_INS", "habitoId": "gym", "meta": 4 }, "cerradoEn": "2026-12-14T05:00:00Z", "avanceFinal": 50 }],
+      "checkIns": [["gym", "2026-12-07", "HECHO"], ["gym", "2026-12-08", "HECHO"], ["gym", "2026-12-09", "HECHO"], ["gym", "2026-12-10", "HECHO"]],
+      "esperado": 50
+    },
+    {
+      "nombre": "promedio de hijas sin hijas todavía no tiene avance",
+      "meta": "sola",
+      "metas": [{ "id": "sola", "horizonte": "SEMESTRAL", "inicio": "2026-07-01", "fin": "2026-12-31", "medicion": { "tipo": "PROMEDIO_DE_HIJAS" } }],
+      "checkIns": [],
+      "esperado": null
+    },
+    {
+      "nombre": "un resultado clave de OKR usa su propio %",
+      "meta": "kr",
+      "metas": [{ "id": "kr", "horizonte": "TRIMESTRAL", "inicio": "2026-10-01", "fin": "2026-12-31", "medicion": { "tipo": "RESULTADO_CLAVE", "inicial": 0, "meta": 10, "actual": 4, "unidad": "", "historial": [] } }],
+      "checkIns": [],
+      "esperado": 40
+    }
+  ],
+  "porCerrar": {
+    "hoy": "2026-12-21",
+    "metas": [
+      { "id": "pasada", "horizonte": "SEMANAL", "inicio": "2026-12-14", "fin": "2026-12-20", "medicion": { "tipo": "CONTEO_CHECK_INS", "habitoId": "gym", "meta": 4 } },
+      { "id": "vigente", "horizonte": "MENSUAL", "inicio": "2026-12-01", "fin": "2026-12-31", "medicion": { "tipo": "PROMEDIO_DE_HIJAS" } },
+      { "id": "ya", "horizonte": "SEMANAL", "inicio": "2026-12-07", "fin": "2026-12-13", "medicion": { "tipo": "PROMEDIO_DE_HIJAS" }, "cerradoEn": "2026-12-14T05:00:00Z", "avanceFinal": 20 }
+    ],
+    "checkIns": [["gym", "2026-12-15", "HECHO"]],
+    "esperado": [{ "id": "pasada", "avanceFinal": 25 }]
+  },
+  "semanaARevisar": [
+    { "nombre": "el domingo, la semana que termina", "hoy": "2026-12-20", "semana": "2026-12-14" },
+    { "nombre": "el lunes, la semana pasada", "hoy": "2026-12-21", "semana": "2026-12-14" },
+    { "nombre": "un miércoles, la semana pasada", "hoy": "2026-12-16", "semana": "2026-12-07" }
+  ],
+  "semanaDeLasPrioridades": [
+    { "nombre": "HU-40: el lunes siguiente se ven las de la revisión del domingo", "hoy": "2026-12-21", "semana": "2026-12-14" },
+    { "nombre": "toda esa semana", "hoy": "2026-12-27", "semana": "2026-12-14" }
+  ]
+}

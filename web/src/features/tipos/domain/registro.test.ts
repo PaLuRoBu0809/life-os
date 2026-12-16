@@ -19,9 +19,12 @@ const tipoDePrueba: TipoDeSeguimiento<DatosDePrueba, ConfigDePrueba> = {
   esquemaDatos: z.object({ minutos: z.number().int().min(0) }),
   esquemaConfig: z.object({ metaMinutos: z.number().int().min(1) }),
   calcularKpiPrincipal: ({ checkIns, config }) => ({
-    valor: checkIns.reduce((total, checkIn) => total + checkIn.datos.minutos, 0),
+    nombre: 'Minutos',
+    valor: checkIns.reduce((total, checkIn) => total + (checkIn.datos?.minutos ?? 0), 0),
     meta: config.metaMinutos,
     unidad: 'min',
+    direccion: 'MAS',
+    rango: null,
   }),
   preguntasDeReflexion: [
     { texto: 'Resume en 2 frases sin mirar', nivel: NIVELES_DE_CHECK_IN.ESTANDAR },
@@ -44,9 +47,9 @@ describe('registro de tipos', () => {
     }
   });
 
-  it('en R1a se eligen Fuerza y Personalizado; el resto es "Pronto" (spec 003, criterio 4)', () => {
+  it('con R1a, R1b y R1c abiertos se eligen Fuerza, Lectura, Personalizado, Proyecto, Habilidad y Bienestar; el resto es "Pronto" (spec 003, criterio 4)', () => {
     const disponibles = registroDeTipos.listar().filter((estado) => estado.disponible);
-    expect(disponibles.map((estado) => estado.clave)).toEqual(['FUERZA', 'PERSONALIZADO']);
+    expect(disponibles.map((estado) => estado.clave)).toEqual(['FUERZA', 'LECTURA', 'PERSONALIZADO', 'PROYECTO', 'HABILIDAD', 'BIENESTAR']);
   });
 
   it('Fuerza trae la meta de 3 sesiones por semana (HU-07)', () => {
@@ -57,10 +60,18 @@ describe('registro de tipos', () => {
     });
   });
 
+  it('Lectura y Bienestar tienen módulo (R1b)', () => {
+    expect(registroDeTipos.obtenerTipo('LECTURA').modulo?.clave).toBe('LECTURA');
+    expect(registroDeTipos.obtenerTipo('BIENESTAR').modulo?.clave).toBe('BIENESTAR');
+    expect(registroDeTipos.obtenerTipo('HABILIDAD').modulo?.clave).toBe('HABILIDAD');
+  });
+
   it('expone el módulo de cálculos cuando existe', () => {
     const registro = crearRegistro([tipoDePrueba], () => true);
     expect(registro.obtenerTipo('LECTURA').modulo?.nombre).toBe('Lectura');
     expect(registro.obtenerTipo('FUERZA').modulo).toBeNull();
+    expect(registroDeTipos.obtenerTipo('FUERZA').modulo?.clave).toBe('FUERZA');
+    expect(registroDeTipos.obtenerTipo('PERSONALIZADO').modulo?.clave).toBe('PERSONALIZADO');
     expect(registro.obtenerTipo('FINANZAS').disponible).toBe(true);
   });
 
@@ -73,6 +84,8 @@ describe('contrato TipoDeSeguimiento', () => {
   const entrada = {
     checkIns: [{ fecha: '2026-12-15', estado: ESTADOS_DE_CHECK_IN.HECHO, energia: 4, esfuerzo: null, datos: { minutos: 20 } }],
     config: { metaMinutos: 90 },
+    hoy: '2026-12-15',
+    metaSemanal: null,
   } as const;
 
   it('el esquema valida check_in.datos', () => {
@@ -81,7 +94,7 @@ describe('contrato TipoDeSeguimiento', () => {
   });
 
   it('calcula el KPI principal con valor, meta y unidad', () => {
-    expect(tipoDePrueba.calcularKpiPrincipal(entrada)).toEqual({ valor: 20, meta: 90, unidad: 'min' });
+    expect(tipoDePrueba.calcularKpiPrincipal(entrada)).toEqual({ nombre: 'Minutos', valor: 20, meta: 90, unidad: 'min', direccion: 'MAS', rango: null });
   });
 
   it('las preguntas condicionales solo aplican cuando se cumple su condición', () => {
@@ -92,7 +105,7 @@ describe('contrato TipoDeSeguimiento', () => {
 
   it('evaluarAlertas devuelve solo las que se disparan, de mayor a menor prioridad (P-12)', () => {
     expect(evaluarAlertas(tipoDePrueba.reglasDeAlerta, entrada)).toEqual([{ mensaje: 'Meta muy alta', prioridad: 5 }]);
-    expect(evaluarAlertas(tipoDePrueba.reglasDeAlerta, { checkIns: [], config: { metaMinutos: 90 } })).toEqual([
+    expect(evaluarAlertas(tipoDePrueba.reglasDeAlerta, { ...entrada, checkIns: [] })).toEqual([
       { mensaje: 'Meta muy alta', prioridad: 5 },
       { mensaje: 'Sin lecturas', prioridad: 1 },
     ]);

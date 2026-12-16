@@ -15,6 +15,7 @@ const GIMNASIO: HabitoDelCheckIn = {
   frase: 'Si salgo de clase, entonces voy al gimnasio',
   tipo: 'FUERZA',
   nivelPorDefecto: 'ESTANDAR',
+  config: {},
 };
 const alTerminar = vi.fn();
 
@@ -61,10 +62,56 @@ describe('PantallaCheckIn (HU-08, spec 004)', () => {
     expect(screen.getByLabelText('¿Qué ajustas la próxima vez?')).toBeInTheDocument();
   });
 
-  it('usa la pregunta del tipo y avisa que las series llegan con Fuerza', () => {
+  it('usa la pregunta del tipo', () => {
     renderizar();
     expect(screen.getByLabelText('¿Cómo te fue y qué aprendiste?')).toBeInTheDocument();
-    expect(screen.getByText(/Las series, pesos y el plan/)).toBeInTheDocument();
+  });
+
+  it('Personalizado: captura cada métrica según su forma y guarda los datos validados (HU-15)', async () => {
+    const meditacion = '0b6c9a3e-6d1f-4b8e-9c2a-1f5e7d3a9b10';
+    const animo = '7f2e4c1a-3b5d-4e6f-8a9b-0c1d2e3f4a5b';
+    const metrica = { unidad: '', meta: null, periodo: 'SEMANAL', direccion: 'MAS', rango: null, opciones: [], principal: false } as const;
+    const usuario = renderizar({
+      id: 'h2',
+      frase: 'Meditar',
+      tipo: 'PERSONALIZADO',
+      nivelPorDefecto: 'ESTANDAR',
+      config: {
+        metricas: [
+          { ...metrica, id: meditacion, nombre: 'Meditación', forma: 'DURACION', unidad: 'min', principal: true },
+          { ...metrica, id: animo, nombre: 'Ánimo', forma: 'LISTA', opciones: ['Bien', 'Regular'] },
+        ],
+      },
+    });
+    await usuario.click(screen.getByRole('button', { name: 'Hecho' }));
+    await usuario.type(screen.getByLabelText('Meditación (min)'), '-3');
+    await usuario.click(screen.getByRole('button', { name: 'Guardar' }));
+    expect(screen.getByText('Meditación: no puede ser negativo')).toBeInTheDocument();
+    expect(infraestructura.guardarCheckIn).not.toHaveBeenCalled();
+
+    await usuario.clear(screen.getByLabelText('Meditación (min)'));
+    await usuario.type(screen.getByLabelText('Meditación (min)'), '15');
+    await usuario.click(screen.getByRole('button', { name: 'Bien' }));
+    await usuario.click(screen.getByRole('button', { name: 'Guardar' }));
+    await waitFor(() => expect(alTerminar).toHaveBeenCalled());
+    expect(guardado()?.datos).toEqual({ valores: { [meditacion]: 15, [animo]: 'Bien' } });
+  });
+
+  it('muestra el contenido propio del tipo (Fuerza: empezar sesión)', () => {
+    render(
+      envolver(
+        <PantallaCheckIn
+          userId="u"
+          habito={GIMNASIO}
+          fecha={FECHA}
+          existente={null}
+          alTerminar={alTerminar}
+          alCancelar={vi.fn()}
+          contenidoDelTipo={<a href="/fuerza">Empezar sesión</a>}
+        />,
+      ),
+    );
+    expect(screen.getByRole('link', { name: 'Empezar sesión' })).toBeInTheDocument();
   });
 
   it('no guarda sin estado y lo dice junto al campo', async () => {
@@ -131,6 +178,7 @@ describe('PantallaCheckIn (HU-08, spec 004)', () => {
       esfuerzo: null,
       contexto: [],
       reflexion: { nota: 'Solo tren superior', comoFue: '', porQue: '', ajuste: '', condicionales: {} },
+      datos: {},
     };
     const usuario = renderizar(GIMNASIO, existente);
     expect(screen.getByRole('radio', { name: 'Rápido' })).toBeChecked();
@@ -186,6 +234,7 @@ describe('MarcarHecho (RNF-01: un toque)', () => {
             motivoNoHecho: 'CLIMA',
             energia: null,
             esfuerzo: null,
+            datos: {},
             contexto: [],
             reflexion: { nota: '', comoFue: '', porQue: '', ajuste: '', condicionales: {} },
           }}
