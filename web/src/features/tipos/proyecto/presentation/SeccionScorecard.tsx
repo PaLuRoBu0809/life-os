@@ -11,6 +11,7 @@ import {
   MENSAJE_ESTRATEGIA,
   NOMBRE_DE_FUENTE,
   revisaLaEstrategia,
+  describirRojo,
   semanaEnRojo,
   sugiereSubirMeta,
   type ColorDeSemana,
@@ -164,7 +165,7 @@ function FilaIndicador({ userId, indicador, proyecto, hoy }: { readonly userId: 
       {enRojo && (
         <button
           type="button"
-          onClick={() => crearProblema.mutate({ proyectoId: proyecto.id, indicadorId: indicador.id, semana: enRojo, descripcion: `${indicador.nombre} en rojo la semana del ${enRojo}` })}
+          onClick={() => crearProblema.mutate({ proyectoId: proyecto.id, indicadorId: indicador.id, semana: enRojo, descripcion: describirRojo(indicador.nombre, enRojo) })}
           disabled={crearProblema.isPending || crearProblema.isSuccess}
           className="min-h-11 text-[14px] font-medium text-accion disabled:opacity-50"
         >

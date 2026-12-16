@@ -2,7 +2,7 @@ import { supabase } from '@/shared/supabase/cliente.ts';
 import type { Json } from '@/shared/supabase/tipos.ts';
 import { esquemaMedicionResultado, TIPOS_DE_MEDICION, trimestreDe, type MedicionResultado, type NuevoOkr, type Okr } from '../domain/okr.ts';
 import { ESTADOS_DE_PROYECTO, type EstadoDeProyecto, type NuevoProyecto, type Proyecto, type RegistroDeConstruccion } from '../domain/proyecto.ts';
-import { esquemaFormula, type Indicador, type NuevoIndicador } from '../domain/scorecard.ts';
+import { esquemaFormula, problemasEnRojo, type Indicador, type NuevoIndicador } from '../domain/scorecard.ts';
 import { ACERCA_META, type AcercaMeta } from '../domain/tipo.ts';
 
 // ───────────────────────── proyectos y registros ─────────────────────────
@@ -239,4 +239,12 @@ export async function guardarProblema(id: string, cambios: { readonly causa: str
     .update({ causa: cambios.causa.trim() || null, accion: cambios.accion.trim() || null, resuelto_en: cambios.resuelto ? new Date().toISOString() : null })
     .eq('id', id);
   if (error) throw error;
+}
+
+/** Pasa a problemas los indicadores en rojo de la última semana cerrada; devuelve cuántos (HU-40, HU-64). */
+export async function llevarRojosAProblemas(hoy: string): Promise<number> {
+  const [proyectos, indicadores] = await Promise.all([leerProyectos(), leerIndicadores()]);
+  const problemas = problemasEnRojo(proyectos, indicadores, hoy);
+  for (const problema of problemas) await crearProblema(problema);
+  return problemas.length;
 }

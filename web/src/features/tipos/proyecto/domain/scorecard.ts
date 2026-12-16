@@ -115,3 +115,26 @@ export function revisaLaEstrategia(historiales: readonly (readonly SemanaDeIndic
   const desde = sumarDias(lunesDeLaSemana(hoy), -SEMANAS_PARA_REVISAR_ESTRATEGIA * 7);
   return resultados.every((resultado) => valorEn(resultado.medicion, hoy) === valorEn(resultado.medicion, sumarDias(desde, -1)));
 }
+
+export interface ProblemaEnRojo {
+  readonly proyectoId: string;
+  readonly indicadorId: string;
+  readonly semana: string;
+  readonly descripcion: string;
+}
+
+export const describirRojo = (nombre: string, semana: string): string => `${nombre} en rojo la semana del ${semana}`;
+
+/** Indicadores en rojo la última semana cerrada: la revisión semanal los pasa a problemas al cerrar (HU-64, HU-40). */
+export function problemasEnRojo(
+  proyectos: readonly { readonly id: string; readonly registros: readonly CheckInDeConstruccion[] }[],
+  indicadores: readonly Indicador[],
+  hoy: string,
+): readonly ProblemaEnRojo[] {
+  return indicadores.flatMap((indicador) => {
+    const proyecto = proyectos.find((actual) => actual.id === indicador.proyectoId);
+    if (!proyecto) return [];
+    const semana = semanaEnRojo(historialDeIndicador(indicador, proyecto.registros, hoy));
+    return semana === null ? [] : [{ proyectoId: proyecto.id, indicadorId: indicador.id, semana, descripcion: describirRojo(indicador.nombre, semana) }];
+  });
+}

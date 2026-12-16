@@ -1,4 +1,4 @@
-import { BookOpen, ChevronRight, CircleUser, Dumbbell, FolderKanban, Network, RotateCcw, Smile, type LucideIcon } from 'lucide-react';
+import { BookOpen, CalendarCheck, ChevronRight, Goal, CircleUser, Dumbbell, FolderKanban, Network, RotateCcw, Smile, type LucideIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { CAMINOS } from './caminos.ts';
 
@@ -14,6 +14,8 @@ const MODULOS: readonly Modulo[] = [
   { camino: CAMINOS.RUTINAS, nombre: 'Rutinas de gimnasio', detalle: 'Ejercicios y orden de cada rutina', Icono: Dumbbell },
   { camino: CAMINOS.PROYECTOS, nombre: 'Proyectos', detalle: 'Siguiente paso, OKR y Scorecard', Icono: FolderKanban },
   { camino: CAMINOS.HABILIDADES, nombre: 'Habilidades', detalle: 'Tu mapa, retención y % dentro del roadmap', Icono: Network },
+  { camino: CAMINOS.METAS, nombre: 'Metas', detalle: 'De lo diario a lo semestral, con avance automático', Icono: Goal },
+  { camino: CAMINOS.REVISION, nombre: 'Revisión semanal', detalle: 'Qué funcionó, qué no y 3 prioridades', Icono: CalendarCheck },
   { camino: CAMINOS.REPASOS, nombre: 'Repasos', detalle: 'Las preguntas que tocan hoy', Icono: RotateCcw },
   { camino: CAMINOS.BIBLIOTECA, nombre: 'Biblioteca', detalle: 'Tus libros, avance e ideas clave', Icono: BookOpen },
   { camino: CAMINOS.MINDSET, nombre: 'Mindset', detalle: 'Ánimo, energía y lecciones de la semana', Icono: Smile },

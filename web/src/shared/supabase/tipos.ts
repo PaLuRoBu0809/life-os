@@ -499,6 +499,20 @@ isOneToOne: true
       referencedColumns: ["id"]
     }
                   ]
+                },"revision_semanal": {
+                  Row: {
+                    "actualizado_en": string,"creado_en": string,"funciono": string | null,"id": string,"no_funciono": string | null,"prioridades": (string)[],"semana": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "actualizado_en"?: string,"creado_en"?: string,"funciono"?: string | null,"id"?: string,"no_funciono"?: string | null,"prioridades"?: (string)[],"semana": string,"user_id"?: string
+                  }
+                  Update: {
+                    "actualizado_en"?: string,"creado_en"?: string,"funciono"?: string | null,"id"?: string,"no_funciono"?: string | null,"prioridades"?: (string)[],"semana"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"rutina": {
                   Row: {
                     "actualizado_en": string,"creado_en": string,"id": string,"nombre": string,"user_id": string

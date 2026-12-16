@@ -18,6 +18,7 @@ import {
   leerOkr,
   leerProblemas,
   leerProyectos,
+  llevarRojosAProblemas,
   type Problema,
 } from '../infrastructure/proyectos.ts';
 
@@ -59,3 +60,6 @@ export const useCrearProblema = (userId: string) =>
   useMutacionDeProyecto(userId, (nuevo: Pick<Problema, 'proyectoId' | 'indicadorId' | 'semana' | 'descripcion'>) => crearProblema(nuevo));
 export const useGuardarProblema = (userId: string) =>
   useMutacionDeProyecto(userId, ({ id, cambios }: { readonly id: string; readonly cambios: { readonly causa: string; readonly accion: string; readonly resuelto: boolean } }) => guardarProblema(id, cambios));
+
+/** Al cerrar la revisión semanal (HU-40). */
+export const useLlevarRojosAProblemas = (userId: string) => useMutacionDeProyecto(userId, (hoy: string) => llevarRojosAProblemas(hoy));

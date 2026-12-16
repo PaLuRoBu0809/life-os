@@ -6,16 +6,22 @@ import { PantallaCheckIn, fechaLocal, useCheckInsDeFecha } from '@/features/chec
 import { useUsuarioActual } from '@/features/cuenta';
 import { AsistenteHabito, configDelHabito, fraseDelPlan, useHabitos } from '@/features/habitos';
 import { PantallaHoy } from '@/features/hoy';
+import { PantallaMetas, PantallaRevision, TarjetaPrioridades } from '@/features/metas';
 import { PantallaMindset, PantallaProgreso } from '@/features/progreso';
 import { PantallaNotas, type DescribirEnlace } from '@/features/notas';
 import { CrearPreguntas, PantallaRepasos, TarjetaRepasosDeHoy, useRetenciones } from '@/features/repaso';
-import { PantallaBiblioteca, PantallaHabilidades, PantallaLibro, PantallaProyecto, PantallaProyectos, PantallaRutinas, PantallaSesion, useHabilidades, useLibros, useProyectos } from '@/features/tipos';
+import { PantallaBiblioteca, PantallaHabilidades, PantallaLibro, PantallaProyecto, PantallaProyectos, PantallaRutinas, PantallaSesion, useHabilidades, useLibros, useLlevarRojosAProblemas, useProyectos } from '@/features/tipos';
 import { CAMINOS, PARAMETRO_AREA, caminoCheckIn, caminoLibro, caminoNuevoHabito, caminoProyecto, caminoSesionFuerza } from './caminos.ts';
 
 export function RutaHoy() {
   const userId = useUsuarioActual();
   const [hoy] = useState(() => fechaLocal(new Date()));
-  return <PantallaHoy enlaceNuevoHabito={caminoNuevoHabito()} enlaceDelHabito={caminoCheckIn} encabezado={<TarjetaRepasosDeHoy userId={userId} hoy={hoy} enlace={CAMINOS.REPASOS} />} />;
+  return <PantallaHoy enlaceNuevoHabito={caminoNuevoHabito()} enlaceDelHabito={caminoCheckIn} encabezado={
+        <>
+          <TarjetaPrioridades userId={userId} hoy={hoy} />
+          <TarjetaRepasosDeHoy userId={userId} hoy={hoy} enlace={CAMINOS.REPASOS} />
+        </>
+      } />;
 }
 
 export function RutaAreas() {
@@ -193,6 +199,20 @@ export function RutaHabilidades() {
   const [hoy] = useState(() => fechaLocal(new Date()));
   const retenciones = useRetenciones(userId, hoy);
   return <PantallaHabilidades userId={userId} hoy={hoy} {...(retenciones.data ? { retenciones: retenciones.data } : {})} />;
+}
+
+export function RutaMetas() {
+  const userId = useUsuarioActual();
+  const [hoy] = useState(() => fechaLocal(new Date()));
+  return <PantallaMetas userId={userId} hoy={hoy} />;
+}
+
+export function RutaRevision() {
+  const userId = useUsuarioActual();
+  const [hoy] = useState(() => fechaLocal(new Date()));
+  // Al cerrar la revisión, los indicadores en rojo pasan a problemas (HU-40, HU-64).
+  const llevarRojos = useLlevarRojosAProblemas(userId);
+  return <PantallaRevision userId={userId} hoy={hoy} alGuardar={() => llevarRojos.mutate(hoy)} />;
 }
 
 export function RutaRepasos() {
