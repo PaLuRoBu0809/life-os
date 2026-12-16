@@ -64,6 +64,8 @@ export interface Habito extends NuevoHabito {
   readonly id: string;
   /** `habito.config` tal como está guardada; cada tipo la valida con su `esquemaConfig`. */
   readonly config: unknown;
+  /** Fecha local en que se creó: antes no cuenta para la constancia. */
+  readonly creadoEn: string;
 }
 
 /** La config que reciben los cálculos del tipo: la guardada más las métricas de Personalizado. */

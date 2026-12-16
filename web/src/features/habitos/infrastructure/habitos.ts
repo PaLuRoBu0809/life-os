@@ -1,3 +1,4 @@
+import { fechaLocal } from '@/shared/fechas.ts';
 import { supabase } from '@/shared/supabase/cliente.ts';
 import type { Json } from '@/shared/supabase/tipos.ts';
 import {
@@ -20,7 +21,7 @@ import {
 } from '../domain/habito.ts';
 
 const COLUMNAS =
-  `id, area_id, objetivo_id, tipo, disparador, accion, dias, hora, meta, nivel_por_defecto, config, metrica_personalizada(${COLUMNAS_METRICA})` as const;
+  `id, area_id, objetivo_id, tipo, disparador, accion, dias, hora, meta, nivel_por_defecto, config, creado_en, metrica_personalizada(${COLUMNAS_METRICA})` as const;
 
 interface FilaHabito {
   readonly id: string;
@@ -34,6 +35,7 @@ interface FilaHabito {
   readonly meta: Json | null;
   readonly nivel_por_defecto: string;
   readonly config: Json;
+  readonly creado_en: string;
   readonly metrica_personalizada: FilaMetrica[];
 }
 
@@ -59,6 +61,7 @@ function aDominio(fila: FilaHabito): Habito | null {
     nivelPorDefecto: leerNivel(fila.nivel_por_defecto),
     metricas: metricasDesdeFilas(fila.metrica_personalizada),
     config: fila.config,
+    creadoEn: fechaLocal(new Date(fila.creado_en)),
   };
 }
 

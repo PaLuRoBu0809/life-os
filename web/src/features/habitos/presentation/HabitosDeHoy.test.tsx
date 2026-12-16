@@ -15,6 +15,7 @@ const base: Omit<Habito, 'id' | 'accion' | 'disparador' | 'dias' | 'hora'> = {
   nivelPorDefecto: 'ESTANDAR',
   metricas: [],
   config: {},
+  creadoEn: '2026-11-01',
 };
 
 const infraestructuraHabitos = vi.hoisted(() => ({

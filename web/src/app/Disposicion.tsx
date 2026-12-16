@@ -1,12 +1,14 @@
-import { CircleUser, House, LayoutGrid } from 'lucide-react';
+import { ChartNoAxesColumn, CircleUser, House, LayoutGrid, Menu } from 'lucide-react';
 import { Link, NavLink, Outlet } from 'react-router-dom';
 import { cn } from '@/shared/ui/cn.ts';
 import { CAMINOS } from './caminos.ts';
 
-// Navegación inferior (ADR 0009). R1.3: Hoy y Áreas; Registrar, Progreso y Coach llegan después.
+// Navegación inferior (ADR 0009): máximo 5 pestañas en móvil; los módulos viven en "Más".
 const PESTANAS = [
   { camino: CAMINOS.HOY, nombre: 'Hoy', Icono: House },
+  { camino: CAMINOS.PROGRESO, nombre: 'Progreso', Icono: ChartNoAxesColumn },
   { camino: CAMINOS.AREAS, nombre: 'Áreas', Icono: LayoutGrid },
+  { camino: CAMINOS.MAS, nombre: 'Más', Icono: Menu },
 ] as const;
 
 export function Disposicion() {
@@ -36,7 +38,7 @@ export function Disposicion() {
                 end={camino === CAMINOS.HOY}
                 className={({ isActive }) =>
                   cn(
-                    'flex min-h-11 min-w-11 flex-col items-center justify-center gap-0.5 px-4 py-2 text-[13px]',
+                    'flex min-h-11 min-w-11 flex-col items-center justify-center gap-0.5 px-3 py-2 text-[13px]',
                     isActive ? 'font-semibold text-verde dark:text-bien' : 'text-tinta-suave',
                   )
                 }

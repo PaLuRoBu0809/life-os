@@ -6,6 +6,8 @@ export const CAMINOS = {
   CUENTA: '/cuenta',
   RUTINAS: '/fuerza/rutinas',
   SESION_FUERZA: '/fuerza/sesion/:habitoId',
+  PROGRESO: '/progreso',
+  MAS: '/mas',
 } as const;
 
 /** Parámetro de búsqueda con el área preseleccionada en el asistente. */
