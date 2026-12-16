@@ -7,8 +7,8 @@ import { useUsuarioActual } from '@/features/cuenta';
 import { AsistenteHabito, configDelHabito, fraseDelPlan, useHabitos } from '@/features/habitos';
 import { PantallaHoy } from '@/features/hoy';
 import { PantallaProgreso } from '@/features/progreso';
-import { PantallaRutinas, PantallaSesion } from '@/features/tipos';
-import { CAMINOS, PARAMETRO_AREA, caminoCheckIn, caminoNuevoHabito, caminoSesionFuerza } from './caminos.ts';
+import { PantallaBiblioteca, PantallaLibro, PantallaRutinas, PantallaSesion } from '@/features/tipos';
+import { CAMINOS, PARAMETRO_AREA, caminoCheckIn, caminoLibro, caminoNuevoHabito, caminoSesionFuerza } from './caminos.ts';
 
 export function RutaHoy() {
   return <PantallaHoy enlaceNuevoHabito={caminoNuevoHabito()} enlaceDelHabito={caminoCheckIn} />;
@@ -36,6 +36,19 @@ export function RutaNuevoHabito() {
 export function RutaRutinas() {
   const userId = useUsuarioActual();
   return <PantallaRutinas userId={userId} />;
+}
+
+export function RutaBiblioteca() {
+  const userId = useUsuarioActual();
+  return <PantallaBiblioteca userId={userId} caminoDelLibro={caminoLibro} />;
+}
+
+export function RutaLibro() {
+  const userId = useUsuarioActual();
+  const navegar = useNavigate();
+  const { libroId = '' } = useParams();
+  const [hoy] = useState(() => fechaLocal(new Date()));
+  return <PantallaLibro userId={userId} libroId={libroId} hoy={hoy} alVolver={() => navegar(CAMINOS.BIBLIOTECA)} />;
 }
 
 export function RutaSesionFuerza() {

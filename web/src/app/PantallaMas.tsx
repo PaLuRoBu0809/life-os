@@ -1,4 +1,4 @@
-import { ChevronRight, CircleUser, Dumbbell, type LucideIcon } from 'lucide-react';
+import { BookOpen, ChevronRight, CircleUser, Dumbbell, type LucideIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { CAMINOS } from './caminos.ts';
 
@@ -12,6 +12,7 @@ interface Modulo {
 // Módulos fuera de la navegación inferior, en el orden de prioridad de ADR 0015.
 const MODULOS: readonly Modulo[] = [
   { camino: CAMINOS.RUTINAS, nombre: 'Rutinas de gimnasio', detalle: 'Ejercicios y orden de cada rutina', Icono: Dumbbell },
+  { camino: CAMINOS.BIBLIOTECA, nombre: 'Biblioteca', detalle: 'Tus libros, avance e ideas clave', Icono: BookOpen },
   { camino: CAMINOS.CUENTA, nombre: 'Cuenta', detalle: 'Tu nombre, instalar la app y cerrar sesión', Icono: CircleUser },
 ];
 

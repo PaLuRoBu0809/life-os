@@ -1,0 +1,50 @@
+{
+  "descripcion": "Lectura (HU-30, 31; spec 008): % leído entero, validación de la página final y libros estancados 14 días.",
+  "porcentaje": [
+    { "nombre": "HU-30: página 80 de 320", "paginaActual": 80, "paginasTotal": 320, "esperado": 25 },
+    { "nombre": "sin empezar", "paginaActual": 0, "paginasTotal": 320, "esperado": 0 },
+    { "nombre": "terminado", "paginaActual": 320, "paginasTotal": 320, "esperado": 100 },
+    { "nombre": "redondeo al entero", "paginaActual": 333, "paginasTotal": 1000, "esperado": 33 },
+    { "nombre": "redondeo hacia arriba", "paginaActual": 1, "paginasTotal": 3, "esperado": 33 },
+    { "nombre": "nunca pasa de 100", "paginaActual": 400, "paginasTotal": 320, "esperado": 100 }
+  ],
+  "validacion": [
+    { "nombre": "avanza", "paginaFinal": 120, "anterior": 80, "paginasTotal": 320, "valida": true },
+    { "nombre": "misma página (releer)", "paginaFinal": 80, "anterior": 80, "paginasTotal": 320, "valida": true },
+    { "nombre": "HU-31: menor que la anterior", "paginaFinal": 60, "anterior": 80, "paginasTotal": 320, "valida": false },
+    { "nombre": "pasa del total", "paginaFinal": 321, "anterior": 80, "paginasTotal": 320, "valida": false },
+    { "nombre": "última página", "paginaFinal": 320, "anterior": 300, "paginasTotal": 320, "valida": true }
+  ],
+  "estancados": [
+    {
+      "nombre": "14 días sin sesión del libro A",
+      "hoy": "2026-12-16",
+      "checkIns": [
+        { "fecha": "2026-12-02", "estado": "HECHO", "libroId": "A", "libroTerminado": false },
+        { "fecha": "2026-12-15", "estado": "HECHO", "libroId": "B", "libroTerminado": false }
+      ],
+      "esperado": ["A"]
+    },
+    {
+      "nombre": "13 días todavía no cuenta",
+      "hoy": "2026-12-16",
+      "checkIns": [{ "fecha": "2026-12-03", "estado": "HECHO", "libroId": "A", "libroTerminado": false }],
+      "esperado": []
+    },
+    {
+      "nombre": "terminado no se estanca",
+      "hoy": "2026-12-16",
+      "checkIns": [{ "fecha": "2026-11-01", "estado": "HECHO", "libroId": "A", "libroTerminado": true }],
+      "esperado": []
+    },
+    {
+      "nombre": "un NO_HECHO no cuenta como sesión",
+      "hoy": "2026-12-16",
+      "checkIns": [
+        { "fecha": "2026-12-01", "estado": "HECHO", "libroId": "A", "libroTerminado": false },
+        { "fecha": "2026-12-15", "estado": "NO_HECHO", "libroId": "A", "libroTerminado": false }
+      ],
+      "esperado": ["A"]
+    }
+  ]
+}

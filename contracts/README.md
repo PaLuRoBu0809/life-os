@@ -9,6 +9,7 @@ Casos de entrada y salida esperada de los cálculos de dominio. Las pruebas de V
 | `vectores-constancia.json` | % de días cumplidos en 28 días, dos fallos seguidos | `features/progreso/domain` |
 | `vectores-estudio.json` | Nota necesaria, % de aciertos | `features/tipos/estudio/domain` |
 | `vectores-personalizado.json` | Valor del periodo de una métrica y % de cumplimiento por dirección (HU-15, P-10) | `features/tipos/personalizado/domain` |
+| `vectores-lectura.json` | % leído, validación de la página final, libros estancados 14 días (HU-30, 31) | `features/tipos/lectura/domain` |
 | `vectores-kpis.json` | Tendencia según dirección, progreso de la barra | `features/hoy/domain` |
 | `vectores-alertas.json` | Alerta de mayor prioridad del día; desempate por registro más reciente (P-12) | `features/hoy/domain` |
 

@@ -123,6 +123,20 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"libro": {
+                  Row: {
+                    "actualizado_en": string,"autor": string | null,"creado_en": string,"id": string,"paginas_total": number,"terminado_en": string | null,"titulo": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "actualizado_en"?: string,"autor"?: string | null,"creado_en"?: string,"id"?: string,"paginas_total": number,"terminado_en"?: string | null,"titulo": string,"user_id"?: string
+                  }
+                  Update: {
+                    "actualizado_en"?: string,"autor"?: string | null,"creado_en"?: string,"id"?: string,"paginas_total"?: number,"terminado_en"?: string | null,"titulo"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"metrica_personalizada": {
                   Row: {
                     "actualizado_en": string,"creado_en": string,"direccion": string | null,"forma": string,"habito_id": string,"id": string,"meta": number | null,"nombre": string,"opciones": (string)[],"orden": number,"periodo": string | null,"principal": boolean,"rango_max": number | null,"rango_min": number | null,"unidad": string | null,"user_id": string
@@ -266,6 +280,32 @@ isOneToOne: false
       columns: ["ejercicio_id"]
 isOneToOne: false
       referencedRelation: "ejercicio"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"sesion_lectura": {
+                  Row: {
+                    "actualizado_en": string,"capitulo": string | null,"check_in_id": string,"citas": (string)[],"creado_en": string,"id": string,"idea_aplicable": string | null,"libro_id": string,"minutos": number,"pagina_final": number,"resumen": string | null,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "actualizado_en"?: string,"capitulo"?: string | null,"check_in_id": string,"citas"?: (string)[],"creado_en"?: string,"id"?: string,"idea_aplicable"?: string | null,"libro_id": string,"minutos": number,"pagina_final": number,"resumen"?: string | null,"user_id"?: string
+                  }
+                  Update: {
+                    "actualizado_en"?: string,"capitulo"?: string | null,"check_in_id"?: string,"citas"?: (string)[],"creado_en"?: string,"id"?: string,"idea_aplicable"?: string | null,"libro_id"?: string,"minutos"?: number,"pagina_final"?: number,"resumen"?: string | null,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "sesion_lectura_check_in_id_fkey"
+      columns: ["check_in_id"]
+isOneToOne: true
+      referencedRelation: "check_in"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "sesion_lectura_libro_id_fkey"
+      columns: ["libro_id"]
+isOneToOne: false
+      referencedRelation: "libro"
       referencedColumns: ["id"]
     }
                   ]

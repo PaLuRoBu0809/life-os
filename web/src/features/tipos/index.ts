@@ -28,3 +28,5 @@ export { FORMULARIOS_DE_TIPO } from './presentation/mapa.ts';
 export type { FormularioDelTipo, PropsFormularioDelTipo } from './presentation/formularios.ts';
 export { PantallaRutinas } from './fuerza/presentation/PantallaRutinas.tsx';
 export { PantallaSesion } from './fuerza/presentation/PantallaSesion.tsx';
+export { PantallaBiblioteca } from './lectura/presentation/PantallaBiblioteca.tsx';
+export { PantallaLibro } from './lectura/presentation/PantallaLibro.tsx';

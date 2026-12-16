@@ -4,6 +4,7 @@
 import { CATALOGO_DE_TIPOS, CLAVES_DE_TIPO, estaAbierto, type ClaveTipo, type EntradaDelCatalogo } from './claves.ts';
 import type { TipoDeSeguimiento } from './contrato.ts';
 import { tipoFuerza } from '../fuerza/domain/tipo.ts';
+import { tipoLectura } from '../lectura/domain/tipo.ts';
 import { tipoPersonalizado } from '../personalizado/domain/tipo.ts';
 
 export type TipoRegistrado = TipoDeSeguimiento<unknown, unknown>;
@@ -34,6 +35,10 @@ export function crearRegistro(
 }
 
 // Cada tipo suma aquí su módulo de cálculos cuando está completo.
-const TIPOS_IMPLEMENTADOS: readonly TipoRegistrado[] = [tipoFuerza as TipoRegistrado, tipoPersonalizado as TipoRegistrado];
+const TIPOS_IMPLEMENTADOS: readonly TipoRegistrado[] = [
+  tipoFuerza as TipoRegistrado,
+  tipoPersonalizado as TipoRegistrado,
+  tipoLectura as TipoRegistrado,
+];
 
 export const registroDeTipos = crearRegistro(TIPOS_IMPLEMENTADOS);

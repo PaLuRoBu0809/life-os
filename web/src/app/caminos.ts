@@ -8,6 +8,8 @@ export const CAMINOS = {
   SESION_FUERZA: '/fuerza/sesion/:habitoId',
   PROGRESO: '/progreso',
   MAS: '/mas',
+  BIBLIOTECA: '/lectura/libros',
+  LIBRO: '/lectura/libros/:libroId',
 } as const;
 
 /** Parámetro de búsqueda con el área preseleccionada en el asistente. */
@@ -19,3 +21,5 @@ export const caminoNuevoHabito = (areaId?: string): string =>
 export const caminoCheckIn = (habitoId: string): string => CAMINOS.CHECK_IN.replace(':habitoId', encodeURIComponent(habitoId));
 
 export const caminoSesionFuerza = (habitoId: string): string => CAMINOS.SESION_FUERZA.replace(':habitoId', encodeURIComponent(habitoId));
+
+export const caminoLibro = (libroId: string): string => CAMINOS.LIBRO.replace(':libroId', encodeURIComponent(libroId));

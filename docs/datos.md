@@ -108,8 +108,8 @@ Migración `crear_fuerza` (R1.6): las cinco tablas con RLS `propietario_*` (las 
 
 | Tabla | Columnas | Notas |
 |---|---|---|
-| `libro` | `id`, `user_id`, `titulo`, `autor`, `paginas_total`, `terminado_en` | HU-30 |
-| `sesion_lectura` | `id`, `user_id`, `check_in_id`, `libro_id`, `minutos`, `pagina_final`, `capitulo?`, `resumen` (idea clave), `idea_aplicable` ("cómo lo aplico"), `citas text[]` | HU-31, 69. El enlace a habilidad o proyecto va en una `nota` (ADR 0018) |
+| `libro` | `id`, `user_id`, `titulo`, `autor?`, `paginas_total`, `terminado_en?` | HU-30. Migración `crear_lectura` |
+| `sesion_lectura` | `id`, `user_id`, `check_in_id` (único), `libro_id`, `minutos`, `pagina_final`, `capitulo?`, `resumen?` (idea clave), `idea_aplicable?` ("cómo lo aplico"), `citas text[]` | HU-31, 69. **Proyección** de `check_in.datos`: la escribe el trigger `sincronizar_sesion_lectura` al guardar un check-in de un hábito LECTURA (y la borra con `NO_HECHO`); llegar a la última página pone `libro.terminado_en`. Una página mayor que el total se rechaza. El enlace a habilidad o proyecto va en una `nota` (ADR 0018) |
 | `conversacion_cliente` (aplazada) | `id`, `user_id`, `check_in_id?`, `negocio`, `ciudad`, `persona_rol`, `problema`, `solucion_actual`, `costo`, `intentos_previos`, `compromiso` (`NINGUNO`/`REUNION`/`REFERIDO`/`PILOTO`/`PAGO`), `citas text[]`, `senal smallint`, `etiquetas text[]` | HU-33..35 |
 | `decision` | `id`, `user_id`, `area_id`, `hipotesis`, `a_favor`, `en_contra`, `decision`, `autor`, `reemplaza_id?` | HU-36. Sin `update`: política solo `insert`/`select` |
 | `comida_plantilla` / `comida` | `nombre`, `kcal`, `proteina_g`, `carbohidratos_g`, `grasa_g` / + `fecha`, `hora`, `origen` (`MANUAL`/`PLANTILLA`/`IA`) | HU-37, 38 |

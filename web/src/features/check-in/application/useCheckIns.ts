@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { guardarCheckIn, leerCheckInsDeFecha, leerCheckInsDeRango, type CheckInGuardado, type CheckInPorGuardar } from '../infrastructure/checkIns.ts';
+import { CLAVE_DATOS_DEL_TIPO } from '@/shared/consultas.ts';
 
 export const claveCheckIns = (userId: string, fecha: string) => ['check-ins', userId, fecha] as const;
 
@@ -25,6 +26,8 @@ export function useGuardarCheckIn(userId: string) {
       ]);
       // Constancia, KPIs y Semana se recalculan con el registro nuevo.
       void clienteDeConsultas.invalidateQueries({ queryKey: ['check-ins-rango', userId] });
+      // Los tipos con tablas propias (p. ej. `sesion_lectura`, que proyecta un trigger) se vuelven a leer.
+      void clienteDeConsultas.invalidateQueries({ queryKey: [CLAVE_DATOS_DEL_TIPO, userId] });
     },
   });
 }
