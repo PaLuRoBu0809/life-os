@@ -6,7 +6,7 @@ Formato: historia ("Como…, quiero…, para…") y criterios de aceptación en 
 
 **Estados:** ✅ hecho · 🟡 parcial · ⬜ por construir · 🔜 release futuro · 🔁 cambia por una decisión nueva
 
-Revisado el 2026-12-15. Los IDs HU-01…HU-52 son los de la especificación v2; HU-53…HU-57 vienen del diseño de estudio (ADR 0014); HU-58…HU-81 vienen de la visión personal (`../mi-vida.md`, ADR 0015–0020).
+Revisado el 2026-12-16 (R1 construido en `dev/r1`). Los IDs HU-01…HU-52 son los de la especificación v2; HU-53…HU-57 vienen del diseño de estudio (ADR 0014); HU-58…HU-81 vienen de la visión personal (`../mi-vida.md`, ADR 0015–0020).
 
 Releases según `../tareas.md`: **R1a** núcleo + gimnasio · **R1b** lectura, mindset y notas · **R1c** proyectos, habilidades y metas · **R2** calendario, cuerpo y datos · **R3** IA en la app y offline · **Aplazado** (ADR 0015: Universidad, Finanzas, Mom Test).
 
@@ -37,55 +37,55 @@ Releases según `../tareas.md`: **R1a** núcleo + gimnasio · **R1b** lectura, m
 | HU-03 | Sincronizar teléfono y PC | Must | R0 | ✅ |
 | HU-04 | Registrar sin internet | Should | R3 | 🔜 |
 | HU-05 | Exportar mis datos | Should | R3 | 🔜 |
-| HU-06 | Pantalla Hoy con 5 KPIs | Must | R1a | ⬜ |
-| HU-43 | Vista Semana con mapa de calor | Must | R1a | ⬜ |
+| HU-06 | Pantalla Hoy con 5 KPIs | Must | R1a | 🟡 (construida en `dev/r1`; falta el teléfono) |
+| HU-43 | Vista Semana con mapa de calor | Must | R1a | 🟡 (construida en `dev/r1`; falta el teléfono) |
 | HU-44 | Detalle de un KPI | Should | R2 | 🔜 |
 | HU-45 | Elegir mis KPIs | Could | R2 | 🔜 |
-| HU-07 | Crear hábito con asistente | Must | R1a | ⬜ |
-| HU-08 | Check-in en tres niveles | Must | R1a | ⬜ |
-| HU-09 | Recordatorio push | Must | R1b | 🔜 |
-| HU-10 | Límite de notificaciones | Must | R1b | 🔜 |
+| HU-07 | Crear hábito con asistente | Must | R1a | ✅ (PR #4; falta probar en el teléfono) |
+| HU-08 | Check-in en tres niveles | Must | R1a | 🟡 (construida en `dev/r1`; falta el teléfono) |
+| HU-09 | Recordatorio push | Must | R1b | 🟡 (construida en `dev/r1`; falta el teléfono) |
+| HU-10 | Límite de notificaciones | Must | R1b | 🟡 (construida en `dev/r1`; falta el teléfono) |
 | HU-11 | Posponer una tarea | Should | R2 | 🔜 |
 | HU-13 | Resumen matutino | Could | R2 | 🔜 |
 | HU-46 | "No lo hice" con motivo | Should | R2 | 🔜 |
 | HU-47 | Objetivos con fecha | Should | R1c | 🔁 (incluida en HU-71) |
-| HU-14 | Crear un área | Must | R1a | ⬜ |
-| HU-17 | Elegir un tipo de seguimiento | Must | R1a | ⬜ |
-| HU-15 | Tipo Personalizado | Should | R1a | ⬜ |
+| HU-14 | Crear un área | Must | R1a | ✅ (PR #4; falta probar en el teléfono) |
+| HU-17 | Elegir un tipo de seguimiento | Must | R1a | ✅ (PR #4; falta probar en el teléfono) |
+| HU-15 | Tipo Personalizado | Should | R1a | 🟡 (construida en `dev/r1`; falta el teléfono) |
 | HU-49 | Packs de inicio | Should | R2 | 🔜 |
 | HU-18 | Archivar área u objetivo | Could | R2 | 🔜 |
 | HU-48 | La IA sugiere el tipo | Could | R3 | 🔜 |
-| HU-19 | Rutinas de gimnasio | Must | R1a | ⬜ |
-| HU-20 | Registrar series | Must | R1a | ⬜ |
+| HU-19 | Rutinas de gimnasio | Must | R1a | 🟡 (construida en `dev/r1`; falta el teléfono) |
+| HU-20 | Registrar series | Must | R1a | 🟡 (construida en `dev/r1`; falta el teléfono) |
 | HU-21 | Última sesión y sugerencia | Should | R1a | 🔁 (apoyo del plan, P-18) |
-| HU-50 | Comparativa al cerrar la sesión | Must | R1a | ⬜ |
-| HU-58 | Plan de la próxima sesión | Must | R1a | ⬜ |
-| HU-59 | Real vs. plan y propuesta | Must | R1a | ⬜ |
-| HU-60 | Temporizador de descanso | Should | R1a | ⬜ |
+| HU-50 | Comparativa al cerrar la sesión | Must | R1a | 🟡 (construida en `dev/r1`; falta el teléfono) |
+| HU-58 | Plan de la próxima sesión | Must | R1a | 🟡 (construida en `dev/r1`; falta el teléfono) |
+| HU-59 | Real vs. plan y propuesta | Must | R1a | 🟡 (construida en `dev/r1`; falta el teléfono) |
+| HU-60 | Temporizador de descanso | Should | R1a | 🟡 (construida en `dev/r1`; falta el teléfono) |
 | HU-22 | Récords y series por músculo | Should | R2 | 🔜 |
 | HU-23 | Peso corporal | Could | R2 | 🔜 |
-| HU-30 | Agregar libros | Must | R1b | 🔜 |
-| HU-31 | Sesión de lectura con resumen | Must | R1b | 🔜 |
-| HU-69 | Idea clave y aplicación | Must | R1b | 🔜 |
-| HU-70 | Mindset en menos de 1 minuto | Must | R1b | 🔜 |
+| HU-30 | Agregar libros | Must | R1b | 🟡 (construida en `dev/r1`; falta el teléfono) |
+| HU-31 | Sesión de lectura con resumen | Must | R1b | 🟡 (construida en `dev/r1`; falta el teléfono) |
+| HU-69 | Idea clave y aplicación | Must | R1b | 🟡 (construida en `dev/r1`; falta el teléfono) |
+| HU-70 | Mindset en menos de 1 minuto | Must | R1b | 🟡 (construida en `dev/r1`; falta el teléfono) |
 | HU-32 | Fecha estimada de término | Could | R2 | 🔜 |
-| HU-73 | Nota enlazada | Must | R1b | 🔜 |
-| HU-74 | Búsqueda global | Must | R1b | 🔜 |
-| HU-75 | Nota → preguntas de repaso | Should | R1c | 🔜 |
-| HU-62 | Check-in de construcción | Must | R1c | 🔜 |
-| HU-63 | OKR trimestral | Must | R1c | 🔜 |
-| HU-64 | Scorecard semanal | Must | R1c | 🔜 |
-| HU-65 | Registro de aprendizaje | Must | R1c | 🔜 |
-| HU-66 | Grafo y conexiones | Must | R1c | 🔜 |
-| HU-67 | Retención por habilidad | Should | R1c | 🔜 |
-| HU-68 | % dentro del roadmap | Should | R1c | 🔜 |
-| HU-55 | Banco de preguntas propias | Should | R1c | 🔜 (lo mínimo, vía HU-75) |
-| HU-56 | Repaso por pregunta (FSRS) | Should | R1c | 🔜 |
-| HU-27 | Repasos en Hoy | Should | R1c | 🔜 |
-| HU-71 | Metas por niveles enlazadas | Must | R1c | 🔜 |
-| HU-72 | Avance automático | Must | R1c | 🔜 |
-| HU-39 | Constancia de 28 días | Must | R1a | ⬜ |
-| HU-40 | Revisión semanal | Must | R1c | 🔜 |
+| HU-73 | Nota enlazada | Must | R1b | 🟡 (construida en `dev/r1`; falta el teléfono) |
+| HU-74 | Búsqueda global | Must | R1b | 🟡 (construida en `dev/r1`; falta el teléfono) |
+| HU-75 | Nota → preguntas de repaso | Should | R1c | 🟡 (construida en `dev/r1`; falta el teléfono) |
+| HU-62 | Check-in de construcción | Must | R1c | 🟡 (construida en `dev/r1`; falta el teléfono) |
+| HU-63 | OKR trimestral | Must | R1c | 🟡 (construida en `dev/r1`; falta el teléfono) |
+| HU-64 | Scorecard semanal | Must | R1c | 🟡 (construida en `dev/r1`; falta el teléfono) |
+| HU-65 | Registro de aprendizaje | Must | R1c | 🟡 (construida en `dev/r1`; falta el teléfono) |
+| HU-66 | Grafo y conexiones | Must | R1c | 🟡 (construida en `dev/r1`; falta el teléfono) |
+| HU-67 | Retención por habilidad | Should | R1c | 🟡 (construida en `dev/r1`; falta el teléfono) |
+| HU-68 | % dentro del roadmap | Should | R1c | 🟡 (construida en `dev/r1`; falta el teléfono) |
+| HU-55 | Banco de preguntas propias | Should | R1c | 🟡 (lo mínimo, vía HU-75, en `dev/r1`) |
+| HU-56 | Repaso por pregunta (FSRS) | Should | R1c | 🟡 (construida en `dev/r1`; falta el teléfono) |
+| HU-27 | Repasos en Hoy | Should | R1c | 🟡 (construida en `dev/r1`; falta el teléfono) |
+| HU-71 | Metas por niveles enlazadas | Must | R1c | 🟡 (construida en `dev/r1`; falta el teléfono) |
+| HU-72 | Avance automático | Must | R1c | 🟡 (construida en `dev/r1`; falta el teléfono) |
+| HU-39 | Constancia de 28 días | Must | R1a | 🟡 (construida en `dev/r1`; falta el teléfono) |
+| HU-40 | Revisión semanal | Must | R1c | 🟡 (construida en `dev/r1`; falta el teléfono) |
 | HU-76 | Plantilla semanal por franjas | Must | R2 | 🔜 |
 | HU-77 | Ajuste del día | Must | R2 | 🔜 |
 | HU-78 | Sincronizar con Google Calendar | Must | R2 | 🔜 |

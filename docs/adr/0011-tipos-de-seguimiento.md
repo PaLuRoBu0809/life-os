@@ -32,6 +32,8 @@ interface TipoDeSeguimiento<Datos> {
 }
 ```
 
+> **Cómo quedó en el código (P-26 y P-28, propuestas):** el contrato vive en `web/src/features/tipos/domain/contrato.ts` sin `Formulario` (el dominio no importa React): `clave`, `nombre`, `release`, `esquemaDatos`, `esquemaConfig`, `calcularKpiPrincipal(entrada)` con `{ checkIns, config, hoy, metaSemanal }`, `preguntasDeReflexion`, `reglasDeAlerta` y `manualDelAgente`. Los formularios se registran aparte en `features/tipos/presentation/mapa.ts`. Si el equipo acepta P-26, este bloque se reemplaza por ese.
+
 Un registro central (`tipos/registro.ts`) lista los tipos disponibles por release. Los esquemas Zod se comparten con las Edge Functions para validar lo que propone la IA.
 
 ## Consecuencias

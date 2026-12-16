@@ -18,9 +18,17 @@ Plantillas en [`_plantillas/`](_plantillas/). Reglas:
 | Spec | Release | Estado |
 |---|---|---|
 | [001-fundaciones](001-fundaciones/spec.md) | R0 | 🟡 (desplegada; falta la prueba en el teléfono) |
-| [002-nucleo-datos](002-nucleo-datos/spec.md) | R1a | ⬜ lista para construir |
-| 003-areas-y-asistente | R1a | por escribir |
-| 004-check-in | R1a | por escribir |
-| [005-fuerza](005-fuerza/spec.md) | R1a | ⬜ lista para construir (depende de 002 y 004) |
-| 006-constancia | R1a | por escribir |
-| 007-hoy | R1a | por escribir |
+| [002-nucleo-datos](002-nucleo-datos/spec.md) | R1a | ✅ fusionada (PR #4) |
+| [003-areas-y-asistente](003-areas-y-asistente/spec.md) | R1a | 🟡 asistente fusionado (PR #4); Personalizado en `dev/r1` |
+| [004-check-in](004-check-in/spec.md) | R1a | 🟡 construida en `dev/r1` |
+| [005-fuerza](005-fuerza/spec.md) | R1a | 🟡 construida en `dev/r1` |
+| [006-constancia](006-constancia/spec.md) | R1a | 🟡 construida en `dev/r1` |
+| [007-hoy](007-hoy/spec.md) | R1a | 🟡 construida en `dev/r1` |
+| [008-lectura](008-lectura/spec.md) | R1b | 🟡 construida en `dev/r1` |
+| [009-bienestar](009-bienestar/spec.md) | R1b | 🟡 construida en `dev/r1` |
+| [010-notas](010-notas/spec.md) | R1b | 🟡 construida en `dev/r1` |
+| [011-recordatorios](011-recordatorios/spec.md) | R1b | 🟡 construida en `dev/r1`; faltan llaves VAPID y secretos |
+| [012-proyecto](012-proyecto/spec.md) | R1c | 🟡 construida en `dev/r1` |
+| [013-habilidad](013-habilidad/spec.md) | R1c | 🟡 construida en `dev/r1` |
+| [014-repaso](014-repaso/spec.md) | R1c | 🟡 construida en `dev/r1` |
+| [015-metas](015-metas/spec.md) | R1c | 🟡 construida en `dev/r1` |
