@@ -13,6 +13,8 @@ const base: Omit<Habito, 'id' | 'accion' | 'disparador' | 'dias' | 'hora'> = {
   tipo: 'FUERZA',
   meta: { descripcion: 'Sesiones por semana', valor: 3, unidad: 'sesiones', periodo: 'SEMANAL' },
   nivelPorDefecto: 'ESTANDAR',
+  metricas: [],
+  config: {},
 };
 
 const infraestructuraHabitos = vi.hoisted(() => ({

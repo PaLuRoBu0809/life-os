@@ -101,6 +101,7 @@ describe('AsistenteHabito (spec 003)', () => {
       meta: { descripcion: 'Sesiones por semana', valor: 3, unidad: 'sesiones', periodo: 'SEMANAL' },
       nivelPorDefecto: 'PROFUNDO',
       hora: '18:30',
+      metricas: [],
     });
   });
 

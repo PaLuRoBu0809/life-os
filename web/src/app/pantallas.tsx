@@ -4,7 +4,7 @@ import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { PantallaAreas } from '@/features/areas';
 import { PantallaCheckIn, fechaLocal, useCheckInsDeFecha } from '@/features/check-in';
 import { useUsuarioActual } from '@/features/cuenta';
-import { AsistenteHabito, fraseDelPlan, useHabitos } from '@/features/habitos';
+import { AsistenteHabito, configDelHabito, fraseDelPlan, useHabitos } from '@/features/habitos';
 import { PantallaHoy } from '@/features/hoy';
 import { CAMINOS, PARAMETRO_AREA, caminoCheckIn, caminoNuevoHabito } from './caminos.ts';
 
@@ -51,7 +51,13 @@ export function RutaCheckIn() {
   return (
     <PantallaCheckIn
       userId={userId}
-      habito={{ id: habito.id, frase: fraseDelPlan(habito), tipo: habito.tipo, nivelPorDefecto: habito.nivelPorDefecto }}
+      habito={{
+        id: habito.id,
+        frase: fraseDelPlan(habito),
+        tipo: habito.tipo,
+        nivelPorDefecto: habito.nivelPorDefecto,
+        config: configDelHabito(habito),
+      }}
       fecha={fecha}
       existente={checkIns.data.find((checkIn) => checkIn.habitoId === habito.id) ?? null}
       alTerminar={() => navegar(CAMINOS.HOY)}

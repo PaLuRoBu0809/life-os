@@ -2,6 +2,7 @@ import { ArrowLeft } from 'lucide-react';
 import { useState } from 'react';
 import { useAreas } from '@/features/areas';
 import { useCrearHabito, useObjetivosAbiertos } from '../application/useHabitos.ts';
+import { esquemaMetricas } from '@/features/tipos';
 import { esquemaHora, esquemaMeta, esquemaPlan, NIVEL_POR_DEFECTO, type NuevoHabito } from '../domain/habito.ts';
 import { PasoArea, PasoMeta, PasoPlan, PasoRecordatorio, PasoReflexion, PasoTipo, type Borrador } from './pasos.tsx';
 
@@ -18,14 +19,21 @@ const BORRADOR_VACIO: Borrador = {
   meta: null,
   nivelPorDefecto: NIVEL_POR_DEFECTO,
   hora: '',
+  metricas: [],
 };
+
+const usaMetricas = (borrador: Borrador): boolean => borrador.tipo === 'PERSONALIZADO';
 
 /** Devuelve el mensaje que impide avanzar desde el paso, o null si se puede seguir. */
 function validarPaso(paso: number, borrador: Borrador): string | null {
   if (paso === 0) return borrador.tipo ? null : 'Elige cómo quieres medirlo';
   if (paso === 1) return borrador.areaId ? null : 'Elige o crea un área';
   if (paso === 2) return esquemaPlan.safeParse(borrador).error?.issues[0]?.message ?? null;
-  if (paso === 3) return esquemaMeta.safeParse(borrador.meta).error?.issues[0]?.message ?? null;
+  if (paso === 3) {
+    const meta = esquemaMeta.safeParse(borrador.meta).error?.issues[0]?.message ?? null;
+    if (meta || !usaMetricas(borrador)) return meta;
+    return esquemaMetricas.safeParse(borrador.metricas).error?.issues[0]?.message ?? null;
+  }
   if (paso === 5) return esquemaHora.safeParse(borrador.hora || null).error?.issues[0]?.message ?? null;
   return null;
 }
@@ -42,6 +50,7 @@ function aNuevoHabito(borrador: Borrador): NuevoHabito | null {
     meta: meta.data,
     nivelPorDefecto: borrador.nivelPorDefecto,
     hora: borrador.hora || null,
+    metricas: usaMetricas(borrador) ? borrador.metricas : [],
   };
 }
 

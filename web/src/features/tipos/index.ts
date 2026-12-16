@@ -14,5 +14,15 @@ export type {
 } from './domain/contrato.ts';
 export { crearRegistro, registroDeTipos } from './domain/registro.ts';
 export type { EstadoDelTipo, RegistroDeTipos, TipoRegistrado } from './domain/registro.ts';
+export { DIRECCIONES_DE_KPI } from './domain/contrato.ts';
+export type { DireccionKpi } from './domain/contrato.ts';
+export { redondear, esSesion, sesionesDeLaSemana, diasDesdeLaUltimaSesion } from './domain/comunes.ts';
 export { esquemaDatosPersonalizado } from './personalizado/domain/esquema.ts';
 export type { DatosPersonalizado } from './personalizado/domain/esquema.ts';
+export { esquemaMetricas, metricaNueva } from './personalizado/domain/metrica.ts';
+export type { Metrica } from './personalizado/domain/metrica.ts';
+export { COLUMNAS_METRICA, guardarMetricas, metricasDesdeFilas } from './personalizado/infrastructure/metricas.ts';
+export type { FilaMetrica } from './personalizado/infrastructure/metricas.ts';
+export { EditorDeMetricas } from './personalizado/presentation/EditorDeMetricas.tsx';
+export { FORMULARIOS_DE_TIPO } from './presentation/mapa.ts';
+export type { FormularioDelTipo, PropsFormularioDelTipo } from './presentation/formularios.ts';

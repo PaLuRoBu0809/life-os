@@ -8,6 +8,7 @@ Casos de entrada y salida esperada de los cálculos de dominio. Las pruebas de V
 | `vectores-plan-fuerza.json` | Real vs. plan por serie, % de series que cumplen, propuesta del siguiente plan (doble progresión; HU-58, 59) | `features/tipos/fuerza/domain` |
 | `vectores-constancia.json` | % de días cumplidos en 28 días, dos fallos seguidos | `features/progreso/domain` |
 | `vectores-estudio.json` | Nota necesaria, % de aciertos | `features/tipos/estudio/domain` |
+| `vectores-personalizado.json` | Valor del periodo de una métrica y % de cumplimiento por dirección (HU-15, P-10) | `features/tipos/personalizado/domain` |
 | `vectores-kpis.json` | Tendencia según dirección, progreso de la barra | `features/hoy/domain` |
 
 Reglas:

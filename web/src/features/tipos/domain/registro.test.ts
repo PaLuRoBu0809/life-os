@@ -19,9 +19,12 @@ const tipoDePrueba: TipoDeSeguimiento<DatosDePrueba, ConfigDePrueba> = {
   esquemaDatos: z.object({ minutos: z.number().int().min(0) }),
   esquemaConfig: z.object({ metaMinutos: z.number().int().min(1) }),
   calcularKpiPrincipal: ({ checkIns, config }) => ({
-    valor: checkIns.reduce((total, checkIn) => total + checkIn.datos.minutos, 0),
+    nombre: 'Minutos',
+    valor: checkIns.reduce((total, checkIn) => total + (checkIn.datos?.minutos ?? 0), 0),
     meta: config.metaMinutos,
     unidad: 'min',
+    direccion: 'MAS',
+    rango: null,
   }),
   preguntasDeReflexion: [
     { texto: 'Resume en 2 frases sin mirar', nivel: NIVELES_DE_CHECK_IN.ESTANDAR },
@@ -61,6 +64,7 @@ describe('registro de tipos', () => {
     const registro = crearRegistro([tipoDePrueba], () => true);
     expect(registro.obtenerTipo('LECTURA').modulo?.nombre).toBe('Lectura');
     expect(registro.obtenerTipo('FUERZA').modulo).toBeNull();
+    expect(registroDeTipos.obtenerTipo('PERSONALIZADO').modulo?.clave).toBe('PERSONALIZADO');
     expect(registro.obtenerTipo('FINANZAS').disponible).toBe(true);
   });
 
@@ -73,6 +77,8 @@ describe('contrato TipoDeSeguimiento', () => {
   const entrada = {
     checkIns: [{ fecha: '2026-12-15', estado: ESTADOS_DE_CHECK_IN.HECHO, energia: 4, esfuerzo: null, datos: { minutos: 20 } }],
     config: { metaMinutos: 90 },
+    hoy: '2026-12-15',
+    metaSemanal: null,
   } as const;
 
   it('el esquema valida check_in.datos', () => {
@@ -81,7 +87,7 @@ describe('contrato TipoDeSeguimiento', () => {
   });
 
   it('calcula el KPI principal con valor, meta y unidad', () => {
-    expect(tipoDePrueba.calcularKpiPrincipal(entrada)).toEqual({ valor: 20, meta: 90, unidad: 'min' });
+    expect(tipoDePrueba.calcularKpiPrincipal(entrada)).toEqual({ nombre: 'Minutos', valor: 20, meta: 90, unidad: 'min', direccion: 'MAS', rango: null });
   });
 
   it('las preguntas condicionales solo aplican cuando se cumple su condición', () => {
@@ -92,7 +98,7 @@ describe('contrato TipoDeSeguimiento', () => {
 
   it('evaluarAlertas devuelve solo las que se disparan, de mayor a menor prioridad (P-12)', () => {
     expect(evaluarAlertas(tipoDePrueba.reglasDeAlerta, entrada)).toEqual([{ mensaje: 'Meta muy alta', prioridad: 5 }]);
-    expect(evaluarAlertas(tipoDePrueba.reglasDeAlerta, { checkIns: [], config: { metaMinutos: 90 } })).toEqual([
+    expect(evaluarAlertas(tipoDePrueba.reglasDeAlerta, { ...entrada, checkIns: [] })).toEqual([
       { mensaje: 'Meta muy alta', prioridad: 5 },
       { mensaje: 'Sin lecturas', prioridad: 1 },
     ]);

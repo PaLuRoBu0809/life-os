@@ -1,0 +1,7 @@
+// Formulario de captura de cada tipo (P-26). Fuerza no está: su sesión tiene pantalla propia (spec 005).
+import { FormularioPersonalizado } from '../personalizado/presentation/FormularioPersonalizado.tsx';
+import type { MapaDeFormularios } from './formularios.ts';
+
+export const FORMULARIOS_DE_TIPO: MapaDeFormularios = {
+  PERSONALIZADO: FormularioPersonalizado,
+};

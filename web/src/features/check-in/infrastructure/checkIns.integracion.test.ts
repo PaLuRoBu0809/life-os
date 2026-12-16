@@ -29,6 +29,7 @@ describe('check-ins en Supabase (spec 004)', () => {
       hora: null,
       meta: { descripcion: 'Sesiones por semana', valor: 3, unidad: 'sesiones', periodo: 'SEMANAL' },
       nivelPorDefecto: 'ESTANDAR',
+      metricas: [],
     }));
   });
 

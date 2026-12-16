@@ -1,6 +1,6 @@
 // Hábitos (HU-07, spec 003): plan "si [disparador], entonces [acción]" con días, hora, tipo y meta.
 import { z } from 'zod';
-import { NIVELES_DE_CHECK_IN, type ClaveTipo, type NivelCheckIn } from '@/features/tipos';
+import { NIVELES_DE_CHECK_IN, type ClaveTipo, type Metrica, type NivelCheckIn } from '@/features/tipos';
 
 /** Días en el orden de la semana colombiana (lunes primero). `valor` = Date.getDay() (0 = domingo). */
 export const DIAS_DE_LA_SEMANA = [
@@ -56,10 +56,20 @@ export interface NuevoHabito {
   readonly hora: string | null;
   readonly meta: MetaDeHabito;
   readonly nivelPorDefecto: NivelCheckIn;
+  /** Solo Personalizado (HU-15); vacío en los demás tipos. */
+  readonly metricas: readonly Metrica[];
 }
 
 export interface Habito extends NuevoHabito {
   readonly id: string;
+  /** `habito.config` tal como está guardada; cada tipo la valida con su `esquemaConfig`. */
+  readonly config: unknown;
+}
+
+/** La config que reciben los cálculos del tipo: la guardada más las métricas de Personalizado. */
+export function configDelHabito(habito: Pick<Habito, 'config' | 'metricas'>): unknown {
+  const guardada = typeof habito.config === 'object' && habito.config !== null ? habito.config : {};
+  return { ...guardada, metricas: habito.metricas };
 }
 
 /** Meta abierta a la que se puede enlazar un hábito (paso 2). */

@@ -85,14 +85,14 @@ isOneToOne: false
                   ]
                 },"metrica_personalizada": {
                   Row: {
-                    "actualizado_en": string,"creado_en": string,"direccion": string | null,"forma": string,"habito_id": string,"id": string,"meta": number | null,"nombre": string,"opciones": (string)[],"periodo": string | null,"unidad": string | null,"user_id": string
+                    "actualizado_en": string,"creado_en": string,"direccion": string | null,"forma": string,"habito_id": string,"id": string,"meta": number | null,"nombre": string,"opciones": (string)[],"orden": number,"periodo": string | null,"principal": boolean,"rango_max": number | null,"rango_min": number | null,"unidad": string | null,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "actualizado_en"?: string,"creado_en"?: string,"direccion"?: string | null,"forma": string,"habito_id": string,"id"?: string,"meta"?: number | null,"nombre": string,"opciones"?: (string)[],"periodo"?: string | null,"unidad"?: string | null,"user_id"?: string
+                    "actualizado_en"?: string,"creado_en"?: string,"direccion"?: string | null,"forma": string,"habito_id": string,"id"?: string,"meta"?: number | null,"nombre": string,"opciones"?: (string)[],"orden"?: number,"periodo"?: string | null,"principal"?: boolean,"rango_max"?: number | null,"rango_min"?: number | null,"unidad"?: string | null,"user_id"?: string
                   }
                   Update: {
-                    "actualizado_en"?: string,"creado_en"?: string,"direccion"?: string | null,"forma"?: string,"habito_id"?: string,"id"?: string,"meta"?: number | null,"nombre"?: string,"opciones"?: (string)[],"periodo"?: string | null,"unidad"?: string | null,"user_id"?: string
+                    "actualizado_en"?: string,"creado_en"?: string,"direccion"?: string | null,"forma"?: string,"habito_id"?: string,"id"?: string,"meta"?: number | null,"nombre"?: string,"opciones"?: (string)[],"orden"?: number,"periodo"?: string | null,"principal"?: boolean,"rango_max"?: number | null,"rango_min"?: number | null,"unidad"?: string | null,"user_id"?: string
                   }
                   Relationships: [
                     {
