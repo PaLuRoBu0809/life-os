@@ -110,5 +110,11 @@ jobs:
         run: |
           for f in supabase/functions/*/index.ts; do
             case "$f" in */_shared/*) continue;; esac
-            deno check "$f"
+            dir=$(dirname "$f")
+            # Cada función con dependencias trae su deno.json (import map) y deno.lock
+            if [ -f "$dir/deno.json" ]; then
+              (cd "$dir" && deno check --config deno.json index.ts)
+            else
+              deno check "$f"
+            fi
           done
