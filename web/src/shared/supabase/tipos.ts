@@ -57,6 +57,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"check_in_proyecto": {
+                  Row: {
+                    "acerca_meta": string | null,"actualizado_en": string,"aprendido": string | null,"avance": string | null,"bloqueos": string | null,"check_in_id": string,"creado_en": string,"horas_profundas": number,"id": string,"por_que": string | null,"proyecto_id": string,"siguiente_paso": string | null,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "acerca_meta"?: string | null,"actualizado_en"?: string,"aprendido"?: string | null,"avance"?: string | null,"bloqueos"?: string | null,"check_in_id": string,"creado_en"?: string,"horas_profundas"?: number,"id"?: string,"por_que"?: string | null,"proyecto_id": string,"siguiente_paso"?: string | null,"user_id"?: string
+                  }
+                  Update: {
+                    "acerca_meta"?: string | null,"actualizado_en"?: string,"aprendido"?: string | null,"avance"?: string | null,"bloqueos"?: string | null,"check_in_id"?: string,"creado_en"?: string,"horas_profundas"?: number,"id"?: string,"por_que"?: string | null,"proyecto_id"?: string,"siguiente_paso"?: string | null,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "check_in_proyecto_check_in_id_fkey"
+      columns: ["check_in_id"]
+isOneToOne: true
+      referencedRelation: "check_in"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "check_in_proyecto_proyecto_id_fkey"
+      columns: ["proyecto_id"]
+isOneToOne: false
+      referencedRelation: "proyecto"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"ejercicio": {
                   Row: {
                     "actualizado_en": string,"creado_en": string,"descanso_segundos": number,"grupo_muscular": string,"id": string,"incremento_kg": number,"nombre": string,"reps_max": number,"reps_min": number,"user_id": string
@@ -140,6 +166,52 @@ isOneToOne: false
       columns: ["objetivo_id"]
 isOneToOne: false
       referencedRelation: "objetivo"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"indicador_avance": {
+                  Row: {
+                    "actualizado_en": string,"archivado_en": string | null,"creado_en": string,"direccion": string,"formula": NonNullable<Json>,"id": string,"meta": number,"nombre": string,"objetivo_id": string | null,"proyecto_id": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "actualizado_en"?: string,"archivado_en"?: string | null,"creado_en"?: string,"direccion"?: string,"formula": NonNullable<Json>,"id"?: string,"meta": number,"nombre": string,"objetivo_id"?: string | null,"proyecto_id": string,"user_id"?: string
+                  }
+                  Update: {
+                    "actualizado_en"?: string,"archivado_en"?: string | null,"creado_en"?: string,"direccion"?: string,"formula"?: NonNullable<Json>,"id"?: string,"meta"?: number,"nombre"?: string,"objetivo_id"?: string | null,"proyecto_id"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "indicador_avance_objetivo_id_fkey"
+      columns: ["objetivo_id"]
+isOneToOne: false
+      referencedRelation: "objetivo"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "indicador_avance_proyecto_id_fkey"
+      columns: ["proyecto_id"]
+isOneToOne: false
+      referencedRelation: "proyecto"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"indicador_semana": {
+                  Row: {
+                    "actualizado_en": string,"creado_en": string,"id": string,"indicador_id": string,"semana": string,"user_id": string,"valor": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "actualizado_en"?: string,"creado_en"?: string,"id"?: string,"indicador_id": string,"semana": string,"user_id"?: string,"valor": number
+                  }
+                  Update: {
+                    "actualizado_en"?: string,"creado_en"?: string,"id"?: string,"indicador_id"?: string,"semana"?: string,"user_id"?: string,"valor"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "indicador_semana_indicador_id_fkey"
+      columns: ["indicador_id"]
+isOneToOne: false
+      referencedRelation: "indicador_avance"
       referencedColumns: ["id"]
     }
                   ]
@@ -260,6 +332,58 @@ isOneToOne: false
       columns: ["usado_en_check_in_id"]
 isOneToOne: false
       referencedRelation: "check_in"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"problema": {
+                  Row: {
+                    "accion": string | null,"actualizado_en": string,"causa": string | null,"creado_en": string,"descripcion": string,"id": string,"indicador_id": string | null,"proyecto_id": string,"resuelto_en": string | null,"semana": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "accion"?: string | null,"actualizado_en"?: string,"causa"?: string | null,"creado_en"?: string,"descripcion": string,"id"?: string,"indicador_id"?: string | null,"proyecto_id": string,"resuelto_en"?: string | null,"semana": string,"user_id"?: string
+                  }
+                  Update: {
+                    "accion"?: string | null,"actualizado_en"?: string,"causa"?: string | null,"creado_en"?: string,"descripcion"?: string,"id"?: string,"indicador_id"?: string | null,"proyecto_id"?: string,"resuelto_en"?: string | null,"semana"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "problema_indicador_id_fkey"
+      columns: ["indicador_id"]
+isOneToOne: false
+      referencedRelation: "indicador_avance"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "problema_proyecto_id_fkey"
+      columns: ["proyecto_id"]
+isOneToOne: false
+      referencedRelation: "proyecto"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"proyecto": {
+                  Row: {
+                    "actualizado_en": string,"area_id": string,"creado_en": string,"estado": string,"id": string,"nombre": string,"okr_id": string | null,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "actualizado_en"?: string,"area_id": string,"creado_en"?: string,"estado"?: string,"id"?: string,"nombre": string,"okr_id"?: string | null,"user_id"?: string
+                  }
+                  Update: {
+                    "actualizado_en"?: string,"area_id"?: string,"creado_en"?: string,"estado"?: string,"id"?: string,"nombre"?: string,"okr_id"?: string | null,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "proyecto_area_id_fkey"
+      columns: ["area_id"]
+isOneToOne: false
+      referencedRelation: "area"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "proyecto_okr_id_fkey"
+      columns: ["okr_id"]
+isOneToOne: false
+      referencedRelation: "objetivo"
       referencedColumns: ["id"]
     }
                   ]

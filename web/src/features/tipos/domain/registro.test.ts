@@ -47,9 +47,9 @@ describe('registro de tipos', () => {
     }
   });
 
-  it('con R1a y R1b abiertos se eligen Fuerza, Lectura, Personalizado y Bienestar; el resto es "Pronto" (spec 003, criterio 4)', () => {
+  it('con R1a, R1b y R1c abiertos se eligen Fuerza, Lectura, Personalizado, Proyecto, Habilidad y Bienestar; el resto es "Pronto" (spec 003, criterio 4)', () => {
     const disponibles = registroDeTipos.listar().filter((estado) => estado.disponible);
-    expect(disponibles.map((estado) => estado.clave)).toEqual(['FUERZA', 'LECTURA', 'PERSONALIZADO', 'BIENESTAR']);
+    expect(disponibles.map((estado) => estado.clave)).toEqual(['FUERZA', 'LECTURA', 'PERSONALIZADO', 'PROYECTO', 'HABILIDAD', 'BIENESTAR']);
   });
 
   it('Fuerza trae la meta de 3 sesiones por semana (HU-07)', () => {

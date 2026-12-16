@@ -1,15 +1,15 @@
 // Conectan las pantallas de cada feature con la navegación (las features no conocen las rutas).
 import { useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { PantallaAreas } from '@/features/areas';
+import { PantallaAreas, useAreas } from '@/features/areas';
 import { PantallaCheckIn, fechaLocal, useCheckInsDeFecha } from '@/features/check-in';
 import { useUsuarioActual } from '@/features/cuenta';
 import { AsistenteHabito, configDelHabito, fraseDelPlan, useHabitos } from '@/features/habitos';
 import { PantallaHoy } from '@/features/hoy';
 import { PantallaMindset, PantallaProgreso } from '@/features/progreso';
 import { PantallaNotas, type DescribirEnlace } from '@/features/notas';
-import { PantallaBiblioteca, PantallaLibro, PantallaRutinas, PantallaSesion, useLibros } from '@/features/tipos';
-import { CAMINOS, PARAMETRO_AREA, caminoCheckIn, caminoLibro, caminoNuevoHabito, caminoSesionFuerza } from './caminos.ts';
+import { PantallaBiblioteca, PantallaLibro, PantallaProyecto, PantallaProyectos, PantallaRutinas, PantallaSesion, useLibros, useProyectos } from '@/features/tipos';
+import { CAMINOS, PARAMETRO_AREA, caminoCheckIn, caminoLibro, caminoNuevoHabito, caminoProyecto, caminoSesionFuerza } from './caminos.ts';
 
 export function RutaHoy() {
   return <PantallaHoy enlaceNuevoHabito={caminoNuevoHabito()} enlaceDelHabito={caminoCheckIn} />;
@@ -136,11 +136,16 @@ export function RutaNotas() {
   const userId = useUsuarioActual();
   const habitos = useHabitos(userId);
   const libros = useLibros(userId);
+  const proyectos = useProyectos(userId);
   // Nombre y camino de lo que enlaza cada nota (HU-74). Los que aún no tienen pantalla muestran solo su tipo.
   const describirEnlace: DescribirEnlace = ({ entidad, entidadId }) => {
     if (entidad === 'LIBRO') {
       const libro = libros.data?.find((actual) => actual.id === entidadId);
       return libro ? { texto: libro.titulo, camino: caminoLibro(libro.id) } : null;
+    }
+    if (entidad === 'PROYECTO') {
+      const proyecto = proyectos.data?.find((actual) => actual.id === entidadId);
+      return proyecto ? { texto: proyecto.nombre, camino: caminoProyecto(proyecto.id) } : null;
     }
     if (entidad === 'HABITO') {
       const habito = habitos.data?.find((actual) => actual.id === entidadId);
@@ -149,6 +154,20 @@ export function RutaNotas() {
     return null;
   };
   return <PantallaNotas userId={userId} describirEnlace={describirEnlace} />;
+}
+
+export function RutaProyectos() {
+  const userId = useUsuarioActual();
+  const areas = useAreas(userId);
+  return <PantallaProyectos userId={userId} areas={areas.data ?? []} caminoDelProyecto={caminoProyecto} />;
+}
+
+export function RutaProyecto() {
+  const userId = useUsuarioActual();
+  const navegar = useNavigate();
+  const { proyectoId = '' } = useParams();
+  const [hoy] = useState(() => fechaLocal(new Date()));
+  return <PantallaProyecto userId={userId} proyectoId={proyectoId} hoy={hoy} alVolver={() => navegar(CAMINOS.PROYECTOS)} />;
 }
 
 export function RutaProgreso() {

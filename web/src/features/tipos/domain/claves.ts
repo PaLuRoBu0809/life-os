@@ -21,7 +21,7 @@ export const RELEASES = { R1A: 'R1a', R1B: 'R1b', R1C: 'R1c', R2: 'R2', APLAZADO
 export type Release = (typeof RELEASES)[keyof typeof RELEASES];
 
 /** Releases cuyos tipos ya se pueden elegir en el asistente. Se amplía al abrir cada release. */
-export const RELEASES_ABIERTOS: readonly Release[] = [RELEASES.R1A, RELEASES.R1B];
+export const RELEASES_ABIERTOS: readonly Release[] = [RELEASES.R1A, RELEASES.R1B, RELEASES.R1C];
 
 /** Meta con la que el asistente precarga el paso "Métrica y meta" (HU-07). */
 export interface MetaPorDefecto {

@@ -35,3 +35,7 @@ export type { FuerzaDeRelacion, Relacion } from './bienestar/domain/calculos.ts'
 export { esquemaDatosBienestar } from './bienestar/domain/tipo.ts';
 export type { DatosBienestar } from './bienestar/domain/tipo.ts';
 export { useLibros } from './lectura/application/useLectura.ts';
+export { PantallaProyectos } from './proyecto/presentation/PantallaProyectos.tsx';
+export type { AreaParaProyecto } from './proyecto/presentation/PantallaProyectos.tsx';
+export { PantallaProyecto } from './proyecto/presentation/PantallaProyecto.tsx';
+export { useProyectos } from './proyecto/application/useProyectos.ts';

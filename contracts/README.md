@@ -15,6 +15,7 @@ Casos de entrada y salida esperada de los cálculos de dominio. Las pruebas de V
 | `vectores-recordatorios.json` | Qué recordatorios salen en un minuto: ventana de 2 min en hora local, silencio y límite diario (HU-09, 10) | `supabase/functions/_shared/recordatorios` (probado desde `features/recordatorios/domain`) |
 | `vectores-kpis.json` | Tendencia según dirección, progreso de la barra | `features/hoy/domain` |
 | `vectores-alertas.json` | Alerta de mayor prioridad del día; desempate por registro más reciente (P-12) | `features/hoy/domain` |
+| `vectores-proyecto.json` | % de resultado clave y de OKR, trimestre, valor y color semanal de un indicador (HU-63, 64) | `features/tipos/proyecto/domain` |
 
 Reglas:
 - Un cambio de fórmula cambia primero el vector (y el requisito o ADR que la define), luego el código.

@@ -6,6 +6,7 @@ import type { TipoDeSeguimiento } from './contrato.ts';
 import { tipoBienestar } from '../bienestar/domain/tipo.ts';
 import { tipoFuerza } from '../fuerza/domain/tipo.ts';
 import { tipoLectura } from '../lectura/domain/tipo.ts';
+import { tipoProyecto } from '../proyecto/domain/tipo.ts';
 import { tipoPersonalizado } from '../personalizado/domain/tipo.ts';
 
 export type TipoRegistrado = TipoDeSeguimiento<unknown, unknown>;
@@ -41,6 +42,7 @@ const TIPOS_IMPLEMENTADOS: readonly TipoRegistrado[] = [
   tipoPersonalizado as TipoRegistrado,
   tipoLectura as TipoRegistrado,
   tipoBienestar as TipoRegistrado,
+  tipoProyecto as TipoRegistrado,
 ];
 
 export const registroDeTipos = crearRegistro(TIPOS_IMPLEMENTADOS);

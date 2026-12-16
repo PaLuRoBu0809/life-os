@@ -49,7 +49,7 @@ Cada tarea lleva su `specs/NNN-nombre/` con spec, plan y tareas.
 
 ## R1c · Proyectos, habilidades y metas
 
-- [ ] **R1.14** Tipo Proyecto ampliado: check-in de construcción, OKR trimestral, Scorecard semanal (HU-62, 63, 64).
+- [ ] **R1.14** Tipo Proyecto ampliado: check-in de construcción, OKR trimestral, Scorecard semanal (HU-62, 63, 64). Spec [`012-proyecto`](../specs/012-proyecto/spec.md). *Construida en `dev/r1`; se marca al fusionar.*
 - [ ] **R1.15** Tipo Habilidad con grafo de conocimientos y % dentro del roadmap (HU-65, 66, 68; ADR 0020).
 - [ ] **R1.16** Repaso con FSRS: preguntas desde notas, "Repasos de hoy", retención por habilidad (HU-75, 56, 27, 67).
 - [ ] **R1.17** Metas por niveles con avance automático (HU-71, 72; ADR 0017) y revisión semanal (HU-40).
@@ -105,3 +105,4 @@ Se retoma cuando Isaac o Pablo lo pidan:
 | 2026-12-16 | Pablo + Claude | R1.12 en `dev/r1`: spec 009, tipo Bienestar sin migración (ánimo obligatorio, energía, enfoque, sueño, lección en `check_in.datos`), KPI ánimo promedio de 7 días y relación energía–rendimiento con ≥ 8 pares (P-30, `vectores-bienestar.json`), vista Mindset | R1.13 Notas |
 | 2026-12-16 | Pablo + Claude | R1.13 en `dev/r1`: spec 010, `features/notas` (editor, notas sueltas y enlazadas a check-in y libro, "Sin enlace", búsqueda con `buscar_notas` y resaltado por raíz sin tildes, `vectores-notas.json`), pestaña Notas | R1.11 Push |
 | 2026-12-16 | Pablo + Claude | R1.11 en `dev/r1`: spec 011, migración `crear_push` (`suscripcion_push`, `envio_notificacion` único por hábito y día, `pg_cron` + `pg_net` con URL y llave desde Vault), decisión pura con `vectores-recordatorios.json`, Edge Function `recordatorios` con `web-push` (`deno check` en verde), `sw.ts` con `push` y `notificationclick`, tarjeta de recordatorios en Cuenta | R1.14 Proyecto; el equipo genera las llaves VAPID |
+| 2026-12-16 | Pablo + Claude | R1.14 en `dev/r1`: spec 012, migración `crear_proyectos` (proyecto, `check_in_proyecto` proyectado por trigger, indicadores con valores manuales, problemas; OKR con resultados clave TRIMESTRALES, P-31), `vectores-proyecto.json`, check-in de construcción, siguiente paso y bloqueos arriba, OKR con %, Scorecard de 13 semanas con "revisa la estrategia" y "sube la meta"; R1c abierto | R1.15 Habilidad |

@@ -3,7 +3,7 @@ import { CompuertaDeSesion, PantallaCuenta } from '@/features/cuenta';
 import { CAMINOS } from './caminos.ts';
 import { Disposicion } from './Disposicion.tsx';
 import { PantallaMas } from './PantallaMas.tsx';
-import { RutaAreas, RutaBiblioteca, RutaCheckIn, RutaHoy, RutaLibro, RutaMindset, RutaNotas, RutaNuevoHabito, RutaProgreso, RutaRutinas, RutaSesionFuerza } from './pantallas.tsx';
+import { RutaAreas, RutaBiblioteca, RutaCheckIn, RutaHoy, RutaLibro, RutaMindset, RutaNotas, RutaNuevoHabito, RutaProyecto, RutaProyectos, RutaProgreso, RutaRutinas, RutaSesionFuerza } from './pantallas.tsx';
 
 export const rutas: RouteObject[] = [
   {
@@ -23,6 +23,8 @@ export const rutas: RouteObject[] = [
       { path: CAMINOS.SESION_FUERZA, element: <RutaSesionFuerza /> },
       { path: CAMINOS.PROGRESO, element: <RutaProgreso /> },
       { path: CAMINOS.MAS, element: <PantallaMas /> },
+      { path: CAMINOS.PROYECTOS, element: <RutaProyectos /> },
+      { path: CAMINOS.PROYECTO, element: <RutaProyecto /> },
       { path: CAMINOS.NOTAS, element: <RutaNotas /> },
       { path: CAMINOS.MINDSET, element: <RutaMindset /> },
       { path: CAMINOS.BIBLIOTECA, element: <RutaBiblioteca /> },

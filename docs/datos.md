@@ -82,10 +82,11 @@ Migración `crear_fuerza` (R1.6): las cinco tablas con RLS `propietario_*` (las 
 
 | Tabla | Columnas | Notas |
 |---|---|---|
-| `proyecto` | `id`, `user_id`, `area_id`, `nombre`, `estado` (`ACTIVO`/`PAUSADO`/`TERMINADO`) | |
-| `check_in_proyecto` | `id`, `user_id`, `check_in_id`, `proyecto_id`, `avance`, `aprendido`, `bloqueos`, `siguiente_paso`, `horas_profundas numeric(4,1)`, `acerca_meta` (`SI`/`PARCIAL`/`NO`), `por_que` | HU-62 |
-| `indicador_avance` | `id`, `user_id`, `proyecto_id`, `objetivo_id` (el OKR), `nombre`, `formula jsonb` (qué suma de qué check-ins), `meta numeric`, `direccion` (`MAS`/`MENOS`) | HU-64. El valor semanal se calcula |
-| `problema` | `id`, `user_id`, `proyecto_id`, `indicador_id?`, `semana`, `causa`, `accion`, `resuelto_en?` | HU-64 |
+| `proyecto` | `id`, `user_id`, `area_id`, `nombre`, `estado` (`ACTIVO`/`PAUSADO`/`TERMINADO`), `okr_id?` (OKR vigente) | Migración `crear_proyectos`. El OKR es un `objetivo` TRIMESTRAL con `medicion.tipo = 'OKR'`; sus resultados clave son TRIMESTRALES con `medicion.tipo = 'RESULTADO_CLAVE'` (P-31) |
+| `check_in_proyecto` | `id`, `user_id`, `check_in_id` (único), `proyecto_id`, `avance?`, `aprendido?`, `bloqueos?`, `siguiente_paso?`, `horas_profundas numeric(4,1)`, `acerca_meta?` (`SI`/`PARCIAL`/`NO`), `por_que?` | HU-62. **Proyección** de `check_in.datos` (trigger `sincronizar_check_in_proyecto`), como `sesion_lectura` |
+| `indicador_avance` | `id`, `user_id`, `proyecto_id`, `objetivo_id` (el OKR), `nombre`, `formula jsonb` (`{ fuente: HORAS_PROFUNDAS, DIAS_CON_AVANCE, ACERCA_META o MANUAL }`), `meta numeric`, `direccion` (`MAS`/`MENOS`), `archivado_en?` | HU-64. El valor semanal se calcula |
+| `indicador_semana` | `id`, `user_id`, `indicador_id`, `semana` (lunes), `valor`; único (`indicador_id`, `semana`) | HU-64. Solo para la fuente `MANUAL` |
+| `problema` | `id`, `user_id`, `proyecto_id`, `indicador_id?`, `semana` (lunes), `descripcion`, `causa?`, `accion?`, `resuelto_en?`; único (`indicador_id`, `semana`) | HU-64 |
 
 ## Mindset y cuerpo
 

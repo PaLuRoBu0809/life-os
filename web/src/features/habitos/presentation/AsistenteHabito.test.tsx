@@ -43,8 +43,8 @@ describe('AsistenteHabito (spec 003)', () => {
   it('los tipos de releases abiertos se eligen y muestran qué registran y calculan; los demás dicen "Pronto" (criterios 3 y 4)', async () => {
     const usuario = renderizar();
     expect(screen.getByRole('radio', { name: /Lectura/ })).toBeEnabled();
-    expect(screen.getByRole('radio', { name: /Proyecto/ })).toBeDisabled();
-    expect(screen.getAllByText('Pronto')).toHaveLength(7);
+    expect(screen.getByRole('radio', { name: /Estudio/ })).toBeDisabled();
+    expect(screen.getAllByText('Pronto')).toHaveLength(5);
 
     await usuario.click(screen.getByRole('radio', { name: /Fuerza/ }));
     expect(screen.getByText('Qué registras')).toBeInTheDocument();

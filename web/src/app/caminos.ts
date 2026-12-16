@@ -10,6 +10,8 @@ export const CAMINOS = {
   MAS: '/mas',
   MINDSET: '/progreso/mindset',
   NOTAS: '/notas',
+  PROYECTOS: '/proyectos',
+  PROYECTO: '/proyectos/:proyectoId',
   BIBLIOTECA: '/lectura/libros',
   LIBRO: '/lectura/libros/:libroId',
 } as const;
@@ -25,3 +27,5 @@ export const caminoCheckIn = (habitoId: string): string => CAMINOS.CHECK_IN.repl
 export const caminoSesionFuerza = (habitoId: string): string => CAMINOS.SESION_FUERZA.replace(':habitoId', encodeURIComponent(habitoId));
 
 export const caminoLibro = (libroId: string): string => CAMINOS.LIBRO.replace(':libroId', encodeURIComponent(libroId));
+
+export const caminoProyecto = (proyectoId: string): string => CAMINOS.PROYECTO.replace(':proyectoId', encodeURIComponent(proyectoId));
