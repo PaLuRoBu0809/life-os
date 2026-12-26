@@ -1,6 +1,6 @@
 # ADR 0014 — Preguntas de estudio solo desde el material del usuario
 
-- **Estado:** propuesta
+- **Estado:** reemplazada en parte por ADR 0019 (2026-12-26): las tarjetas FSRS siguen; generar preguntas desde material queda para después del MVP
 - **Fecha:** 2026-12-04
 - **Autores:** Isaac Cano, Pablo Rodríguez
 

@@ -1,0 +1,44 @@
+# Integraciones externas
+
+Revisado el 2026-12-26.
+
+## Google Calendar (ADR 0022)
+
+| Tema | Decisión |
+|---|---|
+| Qué se lee | Los calendarios que elige el usuario (por ejemplo, Personal y Universidad) |
+| Cómo | Sincronización incremental con `syncToken` + canales `watch` que llaman a `supabase/functions/google-calendar/webhook` |
+| Qué se escribe | Solo el calendario propio "Life OS": título y área de cada bloque |
+| Ediciones desde Google | No se aplican; se avisa "se edita desde Life OS" (HU-HOY-23) |
+| Tokens | Solo en el servidor (`conexion_google`, cifrados) |
+| Sin internet | Últimos eventos guardados con la hora de actualización (HU-HOY-24) |
+| Permiso vencido | Aviso para reconectar; los bloques no se pierden |
+
+**Permisos:** pedir el mínimo que permita leer los calendarios elegidos y escribir en uno propio; documentar en la consola de Google la justificación de cada uno.
+
+**Verificación de Google:** mientras la app OAuth no esté verificada, Google muestra la pantalla de "app no verificada" y la limita a 100 usuarios nuevos. Para Isaac y Pablo no bloquea. Antes de la pista cerrada de Play: política de privacidad publicada, video de demostración y solicitud de verificación (los permisos sensibles suelen tardar de 3 a 5 días hábiles).
+
+## Supabase
+
+- Proyectos: `life-os-dev` (desarrollo, CI y MCP de Claude Code) y `life-os` (producción). Región São Paulo.
+- Auth: Google y correo con enlace mágico (o código de 6 dígitos en la app).
+- `pg_cron`: renovar canales de Google antes de que venzan; borrar avisos vistos de más de 30 días.
+
+## Expo / EAS (ADR 0024)
+
+- Cuenta de Expo del equipo; proyecto `life-os`; `EXPO_TOKEN` en los secretos del repo.
+- Perfiles `development`, `preview`, `production`; canales de EAS Update `preview` y `production`.
+
+## Google Play (ADR 0024)
+
+- Pistas: interna → cerrada (12+ testers, 14 días seguidos, si la cuenta es personal) → producción.
+- Requisitos antes de la pista cerrada: política de privacidad, borrado de cuenta (HU-AJU-22), formulario de seguridad de datos.
+
+## OpenRouter (ADR 0007 en lo vigente)
+
+- Solo desde `supabase/functions/_shared/ia/` para las funciones automáticas (diagnóstico de una línea, sugerencias de enlaces y etiquetas, pregunta de tarjeta).
+- Entrenamiento con prompts **desactivado** en la configuración de privacidad; modelos de respaldo; tope diario; plantilla fija si falla.
+
+## Claude (ADR 0021)
+
+Ver [`mcp.md`](mcp.md).

@@ -35,7 +35,7 @@ Desde `specs/_plantillas/spec.md`:
 - Rama `dev/<tema>`. Una tarea a la vez.
 - Primero el dominio puro con sus pruebas y vectores (`contracts/`); luego datos (migración + RLS + prueba con dos usuarios); luego hooks y UI.
 - Si la implementación muestra que la spec estaba mal: **corrige la spec primero** y dilo.
-- Skills según lo que toques: `arquitectura`, `tipos-de-seguimiento`, `supabase-datos`, `feature-web`, `notificaciones-push`, `ia-openrouter`, `estudio`.
+- Skills según lo que toques: `arquitectura`, `feature-movil`, `supabase-datos`, `ia-openrouter`. (`feature-web`, `tipos-de-seguimiento`, `notificaciones-push` y `estudio` están obsoletas: solo para leer `web/`.)
 
 ## 5. Terminada (Definition of Done, CLAUDE.md §11)
 

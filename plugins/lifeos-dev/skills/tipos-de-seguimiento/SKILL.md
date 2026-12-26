@@ -1,7 +1,9 @@
 ---
 name: tipos-de-seguimiento
-description: Receta para crear o modificar un tipo de seguimiento de Life OS (Fuerza, Estudio, Lectura, Personalizado, Cardio, Nutrición, Proyecto, etc.) como módulo con esquema Zod, formulario, cálculos, KPI, preguntas de reflexión, alertas y manual del agente. Úsala al tocar web/src/features/tipos/ o el check-in.
+description: OBSOLETA desde el 2026-12-26, reemplazada por secciones con ProveedorDeBloques (ADR 0019). Solo para leer código de web/. Receta para crear o modificar un tipo de seguimiento de Life OS (Fuerza, Estudio, Lectura, Personalizado, Cardio, Nutrición, Proyecto, etc.) como módulo con esquema Zod, formulario, cálculos, KPI, preguntas de reflexión, alertas y manual del agente. Úsala al tocar web/src/features/tipos/ o el check-in.
 ---
+
+> **Obsoleta.** Reemplazada por secciones con ProveedorDeBloques (ADR 0019). No la uses para código nuevo.
 
 # Crear un tipo de seguimiento
 

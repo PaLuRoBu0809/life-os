@@ -1,6 +1,6 @@
 # ADR 0002 — React + Vite + TypeScript como SPA
 
-- **Estado:** propuesta
+- **Estado:** reemplazada por ADR 0015 (2026-12-26)
 - **Fecha:** 2026-12-04
 - **Autores:** Isaac Cano, Pablo Rodríguez
 
@@ -46,8 +46,6 @@ Versiones: las que generen `npm create vite@latest` y `npm i` el día de R0; se 
 | oxlint | 1.96.0 |
 
 Anotadas el 2026-12-09 (PR de R0.2/R0.3, rama `dev/fundaciones`).
-
-Agregadas después: `@xyflow/react` 13.1.0 (R1.15, grafo de habilidades, ADR 0020; carga diferida); `ts-fsrs` 6.0.1 (R1.16, repaso, ADR 0014).
 
 ## Consecuencias
 

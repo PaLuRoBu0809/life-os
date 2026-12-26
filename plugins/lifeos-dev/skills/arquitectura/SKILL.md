@@ -7,7 +7,9 @@ description: Reglas de arquitectura de Life OS (PWA React por features con domin
 
 Fuente de verdad: `docs/arquitectura.md` y ADR 0001–0004. Si esta skill los contradice, ganan ellos.
 
-## Capas de una feature (`web/src/features/<feature>/`)
+> Desde el 2026-12-26 las features viven en `app/src/features/<feature>/` (ADR 0015) con las mismas cuatro capas; `presentation/` no importa SQLite ni Supabase y toda escritura pasa por `application/acciones.ts` (ADR 0017). Detalle actual en `docs/arquitectura.md`.
+
+## Capas de una feature (`app/src/features/<feature>/`; antes `web/src/features/<feature>/`)
 
 | Capa | Contiene | Puede importar |
 |---|---|---|

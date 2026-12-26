@@ -17,18 +17,6 @@ Plantillas en [`_plantillas/`](_plantillas/). Reglas:
 
 | Spec | Release | Estado |
 |---|---|---|
-| [001-fundaciones](001-fundaciones/spec.md) | R0 | 🟡 (desplegada; falta la prueba en el teléfono) |
-| [002-nucleo-datos](002-nucleo-datos/spec.md) | R1a | ✅ fusionada (PR #4) |
-| [003-areas-y-asistente](003-areas-y-asistente/spec.md) | R1a | 🟡 asistente fusionado (PR #4); Personalizado en `dev/r1` |
-| [004-check-in](004-check-in/spec.md) | R1a | 🟡 construida en `dev/r1` |
-| [005-fuerza](005-fuerza/spec.md) | R1a | 🟡 construida en `dev/r1` |
-| [006-constancia](006-constancia/spec.md) | R1a | 🟡 construida en `dev/r1` |
-| [007-hoy](007-hoy/spec.md) | R1a | 🟡 construida en `dev/r1` |
-| [008-lectura](008-lectura/spec.md) | R1b | 🟡 construida en `dev/r1` |
-| [009-bienestar](009-bienestar/spec.md) | R1b | 🟡 construida en `dev/r1` |
-| [010-notas](010-notas/spec.md) | R1b | 🟡 construida en `dev/r1` |
-| [011-recordatorios](011-recordatorios/spec.md) | R1b | 🟡 construida en `dev/r1`; faltan llaves VAPID y secretos |
-| [012-proyecto](012-proyecto/spec.md) | R1c | 🟡 construida en `dev/r1` |
-| [013-habilidad](013-habilidad/spec.md) | R1c | 🟡 construida en `dev/r1` |
-| [014-repaso](014-repaso/spec.md) | R1c | 🟡 construida en `dev/r1` |
-| [015-metas](015-metas/spec.md) | R1c | 🟡 construida en `dev/r1` |
+| — | — | Ninguna todavía: la primera será `001-…` en la etapa E1 (NNN = número de etapa de [`docs/sesiones.md`](../docs/sesiones.md)) |
+
+Las specs 001–015 de la PWA están en [`docs/historico/specs-pwa/`](../docs/historico/specs-pwa/) (ADR 0026).

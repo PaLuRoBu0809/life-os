@@ -1,7 +1,9 @@
 ---
 name: feature-web
-description: Receta para crear pantallas y features de la PWA de Life OS (React + Vite, TanStack Query con actualización optimista, formularios con Zod, tokens y reglas de diseño de los mockups, PWA y accesibilidad). Úsala al trabajar en web/.
+description: OBSOLETA desde el 2026-12-26, reemplazada por feature-movil (ADR 0015). Solo para leer código de web/. Receta para crear pantallas y features de la PWA de Life OS (React + Vite, TanStack Query con actualización optimista, formularios con Zod, tokens y reglas de diseño de los mockups, PWA y accesibilidad). Úsala al trabajar en web/.
 ---
+
+> **Obsoleta.** Reemplazada por feature-movil (ADR 0015). No la uses para código nuevo.
 
 # Agregar una funcionalidad a la PWA
 

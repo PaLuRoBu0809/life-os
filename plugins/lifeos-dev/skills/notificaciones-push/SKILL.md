@@ -1,7 +1,9 @@
 ---
 name: notificaciones-push
-description: Cómo implementar los recordatorios de Life OS con Web Push, VAPID, service worker, pg_cron y la Edge Function recordatorios, con límite diario y horas de silencio. Úsala al tocar notificaciones, suscripciones o la función recordatorios.
+description: OBSOLETA desde el 2026-12-26, reemplazada por avisos locales en feature-movil (ADR 0018). Solo para leer código de web/. Cómo implementar los recordatorios de Life OS con Web Push, VAPID, service worker, pg_cron y la Edge Function recordatorios, con límite diario y horas de silencio. Úsala al tocar notificaciones, suscripciones o la función recordatorios.
 ---
+
+> **Obsoleta.** Reemplazada por avisos locales en feature-movil (ADR 0018). No la uses para código nuevo.
 
 # Recordatorios con Web Push
 

@@ -11,7 +11,7 @@ const MIGRACION = /^supabase\/migrations\/\d+_[\w-]+\.sql$/;
 // CLAUDE.md §8.9: prompts y lista de modelos exigen evals. Un refactor del cliente HTTP no cuenta.
 const IA_EVALUABLE = /^supabase\/functions\/_shared\/ia\/(prompts\/.+|modelos\.ts)$/;
 const FUNCION_NUEVA = /^supabase\/functions\/(?!_shared\/)([\w-]+)\/index\.ts$/;
-const CODIGO = /^(web\/src|supabase\/functions)\//;
+const CODIGO = /^(app\/src|app\/app|web\/src|supabase\/functions)\//;
 const ESTADO_HOOK = '.claude/.compuerta.json';
 const esc = (s) => s.replaceAll(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`);
 
@@ -56,6 +56,21 @@ function revisarMigraciones({ root, archivos, existeEnBase }) {
   return fallas;
 }
 
+// Claude lee el esquema por MCP (ADR 0021): toda tabla nueva lleva COMMENT ON TABLE.
+function avisosComentarios({ root, archivos, existeEnBase }) {
+  const avisos = [];
+  for (const f of archivos.filter((a) => MIGRACION.test(a) && !existeEnBase(a))) {
+    const p = path.join(root, f);
+    if (!leible(p)) continue;
+    const sql = readFileSync(p, 'utf8');
+    for (const [, tabla] of sql.matchAll(/create\s+table\s+(?:if\s+not\s+exists\s+)?([\w."]+)/gi)) {
+      const comentario = new RegExp(String.raw`comment\s+on\s+table\s+${esc(tabla)}\s+is`, 'i');
+      if (!comentario.test(sql)) avisos.push(`${f}: la tabla ${tabla} no tiene COMMENT ON TABLE (Claude la lee por MCP, docs/mcp.md).`);
+    }
+  }
+  return avisos;
+}
+
 function revisarEvals({ archivos }) {
   const tocaIA = archivos.some((f) => IA_EVALUABLE.test(f));
   if (!tocaIA || archivos.includes('evals/results.md')) return [];
@@ -98,7 +113,7 @@ export function revisarCambios({ root, base = 'HEAD', local = true }) {
   const contexto = { root, archivos, lineas, existeEnBase };
   const deTexto = revisarLineas(lineas);
   const fallas = [...deTexto.fallas, ...revisarSecretos(contexto), ...revisarMigraciones(contexto), ...revisarEvals(contexto)];
-  const avisos = [...deTexto.avisos, ...avisosSdd(contexto)];
+  const avisos = [...deTexto.avisos, ...avisosSdd(contexto), ...avisosComentarios(contexto)];
   return { archivos, fallas, avisos };
 }
 

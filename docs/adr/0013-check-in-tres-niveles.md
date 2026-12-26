@@ -1,6 +1,6 @@
 # ADR 0013 — Check-in en tres niveles
 
-- **Estado:** propuesta
+- **Estado:** reemplazada por ADR 0019 (2026-12-26)
 - **Fecha:** 2026-12-04
 - **Autores:** Isaac Cano, Pablo Rodríguez
 

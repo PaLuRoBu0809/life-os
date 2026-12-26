@@ -27,3 +27,13 @@ supabase/.branches/
 .DS_Store
 Thumbs.db
 *.log
+
+# App móvil (Expo)
+app/.expo/
+app/android/
+app/ios/
+app/coverage/
+*.keystore
+*.jks
+google-services.json
+credentials.json

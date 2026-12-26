@@ -1,6 +1,6 @@
 # ADR 0006 — Offline con cola local
 
-- **Estado:** propuesta
+- **Estado:** reemplazada por ADR 0017 (2026-12-26)
 - **Fecha:** 2026-12-04
 - **Autores:** Isaac Cano, Pablo Rodríguez
 

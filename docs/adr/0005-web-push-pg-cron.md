@@ -1,6 +1,6 @@
 # ADR 0005 — Recordatorios con Web Push y pg_cron
 
-- **Estado:** propuesta
+- **Estado:** reemplazada por ADR 0018 (2026-12-26)
 - **Fecha:** 2026-12-04
 - **Autores:** Isaac Cano, Pablo Rodríguez
 
