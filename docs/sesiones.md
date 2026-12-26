@@ -7,7 +7,7 @@ Creado el 2026-12-26. Parte el MVP completo (las 177 historias, incluidas las "D
 ## Protocolo de una sesión
 
 1. **Abrir** una ventana nueva en la carpeta del repo, en `main` actualizado (`git pull`).
-2. **Cargar:** `/lifeos-dev:etapa N`. Lee la ficha N, la **nota de traspaso** de la etapa anterior y solo las historias de la ficha (por ID, con `Grep` y `offset`; nunca un archivo de `requisitos/` completo). Si hay pantalla, lee solo la página del canvas de esa sección.
+2. **Cargar:** `/lifeos-dev:etapa N`. Lee la ficha N, la **nota de traspaso** de la etapa anterior y solo las historias de la ficha (por ID, con `Grep` y `offset`; nunca un archivo de `requisitos/` completo). Si hay pantalla, lee solo los mockups de esa etapa en `docs/diseno/mockups/<sección>/` (copia local, ver `diseno.md`). Donde una ficha dice "canvas", se lee esa copia.
 3. **Construir** en `dev/<tema>`: spec → plan → tareas → código (`especificar`, `planear`, `implementar`). La spec va en `specs/NNN-nombre/`, con NNN = número de etapa en 3 dígitos (E5 → `005-supabase-nucleo`).
 4. **Verificar** el criterio de salida de la ficha: `npm run lint && npm run typecheck && npm test` en `app/`, `supabase db reset` si hay migraciones y prueba en el Android si hay pantalla.
 5. **Cerrar:**
@@ -27,7 +27,7 @@ Si una etapa no cabe en una sesión, se parte (ENa, ENb) aquí mismo y se sigue 
 | E5 | Docker Desktop corriendo; proyectos de Supabase `life-os-dev` y `life-os` (São Paulo); `SUPABASE_ACCESS_TOKEN`, `SUPABASE_DB_PASSWORD`, `SUPABASE_PROJECT_REF` |
 | E6 | Cliente OAuth de Google para Supabase Auth (Android) |
 | E7 | Cuenta de PowerSync (plan gratuito), si la prueba de concepto lo elige |
-| E9 | Cuenta de Expo, `EXPO_TOKEN`, Android con depuración USB o el cliente de desarrollo instalado; confirmar P-12 |
+| E9 | Cuenta de Expo, `EXPO_TOKEN`, Android con depuración USB o el cliente de desarrollo instalado |
 | E31 | 10 USD de créditos en OpenRouter con entrenamiento desactivado (P-03, P-10) |
 | E36 | Proyecto en Google Cloud con la API de Calendar y la pantalla de consentimiento |
 | E40 | Cuenta de Google Play (P-08), política de privacidad publicada |
@@ -42,14 +42,14 @@ Autenticar los MCP de `expo` y `supabase` con `/mcp` en una sesión interactiva 
 - **Objetivo:** que la CI, SonarQube y la protección de `main` funcionen antes de escribir la app.
 - **Lee:** `docs/calidad.md`, `.github/workflows/ci.yml`, `sonar-project.properties`.
 - **Construye:** ajustes para que cada job pase sin `app/` (lo dice `calidad.md` §3); `web` solo si se toca. Protección de `main` con `gh api`: PR obligatorio, 0 aprobaciones, checks requeridos e historial lineal.
-- **Salida:** un PR de prueba con todos los checks en verde y el quality gate visible.
+- **Salida:** un PR de prueba con todos los checks obligatorios en verde y `SONAR_TOKEN` guardado. El quality gate se ve en la E2: la CI no activa Sonar hasta que existe `app/`.
 - **Traspaso:** —
 
 ## E2 · App Expo base [R0.2]
 - **Objetivo:** `app/` creada con las herramientas de calidad.
 - **Lee:** ADR 0015, `docs/arquitectura.md` (estructura de `app/`), skill `feature-movil`.
 - **Construye:** `npx create-expo-app@latest app` con TypeScript estricto y Expo Router; ESLint (`eslint-config-expo`) y Prettier; Jest (`jest-expo`) y Testing Library; scripts `lint`, `typecheck` y `test`; `app.json` con "Life OS" y `co.lifeos.app`; carpetas `src/shared` y `src/features` vacías. Versiones anotadas en ADR 0015.
-- **Salida:** `npx expo-doctor` limpio; lint, typecheck y una prueba de humo en verde; job `app` de la CI en verde.
+- **Salida:** `npx expo-doctor` limpio; lint, typecheck y una prueba de humo en verde; job `app` de la CI en verde; quality gate de SonarQube visible en el PR.
 - **Traspaso:** —
 
 ## E3 · Tokens y componentes simples [R0.3a]

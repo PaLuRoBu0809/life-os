@@ -10,7 +10,7 @@ Alcance del MVP: **las 177 historias**, incluidas las "Debería" (decisión de P
 
 - [x] Confirmar las 26 decisiones de producto y aceptar los ADR 0015–0025 (2026-12-26).
 - [x] Integrar la documentación v2 en `life-os` y archivar la R1 de la PWA (ADR 0026).
-- [ ] Corregir la navegación del canvas (botón Hoy de las otras secciones; entrada a Notas y Metas). Mientras tanto manda `diseno.md` § Navegación.
+- [ ] Corregir la navegación del canvas (botón Hoy de las otras secciones; botón de perfil en Hoy; quitar la pestaña Metas). Decidida el 2026-12-26; mientras tanto manda `diseno.md` § Navegación.
 
 ## R0 · Fundaciones móviles
 
@@ -86,3 +86,4 @@ Alcance del MVP: **las 177 historias**, incluidas las "Debería" (decisión de P
 | 2026-12-14..16 | Pablo + Claude | R1 de la PWA en `web/` (specs 002–015, 10 migraciones); archivada el 26 dic, sus tablas se borran en la E5 (ADR 0026) | — |
 | 2026-12-26 | Isaac + Claude | Documentación v2: 177 historias, ADR 0015–0025, arquitectura, datos, diseño, MCP, calidad; hooks y CI nuevos | Confirmar decisiones; R0 |
 | 2026-12-26 | Pablo + Claude | Etapa 0: v2 integrada en `life-os` (ADR 0026), 26 decisiones y 11 ADR aceptados (N6 y M9 cambiadas), solo Pablo sin revisión obligatoria, MVP con las 177 historias, plan por sesiones (`sesiones.md`) y `/lifeos-dev:etapa` | E1 |
+| 2026-12-26 | Pablo + Claude | P-12 cerrada (Android), mockups en copia local fuera de git, navegación decidida (cinco pestañas y menú de perfil), quality gate pasa a la salida de la E2 | E1 |
