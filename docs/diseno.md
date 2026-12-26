@@ -1,50 +1,100 @@
 # Diseño de la interfaz
 
-Revisado el 2026-12-04. Decisión de librerías: ADR 0009. Referencia visual: [mockups del flujo principal](https://claude.ai/artifact/PMBztjtNKKc1xNpVuhWnJ6) (Hoy, Nuevo hábito, Check-in, Resumen de sesión, Área Estudio, Coach).
+Revisado el 2026-12-26. Decisión de librerías: ADR 0016. Los tokens y reglas de la PWA anterior están en el historial de git de este archivo.
+
+## Fuente visual
+
+**Canvas "Life OS: mockups pantallas"**: https://claude.ai/artifact/UitDvza4pWf9JYkdVTctjP
+
+Cada página del canvas es una sección del MVP con sus pantallas definitivas, en filas por épica. Si el canvas y este documento no coinciden, **gana este documento** y se actualiza el canvas.
+
+| Página del canvas | Prefijo de archivos | Pantallas | Historias |
+|---|---|---|---|
+| Hoy · definitivo (abre por defecto) | `Hd*` | 29 | HU-HOY |
+| Gimnasio · definitivo | `Gd*` | ~30 | HU-GYM |
+| Proyectos · definitivo | `Pd*` | 31 | HU-PRO |
+| Aprendizaje · definitivo | `Ad*` | 28 | HU-APR |
+| Lectura · definitivo | `Ld*` | 25 | HU-LEC |
+| Notas · definitivo | `Nd*` | 25 | HU-NOT |
+| Metas · definitivo | `Md*` | 20 | HU-MET |
+| Primer uso y Ajustes · definitivo | `Jd*` | 27 | HU-AJU |
+| Exploración | (varios) | — | Primera ronda, solo referencia |
+
+Al construir una pantalla, el PR enlaza su mockup (`Página › Archivo`, por ejemplo `Hoy › HdHoy`).
 
 ## Tokens
 
-| Token | Claro | Oscuro | Uso |
-|---|---|---|---|
-| `--fondo` | `#F4F8F5` | `#0C1411` | Fondo de pantalla |
-| `--superficie` | `#FFFFFF` | `#13201A` | Tarjetas |
-| `--borde` | `#DFE7E2` | `#24342C` | Bordes y pistas de barras |
-| `--tinta` | `#13201A` | `#E6EFE9` | Texto principal |
-| `--tinta-suave` | `#4B5D54` | `#A8BBB0` | Texto secundario (contraste ≥ 4,5:1) |
-| `--verde` | `#0F3B2E` | `#0F3B2E` | Encabezados de resultado, chips activos |
-| `--menta` | `#D4F3E1` | `#173A2C` | Fondos de apoyo |
-| `--bien` | `#11804F` | `#4FD18F` | Tendencia buena, cumplido |
-| `--accion` | `#CC3D1F` | `#FF6B4A` | Botón principal, lo que pide atención |
-| `--alerta-fondo` | `#FFF1EC` | `#3A1A12` | Fondo de alertas |
+Fuente única: `app/src/shared/ui/tokens.ts` (ADR 0016). `tailwind.config.js` lo importa.
 
-Tipografía: **Outfit** 600/700 para títulos y cifras; **Inter** 400/500/600 para texto. Tamaños: 28 (título de pantalla), 22 (cifra de KPI), 16 (cuerpo e inputs), 13 (secundario); nada por debajo de 12.
+### Colores por área
+
+| Área | Color | Fondo suave | Ícono |
+|---|---|---|---|
+| Gimnasio | `#D9480F` | `#FBEDE4` | mancuerna |
+| Proyectos | `#3B5BDB` | `#E8EDFC` | tablero kanban (no el de código) |
+| Aprendizaje | `#7048C8` | `#EFE9FA` | grafo |
+| Lectura | `#2F8A4F` | `#E5F2E9` | libro |
+| Notas | `#B7791F` | `#FBF3E4` | nota |
+| Metas y reportes | `#0F766E` | `#E3F3F1` | diana |
+| Google Calendar (eventos) | `#8A8984` | `#ECEAE4` | calendario, en gris |
+
+El usuario puede cambiar el color de un área entre 10 colores probados (HU-AJU-16).
+
+### Neutros y estados
+
+| Token | Valor | Uso |
+|---|---|---|
+| `tinta` | `#17171A` | Texto principal |
+| `tinta-media` | `#4A4945` | Texto secundario (contraste ≥ 4,5:1 sobre blanco) |
+| `tinta-suave` | `#6B6A66` | Etiquetas y ayudas |
+| `fondo` | `#F6F5F2` | Fondo de pantalla y celdas |
+| `superficie` | `#FFFFFF` | Tarjetas y hojas |
+| `borde` | `#E4E2DC` | Bordes |
+| `separador` | `#F1EFEA` | Líneas internas de listas |
+| `a_tiempo` | `#2F8A4F` | Meta a tiempo, cumplido |
+| `en_riesgo` | `#D97706` | En riesgo, bloques que se cruzan (naranja) |
+| `atrasada` | `#C92A2A` | Atrasada |
+| `ahora` | `#E03131` | Marca de "ahora" en la línea de tiempo |
+
+Historial: el mes en **tonos de verde** según cumplimiento; gris si no hubo plan.
+
+### Tipografía y medidas
+
+- **Inter** (400, 500, 600, 700). Tamaños: 24 título de pantalla, 20 cifra principal, 15 cuerpo, 13 secundario, 11 etiqueta; nada por debajo de 11.
+- Radios: 14 tarjetas, 10 chips y campos, 999 pastillas. Espacios en múltiplos de 4.
+- Objetivos táctiles ≥ 44 × 44 dp.
+
+## Componentes base (`app/src/shared/ui/`)
+
+| Componente | Dónde aparece |
+|---|---|
+| `LineaDeTiempo`, `Bloque`, `MarcaAhora`, `HuecoLibre` | Hoy, Historial › día, Organiza tu día |
+| `Tarjeta`, `TarjetaArea` | Todas las secciones |
+| `Chip` (estado, área, filtro) | Estados de meta, filtros, tipos de nota |
+| `BarraProgreso`, `Anillo` | Metas, OKR, objetivo de páginas |
+| `HojaInferior`, `Dialogo` | Mover bloque, registro rápido, confirmaciones |
+| `Grafica` (línea y barras con ejes, unidades y fechas completas) | Progreso de gimnasio, horas de proyectos, tendencias |
+| `Pasos` ("Paso 2 de 6") | Organiza tu día, primer uso |
+| `Vacio`, `Aviso`, `TarjetaDeshacer` | Estados vacíos, bandeja, acciones reversibles |
+| `BarraInferior`, `Encabezado`, `BotonFlotante` (+) | Navegación |
+
+## Navegación
+
+Barra inferior: **Hoy · Gimnasio · Proyectos · Aprendizaje · Lectura**. El botón + (registro rápido) está en Hoy. Notas, Metas, Historial, Avisos y Ajustes se abren desde el encabezado de Hoy (íconos) y desde el menú de perfil.
+
+> Pendiente del canvas: el botón Hoy de las páginas de Gimnasio, Proyectos, Aprendizaje y Lectura todavía apunta a la pantalla vieja (`HoyDia`); y Notas y Metas no tienen entrada fija. Se corrige antes de construir R1.
 
 ## Reglas
 
 | ID | Regla |
 |---|---|
 | DR-01 | Una pantalla responde una pregunta; el título la dice. |
-| DR-02 | Un KPI siempre es "valor / meta" con barra y tendencia; nunca un número suelto. |
-| DR-03 | La tendencia se colorea según la dirección de la métrica (en "menos es mejor", subir es coral). |
-| DR-04 | Una sola alerta visible en Hoy. |
-| DR-05 | Objetivos táctiles ≥ 44 px; inputs a 16 px (evita el zoom en iPhone). |
-| DR-06 | El botón principal es coral y está abajo, al alcance del pulgar. |
-| DR-07 | Datos de ejemplo marcados como tales; nunca cifras inventadas en producción. |
-| DR-08 | Íconos de lucide; sin emoji. Botones de solo ícono con `aria-label`. |
-| DR-09 | Lo que dice la IA lleva la etiqueta "Revisado · cifras verificadas" o no se muestra. |
-| DR-10 | Textos sin jerga ni culpa: "No lo hice" en lugar de "Fallaste". |
-
-## Pantallas y trazabilidad
-
-| Pantalla | Ruta | Historias | Mockup |
-|---|---|---|---|
-| Hoy (Día/Semana) | `/` | HU-06, 43, 44 | Hoy · Día y Semana |
-| Nuevo hábito | `/habitos/nuevo` | HU-07, 17, 15 | Nuevo hábito · asistente |
-| Check-in | `/check-in/:habitoId` | HU-08, 20, 46 | Check-in · Gimnasio |
-| Resumen de sesión | `/check-in/:id/resumen` | HU-50, 42 | Resumen de sesión |
-| Área | `/areas/:areaId` | HU-22, 25, 28, 34 | Área · Estudio |
-| Coach | `/coach` | HU-52 | Coach IA |
-| Revisión semanal | `/revision` | HU-40 | (por diseñar) |
-| Cierre de estudio | `/estudio/cierre/:sesionId` | HU-54, 25, 26 | (por diseñar) |
-
-Navegación inferior: Hoy · Áreas · Registrar (botón central) · Progreso · Coach.
+| DR-02 | Una cifra siempre va con su meta, unidad y comparación; nunca un número suelto. |
+| DR-03 | Las gráficas tienen eje con unidades y fechas completas ("lun 14 dic"), no "día 1". |
+| DR-04 | Cada bloque lleva el color de su área; los eventos de Google van en gris. |
+| DR-05 | La app sugiere: toda sugerencia tiene Aceptar, Otra y Dejar libre. Nada se aplica solo. |
+| DR-06 | Acciones reversibles con `TarjetaDeshacer`; las que cambian el plan o borran, con confirmación. |
+| DR-07 | Sin culpa ni rachas: "Lo dejé" en lugar de "Abandonaste"; "Descansa" al cerrar la noche. |
+| DR-08 | Logros y resúmenes no suenan: van a la bandeja. |
+| DR-09 | Íconos de lucide, sin emoji; botones de solo ícono con `accessibilityLabel`. |
+| DR-10 | Ningún color suelto en una pantalla: siempre un token (regla de calidad, aviso). |

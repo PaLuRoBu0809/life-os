@@ -1,0 +1,300 @@
+# Plan por sesiones (una etapa = una ventana de contexto)
+
+Creado el 2026-12-26. Parte el MVP completo (las 177 historias, incluidas las "Debería") en **etapas del tamaño de una sesión de Claude Code**. `docs/tareas.md` dice en qué etapa vamos; este archivo tiene el detalle de cada una.
+
+> **Este archivo no se importa en `CLAUDE.md`** a propósito. En cada sesión se lee **solo la ficha de la etapa actual**, con `/lifeos-dev:etapa N` o con `Grep "^## E<N> "`.
+
+## Protocolo de una sesión
+
+1. **Abrir** una ventana nueva en la carpeta del repo, en `main` actualizado (`git pull`).
+2. **Cargar:** `/lifeos-dev:etapa N`. Lee la ficha N, la **nota de traspaso** de la etapa anterior y solo las historias de la ficha (por ID, con `Grep` y `offset`; nunca un archivo de `requisitos/` completo). Si hay pantalla, lee solo la página del canvas de esa sección.
+3. **Construir** en `dev/<tema>`: spec → plan → tareas → código (`especificar`, `planear`, `implementar`). La spec va en `specs/NNN-nombre/`, con NNN = número de etapa en 3 dígitos (E5 → `005-supabase-nucleo`).
+4. **Verificar** el criterio de salida de la ficha: `npm run lint && npm run typecheck && npm test` en `app/`, `supabase db reset` si hay migraciones y prueba en el Android si hay pantalla.
+5. **Cerrar:**
+   - Marcar la etapa en `docs/tareas.md` y mover "Etapa actual".
+   - Llenar la **nota de traspaso** de la ficha (máximo 10 líneas: qué quedó, decisiones provisionales, deudas, lo que la siguiente etapa debe saber).
+   - Agregar una fila a la bitácora.
+   - Commit Conventional, PR, merge por Pablo y `git pull`.
+6. **Ventana nueva** para la siguiente etapa. No se encadenan dos etapas en la misma ventana.
+
+Si una etapa no cabe en una sesión, se parte (ENa, ENb) aquí mismo y se sigue en otra ventana. Si se descubre que falta algo de una etapa anterior, se anota en la nota de traspaso y se agrega como primer paso de la siguiente.
+
+## Lo que Pablo prepara (pasos manuales)
+
+| Antes de | Qué |
+|---|---|
+| E1 | Cuenta de SonarQube Cloud con GitHub (`palurobu0809_life-os`), `SONAR_TOKEN` en los secretos |
+| E5 | Docker Desktop corriendo; proyectos de Supabase `life-os-dev` y `life-os` (São Paulo); `SUPABASE_ACCESS_TOKEN`, `SUPABASE_DB_PASSWORD`, `SUPABASE_PROJECT_REF` |
+| E6 | Cliente OAuth de Google para Supabase Auth (Android) |
+| E7 | Cuenta de PowerSync (plan gratuito), si la prueba de concepto lo elige |
+| E9 | Cuenta de Expo, `EXPO_TOKEN`, Android con depuración USB o el cliente de desarrollo instalado; confirmar P-12 |
+| E31 | 10 USD de créditos en OpenRouter con entrenamiento desactivado (P-03, P-10) |
+| E36 | Proyecto en Google Cloud con la API de Calendar y la pantalla de consentimiento |
+| E40 | Cuenta de Google Play (P-08), política de privacidad publicada |
+
+Autenticar los MCP de `expo` y `supabase` con `/mcp` en una sesión interactiva antes de las etapas que los usan (E2 en adelante y E5 en adelante).
+
+---
+
+# R0 · Fundaciones móviles
+
+## E1 · CI en verde con `app/` vacía [R0.1]
+- **Objetivo:** que la CI, SonarQube y la protección de `main` funcionen antes de escribir la app.
+- **Lee:** `docs/calidad.md`, `.github/workflows/ci.yml`, `sonar-project.properties`.
+- **Construye:** ajustes para que cada job pase sin `app/` (lo dice `calidad.md` §3); `web` solo si se toca. Protección de `main` con `gh api`: PR obligatorio, 0 aprobaciones, checks requeridos e historial lineal.
+- **Salida:** un PR de prueba con todos los checks en verde y el quality gate visible.
+- **Traspaso:** —
+
+## E2 · App Expo base [R0.2]
+- **Objetivo:** `app/` creada con las herramientas de calidad.
+- **Lee:** ADR 0015, `docs/arquitectura.md` (estructura de `app/`), skill `feature-movil`.
+- **Construye:** `npx create-expo-app@latest app` con TypeScript estricto y Expo Router; ESLint (`eslint-config-expo`) y Prettier; Jest (`jest-expo`) y Testing Library; scripts `lint`, `typecheck` y `test`; `app.json` con "Life OS" y `co.lifeos.app`; carpetas `src/shared` y `src/features` vacías. Versiones anotadas en ADR 0015.
+- **Salida:** `npx expo-doctor` limpio; lint, typecheck y una prueba de humo en verde; job `app` de la CI en verde.
+- **Traspaso:** —
+
+## E3 · Tokens y componentes simples [R0.3a]
+- **Objetivo:** el sistema visual (ADR 0016).
+- **Lee:** `docs/diseno.md` completo y ADR 0016.
+- **Construye:** NativeWind; `src/shared/ui/tokens.ts` como fuente única (colores por área, neutros, estados y tipografía), con estructura lista para el tema oscuro; Inter; `Tarjeta`, `TarjetaArea`, `Chip`, `BarraProgreso`, `Anillo`, `Pasos`, `Vacio`, `Aviso`, `Encabezado`, `BarraInferior`, `BotonFlotante`. Cada uno con prueba de render y `accessibilityLabel` donde haga falta (DR-09).
+- **Salida:** una pantalla de muestra con todos los componentes; ningún color suelto (DR-10).
+- **Traspaso:** —
+
+## E4 · Componentes compuestos [R0.3b]
+- **Lee:** `docs/diseno.md` (componentes y reglas DR) y el traspaso de E3.
+- **Construye:** `HojaInferior`, `Dialogo`, `TarjetaDeshacer`, `Grafica` (victory-native, con ejes y fechas completas, DR-03), y `LineaDeTiempo`, `Bloque`, `MarcaAhora`, `HuecoLibre` **sin gestos** (los gestos van en E13).
+- **Salida:** la muestra pinta un día ficticio con bloques, hueco y marca de ahora; pruebas en verde.
+- **Traspaso:** —
+
+## E5 · Supabase: esquema núcleo [R0.4]
+- **Objetivo:** primeras migraciones v2 sobre un esquema limpio (ADR 0026).
+- **Lee:** `docs/datos.md` (reglas y Núcleo), skill `supabase-datos`, `web/src/test/rls.ts` (referencia).
+- **Construye:** primero una migración de limpieza que borra con `drop … cascade` las tablas, funciones y tipos de las 10 migraciones de la PWA (incluido `perfil` y su trigger). Después, migraciones nuevas de `perfil` (con las columnas de `datos.md` y silencio 22–06), `area_config`, `dia`, `bloque`, `aviso` y `config_avisos`, con RLS, `COMMENT ON` y trigger de perfil. Ayudante de prueba RLS con dos usuarios. Tipos generados.
+- **Salida:** `supabase db reset` aplica; pruebas RLS con dos usuarios en verde; job `datos` en verde.
+- **Traspaso:** —
+
+## E6 · Autenticación [R0.5]
+- **Historias:** HU-AJU-18 (criterio 1), parte de HU-AJU-12.
+- **Lee:** las historias, ADR 0003 y `docs/integraciones.md` (Supabase).
+- **Construye:** cliente Supabase en `shared/supabase`, sesión en `expo-secure-store`, portada con Google y correo (código de 6 dígitos), cerrar sesión y saludo "Hola, <nombre>".
+- **Salida:** iniciar y cerrar sesión en el emulador o el teléfono; pruebas de la capa de cuenta.
+- **Traspaso:** —
+
+## E7 · Prueba de concepto local-first [R0.6a]
+- **Objetivo:** cerrar P-09 (PowerSync o WatermelonDB) con evidencia.
+- **Lee:** ADR 0017 y RNF-06 y RNF-08.
+- **Construye:** prueba mínima con la tabla `bloque`: escribir 20 filas sin red, reconectar y verificar en Supabase que no hay pérdidas ni duplicados. Comparar costo del plan gratuito y complejidad.
+- **Salida:** P-09 decidida en `preguntas-abiertas.md` y ADR 0017 actualizado con la elección.
+- **Traspaso:** —
+
+## E8 · Capa de datos y acciones [R0.6b]
+- **Historias:** HU-AJU-18 (criterios 2–3), HU-AJU-19.
+- **Lee:** ADR 0017, `docs/arquitectura.md` (reglas de la vista y capas) y el traspaso de E7.
+- **Construye:** `shared/datos` (esquema local espejo de las migraciones y sincronización); patrón `application/acciones.ts` (Zod → dominio → SQLite) documentado con un ejemplo real (`perfil`); conflicto "gana el más reciente" con aviso en `aviso`; marca "pendiente de subir"; uso sin cuenta que se sube al crearla.
+- **Salida:** pruebas de acciones; prueba manual en modo avión.
+- **Traspaso:** —
+
+## E9 · EAS y cliente de desarrollo [R0.7]
+- **Lee:** ADR 0024, `docs/plantillas/eas.json` y `.github/workflows/eas-preview.yml`.
+- **Construye:** `eas.json` con `development`, `preview` y `production`; build de desarrollo instalado en el Android de Pablo; `eas-preview` comentando el enlace en el PR.
+- **Salida:** la app abre en el teléfono desde el cliente de desarrollo; el PR muestra el enlace de vista previa.
+- **Traspaso:** —
+
+## E10 · Recordatorios locales [R0.8] · Cierre R0
+- **Historias:** base de HU-HOY-18.
+- **Lee:** ADR 0018 y la skill `notificaciones-push` (corregirla si contradice al ADR 0018).
+- **Construye:** `avisos/domain/programar.ts` (límite 5, silencio 22–06, el resto a la bandeja) con `contracts/vectores-avisos.json` generado por código; adaptador con `expo-notifications`.
+- **Salida (cierre R0):** en el Android aparece "Hola, <nombre>" con la línea vacía de hoy y una notificación de prueba programada que respeta el silencio. CI y gate en verde.
+- **Traspaso:** —
+
+# R1 · Hoy + Gimnasio
+
+## E11 · Primer uso mínimo [R1.1]
+- **Historias:** HU-AJU-01, 02, 03, 05, 06.
+- **Lee:** esas historias, decisiones A1–A5 y la página del canvas "Primer uso y Ajustes" (pantallas de bienvenida, áreas, horario y permiso).
+- **Construye:** feature `primer-uso`: bienvenida, áreas (todas apagadas), horario base con fin de semana, permiso de notificaciones y pasos saltados con tarjeta en Hoy.
+- **Salida:** recorrido completo en el teléfono; datos en `perfil` y `area_config`.
+- **Traspaso:** —
+
+## E12 · Hoy en vivo: línea de tiempo [R1.2a]
+- **Historias:** HU-HOY-07, 08, 09, 11.
+- **Lee:** esas historias, ADR 0019, `arquitectura.md` (contrato `ProveedorDeBloques`) y canvas "Hoy" (HdHoy).
+- **Construye:** `shared/fechas` ("hoy" local, semana desde el lunes, 28 días); `shared/bloques` (contrato); `hoy/domain/huecos.ts` (≥ 30 min) y cruces, con pruebas; acciones de `dia` y `bloque`; pantalla Hoy con línea, marca de ahora, huecos, cruces en naranja y toque que abre la ruta de herramienta.
+- **Salida:** Hoy pinta en ≤ 1 s desde SQLite (RNF-05); pruebas de huecos y cruces.
+- **Traspaso:** —
+
+## E13 · Mover bloques y registro rápido [R1.2b]
+- **Historias:** HU-HOY-10, 12.
+- **Lee:** esas historias, la skill `animate-expo` si hace falta y el traspaso de E12.
+- **Construye:** mantener presionado para arrastrar o cambiar la duración (Gesture Handler y Reanimated), "Pasar a otro día", `TarjetaDeshacer` y el botón + con sus 4 opciones (las que aún no existan quedan deshabilitadas con "Disponible pronto").
+- **Salida:** mover un bloque en el teléfono a 60 fps; deshacer funciona.
+- **Traspaso:** —
+
+## E14 · Organiza tu día [R1.3]
+- **Historias:** HU-HOY-01..06.
+- **Lee:** esas historias, la decisión 3 de Hoy y el canvas "Hoy" (pasos de Organiza).
+- **Construye:** recorrido de 4 pasos antes de las 12:00 y versión corta después; energía y sueño; revisar plan; sugerencias de huecos usando `ProveedorDeBloques.sugerir` (vacío hasta que existan secciones); foco; Comenzar mi día, que programa los avisos (E10).
+- **Salida:** RNF-01 (Organiza ≤ 2 min); pruebas de la regla de mediodía.
+- **Traspaso:** —
+
+## E15 · Gimnasio: configuración [R1.4]
+- **Historias:** HU-GYM-01..09, HU-AJU-07.
+- **Lee:** esas historias, decisiones de Gimnasio y canvas "Gimnasio" (configuración, rutinas y ciclo).
+- **Construye:** migraciones `ejercicio`, `rutina`, `rutina_ejercicio`, `ciclo`, `ciclo_paso` y `config_gym` (RLS y dos usuarios) más el esquema local; acciones; pantallas; `ProveedorDeBloques` de gimnasio (sugerir según el ciclo). HU-GYM-09 se completa en E37.
+- **Salida:** crear rutina y ciclo; Hoy muestra el bloque de gimnasio del día.
+- **Traspaso:** —
+
+## E16 · Sesión de gimnasio [R1.5]
+- **Historias:** HU-GYM-10..18.
+- **Lee:** esas historias y el canvas "Gimnasio" (sesión).
+- **Construye:** `contracts/vectores-fuerza.json` rehecho (Epley con RIR, volumen, serie efectiva) y `gimnasio/domain/calculos.ts`; migraciones `sesion_gym` y `serie`; pantalla de sesión (serie en ≤ 5 s, RNF-01), descanso que cuenta hacia arriba, objetivo de la próxima vez, resumen, faltas y recuperación.
+- **Salida:** registrar una sesión completa sin red en el teléfono; vectores en verde.
+- **Traspaso:** —
+
+## E17 · Cierre del día [R1.6]
+- **Historias:** HU-HOY-13..15.
+- **Lee:** esas historias, ADR 0020 y el canvas "Hoy" (resumen de noche).
+- **Construye:** cierre con el último bloque o a la hora de cierre; resumen de noche "Descansa" con tarjeta de gimnasio (las demás áreas se suman en sus etapas); sin cerrar a medianoche; migración y escritura de `resumen_dia`.
+- **Salida:** cierre automático probado con reloj simulado; `resumen_dia` se sincroniza.
+- **Traspaso:** —
+
+## E18 · Constancia de 28 días [R1.7]
+- **Lee:** ADR 0010, la fórmula de `datos.md` y la decisión A6 (pausa).
+- **Construye:** `contracts/vectores-constancia.json` rehecho por bloques (parcial = 0,5; días sin plan y áreas en pausa no cuentan) y `historial/domain/constancia.ts`; la cifra visible en Hoy.
+- **Salida:** vectores en verde y cifra correcta con datos de prueba.
+- **Traspaso:** —
+
+## E19 · Metas y progreso de gimnasio [R1.8] · Cierre R1
+- **Historias:** HU-GYM-19..27.
+- **Lee:** esas historias y el canvas "Gimnasio" (metas y progreso).
+- **Construye:** `meta_gym` y `medida_cuerpo`; metas de fuerza, constancia y físico; camino por niveles; gráficas de 1RM y volumen; series efectivas por grupo; entreno en el día; avisos útiles a la bandeja.
+- **Salida (cierre R1):** Pablo planea, entrena y cierra un día real con la app.
+- **Traspaso:** —
+
+# R2 · Proyectos + Lectura
+
+## E20 · Proyectos y OKR [R2.1a]
+- **Historias:** HU-PRO-01..07.
+- **Lee:** esas historias, decisiones de Proyectos y canvas "Proyectos".
+- **Construye:** `contracts/vectores-okr.json` y el dominio; migraciones `proyecto`, `okr`, `resultado_clave`; límite de 3 activos; pausar y cerrar sin culpa; tipo Negocio o Personal; estado del OKR.
+- **Traspaso:** —
+
+## E21 · Hitos, tareas y Kanban [R2.1b]
+- **Historias:** HU-PRO-08..11.
+- **Construye:** `hito` y `tarea`; subtareas; tablero con límite de 3 En curso; llevar una tarea al calendario (crea el bloque).
+- **Traspaso:** —
+
+## E22 · Bloques de proyecto y bloqueos [R2.2a]
+- **Historias:** HU-PRO-12..16, 22.
+- **Construye:** `ProveedorDeBloques` de proyectos (sugerencia de huecos: tarea con estrella del proyecto atrasado); abrir y cerrar el bloque en 10 s; bloqueos con aviso a los 5 días; tarjeta de proyectos en el resumen de noche y en Historial.
+- **Traspaso:** —
+
+## E23 · Revisión semanal y trimestre [R2.2b]
+- **Historias:** HU-PRO-17..21.
+- **Construye:** `revision_proyecto`; scorecard automático; 3 prioridades; meta de horas semanal; pantalla de progreso; cierre de trimestre con el siguiente OKR.
+- **Traspaso:** —
+
+## E24 · Libros y sesiones de lectura [R2.3a]
+- **Historias:** HU-LEC-01..10.
+- **Lee:** esas historias, decisiones de Lectura y canvas "Lectura".
+- **Construye:** `contracts/vectores-lectura.json` y el dominio (páginas necesarias por día); `libro`, `sesion_lectura`, `config_lectura`; máximo 2 en Leyendo; dejar sin culpa; bloque de lectura (proveedor y sugerencia); cierre con página final y resumen obligatorio.
+- **Traspaso:** —
+
+## E25 · Notas de lectura (adelanta `nota`) [R2.3b]
+- **Historias:** HU-LEC-11..13.
+- **Lee:** esas historias, decisiones N1–N3 y `datos.md` (Notas).
+- **Construye:** migraciones **`nota` y `nota_enlace`** completas como las define `datos.md` (las usan Notas en R4), con campos de lectura; nota rápida con tipo y página; ver y buscar notas del libro. HU-LEC-14 queda para E29.
+- **Traspaso:** —
+
+## E26 · Ficha, Ideas para hoy y configuración [R2.4–R2.5] · Gate de 14 días
+- **Historias:** HU-LEC-15..22, HU-AJU-08, 10.
+- **Construye:** `ficha_libro`; Ideas para hoy en Organiza y ¿La aplicaste? en la noche; ajustar libros en Ideas; progreso de lectura; libro ligado a una habilidad (el campo; el enlace real llega en E27); lectura en la revisión, Hoy e Historial; pasos de Proyectos y Lectura en el primer uso.
+- **Salida:** empieza el **Gate de 14 días** (uso real, no es una sesión): 12 de 14 días planeados y cerrados. El resultado se anota en `tareas.md` antes de E27.
+- **Traspaso:** —
+
+# R3 · Aprendizaje
+
+## E27 · Habilidades, ruta y niveles [R3.1]
+- **Historias:** HU-APR-01..08, HU-AJU-09.
+- **Lee:** esas historias, decisiones de Aprendizaje y canvas "Aprendizaje".
+- **Construye:** `habilidad`, `tema`, `tema_prerrequisito`, `recurso`, `evidencia`; límite de 3; meta (ruta, examen o entregable); ruta como grafo; subir de nivel solo con evidencia; tarea de proyecto como evidencia; paso del primer uso.
+- **Traspaso:** —
+
+## E28 · Bloques de estudio [R3.2]
+- **Historias:** HU-APR-09..13.
+- **Construye:** `ProveedorDeBloques` de aprendizaje (tema bajo la meta semanal); abrir el bloque con Feynman; cierre en 10 s; sin cerrar; sugerencias al organizar.
+- **Traspaso:** —
+
+## E29 · Tarjetas FSRS [R3.3]
+- **Historias:** HU-APR-14..18, HU-LEC-14.
+- **Construye:** `tarjeta`, `repaso`, `config_aprendizaje`; `ts-fsrs` con retención 0,90; repasar hoy con tope de 30 y 10 nuevas; atrasados; ajustar retención; editar, suspender y buscar; convertir una nota de lectura en tarjeta; "Repasos · N tarjetas" en Organiza y recordatorio de repasos.
+- **Traspaso:** —
+
+## E30 · Progreso de aprendizaje [R3.4]
+- **Historias:** HU-APR-19..24.
+- **Construye:** lista y progreso de habilidades; revisión semanal; cumplir o vencer la meta; aprendizaje en Hoy, Historial y Avisos; importar de Anki (`.apkg` o CSV).
+- **Traspaso:** —
+
+# R4 · IA, Notas, Historial y Avisos
+
+## E31 · Edge Function `ia` (nueva)
+- **Lee:** `docs/ia.md`, `docs/funciones.md`, skill `ia-openrouter` y `evals/README.md`.
+- **Construye:** `supabase/functions/_shared/ia/` (cliente OpenRouter con 2–3 modelos de respaldo, Zod, `validar-cifras.ts`, tope en `uso_ia`, sin datos que identifiquen); `ia` con las 3 tareas (diagnóstico, enlaces y etiquetas, pregunta de tarjeta) y su plantilla; `evals/` corridos y `results.md`.
+- **Salida:** `deno test` en verde; con una llave inválida la app sigue funcionando (RNF-09).
+- **Traspaso:** —
+
+## E32 · Captura de notas [R4.1a]
+- **Historias:** HU-NOT-01..06, 08, 09.
+- **Lee:** esas historias, decisiones N1–N8 y canvas "Notas".
+- **Construye:** nota rápida desde cualquier pantalla (enlace automático N1), en un bloque, del día; voz (dictado del sistema) y foto (`foto_ruta`, Storage con RLS); Bandeja; `etiqueta` y `nota_etiqueta`; fijar y archivar.
+- **Traspaso:** —
+
+## E33 · Buscar y enlazar notas [R4.1b]
+- **Historias:** HU-NOT-07, 10..13.
+- **Construye:** sugerencias de IA (E31) con Aceptar y Dejar; búsqueda global; notas de un objeto; varios enlaces; enlaces entre notas.
+- **Traspaso:** —
+
+## E34 · Convertir notas y borrado seguro [R4.2]
+- **Historias:** HU-NOT-14..20.
+- **Construye:** nota a tarea, a tarjeta (pregunta sugerida por IA) y a bloque; ideas de la semana; "Notas de hoy" en la noche; notas en el Historial; Borradas por 30 días.
+- **Traspaso:** —
+
+## E35 · Historial y bandeja [R4.3–R4.4]
+- **Historias:** HU-HOY-16..20.
+- **Lee:** esas historias y canvas "Hoy" (historial, bandeja y ajustes de avisos).
+- **Construye:** mes en verdes con filtro por área y constancia arriba; detalle del día con corrección; bandeja (Para actuar y Logros, deslizar para ver, borrado a los 30 días con `pg_cron`); ajustes de avisos que reprograman al instante.
+- **Traspaso:** —
+
+# R5 · Google Calendar, Metas, Ajustes y Claude
+
+## E36 · Google Calendar: lectura [R5.1a]
+- **Historias:** HU-HOY-21, 22, 24, HU-AJU-04.
+- **Lee:** esas historias, ADR 0022 y `docs/integraciones.md`.
+- **Construye:** `conexion_google` y `canal_google` (sin lectura del cliente), `evento_externo`; Edge Functions `google-calendar/conectar` y `sincronizar` (con `syncToken`); elegir calendarios; eventos en gris en Hoy, que cuentan como ocupado; "sin actualizar desde…"; aviso de permiso vencido; paso del primer uso.
+- **Traspaso:** —
+
+## E37 · Google Calendar: escritura y webhook [R5.1b]
+- **Historias:** HU-HOY-23, HU-GYM-09.
+- **Construye:** calendario "Life OS" con título y área; copia al crear, mover o borrar; `webhook`; `renovar` con `pg_cron`; aviso "se edita desde Life OS"; solo lo confirmado del gimnasio.
+- **Traspaso:** —
+
+## E38 · Panel de metas [R5.2]
+- **Historias:** HU-MET-01..06.
+- **Lee:** esas historias, decisiones M1–M4 y canvas "Metas".
+- **Construye:** `contracts/vectores-metas.json` (90/70 y metas sin fecha por constancia); `estado_meta` escrito al cerrar; panel de solo lectura con filtros; sugerencia para una meta en riesgo; visión con hasta 3 propósitos (`proposito`) y enlace de metas.
+- **Traspaso:** —
+
+## E39 · Reportes [R5.3]
+- **Historias:** HU-MET-07..16.
+- **Construye:** `resumen_semana`; reporte del domingo a las 20:00 en la bandeja; diagnóstico de una línea (E31, plantilla sin IA); flechas contra la semana anterior; foco de la próxima semana; reporte del mes; constancia global; balance de horas; tendencias de varios meses; exportar en PDF o imagen; compartir eligiendo áreas.
+- **Traspaso:** —
+
+## E40 · Ajustes, datos, Claude y cierre del MVP [R5.4–R5.5]
+- **Historias:** HU-AJU-11..22.
+- **Lee:** esas historias, `docs/mcp.md` y ADR 0021.
+- **Construye:** primer día armado; perfil, áreas, horario, avisos y Google, colores (10), unidades y tema; cuenta con hora del último respaldo; varios dispositivos; Edge Functions `exportar` (JSON y CSV) y `borrar-cuenta` (escribir BORRAR) y reiniciar datos. Claude fase 1: revisar `COMMENT ON`, vistas `v_*`, conector de Supabase de solo lectura e instrucciones del Proyecto de Claude.
+- **Salida (cierre del MVP):** etiqueta `v1.0.0`, build de producción por `release.yml` a la pista interna de Play; las 8 secciones en uso. Si no cabe en una sesión, se parte en E40a (Ajustes y datos) y E40b (Claude y release).
+- **Traspaso:** —
+
+---
+
+Después del MVP (no planeado aquí): Gate de 66 días, MCP fase 2, Universidad, Finanzas, Alimentación e iOS.

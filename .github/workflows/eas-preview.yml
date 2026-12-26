@@ -1,0 +1,50 @@
+name: eas-preview
+
+# Cada PR que toca app/ publica una actualización en un canal propio y comenta el QR (ADR 0024).
+on:
+  pull_request:
+    paths: ['app/**']
+
+concurrency:
+  group: eas-preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  actualizacion:
+    runs-on: ubuntu-latest
+    if: ${{ !github.event.pull_request.head.repo.fork }}
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - name: ¿Hay EXPO_TOKEN?
+        id: hay
+        working-directory: .
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: if [ -n "$EXPO_TOKEN" ]; then echo "si=true" >> "$GITHUB_OUTPUT"; else echo "::warning::Falta el secreto EXPO_TOKEN (R0.1)"; fi
+      - uses: actions/checkout@v4
+        if: steps.hay.outputs.si == 'true'
+      - uses: actions/setup-node@v4
+        if: steps.hay.outputs.si == 'true'
+        with:
+          node-version: lts/*
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - uses: expo/expo-github-action@v8
+        if: steps.hay.outputs.si == 'true'
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - run: npm ci
+        if: steps.hay.outputs.si == 'true'
+      - name: Publicar vista previa y comentar en el PR
+        if: steps.hay.outputs.si == 'true'
+        uses: expo/expo-github-action/preview@v8
+        with:
+          working-directory: app
+          command: eas update --auto --branch pr-${{ github.event.pull_request.number }}

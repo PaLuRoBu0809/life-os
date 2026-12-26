@@ -1,7 +1,9 @@
 ---
 name: estudio
-description: Cómo construir el tipo Estudio de Life OS (materias y temas, bloque de foco, recuerdo libre, autoevaluación, "qué aprendí", notas y nota necesaria, banco de preguntas y repaso por pregunta con FSRS, material con fragmentos). Úsala al tocar web/src/features/estudio o tipos/estudio.
+description: OBSOLETA desde el 2026-12-26, reemplazada por Aprendizaje (docs/requisitos/HU-APR-aprendizaje.md); solo sigue vigente lo de FSRS. Solo para leer código de web/. Cómo construir el tipo Estudio de Life OS (materias y temas, bloque de foco, recuerdo libre, autoevaluación, "qué aprendí", notas y nota necesaria, banco de preguntas y repaso por pregunta con FSRS, material con fragmentos). Úsala al tocar web/src/features/estudio o tipos/estudio.
 ---
+
+> **Obsoleta.** Reemplazada por Aprendizaje (docs/requisitos/HU-APR-aprendizaje.md); solo sigue vigente lo de FSRS. No la uses para código nuevo.
 
 # Estudio que mide aprendizaje
 

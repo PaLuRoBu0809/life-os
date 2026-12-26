@@ -1,49 +1,51 @@
 # Life OS
 
-Herramienta personal (PWA) para organizar la vida en un solo lugar: la pantalla **Hoy** con lo que toca y cómo vas, hábitos que se miden según su tipo (gimnasio, proyectos, habilidades, lectura y mindset), metas por niveles, notas conectadas y una IA que analiza el progreso sin inventar números. Se instala en el teléfono y en el PC.
+App móvil personal para organizar el día en un calendario. **El calendario es el centro**: cada bloque de la línea de tiempo abre su herramienta (gimnasio, proyectos, aprendizaje, lectura), la app mide el progreso con constancia de 28 días, sin rachas, y el asistente es Claude conectado a los datos por MCP.
 
 Equipo: Isaac Cano Orozco y Pablo Luis Rodríguez Burgos.
 
-**Documentación completa:** [`docs/DOCUMENTACION.md`](docs/DOCUMENTACION.md). Explica el stack, las pantallas, los módulos, el despliegue y el roadmap.
+**Empieza aquí:** [`docs/DOCUMENTACION.md`](docs/DOCUMENTACION.md) (todo en una página) y [`docs/README.md`](docs/README.md) (el índice del SDD). Mockups definitivos: https://claude.ai/artifact/UitDvza4pWf9JYkdVTctjP
 
-## Estado
+## Estado (26 de diciembre de 2026)
 
-| Release | Estado |
-|---|---|
-| R0 · Fundaciones | 🟡 Desplegada en https://life-os-bice-mu.vercel.app: PWA instalable, Supabase (perfil con RLS y Realtime), inicio de sesión con Google. Falta: probar la instalación en el teléfono |
-| R1a · Núcleo + Gimnasio | 🔜 Metas, hábitos, check-ins, Fuerza con plan escrito, constancia, pantalla Hoy |
-| R1b · Lectura, mindset y notas | 🔜 Ideas clave de libros, estado personal, notas con búsqueda, recordatorios |
-| R1c · Proyectos, habilidades y metas | 🔜 OKR y Scorecard, grafo de habilidades con repaso FSRS, metas por niveles |
-| R2 · Calendario, cuerpo y datos | 🔜 Google Calendar, alimentación ligera, Claude por MCP |
-| R3 · IA en la app y offline | 🔜 IA gratuita, registro por voz, coach, modo sin conexión |
+| Release | Contenido | Estado |
+|---|---|---|
+| Diseño | 177 historias en 8 secciones, mockups definitivos, ADR 0015–0025 | ✅ decisiones confirmadas y ADR aceptados (26 dic); plan por sesiones en `docs/sesiones.md` |
+| R0 · Fundaciones móviles | Expo, tokens, Supabase con RLS, Auth, local-first, EAS, avisos | 🔜 |
+| R1 · Hoy + Gimnasio | Organiza tu día, línea de tiempo, sesión con RIR, cierre del día | 🔜 |
+| R2 · Proyectos + Lectura | OKR, Kanban, libros, notas, ideas — Gate de 14 días | 🔜 |
+| R3 · Aprendizaje | Habilidades, niveles, tarjetas FSRS | 🔜 |
+| R4 · Notas, Historial y Avisos | Notas transversales, historial del mes, bandeja | 🔜 |
+| R5 · Google Calendar, Metas y Claude | Sincronización, reportes, conector MCP — Gate de 66 días | 🔜 |
 
-Visión personal y prioridades: [`docs/mi-vida.md`](docs/mi-vida.md). Universidad y Finanzas están aplazadas (ADR 0015).
+`web/` tiene la PWA de la R0 anterior (React + Vite, Supabase con RLS e inicio de sesión). Queda **congelada** como referencia (ADR 0015).
 
 ## Stack
 
-React 19 + Vite 8 + TypeScript estricto · Tailwind CSS 4 + shadcn/ui · React Router · TanStack Query · Zustand · React Hook Form + Zod · vite-plugin-pwa · Vitest · oxlint · Supabase (PostgreSQL, Auth, Realtime, Edge Functions) · Vercel.
+Expo (React Native) + TypeScript estricto · Expo Router · NativeWind · SQLite local-first · Supabase (Postgres con RLS, Auth, Edge Functions) · notificaciones locales · Google Calendar · Claude vía MCP · GitHub Actions · SonarQube Cloud · EAS Build/Update/Submit.
 
-## Cómo correrlo
+## Cómo correrlo (desde R0.2)
 
 ```bash
-cd web
-npm ci
-npm run db:start          # Supabase local (requiere Docker)
-npm run dev               # http://localhost:5173
-npm run lint && npm run typecheck && npm test
+cd app && npm ci && npx expo start            # cliente de desarrollo en Android
+cd app && npm run lint && npm run typecheck && npm test
+supabase start && supabase db reset           # Supabase local (requiere Docker)
+node scripts/calidad/revisar.mjs origin/main  # las mismas reglas que la CI
 ```
 
 ## Cómo está organizado
 
 | Carpeta | Contenido |
 |---|---|
-| `web/` | La PWA |
+| `app/` | La app móvil (se crea en R0.2) |
 | `supabase/` | Migraciones y Edge Functions |
-| `docs/` | Especificación, plan (ADRs, arquitectura, datos) y tareas |
+| `docs/` | Especificación, decisiones, plan, calidad y tareas |
 | `specs/` | Una carpeta por funcionalidad con `spec.md`, `plan.md` y `tasks.md` |
-| `contracts/` | Vectores de prueba de los cálculos |
+| `contracts/` | Vectores de prueba de las fórmulas |
 | `evals/` | Evaluación de los prompts de IA |
 | `scripts/calidad/` | Reglas que comparten los hooks de Claude Code y la CI |
+| `.claude/` | Hooks y ajustes de Claude Code |
 | `plugins/lifeos-dev/` | Skills, agente revisor y comandos para Claude Code |
+| `web/` | PWA anterior, congelada |
 
-Se construye con **SDD (Spec-Driven Development)**: ver [`docs/README.md`](docs/README.md) y [`CLAUDE.md`](CLAUDE.md).
+Se construye con **SDD (Spec-Driven Development)** y casi todo el código lo escribe Claude Code con hooks que lo frenan si no sale limpio: ver [`CLAUDE.md`](CLAUDE.md) y [`docs/calidad.md`](docs/calidad.md).

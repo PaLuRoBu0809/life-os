@@ -10,20 +10,21 @@ Instrucción actual de Isaac o Pablo > esta constitución > ADR aceptados > requ
 
 Ningún código sin historia con ID y criterios verificables. Si la implementación muestra que la spec estaba mal, se corrige primero la spec. Código y `docs/` se actualizan en el mismo PR.
 
-## P2. Medir para aprender, no para castigar
+## P2. El calendario es el centro y se mide para aprender, no para castigar
 
-- Cada hábito se mide con el instrumento de su tipo, nunca con un formulario genérico cuando existe un tipo.
-- Un check-in deja un aprendizaje: datos, estado y reflexión.
+- Lo que haces es un bloque en el calendario; tocarlo abre su herramienta (ADR 0019).
+- Cada sección mide con su propio instrumento (series con RIR, horas y OKR, niveles con evidencia, páginas), nunca con un formulario genérico.
 - La constancia es un % de 28 días; no existen rachas que vuelven a cero.
+- Dejar un libro, pausar una habilidad o un proyecto no baja ningún indicador.
 - La app nunca avergüenza: un fallo se registra con su motivo y se usa para ajustar el plan.
 
 ## P3. Los números los calcula el código
 
-Volumen, 1RM, constancia, KPIs, nota necesaria y alertas son funciones puras con pruebas y vectores compartidos. La IA nunca calcula: interpreta un resumen ya calculado y cita sus cifras.
+1RM, volumen, constancia, % de OKR, estado de metas, páginas necesarias y límite de avisos son funciones puras con pruebas y vectores compartidos; la app guarda los resultados y Claude los lee (ADR 0020). La IA nunca calcula: redacta sobre un resumen ya calculado y cita sus cifras.
 
 ## P4. La IA propone, la persona decide
 
-Nada que genere la IA se guarda como dato sin confirmación: registros por voz, estimaciones de comida, preguntas de estudio, tipos sugeridos. La app funciona completa sin IA.
+La app sugiere y la persona decide: nada se mueve, se aplica ni se guarda como dato sin su toque (sugerencias de huecos, etiquetas, preguntas de tarjeta). Lo que registra Claude por MCP pasa por la misma validación y se puede deshacer. La app funciona completa sin IA.
 
 ## P5. Privacidad por defecto
 
@@ -34,7 +35,7 @@ Nada que genere la IA se guarda como dato sin confirmación: registros por voz, 
 
 ## P6. Poca fricción, pocos avisos
 
-Registrar un hábito toma un toque; un check-in estándar, menos de 60 s. Máximo 4 notificaciones al día por defecto, con horas de silencio. Si una función agrega fricción sin aumentar el uso, se quita.
+Registrar una serie toma menos de 5 s. Solo suenan los recordatorios: máximo 5 al día por defecto, silencio de 22:00 a 06:00; logros y resúmenes van a la bandeja. La app no trae datos fijos: todo se configura y se edita. Si una función agrega fricción sin aumentar el uso, se quita.
 
 ## P7. Simple antes que completo
 

@@ -1,5 +1,8 @@
 name: ci
 
+permissions:
+  contents: read
+
 on:
   pull_request:
   push:
@@ -17,9 +20,9 @@ jobs:
         with:
           # La revisión de reglas compara contra main: necesita el histórico
           fetch-depth: 0
-      - name: Rechazar dependencias o secretos rastreados
+      - name: Rechazar dependencias, carpetas generadas o secretos rastreados
         run: |
-          if git ls-files | grep -E '(^|/)(node_modules|dist|\.vercel)/|(^|/)\.env$'; then
+          if git ls-files | grep -E '(^|/)(node_modules|dist|\.vercel|\.expo)/|^app/(android|ios)/|(^|/)\.env$|\.(keystore|jks)$|(^|/)google-services\.json$'; then
             echo "Hay archivos que no deben estar en git"; exit 1
           fi
       - uses: actions/setup-node@v4
@@ -32,14 +35,63 @@ jobs:
           if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then BASE="origin/main"; fi
           node scripts/calidad/revisar.mjs "$BASE"
 
+  app:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Antes de R0.2 no hay app/: el job pasa sin hacer nada.
+      - name: ¿Existe app/?
+        id: hay
+        run: if [ -f app/package.json ]; then echo "si=true" >> "$GITHUB_OUTPUT"; else echo "Sin app/ todavía"; fi
+      - uses: actions/setup-node@v4
+        if: steps.hay.outputs.si == 'true'
+        with:
+          node-version: lts/*
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - name: Instalar, lint, tipos y pruebas con cobertura
+        if: steps.hay.outputs.si == 'true'
+        working-directory: app
+        run: |
+          npm ci
+          npm run lint
+          npm run typecheck
+          npm test -- --ci --coverage --coverageReporters=lcov --coverageReporters=text-summary
+      - name: Salud del proyecto Expo
+        if: steps.hay.outputs.si == 'true'
+        working-directory: app
+        run: npx expo-doctor
+      - name: Ningún secreto en el bundle (RNF-11)
+        if: steps.hay.outputs.si == 'true'
+        working-directory: app
+        run: |
+          npx expo export --platform android --output-dir dist-ci > /dev/null
+          if grep -rE 'sk-or-v1-|service_role|GOCSPX-|sk-ant-' dist-ci/; then
+            echo "Hay un secreto en el bundle"; exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        if: steps.hay.outputs.si == 'true'
+        with:
+          name: cobertura-app
+          path: app/coverage/lcov.info
+          if-no-files-found: ignore
+
+  # web/ está congelada (ADR 0015): se sigue probando mientras exista, para no romper lo hecho en la R0 anterior.
   web:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      # Antes de R0.2 no hay proyecto web: el job pasa sin hacer nada.
-      - name: ¿Existe web/?
+        with:
+          # Para saber si el cambio toca web/ hay que comparar contra la base
+          fetch-depth: 0
+      # web/ está congelada (ADR 0015, 0026): solo se prueba si el cambio la toca (docs/calidad.md §3).
+      - name: ¿Existe web/ y el cambio la toca?
         id: hay
-        run: if [ -f web/package.json ]; then echo "si=true" >> "$GITHUB_OUTPUT"; else echo "Sin web/ todavía"; fi
+        run: |
+          if [ ! -f web/package.json ]; then echo "Sin web/"; exit 0; fi
+          if [ "${{ github.event_name }}" = "pull_request" ]; then BASE="origin/${{ github.base_ref }}"; else BASE="${{ github.event.before }}"; fi
+          if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then BASE="origin/main"; fi
+          if git diff --name-only "$BASE"...HEAD -- web/ | grep -q .; then echo "si=true" >> "$GITHUB_OUTPUT"; else echo "El cambio no toca web/ (congelada): no se prueba"; fi
       - uses: actions/setup-node@v4
         if: steps.hay.outputs.si == 'true'
         with:
@@ -110,11 +162,65 @@ jobs:
         run: |
           for f in supabase/functions/*/index.ts; do
             case "$f" in */_shared/*) continue;; esac
-            dir=$(dirname "$f")
-            # Cada función con dependencias trae su deno.json (import map) y deno.lock
-            if [ -f "$dir/deno.json" ]; then
-              (cd "$dir" && deno check --config deno.json index.ts)
-            else
-              deno check "$f"
-            fi
+            deno check "$f"
           done
+
+      - name: Pruebas de las Edge Functions
+        if: steps.hay.outputs.si == 'true'
+        run: |
+          if ls supabase/functions/**/*.test.ts >/dev/null 2>&1 || ls supabase/functions/*/*.test.ts >/dev/null 2>&1; then
+            deno test --allow-env --allow-read supabase/functions/
+          else
+            echo "Sin pruebas de funciones todavía"
+          fi
+
+  seguridad:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Buscar secretos en el historial (gitleaks)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-node@v4
+        if: hashFiles('app/package-lock.json') != ''
+        with:
+          node-version: lts/*
+      - name: Dependencias con vulnerabilidades altas
+        if: hashFiles('app/package-lock.json') != ''
+        working-directory: app
+        run: npm audit --omit=dev --audit-level=high
+
+  # SonarQube Cloud (ADR 0023): análisis + quality gate sobre el código nuevo.
+  sonar:
+    runs-on: ubuntu-latest
+    needs: [app]
+    if: ${{ !github.event.pull_request.head.repo.fork }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # Sonar necesita la historia para saber qué es código nuevo
+      - uses: actions/download-artifact@v4
+        continue-on-error: true   # antes de R0.2 no hay cobertura
+        with:
+          name: cobertura-app
+          path: app/coverage
+      - name: ¿Hay token de Sonar?
+        id: hay
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        # Sonar falla si una carpeta de sonar.sources no existe: espera a que exista app/ (R0.2).
+        run: |
+          if [ -z "$SONAR_TOKEN" ]; then echo "::warning::Falta el secreto SONAR_TOKEN (R0.1)"; exit 0; fi
+          if [ ! -d app/src ] || [ ! -d app/app ] || [ ! -d supabase/functions ]; then echo "Sin app/ o funciones todavía: Sonar se activa en R0.2"; exit 0; fi
+          echo "si=true" >> "$GITHUB_OUTPUT"
+      - name: Análisis de SonarQube Cloud
+        if: steps.hay.outputs.si == 'true'
+        uses: SonarSource/sonarqube-scan-action@v8   # fija el SHA al crear el proyecto
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        with:
+          args: >
+            -Dsonar.qualitygate.wait=true

@@ -1,0 +1,99 @@
+{
+  "descripcion": "Estudio. Nota necesaria = (meta − Σ porcentaje × valor) / (1 − Σ porcentajes evaluados), con 2 decimales; INALCANZABLE si supera la escala; ASEGURADA si es ≤ 0. Aciertos = (LO_SABIA=1, A_MEDIAS=0,5, NO=0) promedio × 100, entero.",
+  "notaNecesaria": [
+    {
+      "nombre": "ML: meta 3,5",
+      "meta": 3.5,
+      "escalaMax": 5.0,
+      "notas": [
+        {
+          "nombre": "Parcial 1",
+          "porcentaje": 0.3,
+          "valor": 3.6
+        },
+        {
+          "nombre": "Taller",
+          "porcentaje": 0.2,
+          "valor": 4.0
+        },
+        {
+          "nombre": "Final",
+          "porcentaje": 0.5,
+          "valor": null
+        }
+      ],
+      "esperado": {
+        "acumulada": 1.88,
+        "necesaria": 3.24,
+        "estado": "ALCANZABLE"
+      }
+    },
+    {
+      "nombre": "meta inalcanzable",
+      "meta": 3.5,
+      "escalaMax": 5.0,
+      "notas": [
+        {
+          "nombre": "Parcial",
+          "porcentaje": 0.5,
+          "valor": 1.0
+        },
+        {
+          "nombre": "Final",
+          "porcentaje": 0.5,
+          "valor": null
+        }
+      ],
+      "esperado": {
+        "acumulada": 0.5,
+        "necesaria": null,
+        "estado": "INALCANZABLE"
+      }
+    },
+    {
+      "nombre": "meta asegurada",
+      "meta": 3.0,
+      "escalaMax": 5.0,
+      "notas": [
+        {
+          "nombre": "Parcial",
+          "porcentaje": 0.6,
+          "valor": 5.0
+        },
+        {
+          "nombre": "Final",
+          "porcentaje": 0.4,
+          "valor": null
+        }
+      ],
+      "esperado": {
+        "acumulada": 3.0,
+        "necesaria": 0.0,
+        "estado": "ASEGURADA"
+      }
+    }
+  ],
+  "aciertos": [
+    {
+      "respuestas": [
+        "LO_SABIA",
+        "LO_SABIA",
+        "A_MEDIAS",
+        "NO",
+        "LO_SABIA"
+      ],
+      "esperado": 70
+    },
+    {
+      "respuestas": [
+        "A_MEDIAS",
+        "A_MEDIAS"
+      ],
+      "esperado": 50
+    },
+    {
+      "respuestas": [],
+      "esperado": null
+    }
+  ]
+}

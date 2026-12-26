@@ -1,6 +1,6 @@
 # ADR 0008 — Hosting del frontend en Vercel
 
-- **Estado:** propuesta
+- **Estado:** reemplazada por ADR 0015 (2026-12-26): no hay frontend web en el MVP
 - **Fecha:** 2026-12-04
 - **Autores:** Isaac Cano, Pablo Rodríguez
 

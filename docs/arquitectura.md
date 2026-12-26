@@ -1,129 +1,144 @@
 # Arquitectura
 
-Revisado el 2026-12-04. Decisiones: ADR 0001–0014.
+Revisado el 2026-12-26. Decisiones: ADR 0003, 0004, 0010 y 0015–0025. La arquitectura de la PWA anterior está en el historial de git de este archivo.
 
 ## Vista general
 
 ```mermaid
 flowchart LR
-  subgraph Dispositivo["Teléfono y PC"]
-    PWA["PWA React + Vite<br/>service worker: caché, push, cola offline"]
+  subgraph Telefono["Teléfono Android"]
+    UI["App Expo<br/>Expo Router · NativeWind"]
+    DOM["Dominio puro (TS)<br/>fórmulas · reglas · avisos"]
+    ACC["Capa de acciones<br/>valida con Zod y escribe"]
+    SQL[("SQLite local")]
+    NOT["Notificaciones locales"]
+    UI --> ACC --> SQL
+    ACC --> DOM
+    UI -- lee --> SQL
+    ACC --> NOT
   end
-  subgraph Vercel
-    Estatico["web/dist (estático)"]
-  end
+  SYNC["Servicio de sincronización<br/>(ADR 0017)"]
   subgraph Supabase
-    Auth["Auth<br/>Google · enlace mágico"]
-    DB[("PostgreSQL + RLS")]
-    RT["Realtime"]
-    Cron["pg_cron<br/>cada minuto / cada noche"]
-    EF["Edge Functions<br/>recordatorios · ia-lote · coach · exportar · material"]
+    AUTH["Auth<br/>Google · correo"]
+    PG[("Postgres + RLS<br/>tablas · resúmenes · vistas")]
+    EF["Edge Functions<br/>ia · google-calendar · exportar · borrar-cuenta · mcp (fase 2)"]
+    CRON["pg_cron<br/>renovar canales de Google"]
   end
-  Push["Servicio push del navegador<br/>FCM · APNs"]
-  OR["OpenRouter :free"]
+  GC["Google Calendar API"]
+  OR["OpenRouter<br/>(solo funciones automáticas)"]
+  CL["Claude<br/>web · escritorio · móvil · voz"]
+  MCP["MCP<br/>fase 1: Supabase oficial (solo lectura)<br/>fase 2: propio"]
 
-  Estatico --> PWA
-  PWA -- "sesión" --> Auth
-  PWA -- "lee/escribe (RLS)" --> DB
-  RT -- "cambios" --> PWA
-  PWA -- "invoca (JWT)" --> EF
-  Cron --> EF
-  EF --> DB
-  EF -- "Web Push (VAPID)" --> Push --> PWA
-  EF -- "solo resumen calculado" --> OR
+  SQL <--> SYNC <--> PG
+  UI -- sesión --> AUTH
+  UI -- invoca con JWT --> EF
+  EF --> PG
+  CRON --> EF
+  EF <--> GC
+  EF --> OR
+  CL --> MCP --> PG
 ```
 
 Reglas de la vista:
-- La PWA lee y escribe directo en PostgreSQL; **RLS es la frontera de seguridad** (ADR 0003).
-- Solo las Edge Functions tienen secretos y hablan con OpenRouter o envían push.
-- A OpenRouter va solo el resumen calculado y el texto del usuario, sin identificadores (CLAUDE.md §8).
 
-## Estructura de `web/`
+- **La app lee siempre de SQLite** y nunca espera a la red para mostrar algo (ADR 0017).
+- **Toda escritura pasa por la capa de acciones** (`application/acciones.ts` de cada sección), que valida con Zod, llama al dominio y escribe en SQLite. La UI no escribe en SQLite directamente.
+- **RLS en Supabase es la frontera de seguridad**; las reglas de sincronización filtran por `user_id`.
+- **Solo las Edge Functions tienen secretos** (Google, OpenRouter, `service_role`). La app conoce la URL y la llave pública.
+- **Claude no toca la app**: lee Supabase por MCP (ADR 0021).
+
+## Estructura de `app/`
 
 ```
-web/src/
-  app/                      rutas (React Router), layout, navegación inferior, providers
-  shared/
-    supabase/               cliente, tipos generados, sesión
-    ui/                     componentes shadcn/ui y tokens
-    fechas/                 zona horaria, "hoy" local, semanas
-    pwa/                    registro del service worker, suscripción push
-  features/
-    cuenta/                 HU-01..05, token personal para MCP
-    hoy/                    HU-06, 43..45  (KPIs, agenda, mapa de calor)
-    habitos/                HU-07..11, 46 (asistente, check-in, recordatorios)
-    metas/                  HU-47, 71, 72 (metas por niveles, avance automático; ADR 0017)
-    notas/                  HU-73..75 (componente de notas, búsqueda; ADR 0018)
-    habilidades/            HU-65..68 (grafo con React Flow cargado en diferido; ADR 0020)
-    proyectos/              HU-62..64 (check-in de construcción, OKR, Scorecard)
-    calendario/             HU-76..79 (plantilla semanal, ajustes, conexión con Google; ADR 0016)
-    tipos/
-      registro.ts           tipos disponibles por release
-      contrato.ts           interfaz TipoDeSeguimiento (ADR 0011)
-      fuerza/  personalizado/                       (R1a)
-      lectura/  bienestar/                          (R1b)
-      proyecto/  habilidad/                         (R1c)
-      nutricion/ (LIGERO)  cardio/                  (R2)
-      estudio/  dejar/  finanzas/                   (aplazados, ADR 0015)
-    repaso/                 preguntas y FSRS (desde notas y habilidades; R1c)
-    estudio/                materias, temas, material (aplazado)
-    progreso/               constancia, revisión semanal
-    coach/                  R3
-  sw.ts                     service worker (vite-plugin-pwa, estrategia injectManifest)
+app/
+  app.json  eas.json  tailwind.config.js  babel.config.js  jest.config.js
+  app/                         rutas de Expo Router (solo pantallas y layouts)
+    (pestañas)/
+      hoy.tsx  gimnasio.tsx  proyectos.tsx  aprendizaje.tsx  lectura.tsx
+    organiza/  historial/  avisos/  notas/  metas/  ajustes/  primer-uso/
+    _layout.tsx
+  src/
+    shared/
+      ui/                      tokens.ts + componentes base (ADR 0016)
+      datos/                   cliente SQLite, esquema local, sincronización
+      supabase/                cliente (Auth, Edge Functions) y tipos generados
+      esquemas/                Zod compartidos con las Edge Functions
+      fechas/                  "hoy" local, semanas que empiezan el lunes, 28 días
+      bloques/                 contrato ProveedorDeBloques
+    features/
+      hoy/  historial/  avisos/  gimnasio/  proyectos/  aprendizaje/
+      lectura/  notas/  metas/  ajustes/  primer-uso/  google/
 ```
 
-Cada feature: `domain/` (TypeScript puro), `application/` (hooks de TanStack Query, casos de uso), `infrastructure/` (consultas a Supabase, mapeadores), `presentation/` (componentes) e `index.ts` (lo único que otras features pueden importar).
+Cada feature tiene las mismas cuatro capas:
 
-Reglas que verifica el hook y la CI:
-- `features/*/domain/**` no importa `react`, `@supabase/*`, `@tanstack/*` ni `fetch`.
-- Ningún archivo fuera de `supabase/functions/_shared/ia/` contiene `openrouter.ai`.
+| Capa | Qué tiene | Puede importar |
+|---|---|---|
+| `domain/` | Tipos, fórmulas y reglas puras (1RM, constancia, % OKR, límite de avisos) | Solo TypeScript y otros `domain/` vía `index.ts` |
+| `application/` | Acciones (escrituras validadas), consultas a SQLite, hooks | `domain/`, `shared/datos`, `shared/esquemas` |
+| `infrastructure/` | Adaptadores: Edge Functions, Google, notificaciones | `application/`, `shared/supabase` |
+| `presentation/` | Pantallas y componentes | `application/`, `shared/ui` |
+
+Una feature solo importa el `index.ts` de otra. Reglas que verifican el hook y la CI (ver [`calidad.md`](calidad.md)):
+
+- `domain/` no importa `react`, `react-native`, `expo-*`, `@supabase/*` ni hace `fetch`.
+- `presentation/` no importa el cliente de SQLite ni de Supabase: usa `application/`.
+- Nadie fuera de `supabase/functions/_shared/ia/` llama a `openrouter.ai`.
+
+## Contrato entre Hoy y las secciones
+
+Hoy no sabe de series ni de páginas. Cada sección implementa:
+
+```ts
+interface ProveedorDeBloques {
+  readonly area: Area;                                        // 'gimnasio' | 'proyectos' | ...
+  sugerir(contexto: ContextoDelDia): readonly Sugerencia[];   // puro: para Organiza tu día y huecos
+  rutaDeHerramienta(bloque: Bloque): string;                  // qué pantalla abre al tocarlo
+  resultado(bloque: Bloque): ResultadoDeBloque | null;        // "6 de 6 series", "14 páginas"
+  alCerrar(bloque: Bloque): Promise<void>;                    // escribe resúmenes (ADR 0020)
+}
+```
+
+Orden de las sugerencias de huecos (HU-HOY-04): tarea con estrella del proyecto atrasado → tema de la habilidad bajo su meta → lectura si no se llegó al objetivo.
 
 ## Estructura de `supabase/`
 
 ```
 supabase/
-  config.toml
-  seed.sql                      datos de ejemplo para desarrollo (dos usuarios)
-  migrations/
-    AAAAMMDDHHMMSS_nombre.sql   una migración nueva por cambio; nunca editar una versionada
+  config.toml  seed.sql
+  migrations/                     una por cambio; nunca editar una versionada
   functions/
-    _shared/
-      cors.ts  supabase.ts  zona-horaria.ts
-      esquemas/                 esquemas Zod de los tipos (copiados o importados de web/)
-      resumenes/                calculadora de resúmenes (la usan exportar-semana, mcp e ia-lote)
-      ia/
-        cliente-openrouter.ts   lista de modelos, respaldo, tope diario
-        prompts/                interprete.md, analista.md, revisor.md, preguntas-estudio.md
-        validar-cifras.ts       revisor determinista (RNF-16)
-    recordatorios/              cada minuto (ADR 0005)
-    ia-lote/                    cada noche (ADR 0012)
-    coach/                      R3
-    material/                   extrae texto y fragmentos de un PDF (ADR 0014)
-    exportar/                   HU-05
-    exportar-semana/            HU-80
-    mcp/                        servidor MCP de solo lectura (ADR 0019)
-    calendario/                 sincronización con Google Calendar (ADR 0016)
+    _shared/  cors.ts  supabase.ts  zona-horaria.ts  ia/ (OpenRouter, prompts, validar-cifras)
+    ia/                           diagnóstico de una línea, sugerencias, pregunta de tarjeta
+    google-calendar/              OAuth, sincronización incremental, webhooks, calendario "Life OS"
+    exportar/                     JSON completo o CSV por área (HU-AJU-21)
+    borrar-cuenta/                HU-AJU-22
+    mcp/                          fase 2 del ADR 0021
 ```
 
 ## Flujos clave
 
-### Check-in de Fuerza (R1)
+### Registrar una serie (sin conexión)
 
-1. `FormularioFuerza` valida con `esquemaFuerza` (Zod).
-2. `useRegistrarCheckIn` inserta `check_in` y sus `serie` con UUID del cliente; actualización optimista de Hoy.
-3. `calcularMetricasFuerza` (dominio puro) arma la comparativa con la sesión anterior → pantalla "Resumen de sesión" (HU-50).
-4. R3: el lote nocturno agrega el análisis revisado.
+1. `PantallaSesion` → `registrarSerie({ejercicio, pesoKg, reps, rir})` en `gimnasio/application/acciones.ts`.
+2. Zod valida; `calcularUnoRmEstimado` (Epley con reps + RIR) da el 1RM de la serie.
+3. Se escribe en SQLite (`serie`) con UUID del teléfono; la pantalla se actualiza al instante.
+4. El servicio de sincronización sube la fila cuando hay red; Claude la ve después.
 
-### Recordatorio (R1)
+### Organiza tu día
 
-`pg_cron` (cada minuto) → `recordatorios` → hábitos con hora vencida sin check-in → límite y silencio → Web Push → `envio_notificacion`.
+1. La app lee el plan base (ciclo de gimnasio, bloques programados, eventos de Google guardados).
+2. Cada `ProveedorDeBloques.sugerir` propone; `hoy/domain/huecos.ts` encuentra huecos ≥ 30 min.
+3. La persona acepta, mueve o quita; toca "Comenzar mi día".
+4. `avisos/domain/programar.ts` calcula los recordatorios (máximo 5, silencio 22–06) y se programan localmente.
 
-### Lote nocturno de IA (R3)
+### Cierre del día
 
-`pg_cron` (03:00 hora del usuario) → `ia-lote` → por usuario: resumen calculado → intérprete (si hay notas) → analista → revisor → guardar en `analisis` → memoria semanal los domingos.
+Último bloque o hora de cierre (21:00 por defecto) → resumen de noche → `resumen_dia` y `estado_meta` se escriben → se sincronizan.
 
 ## Seguridad
 
-- RLS en todas las tablas: `using (user_id = auth.uid()) with check (user_id = auth.uid())`.
-- Las funciones validan el JWT del usuario; las de cron usan la `service_role` y filtran por `user_id` explícitamente.
-- Cabeceras: CSP sin `unsafe-eval`, `connect-src` limitado a Supabase.
+- RLS en todas las tablas: `using (user_id = auth.uid()) with check (user_id = auth.uid())`, probado con dos usuarios.
+- Tokens de Google solo en el servidor, en `conexion_google`, sin políticas de lectura para el cliente.
+- El texto del usuario (notas, títulos) es **dato, nunca instrucción**, para la IA y para Claude.
+- Sesión en el almacenamiento seguro del teléfono (`expo-secure-store`).

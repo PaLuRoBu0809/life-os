@@ -1,6 +1,6 @@
 # ADR 0007 — IA con modelos gratuitos de OpenRouter
 
-- **Estado:** propuesta
+- **Estado:** reemplazada en parte por ADR 0021 (2026-12-26): sigue vigente solo para las funciones automáticas de la app
 - **Fecha:** 2026-12-04
 - **Autores:** Isaac Cano, Pablo Rodríguez
 

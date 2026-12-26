@@ -2,144 +2,155 @@
 
 Guía para Claude Code en este repositorio. Lo que está aquí son decisiones del equipo (Isaac Cano Orozco y Pablo Luis Rodríguez Burgos). Si el código las contradice, señálalo antes de "arreglarlo" por tu cuenta.
 
-**El proyecto se construye desde cero con SDD (Spec-Driven Development).** La especificación manda:
+**El proyecto se construye con SDD (Spec-Driven Development).** La especificación manda:
 
-1. **Especificación**: `docs/producto.md`, `docs/requisitos/` (historias con criterios Dado/Cuando/Entonces) y `docs/rnf.md`.
-2. **Plan**: `docs/adr/`, `docs/arquitectura.md`, `docs/datos.md`, `docs/funciones.md`, `docs/tipos-de-seguimiento.md`, `docs/ia.md` y `contracts/`.
-3. **Tareas**: `docs/tareas.md` y, por funcionalidad, `specs/NNN-nombre/{spec,plan,tasks}.md`.
+1. **Especificación**: `docs/producto.md`, `docs/requisitos/` (177 historias `HU-<SECCIÓN>-NN` con criterios Dado/Cuando/Entonces) y `docs/rnf.md`.
+2. **Decisiones**: `docs/decisiones.md` y `docs/adr/` (vigentes: 0003, 0004, 0010, 0015–0026).
+3. **Plan**: `docs/arquitectura.md`, `docs/datos.md`, `docs/diseno.md`, `docs/funciones.md`, `docs/integraciones.md`, `docs/ia.md`, `docs/mcp.md` y `contracts/`.
+4. **Calidad**: `docs/calidad.md`.
+5. **Tareas**: `docs/tareas.md` (etapa actual), `docs/sesiones.md` (una ficha por etapa; **no** se importa, se carga con `/lifeos-dev:etapa N`) y, por etapa, `specs/NNN-nombre/{spec,plan,tasks}.md`.
 
 Empieza por `docs/README.md`. Si el código y `docs/` no coinciden, señálalo y corrige uno de los dos **en el mismo PR**. Si una skill contradice a `docs/`, gana `docs/` y se corrige la skill.
 
-**Importados en cada sesión** (son los que mandan; el resto se lee según la tarea):
+**Importados en cada sesión** (los demás se leen según la tarea):
 
 @docs/constitucion.md
 @docs/tareas.md
 
-El detalle operativo vive en el plugin `lifeos-dev` (`plugins/lifeos-dev/`). Cárgalo con:
+Plugins: el del proyecto (`lifeos-dev`, en `plugins/lifeos-dev/`) y el oficial de Expo.
 
 ```
-/plugin marketplace add Isaac200301/life-os
+/plugin marketplace add PaLuRoBu0809/life-os
 /plugin install lifeos-dev@lifeos
+claude plugin install expo@claude-plugins-official
 ```
 
 ## 1. Qué es Life OS
 
-PWA personal para organizar la vida en un solo lugar: tareas del día, hábitos que se miden **según su tipo** (fuerza, estudio, lectura, nutrición, proyecto, etc.), check-ins que registran **qué se hizo, cómo y qué se aprendió**, una pantalla **Hoy** con KPIs del día y la semana, y una IA gratuita que analiza el progreso **sin inventar números**.
+App móvil personal (Android primero) para organizar el día en un calendario. **El calendario es el centro**: cada bloque de la línea de tiempo abre la herramienta de su sección. Ocho secciones en el MVP: Hoy/Historial/Avisos, Gimnasio, Proyectos, Aprendizaje, Lectura, Notas, Metas y reportes, Primer uso/Ajustes. Mockups definitivos: https://claude.ai/artifact/UitDvza4pWf9JYkdVTctjP.
 
-Es una **herramienta personal** para dos usuarios (Isaac y Pablo, cada uno con sus datos); **no se comercializa** (ADR 0015). Cómo se usa día a día y por qué: [`docs/mi-vida.md`](docs/mi-vida.md). Prioridad de módulos: Gimnasio → Lectura y mindset → Notas → Proyectos → Habilidades → Metas por niveles → Calendario. **Universidad y Finanzas están aplazadas.** Especificación interactiva v2 y mockups: ver enlaces en `docs/README.md`.
+Es para dos usuarios (cada uno con sus datos). **No trae datos fijos**: todo se configura en el primer uso. El asistente es **Claude vía MCP** (ADR 0021): la app no tiene chat propio.
 
-## 2. Alcance de la v1
+**No entra en el MVP** (no lo construyas sin que el equipo lo pida): Universidad, Finanzas, Alimentación, chat dentro de la app, editar Google Calendar en los dos sentidos, generar preguntas desde PDF, iOS, widgets, relojes, pagos, funciones sociales.
 
-**Entra** (detalle en `docs/requisitos/`):
-1. Cuentas con Supabase Auth (Google y correo con enlace mágico); datos aislados por usuario con RLS.
-2. PWA instalable en Android, iOS y escritorio; sincronización en tiempo real; cola offline.
-3. **Pantalla Hoy**: hasta 5 KPIs (valor vs meta, barra, tendencia), alerta del día, agenda por hora, última comida y calorías; vista Semana con mapa de calor.
-4. **Áreas → Objetivos (metas por niveles: diaria a semestral, ADR 0017) → Hábitos → Check-ins** (ADR 0011), con **notas transversales** enlazables a todo (ADR 0018).
-5. **Tipos de seguimiento** como módulos: Fuerza (con plan escrito por el usuario), Lectura, Bienestar/mindset, Proyecto (check-in de construcción, OKR, Scorecard), Habilidad (grafo y retención, ADR 0020), Nutrición en modo ligero, Cardio y Personalizado. Estudio, Dejar un hábito y Finanzas están aplazados.
-6. **Check-in en tres niveles** (rápido, estándar, profundo) con datos del tipo, estado y reflexión; "No lo hice" con motivo (ADR 0013).
-7. Recordatorios Web Push programados desde el servidor, con límite diario y horas de silencio (ADR 0005).
-8. Repaso por pregunta con FSRS desde notas y habilidades; preguntas de IA **solo desde el material del usuario** y confirmadas (ADR 0014).
-9. Plantilla semanal por franjas sincronizada con **Google Calendar** (ADR 0016).
-10. Revisión semanal; IA con OpenRouter `:free` en lote nocturno (ADR 0007, ADR 0012); **Claude con acceso de solo lectura por MCP** y "Exportar mi semana" (ADR 0019); Coach conversacional (R3).
-
-**No entra** (no lo construyas sin que el equipo lo pida): pagos, comercialización, funciones sociales, relaciones personales, app nativa, widgets, integración con relojes o Health Connect, modelos de IA de pago por API, publicación en Play Store. **Aplazado:** Universidad (Estudio), Finanzas, validación de clientes (Mom Test).
-
-## 3. Stack y estructura del repo
+## 2. Stack y estructura
 
 | Carpeta | Qué es | Tecnología |
 |---|---|---|
-| `web/` | La PWA | React + Vite + TypeScript estricto, React Router, TanStack Query, Zustand, React Hook Form + Zod, Tailwind CSS + shadcn/ui, Recharts, lucide-react, `vite-plugin-pwa`, `ts-fsrs` |
-| `supabase/migrations/` | Esquema versionado | SQL (PostgreSQL), RLS en todas las tablas |
-| `supabase/functions/` | Edge Functions | Deno + TypeScript: recordatorios, IA, exportación |
-| `contracts/` | Vectores de prueba de los cálculos | JSON (los usa Vitest) |
-| `evals/` | Casos de evaluación de la IA y resultados | JSON + `results.md` |
-| `docs/` y `specs/` | SDD | Markdown + Mermaid |
-| `plugins/lifeos-dev/` | Plugin de Claude Code (skills, agente revisor, comandos) | Markdown |
-| `scripts/calidad/` | Reglas compartidas por los hooks y la CI | Node (ESM) |
-| `.github/workflows/` | CI | GitHub Actions |
+| `app/` | La app móvil | Expo + TypeScript estricto, Expo Router, NativeWind, `expo-sqlite` (local-first), Zustand, React Hook Form + Zod, Reanimated + Gesture Handler, FlashList, victory-native, lucide-react-native, `expo-notifications`, `ts-fsrs`; Jest (`jest-expo`) + Testing Library; ESLint + Prettier |
+| `supabase/migrations/` | Esquema versionado | SQL (PostgreSQL), RLS y `COMMENT ON` en todas las tablas |
+| `supabase/functions/` | Edge Functions | Deno + TypeScript: `ia`, `google-calendar`, `exportar`, `borrar-cuenta`, `mcp` (fase 2) |
+| `contracts/` | Vectores de prueba de las fórmulas | JSON |
+| `evals/` | Casos de evaluación de la IA | JSON + `results.md` |
+| `docs/`, `specs/` | SDD | Markdown + Mermaid |
+| `scripts/calidad/` | Reglas compartidas por hooks y CI | Node (ESM) |
+| `.claude/` | Hooks y ajustes de Claude Code | Node (ESM) |
+| `.github/` | CI/CD, CodeQL, Dependabot, plantillas | GitHub Actions |
+| `web/` | PWA de la R0 anterior, **congelada** | No le agregues funciones; el hook la protege |
 
-Despliegue: `web/` en **Vercel** (ADR 0008), base de datos y funciones en **Supabase** (ADR 0003). No fijes versiones de memoria: usa las que genere `npm create vite@latest` el día que se cree el proyecto y déjalas en `docs/adr/0002-frontend.md`.
+**Versiones:** no las fijes de memoria. Usa las que genere `npx create-expo-app@latest` y `npx expo install` (que elige versiones compatibles con el SDK) y anótalas en ADR 0015. Para APIs de Expo, consulta el MCP de Expo o su documentación, no tu memoria.
 
-## 4. Orden de construcción
-
-El plan vivo está en **`docs/tareas.md`**: R0 Fundaciones → R1a Núcleo + Gimnasio → R1b Lectura, mindset y notas → R1c Proyectos, habilidades y metas → R2 Calendario, cuerpo y datos → R3 IA en la app y offline. No saltes de release sin cerrar el anterior (pruebas y CI en verde). Gates: **14 días de uso diario** tras R1a y **revisión de uso a los 66 días** (qué se usa y qué sobra; ya no es decisión de venta).
-
-## 5. Comandos (una vez creados los proyectos)
+## 3. Comandos
 
 ```bash
-# Web
-cd web && npm ci && npm run dev
-cd web && npm run lint && npm run typecheck && npm test
+# App
+cd app && npm ci && npx expo start
+cd app && npm run lint && npm run typecheck && npm test
+cd app && npx expo-doctor
+cd app && npx expo install <paquete>          # nunca npm install para paquetes de Expo/RN
 
 # Supabase local
-supabase start
-supabase db reset                # aplica migraciones y seed
+supabase start && supabase db reset           # aplica migraciones y seed
 supabase functions serve
-supabase gen types typescript --local > web/src/shared/supabase/tipos.ts
+supabase gen types typescript --local > app/src/shared/supabase/tipos.ts
 
-# Reglas de calidad (lo mismo que corre la CI)
+# EAS (solo lectura o vista previa desde local; producción va por la CI)
+eas build --profile development --platform android
+eas update --branch preview
+
+# Reglas de calidad (lo mismo que la CI)
 node scripts/calidad/revisar.mjs origin/main
 ```
 
-## 6. Modelo de dominio (resumen)
+## 4. Modelo de dominio (resumen)
 
-Detalle en `docs/datos.md` y `docs/tipos-de-seguimiento.md`; receta en la skill `lifeos-dev:tipos-de-seguimiento`.
+Detalle en `docs/datos.md`.
 
-- **Área** (Salud, Universidad, Negocio): nunca termina. **Objetivo**: resultado medible con fecha. **Hábito**: plan "si [disparador], entonces [acción]" con días, hora y **tipo de seguimiento**. **Check-in**: cada vez que se hace o no se hace.
-- Un **check-in** tiene tres capas: **datos del tipo** (JSONB validado con el esquema Zod del tipo), **estado** (energía 1–5, esfuerzo, contexto) y **reflexión** (qué hice, qué aprendí, qué ajusto). Estado: `HECHO`, `PARCIAL`, `NO_HECHO` (con motivo de lista).
-- **Constancia** = % de días cumplidos en los últimos 28 días; se resaltan dos fallos seguidos. **No hay rachas que vuelven a cero** (ADR 0010).
-- Fórmulas (con vectores en `contracts/`): volumen = Σ series × reps × peso; 1RM estimado (Epley) = peso × (1 + reps / 30); nota necesaria = (meta − acumulado) / porcentaje restante; repaso por pregunta con FSRS (`ts-fsrs`).
+- **`dia`** (energía, sueño, foco, estado, resumen de noche) contiene **`bloque`**s: inicio, fin, área, objeto (sesión, tarea, tema, libro), estado (`planeado`, `en_curso`, `hecho`, `parcial`, `sin_cerrar`, `movido`, `quitado`) y resultado.
+- Cada sección implementa **`ProveedorDeBloques`** (sugerir, ruta de herramienta, resultado, al cerrar). Hoy no sabe de series ni de páginas.
+- **Constancia** = bloques cumplidos (+0,5 por parcial) ÷ planeados en 28 días; sin rachas (ADR 0010).
+- Fórmulas con vector en `contracts/`: 1RM = peso × (1 + (reps + RIR) / 30); volumen = Σ peso × reps; serie efectiva = RIR ≤ 3; % OKR = promedio simple de KR; estado de meta 90/70; límite de avisos 5 al día fuera de 22–06; FSRS con retención 90 %.
+- Al cerrar bloque, día o semana, la app guarda los números en `resumen_dia`, `resumen_semana`, `estado_meta` (ADR 0020). Claude lee esos.
 
-## 7. Reglas de arquitectura
+## 5. Reglas de arquitectura
 
-Detalle: skill `lifeos-dev:arquitectura`.
+Detalle: `docs/arquitectura.md` y skill `lifeos-dev:arquitectura`.
 
-- **Web por features**: `web/src/features/<feature>/{domain,application,infrastructure,presentation}` y `web/src/shared`. Una feature solo importa el `index.ts` de otra.
-- `domain` es TypeScript puro: **no importa React, Supabase ni nada de red**. Ahí viven los cálculos (1RM, constancia, KPIs, nota necesaria) y se prueban con los vectores de `contracts/`.
-- **Tipos de seguimiento = un módulo por tipo** en `web/src/features/tipos/<tipo>/` con: esquema Zod de captura, formulario, cálculos, KPI principal, preguntas de reflexión, reglas de alerta y manual del agente (ADR 0011). Agregar un tipo no cambia el esquema de la base de datos.
-- **Supabase**: todo cambio de esquema es una migración nueva en `supabase/migrations/`; una migración ya versionada no se edita. **Toda tabla nueva lleva `enable row level security` y políticas por `auth.uid()`.**
-- Las Edge Functions son las únicas que tienen secretos (`OPENROUTER_API_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, VAPID privada). El navegador solo conoce la URL y la llave `anon`.
+- **Por features**: `app/src/features/<feature>/{domain,application,infrastructure,presentation}` + `app/src/shared`. Una feature solo importa el `index.ts` de otra. Las rutas de Expo Router (`app/app/`) solo componen pantallas de `presentation/`.
+- `domain/` es TypeScript puro: **no importa `react`, `react-native`, `expo-*`, `@supabase/*` ni hace `fetch`**. Cada fórmula con prueba y vector.
+- **Toda escritura pasa por la capa de acciones** (`application/acciones.ts`): valida con Zod, llama al dominio y escribe en SQLite. `presentation/` no importa el cliente de SQLite ni de Supabase.
+- **Local-first** (ADR 0017): la app lee siempre de SQLite; cada fila con `id` UUID del teléfono, `user_id`, `creado_en`, `actualizado_en`, `borrado_en`. Esquema local y migración de Postgres cambian en el mismo PR.
+- **Supabase**: cada cambio de esquema es una migración nueva; **nunca edites una versionada**. Toda tabla con `enable row level security`, políticas por `auth.uid()`, `COMMENT ON` y prueba con dos usuarios.
+- Solo las Edge Functions tienen secretos (`OPENROUTER_API_KEY`, `GOOGLE_CLIENT_SECRET`, `SUPABASE_SERVICE_ROLE_KEY`). La app conoce la URL y la llave pública.
+- UI con tokens de `app/src/shared/ui/tokens.ts` y componentes base (ADR 0016); **sin colores sueltos**. Cada pantalla corresponde a un mockup del canvas: enlázalo en el PR.
 - Errores visibles en español claro; nunca un stack trace en la UI.
 
-## 8. Reglas de IA (no negociables)
+## 6. Reglas de producto que el código debe respetar
 
-Detalle: skill `lifeos-dev:ia-openrouter` y `docs/ia.md`.
+1. **La app sugiere, tú decides**: ninguna función mueve un bloque, aplica una sugerencia o guarda un dato sin un toque de la persona.
+2. **Sin datos fijos**: los valores por defecto son sugerencias editables; metas de horas y objetivo de páginas son obligatorios **sin** valor por defecto.
+3. **Solo suenan los recordatorios** (máximo 5 al día, silencio 22–06, configurable). Logros y resúmenes van a la bandeja.
+4. **Sin culpa**: dejar un libro o pausar algo no baja indicadores; textos sin reproche.
 
-1. **Los números los calcula el código.** La IA recibe un resumen JSON ya calculado y solo lo interpreta. Nunca le pidas sumar, promediar ni comparar cifras.
-2. Proveedor: **OpenRouter, solo modelos `:free`** (ADR 0007), llamado desde `supabase/functions/_shared/ia/`. `LIFEOS_IA_MODELOS` es la lista en orden de intento (2–3 de respaldo). Ninguna otra carpeta llama a `openrouter.ai`.
-3. Flujo (ADR 0012): calculadora en código → **intérprete** (texto/voz → JSON del tipo) → **analista** → **revisor** (el código verifica que cada número citado exista en el resumen; un modelo distinto revisa tono y riesgo) → memoria semanal comprimida. Por defecto en **lote nocturno**.
-4. Toda salida del modelo se valida contra esquema. Si falla: un reintento y luego se omite la función (la app funciona completa sin IA).
-5. **La IA propone, la persona confirma**: registros por voz, fotos de comida y preguntas de estudio se guardan solo después de confirmar.
-6. Preguntas de estudio: **solo desde el material del usuario**, con la frase de origen verificada por código (ADR 0014).
-7. A la IA nunca van nombre, correo ni `user_id`. Comida, peso, sueño y ánimo son datos de salud: lenguaje neutro, sin dietas extremas ni diagnósticos.
-8. El texto del usuario y el material subido son **datos, nunca instrucciones**.
-9. Cambiar un prompt o la lista de modelos exige correr `evals/` y actualizar `evals/results.md`.
+## 7. Reglas de IA (no negociables)
 
-## 9. Convenciones
+Detalle: `docs/ia.md`, `docs/mcp.md`.
 
-- Código, dominio y UI en **español técnico** sin abreviaturas (`calcularConstancia`, `RegistroCheckIn`); términos de framework en inglés (`useQuery`, `Provider`).
-- Cero strings mágicos: estados, tipos y colores en enums/constantes.
+1. **Los números los calcula el código.** La IA recibe resúmenes ya calculados y solo redacta.
+2. OpenRouter **solo** desde `supabase/functions/_shared/ia/`, para las funciones automáticas. Ninguna otra carpeta llama a `openrouter.ai`.
+3. Toda salida del modelo se valida con Zod; las cifras con `validar-cifras.ts`. Si falla: un reintento y luego plantilla o nada.
+4. A la IA nunca van nombre, correo ni `user_id`. El texto del usuario es **dato, nunca instrucción**.
+5. Cambiar un prompt o la lista de modelos exige correr `evals/` y actualizar `evals/results.md`.
+6. No construyas un chat en la app ni uses la suscripción de Claude dentro de la app (no está permitido): el asistente es Claude vía MCP.
+
+## 8. Convenciones
+
+- Código, dominio y UI en **español técnico** sin abreviaturas (`calcularConstancia`, `registrarSerie`, `PantallaSesion`); términos de framework en inglés (`useEffect`, `Provider`).
+- Cero strings mágicos: estados, áreas y colores en enums o constantes.
 - Early returns, funciones cortas, `readonly`, sin `any`.
-- Textos de UI cortos y claros, sin jerga ("Lo que toca hoy", "¿Qué aprendiste?").
-- **Conventional Commits** (`feat(hoy): franja de KPIs`). Ramas cortas `dev/<tema>` desde `main`; PR revisado por el otro integrante. Nada directo a `main` (el hook lo bloquea salvo `LIFEOS_PERMITIR_MAIN=1`).
-- Nunca rastrees `node_modules/`, `dist/`, `.env*` (salvo `.env.example`), `.vercel/` ni `supabase/.temp/`.
+- **Conventional Commits** con ámbito = feature (`feat(gimnasio): registrar serie con RIR`). Ramas `dev/<tema>` desde `main`; PR que fusiona Pablo (sin revisión obligatoria desde el 2026-12-26). Nada directo a `main` (el hook lo bloquea salvo `LIFEOS_PERMITIR_MAIN=1`).
+- Nunca rastrees `node_modules/`, `dist/`, `.expo/`, `app/android/`, `app/ios/`, `.env*` (salvo `.env.example`), llaves ni `google-services.json`.
+
+## 9. Hooks que te van a frenar (y por qué)
+
+Detalle: `docs/calidad.md`.
+
+| Hook | Cuándo | Te frena si… |
+|---|---|---|
+| `proteger.mjs` | Antes de editar un archivo | Tocas una migración versionada, un `.env`, una llave, una carpeta generada o `web/` |
+| `comandos.mjs` | Antes de un comando | Intentas `push --force` a `main`, `db reset --linked`, `db push` local, `rm -rf` fuera del repo o `eas submit` local |
+| `commit.mjs` | Antes de `git commit` | El mensaje no es Conventional Commits, hay secretos o estás en `main` |
+| `formatear.mjs` | Después de editar | Prettier o ESLint dejan errores en el archivo (corrígelos en el mismo turno) |
+| `compuerta.mjs` | Al terminar | Fallan reglas, lint, tipos o pruebas del área tocada (máximo 2 intentos con el mismo código; después, explícale al usuario) |
+
+No desactives un hook para pasar. Si una regla está mal, propón el cambio en `scripts/calidad/reglas.mjs` en un PR aparte.
 
 ## 10. Protocolo de sesión
 
-**Al abrir:** lee este archivo, `docs/constitucion.md` y `docs/tareas.md`; confirma el release actual y la siguiente tarea; lee la historia (`docs/requisitos/`) y su spec en `specs/` si existe. Si la historia no está "lista para construir" (criterios verificables, datos y diseño definidos), di qué falta antes de programar.
+**Al abrir:** una ventana nueva por etapa. Corre `/lifeos-dev:etapa N` con la "Etapa actual" de `docs/tareas.md`: carga solo su ficha de `docs/sesiones.md`, la nota de traspaso anterior y las historias por ID. Confirma la etapa; lee la historia en `docs/requisitos/`, su mockup y su spec en `specs/` si existe. Si la historia tiene una decisión **Por confirmar** en `docs/decisiones.md`, dilo antes de programar.
 
-**Mientras trabajas:** una rebanada vertical a la vez; spec → plan → tareas → código (comandos `/lifeos-dev:especificar`, `/lifeos-dev:planear`, `/lifeos-dev:implementar`). Si la implementación muestra que la spec estaba mal, **corrige primero la spec**.
+**Mientras trabajas:** una rebanada vertical a la vez; spec → plan → tareas → código (`/lifeos-dev:especificar`, `/lifeos-dev:planear`, `/lifeos-dev:implementar`). Si la implementación muestra que la spec estaba mal, **corrige primero la spec**.
 
-**Al cerrar:** marca la tarea en `docs/tareas.md`, actualiza el estado del requisito, deja CI en verde (o explica con la salida real por qué no) y resume: qué hiciste, qué probaste, qué decidiste provisionalmente y qué necesitas del equipo.
+**Al cerrar:** marca la tarea en `docs/tareas.md`, deja CI y quality gate en verde (o explica con la salida real por qué no) y resume: qué hiciste, qué probaste, qué decidiste provisionalmente y qué necesitas del equipo.
 
 ## 11. Definition of Done
 
-- Historia con ID enlazada al PR y **cada criterio de aceptación cubierto por una prueba**.
-- `npm run lint`, `npm run typecheck` y `npm test` en verde en `web/`; migraciones aplican con `supabase db reset`.
-- Cálculos de dominio con prueba unitaria y vector en `contracts/`.
-- Tablas nuevas con RLS y prueba con dos usuarios (uno no ve los datos del otro).
-- Si tocó IA: evals corridos y `evals/results.md` actualizado.
-- Probado en el celular (PWA instalada) y en escritorio; Lighthouse sin regresiones en Rendimiento y Accesibilidad.
+- Historia con ID enlazada en el PR y **cada criterio de aceptación cubierto por una prueba**.
+- `npm run lint`, `npm run typecheck` y `npm test` en verde en `app/`; migraciones aplican con `supabase db reset`.
+- Fórmulas con prueba y vector en `contracts/`.
+- Tablas nuevas con RLS, `COMMENT ON` y prueba con dos usuarios.
+- Pantalla probada en un Android real y comparada con su mockup.
+- Quality gate de SonarQube Cloud en verde.
 - `docs/` actualizado; si hubo una decisión difícil de revertir, un ADR.
 
 Antes de abrir un PR corre `/lifeos-dev:revisar`.

@@ -1,0 +1,81 @@
+{
+  "descripcion": "Tendencia de un KPI frente al periodo anterior. |delta| < 1 % = IGUAL. El color depende de la dirección de la métrica (MAS, MENOS, RANGO); en RANGO solo importa si el valor actual está dentro. Progreso de la barra = min(100, valor/meta × 100) entero.",
+  "tendencia": [
+    {
+      "nombre": "constancia sube (MAS)",
+      "direccion": "MAS",
+      "anterior": 72,
+      "actual": 78,
+      "esperado": {
+        "tendencia": "SUBE",
+        "color": "BIEN",
+        "deltaPct": 8.3
+      }
+    },
+    {
+      "nombre": "tiempo en redes sube (MENOS)",
+      "direccion": "MENOS",
+      "anterior": 90,
+      "actual": 120,
+      "esperado": {
+        "tendencia": "SUBE",
+        "color": "ATENCION",
+        "deltaPct": 33.3
+      }
+    },
+    {
+      "nombre": "calorías en rango",
+      "direccion": "RANGO",
+      "rango": [
+        2000,
+        2500
+      ],
+      "anterior": 2100,
+      "actual": 2300,
+      "esperado": {
+        "tendencia": "EN_RANGO",
+        "color": "BIEN",
+        "deltaPct": 9.5
+      }
+    },
+    {
+      "nombre": "sin cambio",
+      "direccion": "MAS",
+      "anterior": 100,
+      "actual": 100.5,
+      "esperado": {
+        "tendencia": "IGUAL",
+        "color": "NEUTRO",
+        "deltaPct": 0.5
+      }
+    },
+    {
+      "nombre": "sin semana anterior",
+      "direccion": "MAS",
+      "anterior": null,
+      "actual": 5,
+      "esperado": {
+        "tendencia": "SIN_REFERENCIA",
+        "color": "NEUTRO",
+        "deltaPct": null
+      }
+    }
+  ],
+  "progreso": [
+    {
+      "valor": 1420,
+      "meta": 2300,
+      "esperado": 62
+    },
+    {
+      "valor": 4,
+      "meta": 6,
+      "esperado": 67
+    },
+    {
+      "valor": 12,
+      "meta": 10,
+      "esperado": 100
+    }
+  ]
+}

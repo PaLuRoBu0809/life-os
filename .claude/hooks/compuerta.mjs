@@ -12,7 +12,8 @@ const root = process.env.CLAUDE_PROJECT_DIR ?? process.cwd();
 const win = process.platform === 'win32';
 const git = crearGit(root);
 const MAX_INTENTOS = 2;
-const TOCA_WEB = /^(web\/(src\/|package(-lock)?\.json$|tsconfig[\w.]*\.json$|vite\.config\.\w+$|eslint\.config\.\w+$|vitest\.config\.\w+$)|contracts\/vectores-)/;
+const TOCA_WEB = /^web\/(src\/|package(-lock)?\.json$|tsconfig[\w.]*\.json$|vite\.config\.\w+$|eslint\.config\.\w+$|vitest\.config\.\w+$)/;
+const TOCA_APP = /^(app\/(src\/|app\/|package(-lock)?\.json$|tsconfig[\w.]*\.json$|app\.(json|config\.\w+)$|eslint\.config\.\w+$|jest\.config\.\w+$|babel\.config\.\w+$|tailwind\.config\.\w+$)|contracts\/vectores-)/;
 const FUNCION = /^supabase\/functions\/([\w-]+)\//;
 
 // Pausa explícita (por ejemplo, mientras varios agentes editan en paralelo).
@@ -63,6 +64,21 @@ const existeComando = (cmd) =>
   (win ? spawnSync(`where ${cmd}`, { stdio: 'ignore', shell: true }) : spawnSync('which', [cmd], { stdio: 'ignore' })).status === 0;
 
 const tareas = [];
+if (archivos.some((f) => TOCA_APP.test(f))) {
+  const a = path.join(root, 'app');
+  if (!existsSync(path.join(a, 'package.json'))) {
+    // Antes de R0.2 no hay app: nada que correr.
+  } else if (!existsSync(path.join(a, 'node_modules'))) {
+    avisos.push('app/node_modules no existe: corre `npm ci` en app/. No corrí lint, typecheck ni pruebas.');
+  } else {
+    // En serie para no agotar la memoria: lint, tsc y jest.
+    tareas.push((async () => [
+      await correr('app lint', 'npm', ['run', 'lint'], a),
+      await correr('app typecheck', 'npm', ['run', 'typecheck'], a),
+      await correr('app test', 'npm', ['test', '--', '--ci', '--passWithNoTests'], a),
+    ])());
+  }
+}
 if (archivos.some((f) => TOCA_WEB.test(f))) {
   const w = path.join(root, 'web');
   if (!existsSync(path.join(w, 'package.json'))) {

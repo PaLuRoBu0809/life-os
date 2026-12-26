@@ -1,6 +1,6 @@
 # ADR 0012 — Flujo de agentes: código + 3 roles de LLM
 
-- **Estado:** propuesta
+- **Estado:** reemplazada en parte por ADR 0021 (2026-12-26): el Coach pasa a Claude vía MCP; el revisor de cifras sigue
 - **Fecha:** 2026-12-04
 - **Autores:** Isaac Cano, Pablo Rodríguez
 
