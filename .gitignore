@@ -37,3 +37,7 @@ app/coverage/
 *.jks
 google-services.json
 credentials.json
+
+# Mockups exportados del canvas: solo locales, el repo es público (docs/diseno.md)
+docs/diseno/mockups/
+life-os-mockups.zip

@@ -8,10 +8,12 @@ Revisado el 2026-12-26. Decisión de librerías: ADR 0016. Los tokens y reglas d
 
 Cada página del canvas es una sección del MVP con sus pantallas definitivas, en filas por épica. Si el canvas y este documento no coinciden, **gana este documento** y se actualiza el canvas.
 
+**Copia local:** `docs/diseno/mockups/<sección>/<Archivo>.png` (imagen) y `.html` (textos y medidas exactas), con un `README.md` por sección y un `indice.json`. Son 213 pantallas exportadas el 2026-12-26. La carpeta está en `.gitignore`: el repositorio es público y los mockups traen datos de ejemplo que no se publican (decisión de Pablo, 2026-12-26). En otro computador hay que extraer ahí `life-os-mockups.zip`. **Se lee primero la copia local**; el canvas es el respaldo.
+
 | Página del canvas | Prefijo de archivos | Pantallas | Historias |
 |---|---|---|---|
 | Hoy · definitivo (abre por defecto) | `Hd*` | 29 | HU-HOY |
-| Gimnasio · definitivo | `Gd*` | ~30 | HU-GYM |
+| Gimnasio · definitivo | `Gd*` | 28 | HU-GYM |
 | Proyectos · definitivo | `Pd*` | 31 | HU-PRO |
 | Aprendizaje · definitivo | `Ad*` | 28 | HU-APR |
 | Lectura · definitivo | `Ld*` | 25 | HU-LEC |
@@ -60,7 +62,7 @@ Historial: el mes en **tonos de verde** según cumplimiento; gris si no hubo pla
 
 ### Tipografía y medidas
 
-- **Inter** (400, 500, 600, 700). Tamaños: 24 título de pantalla, 20 cifra principal, 15 cuerpo, 13 secundario, 11 etiqueta; nada por debajo de 11.
+- **Inter** (400, 500, 600, 700). Tamaños: 24 título de pantalla, 20 cifra principal, 15 cuerpo, 13 secundario, 11 etiqueta; nada por debajo de 11 (los textos de 8 a 10 px de los mockups se construyen a 11).
 - Radios: 14 tarjetas, 10 chips y campos, 999 pastillas. Espacios en múltiplos de 4.
 - Objetivos táctiles ≥ 44 × 44 dp.
 
@@ -80,9 +82,9 @@ Historial: el mes en **tonos de verde** según cumplimiento; gris si no hubo pla
 
 ## Navegación
 
-Barra inferior: **Hoy · Gimnasio · Proyectos · Aprendizaje · Lectura**. El botón + (registro rápido) está en Hoy. Notas, Metas, Historial, Avisos y Ajustes se abren desde el encabezado de Hoy (íconos) y desde el menú de perfil.
+Barra inferior: **Hoy · Gimnasio · Proyectos · Aprendizaje · Lectura**. El botón + (registro rápido) está en Hoy. En el encabezado de Hoy van tres botones: Historial, Avisos y **perfil**. El menú de perfil abre Notas, Metas y Ajustes (decisión de Pablo, 2026-12-26).
 
-> Pendiente del canvas: el botón Hoy de las páginas de Gimnasio, Proyectos, Aprendizaje y Lectura todavía apunta a la pantalla vieja (`HoyDia`); y Notas y Metas no tienen entrada fija. Se corrige antes de construir R1.
+> Pendiente del canvas: el botón Hoy de las páginas de Gimnasio, Proyectos, Aprendizaje y Lectura todavía apunta a la pantalla vieja (`HoyDia`); el encabezado de Hoy no muestra el botón de perfil, y el panel de Metas dibuja una sexta pestaña que no se construye. Mientras se corrige, manda esta sección.
 
 ## Reglas
 
