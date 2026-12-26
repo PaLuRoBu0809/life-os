@@ -17,6 +17,8 @@ Plantillas en [`_plantillas/`](_plantillas/). Reglas:
 
 | Spec | Release | Estado |
 |---|---|---|
-| — | — | Ninguna todavía: la primera será `001-…` en la etapa E1 (NNN = número de etapa de [`docs/sesiones.md`](../docs/sesiones.md)) |
+| [001-ci-base](001-ci-base/spec.md) | R0 | En construcción: falta `SONAR_TOKEN` |
+
+NNN = número de etapa de [`docs/sesiones.md`](../docs/sesiones.md).
 
 Las specs 001–015 de la PWA están en [`docs/historico/specs-pwa/`](../docs/historico/specs-pwa/) (ADR 0026).

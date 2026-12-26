@@ -43,7 +43,7 @@ Autenticar los MCP de `expo` y `supabase` con `/mcp` en una sesión interactiva 
 - **Lee:** `docs/calidad.md`, `.github/workflows/ci.yml`, `sonar-project.properties`.
 - **Construye:** ajustes para que cada job pase sin `app/` (lo dice `calidad.md` §3); `web` solo si se toca. Protección de `main` con `gh api`: PR obligatorio, 0 aprobaciones, checks requeridos e historial lineal.
 - **Salida:** un PR de prueba con todos los checks obligatorios en verde y `SONAR_TOKEN` guardado. El quality gate se ve en la E2: la CI no activa Sonar hasta que existe `app/`.
-- **Traspaso:** —
+- **Traspaso:** `main` exige PR, historial lineal y los checks `higiene`, `app`, `datos`, `funciones` y `sonar`; se fusiona con squash o rebase. Falta `SONAR_TOKEN`: sin él, `sonar` pasa sin analizar. Revisión de Dependabot en `specs/001-ci-base/plan.md`. Vercel sigue conectado y falla en cada PR (no es obligatorio): Pablo decide si lo desconecta.
 
 ## E2 · App Expo base [R0.2]
 - **Objetivo:** `app/` creada con las herramientas de calidad.
