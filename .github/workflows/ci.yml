@@ -81,10 +81,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      # Antes de R0.2 no hay proyecto web: el job pasa sin hacer nada.
-      - name: ¿Existe web/?
+        with:
+          # Para saber si el cambio toca web/ hay que comparar contra la base
+          fetch-depth: 0
+      # web/ está congelada (ADR 0015, 0026): solo se prueba si el cambio la toca (docs/calidad.md §3).
+      - name: ¿Existe web/ y el cambio la toca?
         id: hay
-        run: if [ -f web/package.json ]; then echo "si=true" >> "$GITHUB_OUTPUT"; else echo "Sin web/ todavía"; fi
+        run: |
+          if [ ! -f web/package.json ]; then echo "Sin web/"; exit 0; fi
+          if [ "${{ github.event_name }}" = "pull_request" ]; then BASE="origin/${{ github.base_ref }}"; else BASE="${{ github.event.before }}"; fi
+          if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then BASE="origin/main"; fi
+          if git diff --name-only "$BASE"...HEAD -- web/ | grep -q .; then echo "si=true" >> "$GITHUB_OUTPUT"; else echo "El cambio no toca web/ (congelada): no se prueba"; fi
       - uses: actions/setup-node@v4
         if: steps.hay.outputs.si == 'true'
         with:
