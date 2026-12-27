@@ -57,7 +57,7 @@ Autenticar los MCP de `expo` y `supabase` con `/mcp` en una sesión interactiva 
 - **Lee:** `docs/diseno.md` completo y ADR 0016.
 - **Construye:** NativeWind; `src/shared/ui/tokens.ts` como fuente única (colores por área, neutros, estados y tipografía), con estructura lista para el tema oscuro; Inter; `Tarjeta`, `TarjetaArea`, `Chip`, `BarraProgreso`, `Anillo`, `Pasos`, `Vacio`, `Aviso`, `Encabezado`, `BarraInferior`, `BotonFlotante`. Cada uno con prueba de render y `accessibilityLabel` donde haga falta (DR-09).
 - **Salida:** una pantalla de muestra con todos los componentes; ningún color suelto (DR-10).
-- **Traspaso:** —
+- **Traspaso:** todo se importa de `@/shared/ui`; `/muestra` es el catálogo (solo en desarrollo). El peso de letra va en la propiedad `peso` de `Texto`, no en `className`: con dos clases `font-*` gana la equivocada. Los íconos se importan de `lucide-react-native/icons/<nombre>`. `inlineRem: 16` en `metro.config.js` mantiene los espacios en múltiplos de 4. Pendiente: ver NativeWind y la muestra en un Android; solo se vieron en Chrome. `BarraInferior` aún no navega.
 
 ## E4 · Componentes compuestos [R0.3b]
 - **Lee:** `docs/diseno.md` (componentes y reglas DR) y el traspaso de E3.

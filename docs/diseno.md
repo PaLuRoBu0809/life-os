@@ -30,15 +30,17 @@ Fuente única: `app/src/shared/ui/tokens.ts` (ADR 0016). `tailwind.config.js` lo
 
 ### Colores por área
 
-| Área | Color | Fondo suave | Ícono |
-|---|---|---|---|
-| Gimnasio | `#D9480F` | `#FBEDE4` | mancuerna |
-| Proyectos | `#3B5BDB` | `#E8EDFC` | tablero kanban (no el de código) |
-| Aprendizaje | `#7048C8` | `#EFE9FA` | grafo |
-| Lectura | `#2F8A4F` | `#E5F2E9` | libro |
-| Notas | `#B7791F` | `#FBF3E4` | nota |
-| Metas y reportes | `#0F766E` | `#E3F3F1` | diana |
-| Google Calendar (eventos) | `#8A8984` | `#ECEAE4` | calendario, en gris |
+| Área | Color | Fondo suave | Texto | Ícono |
+|---|---|---|---|---|
+| Gimnasio | `#D9480F` | `#FBEDE4` | `#A23A0C` | mancuerna |
+| Proyectos | `#3B5BDB` | `#E8EDFC` | `#2B45B0` | tablero kanban (no el de código) |
+| Aprendizaje | `#7048C8` | `#EFE9FA` | `#5A35A8` | grafo |
+| Lectura | `#2F8A4F` | `#E5F2E9` | `#1F6B3A` | libro |
+| Notas | `#B7791F` | `#FBF3E4` | `#8A5A10` | nota |
+| Metas y reportes | `#0F766E` | `#E3F3F1` | `#0B5A54` | diana |
+| Google Calendar (eventos) | `#8A8984` | `#ECEAE4` | `#4A4945` | calendario, en gris |
+
+El color de un área sirve para barras, íconos y franjas. Para **letra** sobre el fondo suave o sobre blanco se usa la columna Texto, que cumple 4,5:1 (`tokens.test.ts` lo comprueba).
 
 El usuario puede cambiar el color de un área entre 10 colores probados (HU-AJU-16).
 
@@ -53,9 +55,12 @@ El usuario puede cambiar el color de un área entre 10 colores probados (HU-AJU-
 | `superficie` | `#FFFFFF` | Tarjetas y hojas |
 | `borde` | `#E4E2DC` | Bordes |
 | `separador` | `#F1EFEA` | Líneas internas de listas |
+| `relleno` | `#ECEAE4` | Botones secundarios, botones de ícono y fondo de barras de progreso |
+| `inactivo` | `#8A8984` | Íconos sin seleccionar; nunca para letra |
 | `a_tiempo` | `#2F8A4F` | Meta a tiempo, cumplido |
 | `en_riesgo` | `#D97706` | En riesgo, bloques que se cruzan (naranja) |
 | `atrasada` | `#C92A2A` | Atrasada |
+| fondo y texto de estado | `#E6F2EA` `#23693C` · `#FFF1E0` `#8F4700` · `#FBE7E1` `#A23A0C` | Chips y avisos: a tiempo · en riesgo · atrasada |
 | `ahora` | `#E03131` | Marca de "ahora" en la línea de tiempo |
 
 Historial: el mes en **tonos de verde** según cumplimiento; gris si no hubo plan.
