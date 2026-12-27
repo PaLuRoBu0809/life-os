@@ -50,7 +50,7 @@ Autenticar los MCP de `expo` y `supabase` con `/mcp` en una sesión interactiva 
 - **Lee:** ADR 0015, `docs/arquitectura.md` (estructura de `app/`), skill `feature-movil`.
 - **Construye:** `npx create-expo-app@latest app` con TypeScript estricto y Expo Router; ESLint (`eslint-config-expo`) y Prettier; Jest (`jest-expo`) y Testing Library; scripts `lint`, `typecheck` y `test`; `app.json` con "Life OS" y `co.lifeos.app`; carpetas `src/shared` y `src/features` vacías. Versiones anotadas en ADR 0015.
 - **Salida:** `npx expo-doctor` limpio; lint, typecheck y una prueba de humo en verde; job `app` de la CI en verde; quality gate de SonarQube visible en el PR.
-- **Traspaso:** —
+- **Traspaso:** `app/` con SDK 58, rutas en `app/app/` (no crear `app/src/app/`). `app/app/index.tsx` es provisional hasta la E6; ícono y arranque son los de la plantilla. `jest.config.js` normaliza `c:\` a `C:\`: sin eso React se carga dos veces. Después de `expo install … -- --dev` revisar que quede en `devDependencies`. No usar `npm audit fix --force`. Pendiente: ver el quality gate cuando exista `SONAR_TOKEN`.
 
 ## E3 · Tokens y componentes simples [R0.3a]
 - **Objetivo:** el sistema visual (ADR 0016).
