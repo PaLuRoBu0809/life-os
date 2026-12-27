@@ -1,3 +1,4 @@
+import { fireEvent } from '@testing-library/react-native';
 import { renderRouter, screen } from 'expo-router/testing-library';
 
 describe('arranque de la app', () => {
@@ -6,5 +7,14 @@ describe('arranque de la app', () => {
 
     expect(screen).toHavePathname('/');
     expect(screen.getByRole('header', { name: 'Life OS' })).toBeTruthy();
+  });
+
+  it('en desarrollo abre la muestra de componentes', async () => {
+    await renderRouter('./app');
+
+    await fireEvent.press(screen.getByRole('button', { name: 'Ver componentes' }));
+
+    expect(screen).toHavePathname('/muestra');
+    expect(screen.getAllByRole('tab')).toHaveLength(5);
   });
 });
