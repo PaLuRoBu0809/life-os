@@ -211,10 +211,14 @@ jobs:
         id: hay
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-        # Sonar falla si una carpeta de sonar.sources no existe: espera a que exista app/ (R0.2).
+        # Sonar falla si una carpeta de sonar.sources no existe: se pasan solo las que existen.
         run: |
           if [ -z "$SONAR_TOKEN" ]; then echo "::warning::Falta el secreto SONAR_TOKEN (R0.1)"; exit 0; fi
-          if [ ! -d app/src ] || [ ! -d app/app ] || [ ! -d supabase/functions ]; then echo "Sin app/ o funciones todavía: Sonar se activa en R0.2"; exit 0; fi
+          if [ ! -d app/src ] || [ ! -d app/app ]; then echo "Sin app/ todavía: Sonar se activa en R0.2"; exit 0; fi
+          FUENTES="app/src,app/app,scripts,.claude/hooks"; PRUEBAS="app/src"
+          if [ -d supabase/functions ]; then FUENTES="$FUENTES,supabase/functions"; PRUEBAS="$PRUEBAS,supabase/functions"; fi
+          echo "fuentes=$FUENTES" >> "$GITHUB_OUTPUT"
+          echo "pruebas=$PRUEBAS" >> "$GITHUB_OUTPUT"
           echo "si=true" >> "$GITHUB_OUTPUT"
       - name: Análisis de SonarQube Cloud
         if: steps.hay.outputs.si == 'true'
@@ -224,3 +228,5 @@ jobs:
         with:
           args: >
             -Dsonar.qualitygate.wait=true
+            -Dsonar.sources=${{ steps.hay.outputs.fuentes }}
+            -Dsonar.tests=${{ steps.hay.outputs.pruebas }}
