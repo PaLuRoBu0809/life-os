@@ -9,5 +9,12 @@ if (process.cwd() !== raiz) process.chdir(raiz);
 module.exports = {
   rootDir: raiz,
   preset: 'jest-expo',
+  moduleNameMapper: {
+    // Los estilos los compila Metro; en las pruebas no hacen falta.
+    '\\.css$': '<rootDir>/src/shared/pruebas/estilos-vacios.js',
+    // Los íconos sueltos se publican como ESM: Jest usa su versión CommonJS.
+    '^lucide-react-native/icons/(.*)$':
+      '<rootDir>/node_modules/lucide-react-native/dist/cjs/icons/$1.js',
+  },
   collectCoverageFrom: ['src/**/*.{ts,tsx}', '!src/**/*.test.{ts,tsx}'],
 };
