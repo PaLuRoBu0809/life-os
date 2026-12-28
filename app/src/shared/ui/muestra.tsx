@@ -6,6 +6,7 @@ import { ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AREAS, NOMBRE_AREA } from '../areas/areas';
+import { MuestraCompuestos } from './muestra-compuestos';
 import {
   Anillo,
   Aviso,
@@ -95,6 +96,7 @@ export function PantallaMuestra() {
           accion={{ texto: 'Definir mi objetivo', alTocar: sinAccion }}
         />
         <Boton tipo="secundario" texto="Saltar" alTocar={sinAccion} />
+        <MuestraCompuestos />
       </ScrollView>
       <View className="absolute bottom-6 left-4 right-4 gap-4">
         <View className="self-end">
