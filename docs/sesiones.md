@@ -63,7 +63,7 @@ Autenticar los MCP de `expo` y `supabase` con `/mcp` en una sesión interactiva 
 - **Lee:** `docs/diseno.md` (componentes y reglas DR) y el traspaso de E3.
 - **Construye:** `HojaInferior`, `Dialogo`, `TarjetaDeshacer`, `Grafica` (victory-native, con ejes y fechas completas, DR-03), y `LineaDeTiempo`, `Bloque`, `MarcaAhora`, `HuecoLibre` **sin gestos** (los gestos van en E13).
 - **Salida:** la muestra pinta un día ficticio con bloques, hueco y marca de ahora; pruebas en verde.
-- **Traspaso:** —
+- **Traspaso:** las horas de la línea de tiempo van en minutos desde la medianoche (`Tramo`); si un bloque cruza la medianoche, `fin` pasa de 1440. Los estados están en `@/shared/bloques/bloque`. No subir `victory-native` de la 42: desde la 43 instala un segundo Skia. En Jest las gráficas están simuladas. Pendiente: ver la muestra en un Android; el Expo Go del emulador es el 57 y no abre el SDK 58.
 
 ## E5 · Supabase: esquema núcleo [R0.4]
 - **Objetivo:** primeras migraciones v2 sobre un esquema limpio (ADR 0026).

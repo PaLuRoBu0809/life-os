@@ -88,3 +88,4 @@ Alcance del MVP: **las 177 historias**, incluidas las "Debería" (decisión de P
 | 2026-12-26 | Pablo + Claude | Etapa 0: v2 integrada en `life-os` (ADR 0026), 26 decisiones y 11 ADR aceptados (N6 y M9 cambiadas), solo Pablo sin revisión obligatoria, MVP con las 177 historias, plan por sesiones (`sesiones.md`) y `/lifeos-dev:etapa` | E1 |
 | 2026-12-26 | Pablo + Claude | P-12 cerrada (Android), mockups en copia local fuera de git, navegación decidida (cinco pestañas y menú de perfil), quality gate pasa a la salida de la E2 | E1 |
 | 2026-12-27 | Pablo + Claude | E1, E2 y E3 construidas en ramas encadenadas (PR #14, #15 y el de la E3). Falta: `SONAR_TOKEN`, fusionar y ver la muestra en un Android | E4 |
+| 2026-12-28 | Pablo + Claude | E4 construida (rama encadenada a la E3): línea de tiempo, hoja, diálogo, deshacer y gráfica | E5 |

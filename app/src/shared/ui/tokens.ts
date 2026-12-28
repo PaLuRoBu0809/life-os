@@ -31,6 +31,7 @@ const CLARO = {
   separador: '#F1EFEA',
   inactivo: '#8A8984',
   ahora: '#E03131',
+  velo: 'rgba(23, 23, 26, 0.3)',
 } as const;
 
 /** El MVP sale en claro (RNF-03). El tema oscuro se agrega aquí, con las mismas claves. */
@@ -55,7 +56,7 @@ export const FUENTE = {
   negrita: 'Inter_700Bold',
 } as const;
 
-export const RADIO = { tarjeta: 14, chip: 10, pastilla: 999 } as const;
+export const RADIO = { tarjeta: 14, chip: 10, hoja: 28, pastilla: 999 } as const;
 
 /** Objetivo táctil mínimo en dp (RNF-02). */
 export const TACTIL_MINIMO = 44;

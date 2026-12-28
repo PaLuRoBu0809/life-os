@@ -62,13 +62,14 @@ El usuario puede cambiar el color de un área entre 10 colores probados (HU-AJU-
 | `atrasada` | `#C92A2A` | Atrasada |
 | fondo y texto de estado | `#E6F2EA` `#23693C` · `#FFF1E0` `#8F4700` · `#FBE7E1` `#A23A0C` | Chips y avisos: a tiempo · en riesgo · atrasada |
 | `ahora` | `#E03131` | Marca de "ahora" en la línea de tiempo |
+| `velo` | `rgba(23, 23, 26, 0.3)` | Fondo detrás de hojas y diálogos |
 
 Historial: el mes en **tonos de verde** según cumplimiento; gris si no hubo plan.
 
 ### Tipografía y medidas
 
 - **Inter** (400, 500, 600, 700). Tamaños: 24 título de pantalla, 20 cifra principal, 15 cuerpo, 13 secundario, 11 etiqueta; nada por debajo de 11 (los textos de 8 a 10 px de los mockups se construyen a 11).
-- Radios: 14 tarjetas, 10 chips y campos, 999 pastillas. Espacios en múltiplos de 4.
+- Radios: 14 tarjetas, 10 chips y campos, 28 hojas y diálogos, 999 pastillas. Espacios en múltiplos de 4.
 - Objetivos táctiles ≥ 44 × 44 dp.
 
 ## Componentes base (`app/src/shared/ui/`)

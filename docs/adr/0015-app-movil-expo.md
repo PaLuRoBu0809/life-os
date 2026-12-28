@@ -49,6 +49,8 @@ El repositorio ya tenía la R0 en `web/` (React + Vite, PWA). El equipo conoce R
 | react-native | 0.88.2 |
 | expo-router | 58.1.2 |
 | typescript | 6.0.3 |
+| @shopify/react-native-skia | 2.14.0 (E4) |
+| victory-native | 42.0.1 (E4; la 43 pide otro paquete de Skia) |
 
 `web/` **no se borra**: queda congelada como referencia de la R0 anterior (auth, RLS y pruebas de integración se reutilizan). No se le agregan funciones nuevas.
 
