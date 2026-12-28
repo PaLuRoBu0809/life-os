@@ -20,6 +20,7 @@ Plantillas en [`_plantillas/`](_plantillas/). Reglas:
 | [001-ci-base](001-ci-base/spec.md) | R0 | En construcción: falta `SONAR_TOKEN` |
 | [002-app-expo](002-app-expo/spec.md) | R0 | En construcción: falta ver el quality gate |
 | [003-tokens-componentes](003-tokens-componentes/spec.md) | R0 | En construcción: falta verla en un Android |
+| [004-componentes-compuestos](004-componentes-compuestos/spec.md) | R0 | En construcción: falta verla en un Android |
 
 NNN = número de etapa de [`docs/sesiones.md`](../docs/sesiones.md).
 
