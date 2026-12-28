@@ -26,7 +26,7 @@ Si una etapa no cabe en una sesión, se parte (ENa, ENb) aquí mismo y se sigue 
 | E1 | Cuenta de SonarQube Cloud con GitHub (`palurobu0809_life-os`), `SONAR_TOKEN` en los secretos |
 | E5 | Docker Desktop corriendo; proyectos de Supabase `life-os-dev` y `life-os` (São Paulo); `SUPABASE_ACCESS_TOKEN`, `SUPABASE_DB_PASSWORD`, `SUPABASE_PROJECT_REF` |
 | E6 | Cliente OAuth de Google para Supabase Auth (Android) |
-| E7 | Cuenta de PowerSync (plan gratuito), si la prueba de concepto lo elige |
+| E9 | Cuenta de PowerSync (plan gratuito) conectada a `life-os-dev`; para la E8 basta el servicio local |
 | E9 | Cuenta de Expo, `EXPO_TOKEN`, Android con depuración USB o el cliente de desarrollo instalado |
 | E31 | 10 USD de créditos en OpenRouter con entrenamiento desactivado (P-03, P-10) |
 | E36 | Proyecto en Google Cloud con la API de Calendar y la pantalla de consentimiento |
@@ -84,7 +84,7 @@ Autenticar los MCP de `expo` y `supabase` con `/mcp` en una sesión interactiva 
 - **Lee:** ADR 0017 y RNF-06 y RNF-08.
 - **Construye:** prueba mínima con la tabla `bloque`: escribir 20 filas sin red, reconectar y verificar en Supabase que no hay pérdidas ni duplicados. Comparar costo del plan gratuito y complejidad.
 - **Salida:** P-09 decidida en `preguntas-abiertas.md` y ADR 0017 actualizado con la elección.
-- **Traspaso:** —
+- **Traspaso:** gana PowerSync. La subida es nuestra (upsert a Supabase) y tiene que poder repetirse sin duplicar. El conflicto lo resuelve el trigger de la E5; PowerSync no avisa cuál se reemplazó, así que ese aviso se construye en la E8. En pruebas, `@powersync/node` abre un SQLite real.
 
 ## E8 · Capa de datos y acciones [R0.6b]
 - **Historias:** HU-AJU-18 (criterios 2–3), HU-AJU-19.

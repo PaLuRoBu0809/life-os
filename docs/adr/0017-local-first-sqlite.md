@@ -27,6 +27,14 @@ HU-AJU-19 pide usar **toda** la app sin internet (gimnasio, bus) y subir los cam
 - Las reglas de sincronización filtran por `user_id`; RLS en Supabase sigue siendo la frontera de seguridad (ADR 0003).
 - Antes de R1 se hace una prueba de concepto de un día (registrar 20 series sin red, volver a conectar, ver los datos en Supabase). Si el servicio o su plan gratuito no sirven, se pasa al plan B sin cambiar el modelo de datos.
 
+## Resultado de la prueba (2026-12-28)
+
+**Queda PowerSync (opción 2).** Registró 20 bloques sin red y los subió sin pérdidas ni duplicados, con respuestas perdidas, dos teléfonos en conflicto y el servicio caído. WatermelonDB queda descartada como plan B inmediato: su última versión estable es de abril de 2025. Detalle y comparación en [`specs/007-prueba-local-first/plan.md`](../../specs/007-prueba-local-first/plan.md).
+
+- La base local la abre `@op-engineering/op-sqlite`, que exige el SDK, no `expo-sqlite`.
+- La subida va del teléfono a Supabase con la sesión de la persona, así que RLS se aplica en cada escritura.
+- El plan gratuito apaga la instancia tras 7 días sin conexiones; se reactiva a mano y no se pierden datos.
+
 ## Consecuencias
 
 - La app es rápida y funciona igual sin conexión.
@@ -36,4 +44,4 @@ HU-AJU-19 pide usar **toda** la app sin internet (gimnasio, bus) y subir los cam
 
 ## Cuándo revisarla
 
-Si la prueba de concepto falla, si el costo del servicio pasa de cero para dos usuarios, o si aparecen conflictos frecuentes entre dos teléfonos.
+Si el costo del servicio pasa de cero para dos usuarios, o si aparecen conflictos frecuentes entre dos teléfonos.

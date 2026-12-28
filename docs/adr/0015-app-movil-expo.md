@@ -29,7 +29,7 @@ El repositorio ya tenía la R0 en `web/` (React + Vite, PWA). El equipo conoce R
 | Necesidad | Librería |
 |---|---|
 | Rutas y navegación | Expo Router (pestañas + pilas + hojas inferiores) |
-| Datos locales | `expo-sqlite` con el motor de sincronización del ADR 0017 |
+| Datos locales | SQLite con PowerSync (`@powersync/react-native` y `@op-engineering/op-sqlite`, ADR 0017) |
 | Datos del servidor | `@supabase/supabase-js` (Auth y llamadas a Edge Functions) |
 | Estado de UI | Zustand (lo mínimo; el estado de datos vive en SQLite) |
 | Formularios | React Hook Form + Zod (esquemas compartidos con las Edge Functions) |

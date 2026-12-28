@@ -5,7 +5,6 @@ Revisado el 2026-12-26. Una pregunta abierta bloquea las historias que afecta. A
 | ID | Pregunta | Afecta | Propuesta | Estado |
 |---|---|---|---|---|
 | P-08 | ¿La cuenta de Google Play será personal u organización? | ADR 0024 (prueba cerrada de 12 testers) | Personal ahora; organización si se comercializa | Abierta |
-| P-09 | ¿PowerSync o WatermelonDB para sincronizar? | ADR 0017 | Decidir con la prueba de concepto R0.6 | Abierta |
 | P-10 | ¿Qué modelos de OpenRouter para las funciones automáticas? | `funciones.md` · `ia` | Uno pequeño con buen *tool calling* + respaldo; comprar 10 USD de créditos | Abierta |
 | P-03 | ¿Se compran los 10 USD de créditos de OpenRouter? | P-10 | Sí, antes de R4 | Abierta |
 
@@ -20,4 +19,5 @@ Revisado el 2026-12-26. Una pregunta abierta bloquea las historias que afecta. A
 | P-07 | Lote nocturno de IA: retirado (ADR 0021) | 2026-12-26 |
 | P-04 | Nombre "Life OS" y paquete Android `co.lifeos.app` | 2026-12-26 |
 | P-11 | De `web/` se reutiliza lo que sirva del `domain/` y las pruebas de RLS (`web/src/test/rls.ts`); la UI se reescribe. Las tablas de la PWA se borran con una migración de limpieza en la E5 (ADR 0026) | 2026-12-26 |
+| P-09 | PowerSync sincroniza el SQLite del teléfono con Supabase. Pasó la prueba sin red (spec 007, ADR 0017) | 2026-12-28 |
 | P-12 | Pablo usa Android: la app se prueba en su teléfono desde la E9; iOS queda después del MVP (ADR 0015) | 2026-12-26 |
