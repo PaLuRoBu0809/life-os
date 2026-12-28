@@ -78,15 +78,13 @@ describe('RLS con dos usuarios', () => {
   });
 
   it('B no puede escribir a nombre de A', async () => {
-    const { error } = await b.cliente
-      .from('aviso')
-      .insert({
-        id: crypto.randomUUID(),
-        user_id: a.id,
-        grupo: 'logros',
-        tipo: 'prueba',
-        texto: 'x',
-      });
+    const { error } = await b.cliente.from('aviso').insert({
+      id: crypto.randomUUID(),
+      user_id: a.id,
+      grupo: 'logros',
+      tipo: 'prueba',
+      texto: 'x',
+    });
     expect(error?.code).toBe(PROHIBIDO);
   });
 

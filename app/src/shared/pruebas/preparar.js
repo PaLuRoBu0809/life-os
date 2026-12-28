@@ -6,3 +6,13 @@ jest.mock('victory-native', () => ({
   Line: () => null,
   Bar: () => null,
 }));
+
+// Almacén seguro en memoria. Cada archivo de prueba empieza vacío.
+jest.mock('expo-secure-store', () => {
+  const guardado = new Map();
+  return {
+    getItemAsync: async (clave) => guardado.get(clave) ?? null,
+    setItemAsync: async (clave, valor) => void guardado.set(clave, valor),
+    deleteItemAsync: async (clave) => void guardado.delete(clave),
+  };
+});
