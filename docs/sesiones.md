@@ -70,7 +70,7 @@ Autenticar los MCP de `expo` y `supabase` con `/mcp` en una sesión interactiva 
 - **Lee:** `docs/datos.md` (reglas y Núcleo), skill `supabase-datos`, `web/src/test/rls.ts` (referencia).
 - **Construye:** primero una migración de limpieza que borra con `drop … cascade` las tablas, funciones y tipos de las 10 migraciones de la PWA (incluido `perfil` y su trigger). Después, migraciones nuevas de `perfil` (con las columnas de `datos.md` y silencio 22–06), `area_config`, `dia`, `bloque`, `aviso` y `config_avisos`, con RLS, `COMMENT ON` y trigger de perfil. Ayudante de prueba RLS con dos usuarios. Tipos generados.
 - **Salida:** `supabase db reset` aplica; pruebas RLS con dos usuarios en verde; job `datos` en verde.
-- **Traspaso:** —
+- **Traspaso:** las pruebas contra la base van aparte: `npm run test:integracion` (archivos `*.integracion.test.ts`), con Supabase local encendido; `SUPABASE_WORKDIR` apunta a otra instancia. Tabla nueva: seguir la plantilla de la skill `supabase-datos`. El perfil lo crea un trigger con `actualizado_en` en 1970. **No correr `supabase db reset` en el PC de Pablo sin preguntar:** su base local tiene una cuenta que no es de prueba; se usó una instancia aparte. Pendiente para la E8: ids iguales en dos teléfonos para `dia` y `area_config`.
 
 ## E6 · Autenticación [R0.5]
 - **Historias:** HU-AJU-18 (criterio 1), parte de HU-AJU-12.

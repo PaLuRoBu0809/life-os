@@ -4,9 +4,11 @@ Revisado el 2026-12-26. Decisiones: ADR 0004 (núcleo + tablas por sección), 00
 
 ## Reglas para todas las tablas
 
-- `id uuid primary key` **generado en el teléfono** (sincronización idempotente).
+- `id uuid primary key` **generado en el teléfono** (sincronización idempotente). Si hay una sola fila por usuario (`perfil`, `config_avisos`), `id = user_id`.
 - `user_id uuid not null references auth.users` + **RLS** con `user_id = auth.uid()` y prueba con dos usuarios.
-- `creado_en timestamptz`, `actualizado_en timestamptz` (gana el más reciente en un conflicto) y `borrado_en timestamptz null` (borrado lógico para que se sincronice).
+- `creado_en timestamptz`, `actualizado_en timestamptz` (lo pone el teléfono; gana el más reciente, con el trigger `conservar_mas_reciente`) y `borrado_en timestamptz null` (borrado lógico para que se sincronice).
+- El cliente puede leer, insertar y actualizar; **no** borrar filas. Sin sesión no hay acceso.
+- Una llave foránea a otra tabla del usuario incluye `user_id`, porque RLS no revisa las llaves foráneas.
 - Fechas del día como `date` en la zona horaria del usuario; instantes como `timestamptz`.
 - Estados como `text` con `check (estado in (...))`, espejados en enums de TypeScript.
 - Cada tabla y cada columna no obvia lleva `COMMENT ON` en español: Claude lo lee por MCP (ADR 0021).
@@ -35,7 +37,7 @@ erDiagram
 |---|---|---|---|
 | `perfil` | Datos de la cuenta | `nombre`, `zona_horaria`, `hora_despertar`, `hora_cierre` (21:00), `horario_fin_semana jsonb`, `unidad_peso`, `formato_hora`, `primer_dia_semana` | HU-AJU-03, 12, 14, 17 |
 | `area_config` | Áreas activas y su color | `area`, `estado` (`activa`, `pausa`, `apagada`), `color`, `pausada_desde` | HU-AJU-02, 13, 16 |
-| `dia` | Un día del usuario | `fecha`, `estado`, `energia` (`baja`, `normal`, `alta`), `horas_sueno`, `bloque_foco_id`, `idea_aplicada bool`, `cerrado_en` | HU-HOY-01..06, 13..15 |
+| `dia` | Un día del usuario | `fecha`, `estado` (`pendiente`, `en_curso`, `cerrado`), `energia` (`baja`, `normal`, `alta`), `horas_sueno`, `bloque_foco_id`, `idea_aplicada bool`, `cerrado_en` | HU-HOY-01..06, 13..15 |
 | `bloque` | La unidad del calendario | `dia_id`, `inicio`, `fin`, `area`, `objeto_tipo`, `objeto_id`, `estado` (`planeado`, `en_curso`, `hecho`, `parcial`, `sin_cerrar`, `movido`, `quitado`), `resultado jsonb`, `origen` (`plan`, `sugerencia`, `registro_rapido`), `id_evento_google` | HU-HOY-03, 07..12 |
 | `evento_externo` | Eventos leídos de Google (solo lectura) | `calendario_id`, `id_google`, `titulo`, `inicio`, `fin`, `actualizado_google` | HU-HOY-21, 22, 24 |
 | `aviso` | Bandeja | `grupo` (`para_actuar`, `logros`), `tipo`, `texto`, `ruta`, `visto_en` (se borra a los 30 días) | HU-HOY-19, HU-AJU-19 |
