@@ -7,7 +7,7 @@ module.exports = defineConfig([
   expoConfig,
   prettierConfig,
   {
-    files: ['*.config.js'],
+    files: ['*.config.js', 'src/shared/pruebas/*.js'],
     languageOptions: { globals: { __dirname: 'readonly' } },
   },
   {

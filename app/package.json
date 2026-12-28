@@ -5,6 +5,7 @@
   "dependencies": {
     "@expo-google-fonts/inter": "^0.4.3",
     "@shopify/react-native-skia": "2.14.0",
+    "@supabase/supabase-js": "^2.121.0",
     "expo": "~58.1.5",
     "expo-constants": "~58.0.16",
     "expo-font": "~58.0.12",
@@ -45,6 +46,7 @@
     "lint": "eslint . --max-warnings 0",
     "typecheck": "tsc --noEmit",
     "test": "jest",
+    "test:integracion": "jest --config jest.integracion.config.js",
     "formato": "prettier --write ."
   },
   "private": true,
