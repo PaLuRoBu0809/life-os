@@ -21,7 +21,11 @@ Revisado el 2026-12-26.
 ## Supabase
 
 - Proyectos: `life-os-dev` (desarrollo, CI y MCP de Claude Code) y `life-os` (producción). Región São Paulo.
-- Auth: Google y correo con enlace mágico (o código de 6 dígitos en la app).
+- Auth: Google y correo con código de 6 dígitos (sin enlace ni contraseña). En cada proyecto de la nube hay que repetir lo de `supabase/config.jsonc`:
+  - URL de retorno permitida: `lifeos://**`.
+  - Plantillas "Magic Link" y "Confirm signup" con el contenido de `supabase/templates/codigo.html`.
+  - Proveedor Google con el cliente OAuth (el secreto solo vive en Supabase).
+- Variables públicas de la app: `EXPO_PUBLIC_SUPABASE_URL` y `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. Sin ellas la app abre y solo se puede usar sin cuenta.
 - `pg_cron`: renovar canales de Google antes de que venzan; borrar avisos vistos de más de 30 días.
 
 ## Expo / EAS (ADR 0024)

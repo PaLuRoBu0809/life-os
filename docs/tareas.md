@@ -90,3 +90,4 @@ Alcance del MVP: **las 177 historias**, incluidas las "Debería" (decisión de P
 | 2026-12-27 | Pablo + Claude | E1, E2 y E3 construidas en ramas encadenadas (PR #14, #15 y el de la E3). Falta: `SONAR_TOKEN`, fusionar y ver la muestra en un Android | E4 |
 | 2026-12-28 | Pablo + Claude | E4 construida (rama encadenada a la E3): línea de tiempo, hoja, diálogo, deshacer y gráfica | E5 |
 | 2026-12-28 | Pablo + Claude | E5 construida: limpieza de la PWA, seis tablas del núcleo con RLS y pruebas con dos usuarios | E6 |
+| 2026-12-28 | Pablo + Claude | E6 construida: entrar con Google (sin probar) o con código por correo, usar sin cuenta y cerrar sesión | E7 |
