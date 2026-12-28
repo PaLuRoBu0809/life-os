@@ -9,6 +9,7 @@ if (process.cwd() !== raiz) process.chdir(raiz);
 module.exports = {
   rootDir: raiz,
   preset: 'jest-expo',
+  setupFiles: ['<rootDir>/src/shared/pruebas/preparar.js'],
   moduleNameMapper: {
     // Los estilos los compila Metro; en las pruebas no hacen falta.
     '\\.css$': '<rootDir>/src/shared/pruebas/estilos-vacios.js',
