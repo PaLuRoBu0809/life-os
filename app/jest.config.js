@@ -9,6 +9,8 @@ if (process.cwd() !== raiz) process.chdir(raiz);
 module.exports = {
   rootDir: raiz,
   preset: 'jest-expo',
+  // Las de integración necesitan Docker: van con jest.integracion.config.js.
+  testPathIgnorePatterns: ['/node_modules/', '\\.integracion\\.test\\.ts$'],
   setupFiles: ['<rootDir>/src/shared/pruebas/preparar.js'],
   moduleNameMapper: {
     // Los estilos los compila Metro; en las pruebas no hacen falta.
