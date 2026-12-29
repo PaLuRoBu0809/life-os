@@ -286,7 +286,8 @@ describe('metas y progreso de gimnasio', () => {
 
   it('Progreso muestra la fuerza, el volumen, la constancia y los récords (HU-GYM-23)', async () => {
     await abrirApp('/gimnasio?pestana=progreso');
-    expect(await screen.findAllByText('68 kg')).toHaveLength(2);
+    // En la tarjeta de fuerza y en los récords: cada una lee por su lado.
+    await waitFor(() => expect(screen.getAllByText('68 kg')).toHaveLength(2));
     expect(screen.getByText('+12 kg en 3 meses')).toBeTruthy();
     expect(await boton(/^Volumen por ciclo\. Ciclo 7: 2,2 t/)).toBeTruthy();
     expect(await boton('Constancia: 11 de 12 entrenos. Ver detalle')).toBeTruthy();
