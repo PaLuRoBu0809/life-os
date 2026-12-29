@@ -33,6 +33,21 @@ export function siguienteHueco(
   return inicio === undefined ? null : { inicio, fin: inicio + duracion };
 }
 
+/** Dónde poner un bloque otro día: a la misma hora si está libre; si no, en el primer rato que quepa. */
+export function huecoParecido(
+  ocupados: readonly Tramo[],
+  tramo: Tramo,
+  ventana: Tramo,
+): Tramo | null {
+  const cabe =
+    tramo.inicio >= ventana.inicio &&
+    tramo.fin <= ventana.fin &&
+    !ocupados.some((ocupado) => seCruzan(ocupado, tramo));
+  return cabe
+    ? { inicio: tramo.inicio, fin: tramo.fin }
+    : siguienteHueco(ocupados, tramo.fin - tramo.inicio, ventana);
+}
+
 type Ocupado = Tramo & {
   readonly id: string;
   /** Falso: ya se cerró, o es un evento de Google, que no se mueve desde aquí. */

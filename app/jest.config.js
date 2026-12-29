@@ -17,10 +17,15 @@ module.exports = {
   preset: 'jest-expo',
   // El primer dibujo de cada archivo carga React Native: en la CI puede pasar de los 5 s de fábrica.
   testTimeout: 20000,
+  // En Jest no hay hilo nativo: carga las versiones en JavaScript de Reanimated y su hilo.
+  resolver: 'react-native-reanimated/jest/resolver.js',
   transformIgnorePatterns: convertir,
   // Las de integración necesitan Docker: van con jest.integracion.config.js.
   testPathIgnorePatterns: ['/node_modules/', '\\.integracion\\.test\\.ts$'],
-  setupFiles: ['<rootDir>/src/shared/pruebas/preparar.js'],
+  setupFiles: [
+    'react-native-gesture-handler/jestSetup.js',
+    '<rootDir>/src/shared/pruebas/preparar.js',
+  ],
   moduleNameMapper: {
     // Los estilos los compila Metro; en las pruebas no hacen falta.
     '\\.css$': '<rootDir>/src/shared/pruebas/estilos-vacios.js',

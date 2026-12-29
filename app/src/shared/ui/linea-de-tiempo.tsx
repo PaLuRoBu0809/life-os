@@ -2,6 +2,7 @@ import { Text, View } from 'react-native';
 
 import type { BloqueEnLinea, Tramo } from '../bloques/bloque';
 import { Bloque } from './bloque';
+import { BloqueMovible } from './bloque-movible';
 import { HuecoLibre } from './hueco-libre';
 import {
   ALTO_MINIMO_BLOQUE,
@@ -28,9 +29,18 @@ type Props = {
   readonly ahora?: number;
   readonly alTocarBloque?: (id: string) => void;
   readonly alTocarHueco?: (hueco: Tramo) => void;
+  /** Permite mover los bloques marcados como `movible`. */
+  readonly mover?: {
+    /** El que se está moviendo. */
+    readonly id: string | null;
+    /** Hora puesta desde los campos, sin arrastrar. */
+    readonly puesto: Tramo | null;
+    readonly alTomar: (id: string) => void;
+    readonly alCambiar: (tramo: Tramo) => void;
+  };
 };
 
-/** Un día en vertical. Sin gestos: mover un bloque llega en la E13. */
+/** Un día en vertical. Mientras se mueve un bloque, el resto no responde. */
 export function LineaDeTiempo({
   ventana,
   bloques,
@@ -38,7 +48,10 @@ export function LineaDeTiempo({
   ahora,
   alTocarBloque,
   alTocarHueco,
+  mover,
 }: Props) {
+  const moviendo = mover?.id ?? null;
+  const alTocar = moviendo ? undefined : alTocarBloque;
   const carriles = repartirEnCarriles(bloques);
   const ahoraVisible = ahora !== undefined && ahora >= ventana.inicio && ahora <= ventana.fin;
   return (
@@ -65,7 +78,7 @@ export function LineaDeTiempo({
               key={`${hueco.inicio}-${hueco.fin}`}
               hueco={hueco}
               alto={posicion.alto - SEPARACION}
-              alTocar={alTocarHueco}
+              alTocar={moviendo ? undefined : alTocarHueco}
               style={{ position: 'absolute', top: posicion.arriba, left: 0, right: 0 }}
             />
           );
@@ -75,22 +88,45 @@ export function LineaDeTiempo({
           const reparto = carriles[indice];
           if (!posicion || !reparto) return null;
           const { carril, carriles: total } = reparto;
+          const izquierda = `${(carril / total) * 100}%` as const;
+          const ancho = `${100 / total}%` as const;
+          const aireDerecho = carril < total - 1 ? SEPARACION * 2 : 0;
+          if (mover && bloque.movible) {
+            return (
+              <BloqueMovible
+                key={bloque.id}
+                bloque={bloque}
+                ventana={ventana}
+                separacion={SEPARACION}
+                cruzado={total > 1}
+                izquierda={izquierda}
+                ancho={ancho}
+                aireDerecho={aireDerecho}
+                tomado={moviendo === bloque.id}
+                quieto={moviendo !== null && moviendo !== bloque.id}
+                puesto={moviendo === bloque.id ? mover.puesto : null}
+                alTocar={alTocar}
+                alTomar={mover.alTomar}
+                alCambiar={mover.alCambiar}
+              />
+            );
+          }
           return (
             <View
               key={bloque.id}
               className="absolute"
               style={{
                 top: posicion.arriba,
-                left: `${(carril / total) * 100}%`,
-                width: `${100 / total}%`,
-                paddingRight: carril < total - 1 ? SEPARACION * 2 : 0,
+                left: izquierda,
+                width: ancho,
+                paddingRight: aireDerecho,
               }}
             >
               <Bloque
                 bloque={bloque}
                 alto={posicion.alto - SEPARACION}
                 cruzado={total > 1}
-                alTocar={alTocarBloque}
+                alTocar={alTocar}
               />
             </View>
           );

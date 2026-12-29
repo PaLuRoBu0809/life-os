@@ -127,7 +127,7 @@ Autenticar los MCP de `expo` y `supabase` con `/mcp` en una sesión interactiva 
 - **Lee:** esas historias, la skill `animate-expo` si hace falta y el traspaso de E12.
 - **Construye:** mantener presionado para arrastrar o cambiar la duración (Gesture Handler y Reanimated), "Pasar a otro día", `TarjetaDeshacer` y el botón + con sus 4 opciones (las que aún no existan quedan deshabilitadas con "Disponible pronto").
 - **Salida:** mover un bloque en el teléfono a 60 fps; deshacer funciona.
-- **Traspaso:** —
+- **Traspaso:** `LineaDeTiempo` recibe `mover` y solo mueve los bloques marcados `movible` (los `planeado`). `BloqueMovible` calcula en el hilo de la interfaz; React se entera en cada paso de 5 minutos. Se guarda con "Listo". `pasarAOtroDia` deja el original `movido` y crea otro; `quitarBloque` lo deja `quitado`; `devolverBloque` deshace los dos. `registrarHecho` crea un bloque `hecho` con origen `registro_rapido`: la E18 decide cómo cuenta. Para la E16: "Quitarlo de hoy" de un bloque de gimnasio debe abrir las opciones de falta (HU-HOY-10.3), y la sesión rápida, su herramienta. Quitar o pasar el bloque foco no limpia `dia.bloque_foco_id`. En Jest, Reanimated usa su `resolver` y sus simulaciones (`jest.config.js`, `preparar.js`). **Sin probar en un Android:** 60 fps y el arrastre dentro de la lista.
 
 ## E14 · Organiza tu día [R1.3]
 - **Historias:** HU-HOY-01..06.

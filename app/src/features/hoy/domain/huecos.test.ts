@@ -1,4 +1,4 @@
-import { buscarCruces, huecosLibres, siguienteHueco } from './huecos';
+import { buscarCruces, huecoParecido, huecosLibres, siguienteHueco } from './huecos';
 
 const h = (hora: number, minuto = 0) => hora * 60 + minuto;
 const tramo = (inicio: number, fin: number) => ({ inicio, fin });
@@ -78,4 +78,15 @@ describe('buscarCruces', () => {
     )[0];
     expect(cruce?.propuesta?.a).toEqual(tramo(h(14), h(15)));
   });
+});
+
+it('otro día conserva la hora si está libre; si no, va al primer rato que quepa', () => {
+  const ventana = { inicio: 360, fin: 1260 };
+  const tramo = { inicio: 1050, fin: 1080 };
+  expect(huecoParecido([], tramo, ventana)).toEqual(tramo);
+  expect(huecoParecido([{ inicio: 1020, fin: 1060 }], tramo, ventana)).toEqual({
+    inicio: 360,
+    fin: 390,
+  });
+  expect(huecoParecido([ventana], tramo, ventana)).toBeNull();
 });

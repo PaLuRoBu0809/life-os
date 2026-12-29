@@ -1,9 +1,8 @@
 import { DateTimePickerAndroid } from '@react-native-community/datetimepicker';
-import { Pressable, View } from 'react-native';
 
 import { formatearMinuto } from '../fechas/hora';
 import { minutoDelDia, momentoDelDia } from '../fechas/momento';
-import { Texto } from './texto';
+import { CampoElegir } from './campo-elegir';
 
 const MEDIODIA = 12 * 60;
 
@@ -24,20 +23,13 @@ export function CampoHora({ etiqueta, valor, alCambiar, conError = false }: Prop
       is24Hour: false,
       onValueChange: (_evento, momento) => alCambiar(minutoDelDia(momento)),
     });
-  const texto = valor === null ? 'Elegir' : formatearMinuto(valor);
   return (
-    <View className="flex-1 gap-1">
-      <Texto variante="etiqueta">{etiqueta}</Texto>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={`${etiqueta}: ${texto}`}
-        onPress={elegir}
-        className={`min-h-[48px] justify-center rounded-chip border bg-superficie px-4 active:opacity-80 ${conError ? 'border-atrasada-texto' : 'border-borde'}`}
-      >
-        <Texto peso="negrita" className={valor === null ? 'text-tinta-suave' : ''}>
-          {texto}
-        </Texto>
-      </Pressable>
-    </View>
+    <CampoElegir
+      etiqueta={etiqueta}
+      texto={valor === null ? 'Elegir' : formatearMinuto(valor)}
+      vacio={valor === null}
+      conError={conError}
+      alTocar={elegir}
+    />
   );
 }

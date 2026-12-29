@@ -16,6 +16,8 @@ type Props = {
   /** Se cruza con otro bloque: se avisa, no se corrige solo. */
   readonly cruzado?: boolean;
   readonly alTocar?: (id: string) => void;
+  /** Mover sin arrastrar: TalkBack lo ofrece en sus acciones. */
+  readonly alMover?: (id: string) => void;
   readonly style?: ViewStyle;
 };
 
@@ -33,7 +35,7 @@ function describir({ titulo, detalle, area, estado, foco, ...tramo }: BloqueEnLi
     .join(', ');
 }
 
-export function Bloque({ bloque, alto, cruzado = false, alTocar, style }: Props) {
+export function Bloque({ bloque, alto, cruzado = false, alTocar, alMover, style }: Props) {
   const { id, titulo, detalle, area, estado, foco = false } = bloque;
   const tono = area === 'google' ? COLOR_GOOGLE : COLOR_AREA[area];
   const hecho = estado === 'hecho';
@@ -55,6 +57,10 @@ export function Bloque({ bloque, alto, cruzado = false, alTocar, style }: Props)
     <Pressable
       accessibilityRole={alTocar ? 'button' : 'text'}
       accessibilityLabel={describir(bloque) + (cruzado ? ', se cruza con otro bloque' : '')}
+      accessibilityActions={alMover && [{ name: 'mover', label: 'Mover o cambiar la duración' }]}
+      onAccessibilityAction={({ nativeEvent }) => {
+        if (nativeEvent.actionName === 'mover') alMover?.(id);
+      }}
       disabled={!alTocar}
       onPress={() => alTocar?.(id)}
       hitSlop={{ top: margenTactil, bottom: margenTactil }}
