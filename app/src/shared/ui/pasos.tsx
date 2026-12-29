@@ -13,7 +13,7 @@ export function Pasos({ actual, total }: Props) {
       accessibilityLabel={texto}
       className="flex-row items-center gap-3"
     >
-      <View className="grow flex-row gap-1">
+      <View className="flex-1 flex-row gap-1">
         {Array.from({ length: total }, (_, i) => (
           <View
             key={i}

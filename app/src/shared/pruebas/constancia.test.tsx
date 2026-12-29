@@ -1,5 +1,5 @@
 /** @jest-environment ./src/shared/pruebas/entorno-sqlite.js */
-import { fireEvent, waitFor } from '@testing-library/react-native';
+import { fireEvent } from '@testing-library/react-native';
 import { renderRouter, screen } from 'expo-router/testing-library';
 
 import { cerrarBloque, comenzarDia, crearBloque } from '@/features/hoy';
@@ -63,7 +63,8 @@ describe('la constancia en Hoy', () => {
       estado: 'pausa',
       pausada_desde: sumarDias(HOY, -5),
     });
-    await waitFor(() => expect(screen.getByText('100 %')).toBeTruthy());
-    expect(screen.getByText('3 de 3 bloques en 28 días')).toBeTruthy();
+    // El 100 % puede salir antes, mientras se guarda el resumen de hoy.
+    expect(await screen.findByText('3 de 3 bloques en 28 días')).toBeTruthy();
+    expect(screen.getByText('100 %')).toBeTruthy();
   });
 });
