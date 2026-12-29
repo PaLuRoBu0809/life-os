@@ -1,5 +1,6 @@
 /** @jest-environment ./src/shared/pruebas/entorno-sqlite.js */
 import { fireEvent, waitFor } from '@testing-library/react-native';
+import * as Notifications from 'expo-notifications';
 import { renderRouter, screen } from 'expo-router/testing-library';
 
 async function abrirApp(initialUrl = '/') {
@@ -10,10 +11,12 @@ async function abrirApp(initialUrl = '/') {
 
 // Un solo recorrido, en orden: lo guardado en el teléfono pasa de una prueba a la siguiente.
 describe('arranque de la app', () => {
-  it('la primera vez abre la portada y valida el correo', async () => {
+  it('la primera vez abre la bienvenida, sigue por la cuenta y valida el correo', async () => {
     await abrirApp();
+    expect(await screen.findByText(/unos 3 minutos/)).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Explorar primero' })).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: 'Empezar' }));
     await waitFor(() => expect(screen).toHavePathname('/cuenta'));
-    expect(screen.getByRole('header', { name: 'Guarda tu progreso' })).toBeTruthy();
 
     await fireEvent.press(screen.getByRole('button', { name: 'Seguir con correo' }));
     expect(screen).toHavePathname('/cuenta/correo');
@@ -22,13 +25,68 @@ describe('arranque de la app', () => {
     expect(await screen.findByText(/Revisa el correo/)).toBeTruthy();
   });
 
-  it('sin cuenta entra, y desde ahí se puede crear la cuenta', async () => {
+  it('sin cuenta sigue el recorrido y deja elegir áreas (HU-AJU-02)', async () => {
     await abrirApp();
-    await waitFor(() => expect(screen).toHavePathname('/cuenta'));
-    await fireEvent.press(screen.getByRole('button', { name: /^Usar sin cuenta/ }));
+    await fireEvent.press(await screen.findByRole('button', { name: 'Empezar' }));
+    await fireEvent.press(await screen.findByRole('button', { name: /^Usar sin cuenta/ }));
 
+    expect(await screen.findByRole('header', { name: '¿Qué quieres organizar?' })).toBeTruthy();
+    expect(screen.getByLabelText('Paso 2 de 4')).toBeTruthy();
+    const areas = screen.getAllByRole('switch');
+    expect(areas).toHaveLength(4);
+    for (const area of areas) expect(area).not.toBeChecked();
+    expect(screen.getByText(/^Ninguna activa/)).toBeTruthy();
+
+    await fireEvent.press(screen.getByRole('switch', { name: /^Gimnasio/ }));
+    expect(screen.queryByText(/^Ninguna activa/)).toBeNull();
+    await fireEvent.press(screen.getByRole('button', { name: 'Seguir' }));
+    await waitFor(() => expect(screen).toHavePathname('/primer-uso/horario'));
+  });
+
+  it('retoma en el horario, que pide la hora de despertar (HU-AJU-03)', async () => {
+    await abrirApp();
+    expect(await screen.findByRole('header', { name: 'Tu horario' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Cierro el día: 9:00 pm' })).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: 'Seguir' }));
+    expect(await screen.findByText('Elige a qué hora te despiertas.')).toBeTruthy();
+
+    Object.assign(globalThis, { horaElegida: 6 * 60 });
+    await fireEvent.press(screen.getByRole('button', { name: 'Me despierto: Elegir' }));
+    expect(screen.getByRole('button', { name: 'Me despierto: 6:00 am' })).toBeTruthy();
+    await fireEvent.press(screen.getByRole('switch', { name: /^Distinto el fin de semana/ }));
+    expect(screen.getByText('Sábado y domingo')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: 'Seguir' }));
+    await waitFor(() => expect(screen).toHavePathname('/primer-uso/avisos'));
+  });
+
+  it('explica qué suena; "Ahora no" lo deja pendiente en Hoy (HU-AJU-05 y 06)', async () => {
+    await abrirApp();
+    expect(await screen.findByText('Máximo 5 al día')).toBeTruthy();
+    expect(screen.getByText(/entre 10:00 pm y 6:00 am/)).toBeTruthy();
+    for (const aviso of ['Antes de cada bloque', 'Repasos del día', 'Lectura']) {
+      expect(screen.getByText(aviso)).toBeTruthy();
+    }
+    await fireEvent.press(screen.getByRole('button', { name: 'Ahora no' }));
     await waitFor(() => expect(screen).toHavePathname('/'));
-    expect(screen.getByRole('header', { name: 'Hola' })).toBeTruthy();
+    expect(await screen.findByText('Te falta 1 paso')).toBeTruthy();
+  });
+
+  it('si Android niega el permiso, lo explica y el paso queda hecho', async () => {
+    jest
+      .mocked(Notifications.requestPermissionsAsync)
+      .mockResolvedValueOnce({ granted: false } as never);
+    await abrirApp();
+    await fireEvent.press(await screen.findByRole('button', { name: 'Termina de configurar' }));
+    await fireEvent.press(await screen.findByRole('button', { name: 'Permitir avisos' }));
+    expect(await screen.findByText('Los avisos no van a sonar')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: 'Listo' }));
+    await waitFor(() => expect(screen).toHavePathname('/'));
+    await waitFor(() => expect(screen.queryByText('Te falta 1 paso')).toBeNull());
+  });
+
+  it('desde Hoy se puede crear la cuenta después', async () => {
+    await abrirApp();
+    expect(await screen.findByRole('header', { name: 'Hola' })).toBeTruthy();
     await fireEvent.press(screen.getByRole('button', { name: 'Crear mi cuenta' }));
     expect(screen).toHavePathname('/cuenta');
     expect(screen.queryByRole('button', { name: /^Usar sin cuenta/ })).toBeNull();

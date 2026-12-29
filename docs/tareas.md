@@ -4,7 +4,7 @@ Tercera capa del SDD: **qué falta construir y en qué orden**. Rehecho el 2026-
 
 Alcance del MVP: **las 177 historias**, incluidas las "Debería" (decisión de Pablo del 2026-12-26). Una etapa se marca `[x]` cuando su PR se fusiona con CI y quality gate en verde.
 
-**Etapa actual: E1** (CI en verde con `app/` vacía). Release R0.
+**Etapa actual: E12** (Hoy en vivo). R0 y la E11 están construidas en PR encadenados; se marcan al fusionarse y probarse en un Android.
 
 ## Antes de R0
 
@@ -95,3 +95,4 @@ Alcance del MVP: **las 177 historias**, incluidas las "Debería" (decisión de P
 | 2026-12-28 | Pablo + Claude | E8 construida: datos en el teléfono con PowerSync, acciones, conflictos con aviso y paso de sin cuenta a cuenta | E9 |
 | 2026-12-28 | Pablo + Claude | E9 configurada: perfiles de EAS, `fingerprint` y vista previa por PR. Falta la cuenta de Expo y el primer build | E10 |
 | 2026-12-28 | Pablo + Claude | E10 construida: recordatorios con límite y silencio, línea vacía de hoy y recordatorio de prueba. R0 queda construida; falta fusionar los PR, las cuentas y probar en un Android | Fusionar y probar R0; luego E11 |
+| 2026-12-29 | Pablo + Claude | R1 empieza de corrido. E11 construida: bienvenida, áreas, horario, permiso de avisos y tarjeta de pasos pendientes | E12 |

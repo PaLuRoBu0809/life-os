@@ -20,6 +20,9 @@ export const REGLAS_POR_DEFECTO: ReglasDeAvisos = {
   silencioHasta: 6 * 60,
 };
 
+/** Minutos antes de un bloque en que suena su recordatorio, mientras la persona no lo cambie. */
+export const ANTICIPACION_POR_DEFECTO = 5;
+
 export type MotivoDeBandeja = 'silencio' | 'limite' | 'sin_permiso';
 
 export type Reparto<R extends Recordatorio = Recordatorio> = {

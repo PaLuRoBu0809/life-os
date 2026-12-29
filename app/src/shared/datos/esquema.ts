@@ -24,6 +24,8 @@ const TABLAS_LOCALES = {
       hora_despertar: column.text,
       hora_cierre: column.text,
       horario_fin_semana: column.text,
+      hora_limite_organiza: column.text,
+      primer_uso: column.text,
       unidad_peso: column.text,
       formato_hora: column.text,
       primer_dia_semana: column.text,

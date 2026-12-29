@@ -257,10 +257,12 @@ export type Database = {
           formato_hora: string;
           hora_cierre: string;
           hora_despertar: string | null;
+          hora_limite_organiza: string;
           horario_fin_semana: Json | null;
           id: string;
           nombre: string;
           primer_dia_semana: string;
+          primer_uso: Json | null;
           unidad_peso: string;
           user_id: string;
           zona_horaria: string | null;
@@ -273,10 +275,12 @@ export type Database = {
           formato_hora?: string;
           hora_cierre?: string;
           hora_despertar?: string | null;
+          hora_limite_organiza?: string;
           horario_fin_semana?: Json | null;
           id: string;
           nombre: string;
           primer_dia_semana?: string;
+          primer_uso?: Json | null;
           unidad_peso?: string;
           user_id?: string;
           zona_horaria?: string | null;
@@ -288,10 +292,12 @@ export type Database = {
           formato_hora?: string;
           hora_cierre?: string;
           hora_despertar?: string | null;
+          hora_limite_organiza?: string;
           horario_fin_semana?: Json | null;
           id?: string;
           nombre?: string;
           primer_dia_semana?: string;
+          primer_uso?: Json | null;
           unidad_peso?: string;
           user_id?: string;
           zona_horaria?: string | null;
