@@ -7,6 +7,16 @@ jest.mock('victory-native', () => ({
   Bar: () => null,
 }));
 
+// Reanimated y su hilo, con las versiones de prueba que traen los paquetes.
+jest.mock('react-native-worklets', () => require('react-native-worklets/src/mock'));
+jest.mock('react-native-reanimated', () => {
+  const { useState } = require('react');
+  const simulado = require('react-native-reanimated/mock');
+  // La simulación crea un valor nuevo en cada dibujo; el de verdad lo conserva.
+  const useSharedValue = (inicial) => useState(() => simulado.useSharedValue(inicial))[0];
+  return { ...simulado, useSharedValue };
+});
+
 // Almacén seguro en memoria. Cada archivo de prueba empieza vacío.
 jest.mock('expo-secure-store', () => {
   const guardado = new Map();
@@ -42,10 +52,16 @@ jest.mock('@/shared/datos/abrir-nativa', () => ({
   abrirNativa: (archivo) => require('./sqlite').abrirDePrueba(archivo),
 }));
 
-// El reloj de Android: elige siempre la hora que diga `global.horaElegida` (minutos), o se cierra sin elegir.
+// El reloj y el calendario de Android: eligen `global.horaElegida` (minutos) y `global.fechaElegida`
+// (`AAAA-MM-DD`), o se cierran sin elegir.
 jest.mock('@react-native-community/datetimepicker', () => ({
   DateTimePickerAndroid: {
-    open: ({ onValueChange }) => {
+    open: ({ mode, onValueChange }) => {
+      if (mode === 'date') {
+        const fecha = globalThis.fechaElegida;
+        if (fecha) onValueChange({}, new Date(`${fecha}T12:00:00`));
+        return;
+      }
       const minuto = globalThis.horaElegida;
       if (minuto !== undefined) onValueChange({}, new Date(2026, 11, 28, 0, minuto));
     },

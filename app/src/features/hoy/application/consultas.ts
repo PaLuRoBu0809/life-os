@@ -1,9 +1,12 @@
 import { horasDelDia, useHorario } from '@/features/ajustes';
+import type { Tramo } from '@/shared/bloques/bloque';
 import type { BloqueDelDia } from '@/shared/bloques/proveedor';
 import { useFilas, type Fila } from '@/shared/datos';
 import { leerHora } from '@/shared/fechas/hora';
 import { inicioDeFecha } from '@/shared/fechas/momento';
 
+import { jornada } from '../domain/dia';
+import { huecoParecido } from '../domain/huecos';
 import { bloqueDeFila, SQL_BLOQUE, SQL_BLOQUES_DEL_DIA, type FilaDeBloque } from './filas';
 
 /** En orden de hora. `null` mientras lee el teléfono. */
@@ -44,4 +47,12 @@ export function useDia(fecha: string): Dia | null {
     cierre: leerHora(fila?.hora_cierre) ?? cierre,
     limiteOrganiza: leerHora(fila?.hora_limite_organiza) ?? horario.limiteOrganiza,
   };
+}
+
+/** Dónde cabría ese tramo en otro día. `undefined` mientras lee; `null` si no cabe. */
+export function useHuecoParecido(fecha: string, tramo: Tramo): Tramo | null | undefined {
+  const bloques = useBloquesDelDia(fecha);
+  const dia = useDia(fecha);
+  if (!bloques || !dia) return undefined;
+  return huecoParecido(bloques, tramo, jornada(dia.despertar, dia.cierre));
 }

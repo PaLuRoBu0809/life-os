@@ -82,6 +82,49 @@ export async function moverBloque(id: string, a: z.input<typeof EsquemaDeTramo>)
   });
 }
 
+/**
+ * Pasa el bloque a otro día y devuelve el id del nuevo (HU-HOY-10). El original queda `movido`: ni se ve ni
+ * cuenta. Primero se crea el nuevo; si la app se cierra a la mitad, sobra uno, pero no se pierde.
+ */
+export async function pasarAOtroDia(
+  id: string,
+  fecha: string,
+  a: z.input<typeof EsquemaDeTramo>,
+): Promise<string | null> {
+  const bloque = await leerBloque(id);
+  if (!bloque) return null;
+  const { objetoTipo: tipo, objetoId } = bloque;
+  const nuevo = await crearBloque({
+    fecha,
+    tramo: a,
+    area: bloque.area,
+    titulo: bloque.titulo ?? undefined,
+    // `crearBloque` valida el tipo.
+    ...(tipo && objetoId && { objeto: { tipo: tipo as 'rutina', id: objetoId } }),
+  });
+  await guardarFila('bloque', id, { estado: 'movido' });
+  return nuevo;
+}
+
+/** Lo saca del día sin ponerlo en otro. */
+export const quitarBloque = (id: string): Promise<void> =>
+  guardarFila('bloque', id, { estado: 'quitado' });
+
+/** Deshace `pasarAOtroDia` y `quitarBloque`. */
+export async function devolverBloque(id: string, creado?: string): Promise<void> {
+  await guardarFila('bloque', id, { estado: 'planeado' });
+  if (creado) await guardarFila('bloque', creado, { estado: 'quitado' });
+}
+
+/** Algo que se hizo fuera del plan: queda hecho, a la hora en que se hizo (HU-HOY-12). */
+export async function registrarHecho(
+  datos: Omit<z.input<typeof EsquemaDeBloque>, 'origen'>,
+): Promise<string> {
+  const id = await crearBloque({ ...datos, origen: 'registro_rapido' });
+  await cerrarBloque(id, 'hecho');
+  return id;
+}
+
 /** Cierre simple de las áreas que aún no tienen herramienta (decisión R1-2). Repetirlo lo corrige. */
 export async function cerrarBloque(id: string, como: Cierre): Promise<void> {
   const cierre = z.enum(CIERRES).parse(como);

@@ -1,5 +1,7 @@
 import {
   ALTO_HORA,
+  desplazarTramo,
+  estirarTramo,
   formatearDuracion,
   formatearHora,
   horasVisibles,
@@ -91,5 +93,23 @@ describe('repartirEnCarriles', () => {
         { inicio: h(9), fin: h(10) },
       ]).map((c) => c.carriles),
     ).toEqual([2, 2, 2]);
+  });
+});
+
+describe('arrastrar un bloque', () => {
+  const dia = { inicio: 360, fin: 1440 };
+  const tramo = { inicio: 600, fin: 645 };
+
+  it('se mueve de 5 en 5 sin cambiar la duración ni salirse del día', () => {
+    expect(desplazarTramo(tramo, 49, dia)).toEqual({ inicio: 660, fin: 705 });
+    expect(desplazarTramo(tramo, 1, dia)).toEqual(tramo);
+    expect(desplazarTramo(tramo, -9999, dia)).toEqual({ inicio: 360, fin: 405 });
+    expect(desplazarTramo(tramo, 9999, dia)).toEqual({ inicio: 1395, fin: 1440 });
+  });
+
+  it('se estira por el final y dura al menos 5 minutos', () => {
+    expect(estirarTramo(tramo, 24, dia)).toEqual({ inicio: 600, fin: 675 });
+    expect(estirarTramo(tramo, -9999, dia)).toEqual({ inicio: 600, fin: 605 });
+    expect(estirarTramo(tramo, 9999, dia)).toEqual({ inicio: 600, fin: 1440 });
   });
 });

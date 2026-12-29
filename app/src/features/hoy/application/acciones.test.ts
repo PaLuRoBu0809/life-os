@@ -3,7 +3,16 @@ import { guardarFila, nuevoId, usarBase } from '@/shared/datos';
 import { useBaseAbierta } from '@/shared/datos/base';
 import { abrirDePrueba } from '@/shared/pruebas/sqlite';
 
-import { asegurarDia, cerrarBloque, crearBloque, leerBloque, moverBloque } from './acciones';
+import {
+  asegurarDia,
+  cerrarBloque,
+  crearBloque,
+  devolverBloque,
+  leerBloque,
+  moverBloque,
+  pasarAOtroDia,
+  registrarHecho,
+} from './acciones';
 
 const FECHA = '2026-12-28';
 const TRAMO = { inicio: 420, fin: 495 };
@@ -62,4 +71,34 @@ it('el cierre simple se puede corregir (HU-HOY-08)', async () => {
     estado: 'parcial',
     resultado: '{"resumen":"En parte"}',
   });
+});
+
+it('pasar a otro día deja el original movido y se puede deshacer (HU-HOY-10)', async () => {
+  const objeto = { tipo: 'libro', id: nuevoId() } as const;
+  const id = await crearBloque({
+    fecha: FECHA,
+    tramo: TRAMO,
+    area: 'lectura',
+    titulo: 'Leer',
+    objeto,
+  });
+  const nuevo = (await pasarAOtroDia(id, '2026-12-29', { inicio: 600, fin: 675 })) ?? '';
+  expect(await leerBloque(id)).toMatchObject({ estado: 'movido', fecha: FECHA });
+  expect(await leerBloque(nuevo)).toMatchObject({
+    fecha: '2026-12-29',
+    inicio: 600,
+    titulo: 'Leer',
+    estado: 'planeado',
+    objetoTipo: 'libro',
+    objetoId: objeto.id,
+  });
+  await devolverBloque(id, nuevo);
+  expect(await leerBloque(id)).toMatchObject({ estado: 'planeado', ...TRAMO });
+  expect(await leerBloque(nuevo)).toMatchObject({ estado: 'quitado' });
+});
+
+it('lo que se registra queda hecho a su hora (HU-HOY-12)', async () => {
+  const id = await registrarHecho({ fecha: FECHA, tramo: TRAMO, area: 'proyectos' });
+  expect(await leerBloque(id)).toMatchObject({ ...TRAMO, estado: 'hecho', resumen: 'Hecho' });
+  expect((await fila(id)).origen).toBe('registro_rapido');
 });

@@ -9,7 +9,37 @@ export const ALTO_MINIMO_BLOQUE = 20;
 const MINUTOS_HORA = 60;
 const HORAS_DIA = 24;
 
-export const minutosADp = (minutos: number): number => (minutos / MINUTOS_HORA) * ALTO_HORA;
+export function minutosADp(minutos: number): number {
+  'worklet';
+  return (minutos / MINUTOS_HORA) * ALTO_HORA;
+}
+
+/** Un bloque se mueve y se estira de 5 en 5 minutos. */
+export const PASO_MINUTOS = 5;
+
+function alPaso(minuto: number): number {
+  'worklet';
+  return Math.round(minuto / PASO_MINUTOS) * PASO_MINUTOS;
+}
+
+/** Mueve un tramo lo que se arrastró, en dp, sin salir de los límites ni cambiar su duración. */
+export function desplazarTramo(tramo: Tramo, dp: number, limites: Tramo): Tramo {
+  'worklet';
+  const duracion = tramo.fin - tramo.inicio;
+  const deseado = alPaso(tramo.inicio + (dp / ALTO_HORA) * MINUTOS_HORA);
+  const inicio = Math.max(limites.inicio, Math.min(deseado, limites.fin - duracion));
+  return { inicio, fin: inicio + duracion };
+}
+
+/** Cambia el final de un tramo lo que se arrastró, en dp. Dura al menos un paso. */
+export function estirarTramo(tramo: Tramo, dp: number, limites: Tramo): Tramo {
+  'worklet';
+  const deseado = alPaso(tramo.fin + (dp / ALTO_HORA) * MINUTOS_HORA);
+  return {
+    inicio: tramo.inicio,
+    fin: Math.max(tramo.inicio + PASO_MINUTOS, Math.min(deseado, limites.fin)),
+  };
+}
 
 /** "7 am", "7:30 am", "12 pm". Acepta minutos después de la medianoche siguiente. */
 export function formatearHora(minutos: number): string {

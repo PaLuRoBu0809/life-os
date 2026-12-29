@@ -35,4 +35,6 @@ export type BloqueEnLinea = Tramo & {
   readonly area: Area | 'google';
   readonly estado: EstadoBloque;
   readonly foco?: boolean;
+  /** Se puede arrastrar o cambiar de duración. */
+  readonly movible?: boolean;
 };

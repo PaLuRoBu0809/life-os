@@ -7,6 +7,7 @@ export { Boton } from './boton';
 export { BotonFlotante } from './boton-flotante';
 export { BotonIcono } from './boton-icono';
 export { Campo } from './campo';
+export { CampoFecha } from './campo-fecha';
 export { CampoHora } from './campo-hora';
 export { Chip, ChipFiltro, type EstadoMeta, type TonoChip } from './chip';
 export { Dialogo } from './dialogo';

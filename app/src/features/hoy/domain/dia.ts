@@ -4,10 +4,11 @@ const MEDIANOCHE = 24 * 60;
 const HORA = 60;
 /** Mientras no ponga su hora de despertar. */
 const INICIO_SIN_HORARIO = 6 * 60;
-/** Un bloque nuevo o movido empieza en 5 en 5 minutos. */
-export const PASO_MINUTOS = 5;
+/** Un bloque nuevo empieza en 5 en 5 minutos. */
+const PASO_MINUTOS = 5;
 
 const redondearArriba = (minuto: number): number => Math.ceil(minuto / PASO_MINUTOS) * PASO_MINUTOS;
+const redondearAbajo = (minuto: number): number => Math.floor(minuto / PASO_MINUTOS) * PASO_MINUTOS;
 
 /** Parte del día que se dibuja. Se estira para que ningún bloque ni la hora actual queden fuera. */
 export function ventanaDelDia(
@@ -28,6 +29,19 @@ export const tiempoUtil = (despertar: number | null, cierre: number, ahora: numb
   inicio: Math.max(despertar ?? 0, redondearArriba(ahora)),
   fin: cierre,
 });
+
+/** Horas en que se propone algo en un día que aún no empieza. */
+export const jornada = (despertar: number | null, cierre: number): Tramo => ({
+  inicio: despertar ?? INICIO_SIN_HORARIO,
+  fin: cierre,
+});
+
+const DURACION_REGISTRO = 30;
+/** Lo que se propone al registrar algo ya hecho: la última media hora (HU-HOY-12). */
+export function ratoReciente(ahora: number): Tramo {
+  const fin = Math.max(PASO_MINUTOS, redondearAbajo(ahora));
+  return { inicio: Math.max(0, fin - DURACION_REGISTRO), fin };
+}
 
 const ABIERTOS: readonly EstadoBloque[] = ['planeado', 'en_curso'];
 export const estaAbierto = (estado: EstadoBloque): boolean => ABIERTOS.includes(estado);
