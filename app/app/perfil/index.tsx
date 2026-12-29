@@ -1,7 +1,6 @@
 import { Redirect, router } from 'expo-router';
 
 import { usePerfil } from '@/features/ajustes';
-import { ProbarRecordatorio } from '@/features/avisos';
 import { MenuDePerfil, useEstadoDeCuenta } from '@/features/cuenta';
 
 export default function RutaPerfil() {
@@ -16,8 +15,6 @@ export default function RutaPerfil() {
       alCrearCuenta={() => router.push('/cuenta')}
       alEditarPerfil={() => router.push('/perfil/nombre')}
       alVolver={() => router.dismissTo('/')}
-    >
-      <ProbarRecordatorio />
-    </MenuDePerfil>
+    />
   );
 }

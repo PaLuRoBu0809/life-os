@@ -102,10 +102,11 @@ Hoy no sabe de series ni de páginas. Cada sección implementa:
 interface ProveedorDeBloques {
   readonly area: AreaConBloques;                         // 'gimnasio' | 'proyectos' | ...
   rutaDeHerramienta(bloque: BloqueDelDia): string;       // qué pantalla abre al tocarlo
+  sugerir?(contexto: ContextoDelDia): Promise<readonly Sugerencia[]>; // para Organiza tu día
 }
 ```
 
-Está en `shared/bloques/proveedor.ts`; cada sección se inscribe con `registrarProveedor`. Un área sin proveedor abre `/bloque/<id>`, el cierre simple (Hecho, En parte, No lo hice). El resultado no pasa por el contrato: la herramienta lo guarda en `bloque.resultado.resumen` ("6 de 6 series") y Hoy lo lee de ahí. `sugerir` (Organiza tu día y huecos) se agrega en la E14.
+Está en `shared/bloques/proveedor.ts`; cada sección se inscribe con `registrarProveedor`. Un área sin proveedor abre `/bloque/<id>`, el cierre simple (Hecho, En parte, No lo hice). El resultado no pasa por el contrato: la herramienta lo guarda en `bloque.resultado.resumen` ("6 de 6 series") y Hoy lo lee de ahí. `sugerir` es asíncrono porque cada sección lee lo suyo del teléfono; devuelve ideas con duración, motivo y prioridad.
 
 Orden de las sugerencias de huecos (HU-HOY-04): tarea con estrella del proyecto atrasado → tema de la habilidad bajo su meta → lectura si no se llegó al objetivo.
 
@@ -136,7 +137,7 @@ supabase/
 ### Organiza tu día
 
 1. La app lee el plan base (ciclo de gimnasio, bloques programados, eventos de Google guardados).
-2. Cada `ProveedorDeBloques.sugerir` propone; `hoy/domain/huecos.ts` encuentra huecos ≥ 30 min.
+2. Cada `ProveedorDeBloques.sugerir` propone; `hoy/domain/huecos.ts` encuentra huecos ≥ 30 min y `organiza/domain/plan.ts` reparte una idea por hueco.
 3. La persona acepta, mueve o quita; toca "Comenzar mi día".
 4. `avisos/domain/programar.ts` calcula los recordatorios (máximo 5, silencio 22–06) y se programan localmente.
 

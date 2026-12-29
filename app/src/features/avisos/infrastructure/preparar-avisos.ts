@@ -2,6 +2,8 @@ import * as Notifications from 'expo-notifications';
 import { AndroidImportance } from 'expo-notifications';
 
 import { iniciarAvisos } from '../application/acciones';
+import type { ServicioDeNotificaciones } from '../application/puertos';
+import { memoriaDeAvisos } from './memoria-de-avisos';
 
 const CANAL = 'recordatorios';
 /** Sin `:` ni `-`: la librería no los admite en una categoría. */
@@ -31,7 +33,7 @@ export function prepararAvisos(): void {
     }),
   });
 
-  iniciarAvisos({
+  const telefono: ServicioDeNotificaciones = {
     pedirPermiso: async () => {
       await prepararCanal();
       const actual = await Notifications.getPermissionsAsync();
@@ -40,10 +42,16 @@ export function prepararAvisos(): void {
     },
     reemplazar: async (notificaciones) => {
       await Notifications.cancelAllScheduledNotificationsAsync();
-      for (const { id, titulo, texto, momento } of notificaciones) {
+      for (const { id, tipo, titulo, texto, momento } of notificaciones) {
         await Notifications.scheduleNotificationAsync({
           identifier: id,
-          content: { title: titulo, body: texto, sound: true, categoryIdentifier: CATEGORIA },
+          content: {
+            title: titulo,
+            body: texto,
+            sound: true,
+            categoryIdentifier: CATEGORIA,
+            data: { tipo, id },
+          },
           trigger: {
             type: Notifications.SchedulableTriggerInputTypes.DATE,
             date: momento,
@@ -52,5 +60,6 @@ export function prepararAvisos(): void {
         });
       }
     },
-  });
+  };
+  iniciarAvisos({ telefono, memoria: memoriaDeAvisos });
 }

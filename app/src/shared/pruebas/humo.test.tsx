@@ -3,6 +3,12 @@ import { fireEvent, waitFor } from '@testing-library/react-native';
 import * as Notifications from 'expo-notifications';
 import { renderRouter, screen } from 'expo-router/testing-library';
 
+// De madrugada no sale Organiza tu día: tiene su propia prueba.
+jest.mock('@/shared/fechas/usar-ahora', () => ({
+  useAhora: () => new Date(2026, 11, 28, 2),
+  ahoraMismo: () => new Date(2026, 11, 28, 2),
+}));
+
 async function abrirApp(initialUrl = '/') {
   await renderRouter('./app', { initialUrl });
   // `renderRouter` pone un reloj falso, y SQLite responde en tiempo real.
@@ -112,13 +118,6 @@ describe('arranque de la app', () => {
     await fireEvent.press(screen.getByRole('button', { name: 'Perfil' }));
     expect(await screen.findByRole('header', { name: 'Hola, Ana' })).toBeTruthy();
     expect(screen.getByText('Solo en este teléfono')).toBeTruthy();
-  });
-
-  it('programa un recordatorio de prueba', async () => {
-    await abrirApp('/perfil');
-    await fireEvent.press(await screen.findByRole('button', { name: 'Probar un recordatorio' }));
-    // Según la hora en que corra la prueba, suena o cae en silencio.
-    expect(await screen.findByText(/^(Sonará a las|No va a sonar)/)).toBeTruthy();
   });
 
   it('en desarrollo abre la muestra de componentes', async () => {

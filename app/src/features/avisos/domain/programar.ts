@@ -1,7 +1,7 @@
 const MINUTOS_DIA = 1440;
 
-/** Los tres que pueden sonar (HU-HOY-18) y el de prueba. */
-export type TipoDeRecordatorio = 'bloque' | 'repasos' | 'lectura' | 'prueba';
+/** Los tres que pueden sonar (HU-HOY-18). */
+export type TipoDeRecordatorio = 'bloque' | 'repasos' | 'lectura';
 
 /** `minuto`: cuándo toca, en minutos desde la medianoche del día que se programa. */
 export type Recordatorio = { readonly id: string; readonly minuto: number };

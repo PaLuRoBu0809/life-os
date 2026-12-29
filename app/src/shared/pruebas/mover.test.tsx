@@ -13,6 +13,7 @@ const h = (hora: number, minuto = 0) => hora * 60 + minuto;
 
 jest.mock('@/shared/fechas/usar-ahora', () => ({
   useAhora: () => new Date(2026, 11, 28, 10, 2),
+  ahoraMismo: () => new Date(2026, 11, 28, 10, 2),
 }));
 
 async function abrirApp() {

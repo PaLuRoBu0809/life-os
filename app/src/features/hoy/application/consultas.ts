@@ -24,6 +24,8 @@ export type Dia = {
   readonly fecha: string;
   readonly estado: 'pendiente' | 'en_curso' | 'cerrado';
   readonly energia: 'baja' | 'normal' | 'alta' | null;
+  /** Horas dormidas. `null`: no respondió. */
+  readonly sueno: number | null;
   readonly focoId: string | null;
   readonly despertar: number | null;
   readonly cierre: number;
@@ -42,6 +44,7 @@ export function useDia(fecha: string): Dia | null {
     // Los limita Postgres con un `check`.
     estado: (fila?.estado ?? 'pendiente') as Dia['estado'],
     energia: (fila?.energia ?? null) as Dia['energia'],
+    sueno: fila?.horas_sueno ?? null,
     focoId: fila?.bloque_foco_id ?? null,
     despertar: leerHora(fila?.hora_despertar) ?? despertar,
     cierre: leerHora(fila?.hora_cierre) ?? cierre,

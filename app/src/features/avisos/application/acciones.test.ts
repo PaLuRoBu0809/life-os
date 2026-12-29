@@ -1,12 +1,13 @@
 /** @jest-environment ./src/shared/pruebas/entorno-sqlite.js */
 import * as Notifications from 'expo-notifications';
+import * as SecureStore from 'expo-secure-store';
 
 import { guardarFila, nuevoId, usarBase } from '@/shared/datos';
 import { useBaseAbierta } from '@/shared/datos/base';
 import { abrirDePrueba } from '@/shared/pruebas/sqlite';
 
 import { prepararAvisos } from '../infrastructure/preparar-avisos';
-import { probarRecordatorio, programarRecordatorios } from './acciones';
+import { programarRecordatorios } from './acciones';
 
 const a = (hora: number, minuto = 0) => new Date(2026, 11, 28, hora, minuto);
 const bloque = (id: string, hora: number) => ({
@@ -23,7 +24,8 @@ const bandeja = () =>
     'select tipo, texto from aviso order by texto',
   );
 
-beforeEach(() => {
+beforeEach(async () => {
+  await SecureStore.deleteItemAsync('lifeos.avisos');
   const dueno = nuevoId();
   useBaseAbierta.setState({ abierta: { base: abrirDePrueba(`${dueno}.db`), dueno } });
   prepararAvisos();
@@ -40,7 +42,10 @@ it('programa a su hora y repetir no duplica nada', async () => {
       trigger: { type: 'date', date: a(12), channelId: 'recordatorios' },
     }),
   );
-  expect(await bandeja()).toEqual([{ tipo: 'recordatorio_bloque', texto: 'Empieza b13' }]);
+  await programarRecordatorios([], a(14));
+  expect(await bandeja()).toEqual([
+    { tipo: 'recordatorio_bloque', texto: 'Bloque b13. Empieza b13' },
+  ]);
 });
 
 it('cambiar el plan quita lo que ya no va', async () => {
@@ -57,14 +62,29 @@ it('respeta el límite y el silencio que eligió la persona', async () => {
   });
   await programarRecordatorios([bloque('b8', 8), bloque('b9', 9), bloque('b23', 23)], a(7));
   expect(await programadas()).toEqual(['b9']);
+  await programarRecordatorios([], a(23, 30));
   expect(await bandeja()).toHaveLength(2);
 });
 
-it('la prueba en horas de silencio no suena y queda en la bandeja', async () => {
-  const { aBandeja } = await probarRecordatorio(a(23));
-  expect(aBandeja[0]?.motivo).toBe('silencio');
-  expect(await programadas()).toEqual([]);
-  expect(await bandeja()).toHaveLength(1);
+it('lo que ya sonó hoy cuenta para el límite, aunque el plan cambie', async () => {
+  const dia = [8, 9, 10, 11, 12].map((hora) => bloque(`b${hora}`, hora));
+  await programarRecordatorios(dia, a(7));
+  await programarRecordatorios([...dia, bloque('b15', 15), bloque('b16', 16)], a(10, 30));
+  // Sonaron 3 (8, 9 y 10): quedan 2.
+  expect(await programadas()).toEqual(['b11', 'b12']);
+  await programarRecordatorios([bloque('b15', 15), bloque('b16', 16)], a(10, 45));
+  expect(await programadas()).toEqual(['b15', 'b16']);
+});
+
+it('a la bandeja llega a su hora, y no si el plan cambió antes', async () => {
+  await guardarFila('config_avisos', usarBase().dueno, { limite_diario: 1 });
+  await programarRecordatorios([bloque('b8', 8), bloque('b9', 9), bloque('b10', 10)], a(7));
+  expect(await bandeja()).toEqual([]);
+  await programarRecordatorios([bloque('b8', 8), bloque('b9', 9)], a(8, 30));
+  await programarRecordatorios([bloque('b8', 8), bloque('b9', 9)], a(9, 30));
+  expect(await bandeja()).toEqual([
+    { tipo: 'recordatorio_bloque', texto: 'Bloque b9. Empieza b9' },
+  ]);
 });
 
 it('sin permiso todo va a la bandeja y no vuelve a preguntar (HU-AJU-05)', async () => {
@@ -76,5 +96,6 @@ it('sin permiso todo va a la bandeja y no vuelve a preguntar (HU-AJU-05)', async
   expect(aBandeja[0]?.motivo).toBe('sin_permiso');
   expect(Notifications.requestPermissionsAsync).not.toHaveBeenCalled();
   expect(await programadas()).toEqual([]);
+  await programarRecordatorios([], a(9));
   expect(await bandeja()).toHaveLength(1);
 });

@@ -1,10 +1,13 @@
-import { Redirect, Tabs } from 'expo-router';
+import { Redirect, router, Tabs, type Href } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { useRecordatorioTocado } from '@/features/avisos';
 import { useEstadoDeCuenta } from '@/features/cuenta';
+import { leerBloque, useDiaEnMarcha } from '@/features/hoy';
 import { BuscandoDatos, porResponder, useRecorrido } from '@/features/primer-uso';
+import { rutaDeBloque } from '@/shared/bloques/proveedor';
 import { usePrimeraBajada } from '@/shared/datos';
 import { BarraInferior, PESTANAS, type Pestana } from '@/shared/ui';
 
@@ -28,6 +31,18 @@ function Barra({ activa, alCambiar }: { activa: string; alCambiar: (ruta: string
   );
 }
 
+async function abrirBloque(id: string): Promise<void> {
+  const bloque = await leerBloque(id);
+  if (bloque) router.push(rutaDeBloque(bloque) as Href);
+}
+
+/** Lo que corre mientras la app está abierta. No dibuja nada. */
+function EnMarcha() {
+  useDiaEnMarcha();
+  useRecordatorioTocado((id) => void abrirBloque(id));
+  return null;
+}
+
 /** Antes de mostrar una sección: con o sin cuenta, y el primer uso respondido. */
 export default function LayoutPestanas() {
   const { tipo } = useEstadoDeCuenta();
@@ -45,21 +60,24 @@ export default function LayoutPestanas() {
   if (!primerUso.recorrido.cerrado && paso) return <Redirect href={`/primer-uso/${paso}`} />;
 
   return (
-    <Tabs
-      screenOptions={{ headerShown: false }}
-      tabBar={({ state, navigateToTab }) => (
-        <Barra
-          activa={state.routes[state.index]?.name ?? 'index'}
-          alCambiar={(ruta) => {
-            const destino = state.routes.find(({ name }) => name === ruta);
-            if (destino) navigateToTab(destino.key);
-          }}
-        />
-      )}
-    >
-      {PESTANAS.map((pestana) => (
-        <Tabs.Screen key={pestana} name={RUTA[pestana]} />
-      ))}
-    </Tabs>
+    <>
+      <EnMarcha />
+      <Tabs
+        screenOptions={{ headerShown: false }}
+        tabBar={({ state, navigateToTab }) => (
+          <Barra
+            activa={state.routes[state.index]?.name ?? 'index'}
+            alCambiar={(ruta) => {
+              const destino = state.routes.find(({ name }) => name === ruta);
+              if (destino) navigateToTab(destino.key);
+            }}
+          />
+        )}
+      >
+        {PESTANAS.map((pestana) => (
+          <Tabs.Screen key={pestana} name={RUTA[pestana]} />
+        ))}
+      </Tabs>
+    </>
   );
 }

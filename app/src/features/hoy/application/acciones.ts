@@ -5,10 +5,17 @@ import { AREAS_CON_BLOQUES } from '@/shared/areas/areas';
 import type { BloqueDelDia } from '@/shared/bloques/proveedor';
 import { guardarFila, idDeDia, nuevoId, usarBase } from '@/shared/datos';
 import { escribirHora } from '@/shared/fechas/hora';
-import { inicioDeFecha, momentoDelDia } from '@/shared/fechas/momento';
+import { inicioDeFecha, momentoDelDia, sumarDias } from '@/shared/fechas/momento';
 
-import { CIERRES, NOMBRE_CIERRE, type Cierre } from '../domain/dia';
-import { bloqueDeFila, leerResultado, SQL_BLOQUE, type FilaDeBloque } from './filas';
+import { CIERRES, jornada, NOMBRE_CIERRE, type Cierre } from '../domain/dia';
+import { huecoParecido } from '../domain/huecos';
+import {
+  bloqueDeFila,
+  leerResultado,
+  SQL_BLOQUE,
+  SQL_BLOQUES_DEL_DIA,
+  type FilaDeBloque,
+} from './filas';
 
 const Fecha = z.iso.date();
 const DURACION_MAXIMA = 24 * 60;
@@ -33,6 +40,34 @@ export async function asegurarDia(fecha: string): Promise<string> {
     ...(horario && { hora_limite_organiza: escribirHora(horario.limiteOrganiza) }),
   });
   return id;
+}
+
+export const ENERGIAS = ['baja', 'normal', 'alta'] as const;
+export type Energia = (typeof ENERGIAS)[number];
+const EsquemaDeLlegada = z.strictObject({
+  energia: z.enum(ENERGIAS).optional(),
+  sueno: z.number().min(0).max(24).multipleOf(0.5).optional(),
+});
+
+/** Cómo llega al día. Lo que no responde se queda sin escribir (HU-HOY-02). */
+export async function guardarLlegada(
+  fecha: string,
+  llegada: z.input<typeof EsquemaDeLlegada>,
+): Promise<void> {
+  const { energia, sueno } = EsquemaDeLlegada.parse(llegada);
+  if (energia === undefined && sueno === undefined) return;
+  await guardarFila('dia', await asegurarDia(fecha), {
+    ...(energia && { energia }),
+    ...(sueno !== undefined && { horas_sueno: sueno }),
+  });
+}
+
+/** Desde aquí Organiza tu día no vuelve a salir hoy (HU-HOY-01 y 06). */
+export async function comenzarDia(fecha: string, focoId: string | null): Promise<void> {
+  await guardarFila('dia', await asegurarDia(fecha), {
+    estado: 'en_curso',
+    bloque_foco_id: z.uuid().nullable().parse(focoId),
+  });
 }
 
 const EsquemaDeBloque = z.strictObject({
@@ -104,6 +139,21 @@ export async function pasarAOtroDia(
   });
   await guardarFila('bloque', id, { estado: 'movido' });
   return nuevo;
+}
+
+/** Lo pasa a mañana, a la misma hora si está libre. Si no cabe, conserva la hora y mañana se avisa el cruce. */
+export async function pasarAManana(id: string): Promise<string | null> {
+  const bloque = await leerBloque(id);
+  if (!bloque) return null;
+  const manana = sumarDias(bloque.fecha, 1);
+  const horario = await leerHorario();
+  const horas = horario && horasDelDia(horario, inicioDeFecha(manana));
+  const ocupados = await usarBase().base.getAll<FilaDeBloque>(SQL_BLOQUES_DEL_DIA, [manana]);
+  const tramo = { inicio: bloque.inicio, fin: bloque.fin };
+  const libre =
+    horas &&
+    huecoParecido(ocupados.map(bloqueDeFila), tramo, jornada(horas.despertar, horas.cierre));
+  return pasarAOtroDia(id, manana, libre ?? tramo);
 }
 
 /** Lo saca del día sin ponerlo en otro. */
