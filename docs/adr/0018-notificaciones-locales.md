@@ -28,6 +28,7 @@ Decisiones confirmadas de Hoy: suenan solo el recordatorio de cada bloque (5 min
 - Sin servidor ni cron para recordatorios; funcionan sin conexión.
 - Si se cambia el plan desde otro teléfono, el primero reprograma al sincronizar.
 - Android puede retrasar alarmas en ahorro de batería; HU-AJU-05 explica el permiso y Ajustes muestra cómo excluir la app.
+- La app declara `USE_EXACT_ALARM` (2026-12-28): Android 14 niega `SCHEDULE_EXACT_ALARM` de fábrica y sin alarma exacta el aviso puede llegar tarde (RNF-07). Google Play solo lo acepta en apps de calendario, reloj o temporizador; si se publica allí, hay que justificarlo.
 - Se retira `supabase/functions/recordatorios` del plan.
 
 ## Cuándo revisarla

@@ -26,6 +26,7 @@ Plantillas en [`_plantillas/`](_plantillas/). Reglas:
 | [007-prueba-local-first](007-prueba-local-first/spec.md) | R0 | Terminada: elige PowerSync |
 | [008-datos-y-acciones](008-datos-y-acciones/spec.md) | R0 | En construcción: falta probarla en un Android |
 | [009-eas](009-eas/spec.md) | R0 | En construcción: falta la cuenta de Expo |
+| [010-recordatorios](010-recordatorios/spec.md) | R0 | En construcción: falta probarla en un Android |
 
 NNN = número de etapa de [`docs/sesiones.md`](../docs/sesiones.md).
 
