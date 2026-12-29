@@ -19,6 +19,7 @@ export { ICONO_AREA, type Icono } from './iconos';
 export { LineaDeTiempo } from './linea-de-tiempo';
 export { MarcaAhora } from './marca-ahora';
 export { Pasos } from './pasos';
+export { PorSubir } from './por-subir';
 export { Tarjeta } from './tarjeta';
 export { TarjetaArea } from './tarjeta-area';
 export { TarjetaDeshacer } from './tarjeta-deshacer';

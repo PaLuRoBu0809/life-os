@@ -7,9 +7,11 @@ import { Inter_700Bold } from '@expo-google-fonts/inter/700Bold';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
-import { useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { prepararCuenta, useEstadoDeCuenta } from '@/features/cuenta';
+import { Aviso } from '@/shared/ui';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -23,16 +25,33 @@ export default function LayoutRaiz() {
   // Si Inter falla, la app abre igual con la fuente del sistema.
   const fuenteLista = cargadas || error !== null;
   const cuentaLista = useEstadoDeCuenta((estado) => estado.tipo !== 'cargando');
-  const lista = fuenteLista && cuentaLista;
+  const [fallo, setFallo] = useState(false);
+  const lista = fuenteLista && (cuentaLista || fallo);
 
-  useEffect(() => {
-    void prepararCuenta();
+  const preparar = useCallback(() => {
+    prepararCuenta().then(
+      () => setFallo(false),
+      () => setFallo(true),
+    );
   }, []);
+  useEffect(preparar, [preparar]);
 
   useEffect(() => {
     if (lista) SplashScreen.hide();
   }, [lista]);
 
   if (!lista) return null;
+  if (fallo) {
+    return (
+      <SafeAreaView className="flex-1 justify-center bg-fondo p-4">
+        <Aviso
+          tipo="error"
+          titulo="No pudimos abrir tus datos"
+          descripcion="Siguen en el teléfono. Revisa que tengas espacio libre."
+          accion={{ texto: 'Reintentar', alTocar: preparar }}
+        />
+      </SafeAreaView>
+    );
+  }
   return <Stack screenOptions={{ headerShown: false }} />;
 }

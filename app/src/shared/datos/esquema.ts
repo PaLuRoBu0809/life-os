@@ -1,0 +1,109 @@
+import { column, Schema, Table } from '@powersync/common';
+
+/**
+ * Espejo local de `supabase/migrations/`. Cambian en el mismo PR (ADR 0017).
+ * SQLite solo guarda texto y números: fechas y JSON van como texto, sí/no como 1 y 0 (ver `convertir.ts`).
+ */
+const COMUNES = {
+  user_id: column.text,
+  creado_en: column.text,
+  actualizado_en: column.text,
+  borrado_en: column.text,
+};
+
+// La versión que la persona tenía delante al editar: con ella se sabe si pisó un cambio que no vio.
+const OPCIONES = { trackPrevious: { columns: ['actualizado_en'] } };
+
+/** En orden de subida: un bloque necesita que su día ya exista. */
+const TABLAS_LOCALES = {
+  perfil: new Table(
+    {
+      ...COMUNES,
+      nombre: column.text,
+      zona_horaria: column.text,
+      hora_despertar: column.text,
+      hora_cierre: column.text,
+      horario_fin_semana: column.text,
+      unidad_peso: column.text,
+      formato_hora: column.text,
+      primer_dia_semana: column.text,
+    },
+    OPCIONES,
+  ),
+  area_config: new Table(
+    {
+      ...COMUNES,
+      area: column.text,
+      estado: column.text,
+      color: column.text,
+      pausada_desde: column.text,
+    },
+    OPCIONES,
+  ),
+  config_avisos: new Table(
+    {
+      ...COMUNES,
+      tipos: column.text,
+      anticipacion_min: column.integer,
+      limite_diario: column.integer,
+      silencio_desde: column.text,
+      silencio_hasta: column.text,
+    },
+    OPCIONES,
+  ),
+  dia: new Table(
+    {
+      ...COMUNES,
+      fecha: column.text,
+      estado: column.text,
+      energia: column.text,
+      horas_sueno: column.real,
+      bloque_foco_id: column.text,
+      idea_aplicada: column.integer,
+      cerrado_en: column.text,
+    },
+    { ...OPCIONES, indexes: { por_fecha: ['fecha'] } },
+  ),
+  bloque: new Table(
+    {
+      ...COMUNES,
+      dia_id: column.text,
+      inicio: column.text,
+      fin: column.text,
+      area: column.text,
+      objeto_tipo: column.text,
+      objeto_id: column.text,
+      estado: column.text,
+      resultado: column.text,
+      origen: column.text,
+      id_evento_google: column.text,
+    },
+    { ...OPCIONES, indexes: { por_dia: ['dia_id'], por_inicio: ['inicio'] } },
+  ),
+  aviso: new Table(
+    {
+      ...COMUNES,
+      grupo: column.text,
+      tipo: column.text,
+      texto: column.text,
+      ruta: column.text,
+      visto_en: column.text,
+    },
+    { ...OPCIONES, indexes: { por_fecha: ['creado_en'] } },
+  ),
+};
+
+export const ESQUEMA = new Schema(TABLAS_LOCALES);
+
+type FilasLocales = (typeof ESQUEMA)['types'];
+export type NombreDeTabla = keyof FilasLocales;
+export type Fila<T extends NombreDeTabla> = FilasLocales[T];
+
+type Automaticas = 'id' | keyof typeof COMUNES;
+/** Lo que una acción puede escribir: el id, el dueño y las fechas los pone `guardarFila`. */
+export type Cambios<T extends NombreDeTabla> = Partial<Omit<Fila<T>, Automaticas>>;
+
+export const TABLAS = Object.keys(TABLAS_LOCALES) as readonly NombreDeTabla[];
+
+export const columnasDe = (tabla: NombreDeTabla): readonly string[] =>
+  TABLAS_LOCALES[tabla].columns.map(({ name }) => name);

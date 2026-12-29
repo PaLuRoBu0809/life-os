@@ -32,7 +32,7 @@ jobs:
       - name: Reglas de Life OS
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then BASE="origin/${{ github.base_ref }}"; else BASE="${{ github.event.before }}"; fi
-          if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then BASE="origin/main"; fi
+          if [ -z "$BASE" ] || ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then BASE="origin/main"; fi
           node scripts/calidad/revisar.mjs "$BASE"
 
   app:
@@ -90,7 +90,7 @@ jobs:
         run: |
           if [ ! -f web/package.json ]; then echo "Sin web/"; exit 0; fi
           if [ "${{ github.event_name }}" = "pull_request" ]; then BASE="origin/${{ github.base_ref }}"; else BASE="${{ github.event.before }}"; fi
-          if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then BASE="origin/main"; fi
+          if [ -z "$BASE" ] || ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then BASE="origin/main"; fi
           if git diff --name-only "$BASE"...HEAD -- web/ | grep -q .; then echo "si=true" >> "$GITHUB_OUTPUT"; else echo "El cambio no toca web/ (congelada): no se prueba"; fi
       - uses: actions/setup-node@v4
         if: steps.hay.outputs.si == 'true'
@@ -167,6 +167,9 @@ jobs:
           done
           echo "$REGISTRO" | grep -i template | tail -20
           echo "Auth no cargÃ³ supabase/templates/codigo.html"; exit 1
+      - name: PowerSync local
+        if: steps.hay.outputs.si == 'true'
+        run: echo "POWERSYNC_URL=$(node scripts/powersync-local.mjs iniciar)" >> "$GITHUB_ENV"
       - name: Pruebas de integración
         if: steps.hay.outputs.si == 'true'
         working-directory: app

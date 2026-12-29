@@ -2,18 +2,24 @@ import { useState } from 'react';
 import { ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { Boton, Dialogo, Encabezado, Tarjeta, Texto } from '@/shared/ui';
+import { formatearMomento } from '@/shared/fechas/momento';
+import { Boton, Dialogo, Encabezado, PorSubir, Tarjeta, Texto } from '@/shared/ui';
 
 import { cerrarSesion } from '../application/acciones';
+import { useRespaldo } from '../application/consultas';
 import { saludar, type EstadoDeCuenta } from '../domain/cuenta';
 
 type Props = {
   readonly estado: Extract<EstadoDeCuenta, { tipo: 'sin_cuenta' | 'con_cuenta' }>;
+  /** El del perfil guardado en el teléfono; si falta, el de la cuenta. */
+  readonly nombre: string | null;
   readonly alCrearCuenta: () => void;
+  readonly alEditarPerfil: () => void;
 };
 
 /** Provisional: Hoy la reemplaza en la E12 y la cuenta pasa a Ajustes en la E40. Mockup: JdSinCuenta. */
-export function PantallaInicio({ estado, alCrearCuenta }: Props) {
+export function PantallaInicio({ estado, nombre, alCrearCuenta, alEditarPerfil }: Props) {
+  const { pendientes, ultimo } = useRespaldo();
   const [preguntando, setPreguntando] = useState(false);
   const cuenta = estado.tipo === 'con_cuenta' ? estado.cuenta : null;
 
@@ -25,11 +31,17 @@ export function PantallaInicio({ estado, alCrearCuenta }: Props) {
   return (
     <SafeAreaView className="flex-1 bg-fondo">
       <ScrollView contentContainerClassName="gap-4 p-4">
-        <Encabezado titulo={saludar(cuenta?.nombre ?? null)} />
+        <Encabezado titulo={saludar(nombre ?? cuenta?.nombre ?? null)} />
         {cuenta ? (
-          <Tarjeta>
+          <Tarjeta className="gap-1">
             <Texto peso="negrita">Tu cuenta</Texto>
             <Texto variante="secundario">{cuenta.correo ?? 'Entraste con Google.'}</Texto>
+            <Texto variante="secundario">
+              {ultimo
+                ? `Último respaldo: ${formatearMomento(ultimo, new Date())}`
+                : 'Los cambios se suben solos cuando hay internet.'}
+            </Texto>
+            <PorSubir cantidad={pendientes} />
           </Tarjeta>
         ) : (
           <Tarjeta>
@@ -39,6 +51,7 @@ export function PantallaInicio({ estado, alCrearCuenta }: Props) {
             </Texto>
           </Tarjeta>
         )}
+        <Boton tipo="contorno" texto="Editar mi nombre" alTocar={alEditarPerfil} />
         {cuenta ? (
           <Boton tipo="secundario" texto="Cerrar sesión" alTocar={() => setPreguntando(true)} />
         ) : (

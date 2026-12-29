@@ -24,7 +24,11 @@ Reglas (el hook y la CI bloquean las dos primeras):
 6. Permisos: `select, insert, update` para `authenticated`; nada para `anon`; sin `delete` (se borra con `borrado_en`).
 7. Enums como `text check (x in (...))`. `COMMENT ON` en la tabla y en cada columna no obvia: Claude los lee por MCP.
 8. Una referencia a otra tabla del usuario incluye `user_id` en la llave foránea (mira `bloque.dia_id`): RLS no revisa las llaves foráneas.
-9. Actualiza `docs/datos.md` en el mismo PR.
+9. Si la tabla se usa en el teléfono, en el mismo PR (lo revisa `esquema.test.ts`):
+   - `alter publication powersync add table public.<tabla>;` en su migración;
+   - una consulta filtrada por `auth.user_id()` en `supabase/powersync/sync-config.yaml`;
+   - la tabla en `app/src/shared/datos/esquema.ts`, después de las tablas a las que apunta.
+10. Actualiza `docs/datos.md` en el mismo PR.
 
 Plantilla:
 
@@ -55,6 +59,7 @@ Agrega la tabla a `TABLAS` y a `llenar` en `app/src/shared/pruebas/nucleo.integr
 
 ```bash
 npx supabase start                       # en la raíz
+node scripts/powersync-local.mjs iniciar # en la raíz
 cd app && npm run test:integracion
 ```
 

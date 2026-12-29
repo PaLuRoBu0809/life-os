@@ -1,6 +1,7 @@
 import * as Linking from 'expo-linking';
 import * as WebBrowser from 'expo-web-browser';
 
+import { datosDelTelefono } from '@/shared/datos/preparar-datos';
 import { supabase } from '@/shared/supabase/cliente';
 
 import { iniciarCuenta } from '../application/acciones';
@@ -11,6 +12,7 @@ import { crearServicioSupabase } from './servicio-supabase';
 export const prepararCuenta = (): Promise<void> =>
   iniciarCuenta({
     almacen: almacenSeguro,
+    datos: datosDelTelefono,
     servicio: crearServicioSupabase({
       cliente: supabase,
       regreso: Linking.createURL('/'),

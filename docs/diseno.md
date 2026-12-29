@@ -85,6 +85,7 @@ Historial: el mes en **tonos de verde** según cumplimiento; gris si no hubo pla
 | `Pasos` ("Paso 2 de 6") | Organiza tu día, primer uso |
 | `Vacio`, `Aviso`, `TarjetaDeshacer` | Estados vacíos, bandeja, acciones reversibles |
 | `Campo` (etiqueta y error), `LogoGoogle` | Formularios, cuenta |
+| `PorSubir` (nube y cantidad) | Hoy, cuenta |
 | `BarraInferior`, `Encabezado`, `BotonFlotante` (+) | Navegación |
 
 ## Navegación

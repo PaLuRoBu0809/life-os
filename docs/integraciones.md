@@ -26,6 +26,23 @@ Revisado el 2026-12-26.
   - Plantillas "Magic Link" y "Confirm signup" con el contenido de `supabase/templates/codigo.html`.
   - Proveedor Google con el cliente OAuth (el secreto solo vive en Supabase).
 - Variables públicas de la app: `EXPO_PUBLIC_SUPABASE_URL` y `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. Sin ellas la app abre y solo se puede usar sin cuenta.
+
+## PowerSync (ADR 0017)
+
+- Baja a cada teléfono los datos de su dueño. La subida va directo a Supabase con la sesión de la persona.
+- **Local:** `node scripts/powersync-local.mjs iniciar`, con Supabase encendido. Usa `supabase/powersync/`.
+- **Nube** (una instancia por proyecto de Supabase), pendiente de la cuenta:
+  1. En Supabase, crear el rol de lectura con una contraseña propia, que solo se guarda en PowerSync:
+
+     ```sql
+     create role powersync_role with replication bypassrls login password '<contraseña>';
+     grant select on all tables in schema public to powersync_role;
+     alter default privileges in schema public grant select on tables to powersync_role;
+     ```
+  2. En PowerSync, conectar la base con ese rol y activar la autenticación de Supabase.
+  3. Publicar `supabase/powersync/sync-config.yaml`.
+- Variable pública de la app: `EXPO_PUBLIC_POWERSYNC_URL`. Sin ella los cambios se suben, pero no bajan los de otro teléfono.
+- El plan gratuito apaga la instancia tras 7 días sin conexiones; se reactiva publicando otra vez la configuración.
 - `pg_cron`: renovar canales de Google antes de que venzan; borrar avisos vistos de más de 30 días.
 
 ## Expo / EAS (ADR 0024)

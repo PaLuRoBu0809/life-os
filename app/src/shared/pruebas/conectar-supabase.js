@@ -6,6 +6,8 @@ const CARPETA = process.env.SUPABASE_WORKDIR ?? path.resolve(__dirname, '../../.
 
 /** Toma la dirección y la llave pública del Supabase local. No se guardan en ningún archivo. */
 module.exports = function conectarSupabase() {
+  // Dirección de scripts/powersync-local.mjs.
+  process.env.POWERSYNC_URL ??= 'http://127.0.0.1:55480';
   if (process.env.SUPABASE_URL && process.env.SUPABASE_PUBLISHABLE_KEY) return;
   let salida;
   try {

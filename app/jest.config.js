@@ -5,10 +5,19 @@ const { realpathSync } = require('node:fs');
 const raiz = realpathSync.native(__dirname);
 if (process.cwd() !== raiz) process.chdir(raiz);
 
+// PowerSync y uuid se publican como ESM: Jest los convierte, como a los paquetes de Expo.
+const { transformIgnorePatterns } = require('jest-expo/jest-preset');
+const convertir = transformIgnorePatterns.map((patron) =>
+  patron.replace('(?!(', '(?!(@powersync|uuid|'),
+);
+
 /** @type {import('jest').Config} */
 module.exports = {
   rootDir: raiz,
   preset: 'jest-expo',
+  // El primer dibujo de cada archivo carga React Native: en la CI puede pasar de los 5 s de fábrica.
+  testTimeout: 20000,
+  transformIgnorePatterns: convertir,
   // Las de integración necesitan Docker: van con jest.integracion.config.js.
   testPathIgnorePatterns: ['/node_modules/', '\\.integracion\\.test\\.ts$'],
   setupFiles: ['<rootDir>/src/shared/pruebas/preparar.js'],
