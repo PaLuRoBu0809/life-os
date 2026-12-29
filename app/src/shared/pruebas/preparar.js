@@ -17,6 +17,26 @@ jest.mock('expo-secure-store', () => {
   };
 });
 
+// Notificaciones: guarda lo programado y concede el permiso.
+jest.mock('expo-notifications', () => {
+  const programadas = new Map();
+  return {
+    AndroidImportance: { HIGH: 6 },
+    SchedulableTriggerInputTypes: { DATE: 'date' },
+    setNotificationHandler: jest.fn(),
+    setNotificationChannelAsync: jest.fn(async () => null),
+    setNotificationCategoryAsync: jest.fn(async () => null),
+    getPermissionsAsync: jest.fn(async () => ({ granted: false, canAskAgain: true })),
+    requestPermissionsAsync: jest.fn(async () => ({ granted: true })),
+    cancelAllScheduledNotificationsAsync: jest.fn(async () => programadas.clear()),
+    scheduleNotificationAsync: jest.fn(async (pedido) => {
+      programadas.set(pedido.identifier, pedido);
+      return pedido.identifier;
+    }),
+    getAllScheduledNotificationsAsync: async () => [...programadas.values()],
+  };
+});
+
 // SQLite nativo: en las pruebas lo reemplaza el de Node (ver entorno-sqlite.js).
 jest.mock('@/shared/datos/abrir-nativa', () => ({
   abrirNativa: (archivo) => require('./sqlite').abrirDePrueba(archivo),
