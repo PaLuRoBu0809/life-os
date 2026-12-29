@@ -1,4 +1,23 @@
-import { fechaLocal, formatearHora, formatearMomento } from './momento';
+import {
+  fechaLocal,
+  formatearHora,
+  formatearMomento,
+  inicioDeFecha,
+  minutoDesde,
+  sumarDias,
+} from './momento';
+
+it('cuenta minutos desde un día, también pasada la medianoche', () => {
+  expect(minutoDesde('2026-12-28', new Date(2026, 11, 28, 7, 30))).toBe(450);
+  expect(minutoDesde('2026-12-28', new Date(2026, 11, 29, 0, 15))).toBe(1455);
+  expect(minutoDesde('2026-12-31', new Date(2027, 0, 1, 1, 0))).toBe(1500);
+});
+
+it('suma días sin salirse del calendario', () => {
+  expect(sumarDias('2026-12-31', 1)).toBe('2027-01-01');
+  expect(sumarDias('2026-03-01', -1)).toBe('2026-02-28');
+  expect(fechaLocal(inicioDeFecha('2026-12-28'))).toBe('2026-12-28');
+});
 
 it.each([
   [0, 5, '12:05 am'],

@@ -15,12 +15,20 @@ type Props = {
   readonly nombre: string | null;
   readonly alCrearCuenta: () => void;
   readonly alEditarPerfil: () => void;
-  /** Lo del día, que ponen otras features. */
+  readonly alVolver: () => void;
+  /** Lo que ponen otras secciones. */
   readonly children?: ReactNode;
 };
 
-/** Provisional: Hoy la reemplaza en la E12 y la cuenta pasa a Ajustes en la E40. Mockup: JdSinCuenta. */
-export function PantallaInicio({ estado, nombre, alCrearCuenta, alEditarPerfil, children }: Props) {
+/** Lo que abre el botón de perfil de Hoy. Notas, Metas y Ajustes se suman en sus etapas. Mockup: JdSinCuenta. */
+export function MenuDePerfil({
+  estado,
+  nombre,
+  alCrearCuenta,
+  alEditarPerfil,
+  alVolver,
+  children,
+}: Props) {
   const { pendientes, ultimo } = useRespaldo();
   const [preguntando, setPreguntando] = useState(false);
   const cuenta = estado.tipo === 'con_cuenta' ? estado.cuenta : null;
@@ -33,7 +41,7 @@ export function PantallaInicio({ estado, nombre, alCrearCuenta, alEditarPerfil, 
   return (
     <SafeAreaView className="flex-1 bg-fondo">
       <ScrollView contentContainerClassName="gap-4 p-4">
-        <Encabezado titulo={saludar(nombre ?? cuenta?.nombre ?? null)} />
+        <Encabezado titulo={saludar(nombre ?? cuenta?.nombre ?? null)} alVolver={alVolver} />
         {cuenta ? (
           <Tarjeta className="gap-1">
             <Texto peso="negrita">Tu cuenta</Texto>

@@ -1,4 +1,10 @@
-import { formatearFechaCorta } from './fecha-corta';
+import { formatearFechaCorta, formatearFechaLarga } from './fecha-corta';
+
+it('la fecha larga va completa y con mayúscula', () => {
+  expect(formatearFechaLarga('2026-12-22')).toBe('Martes 22 de diciembre');
+  expect(formatearFechaLarga('2026-12-26')).toBe('Sábado 26 de diciembre');
+  expect(formatearFechaLarga('ayer')).toBe('');
+});
 
 describe('formatearFechaCorta', () => {
   it.each([

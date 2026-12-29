@@ -100,13 +100,12 @@ Hoy no sabe de series ni de páginas. Cada sección implementa:
 
 ```ts
 interface ProveedorDeBloques {
-  readonly area: Area;                                        // 'gimnasio' | 'proyectos' | ...
-  sugerir(contexto: ContextoDelDia): readonly Sugerencia[];   // puro: para Organiza tu día y huecos
-  rutaDeHerramienta(bloque: Bloque): string;                  // qué pantalla abre al tocarlo
-  resultado(bloque: Bloque): ResultadoDeBloque | null;        // "6 de 6 series", "14 páginas"
-  alCerrar(bloque: Bloque): Promise<void>;                    // escribe resúmenes (ADR 0020)
+  readonly area: AreaConBloques;                         // 'gimnasio' | 'proyectos' | ...
+  rutaDeHerramienta(bloque: BloqueDelDia): string;       // qué pantalla abre al tocarlo
 }
 ```
+
+Está en `shared/bloques/proveedor.ts`; cada sección se inscribe con `registrarProveedor`. Un área sin proveedor abre `/bloque/<id>`, el cierre simple (Hecho, En parte, No lo hice). El resultado no pasa por el contrato: la herramienta lo guarda en `bloque.resultado.resumen` ("6 de 6 series") y Hoy lo lee de ahí. `sugerir` (Organiza tu día y huecos) se agrega en la E14.
 
 Orden de las sugerencias de huecos (HU-HOY-04): tarea con estrella del proyecto atrasado → tema de la habilidad bajo su meta → lectura si no se llegó al objetivo.
 

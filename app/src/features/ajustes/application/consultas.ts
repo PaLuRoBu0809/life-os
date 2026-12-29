@@ -1,10 +1,15 @@
 import { z } from 'zod';
 
 import { AREAS_CON_BLOQUES, type AreaConBloques } from '@/shared/areas/areas';
-import { useFilas, type Fila } from '@/shared/datos';
+import { useFilas, usarBase, type Fila } from '@/shared/datos';
 import { leerHora } from '@/shared/fechas/hora';
 
-import { CIERRE_SUGERIDO, type Horas, type Horario } from '../domain/horario';
+import {
+  CIERRE_SUGERIDO,
+  LIMITE_ORGANIZA_SUGERIDO,
+  type Horas,
+  type Horario,
+} from '../domain/horario';
 import type { Perfil } from '../domain/perfil';
 
 /** `null` mientras lee el teléfono. */
@@ -28,19 +33,32 @@ function leerFinDeSemana(texto: string | null): Horas | null {
   };
 }
 
+type FilaDeHorario = Pick<
+  Fila<'perfil'>,
+  'hora_despertar' | 'hora_cierre' | 'horario_fin_semana' | 'hora_limite_organiza'
+>;
+const SQL_HORARIO =
+  'select hora_despertar, hora_cierre, horario_fin_semana, hora_limite_organiza from perfil';
+
+const horarioDeFila = (fila: FilaDeHorario | null | undefined): Horario => ({
+  entreSemana: {
+    despertar: leerHora(fila?.hora_despertar),
+    cierre: leerHora(fila?.hora_cierre) ?? CIERRE_SUGERIDO,
+  },
+  finDeSemana: leerFinDeSemana(fila?.horario_fin_semana ?? null),
+  limiteOrganiza: leerHora(fila?.hora_limite_organiza) ?? LIMITE_ORGANIZA_SUGERIDO,
+});
+
 /** El horario base, con el cierre sugerido si aún no eligió. `null` mientras lee el teléfono. */
 export function useHorario(): Horario | null {
-  const filas = useFilas<
-    Pick<Fila<'perfil'>, 'hora_despertar' | 'hora_cierre' | 'horario_fin_semana'>
-  >('select hora_despertar, hora_cierre, horario_fin_semana from perfil');
-  if (!filas) return null;
-  return {
-    entreSemana: {
-      despertar: leerHora(filas[0]?.hora_despertar),
-      cierre: leerHora(filas[0]?.hora_cierre) ?? CIERRE_SUGERIDO,
-    },
-    finDeSemana: leerFinDeSemana(filas[0]?.horario_fin_semana ?? null),
-  };
+  const filas = useFilas<FilaDeHorario>(SQL_HORARIO);
+  return filas && horarioDeFila(filas[0]);
+}
+
+/** Lo mismo, para una acción. `null` si nunca configuró un horario. */
+export async function leerHorario(): Promise<Horario | null> {
+  const fila = await usarBase().base.getOptional<FilaDeHorario>(SQL_HORARIO);
+  return fila?.hora_cierre || fila?.hora_despertar ? horarioDeFila(fila) : null;
 }
 
 /** Las áreas que usa ahora, en el orden de siempre. `null` mientras lee el teléfono. */
