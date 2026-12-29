@@ -2,6 +2,12 @@
 import { fireEvent, waitFor } from '@testing-library/react-native';
 import { renderRouter, screen } from 'expo-router/testing-library';
 
+// De noche Hoy muestra el resumen del día: la hora queda fija.
+jest.mock('@/shared/fechas/usar-ahora', () => ({
+  useAhora: () => new Date(2026, 11, 28, 10),
+  ahoraMismo: () => new Date(2026, 11, 28, 10),
+}));
+
 it('"Explorar primero" abre Hoy con la tarjeta, que al cerrarla no vuelve (HU-AJU-01 y 06)', async () => {
   const abrir = async () => {
     await renderRouter('./app', { initialUrl: '/' });

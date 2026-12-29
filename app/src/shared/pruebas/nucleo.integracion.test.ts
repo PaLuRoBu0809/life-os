@@ -23,6 +23,7 @@ const TABLAS = [
   'sesion_gym',
   'sesion_ejercicio',
   'serie',
+  'resumen_dia',
 ] as const;
 const PROHIBIDO = '42501';
 const REFERENCIA_INVALIDA = '23503';
@@ -62,6 +63,19 @@ async function llenar(usuario: UsuarioDePrueba): Promise<void> {
     .insert({ id: crypto.randomUUID(), grupo: 'logros', tipo: 'prueba', texto: 'Hola' })
     .throwOnError();
   await cliente.from('config_avisos').insert({ id }).throwOnError();
+  await cliente
+    .from('resumen_dia')
+    .insert({
+      id: crypto.randomUUID(),
+      ...DIA,
+      planeados: 2,
+      hechos: 1,
+      parciales: 1,
+      cumplimiento: 75,
+      minutos: 90,
+      version_formula: 1,
+    })
+    .throwOnError();
   await llenarGimnasio(usuario, bloque);
 }
 

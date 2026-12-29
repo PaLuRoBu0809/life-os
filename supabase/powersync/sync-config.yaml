@@ -23,3 +23,4 @@ streams:
       - SELECT * FROM sesion_gym WHERE user_id = auth.user_id()
       - SELECT * FROM sesion_ejercicio WHERE user_id = auth.user_id()
       - SELECT * FROM serie WHERE user_id = auth.user_id()
+      - SELECT * FROM resumen_dia WHERE user_id = auth.user_id()

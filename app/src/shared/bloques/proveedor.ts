@@ -12,6 +12,14 @@ export type BloqueDelDia = Tramo & {
   readonly objetoId: string | null;
   /** Texto corto que escribió la sección al cerrar: "6 de 6 ejercicios". */
   readonly resumen: string | null;
+  /** Texto un poco más largo, para el resumen de la noche. */
+  readonly detalle: string | null;
+  /** Tiempo real, si la sección lo midió. */
+  readonly minutos: number | null;
+  /** Se marcó "No lo hice": no es lo mismo que olvidar cerrarlo. */
+  readonly noHecho: boolean;
+  /** Falso si se registró aparte, sin haberlo planeado. */
+  readonly delPlan: boolean;
 };
 
 export const tituloDe = ({ titulo, area }: BloqueDelDia): string => titulo ?? NOMBRE_AREA[area];

@@ -1,0 +1,360 @@
+{
+  "descripcion": "Números de un día (HU-HOY-14 y 15, ADR 0020). cumplimiento = (hechos + 0,5 × parciales) ÷ planeados, en % sin decimales. Lo registrado aparte no entra al plan, pero su tiempo sí. minutos: el real si la sección lo midió; si no, la duración del bloque.",
+  "casos": [
+    {
+      "nombre": "sin bloques",
+      "bloques": [],
+      "esperado": {
+        "planeados": 0,
+        "hechos": 0,
+        "parciales": 0,
+        "minutos": 0,
+        "cumplimiento": null
+      }
+    },
+    {
+      "nombre": "5 de 6 da 83 %",
+      "bloques": [
+        {
+          "area": "proyectos",
+          "estado": "hecho",
+          "duracion": 60,
+          "minutos": null,
+          "noHecho": false,
+          "delPlan": true
+        },
+        {
+          "area": "proyectos",
+          "estado": "hecho",
+          "duracion": 60,
+          "minutos": null,
+          "noHecho": false,
+          "delPlan": true
+        },
+        {
+          "area": "proyectos",
+          "estado": "hecho",
+          "duracion": 60,
+          "minutos": null,
+          "noHecho": false,
+          "delPlan": true
+        },
+        {
+          "area": "proyectos",
+          "estado": "hecho",
+          "duracion": 60,
+          "minutos": null,
+          "noHecho": false,
+          "delPlan": true
+        },
+        {
+          "area": "proyectos",
+          "estado": "hecho",
+          "duracion": 60,
+          "minutos": null,
+          "noHecho": false,
+          "delPlan": true
+        },
+        {
+          "area": "lectura",
+          "estado": "sin_cerrar",
+          "duracion": 30,
+          "minutos": null,
+          "noHecho": true,
+          "delPlan": true
+        }
+      ],
+      "esperado": {
+        "planeados": 6,
+        "hechos": 5,
+        "parciales": 0,
+        "minutos": 300,
+        "cumplimiento": 83
+      }
+    },
+    {
+      "nombre": "a medias cuenta la mitad",
+      "bloques": [
+        {
+          "area": "lectura",
+          "estado": "hecho",
+          "duracion": 30,
+          "minutos": null,
+          "noHecho": false,
+          "delPlan": true
+        },
+        {
+          "area": "lectura",
+          "estado": "parcial",
+          "duracion": 30,
+          "minutos": null,
+          "noHecho": false,
+          "delPlan": true
+        }
+      ],
+      "esperado": {
+        "planeados": 2,
+        "hechos": 1,
+        "parciales": 1,
+        "minutos": 60,
+        "cumplimiento": 75
+      }
+    },
+    {
+      "nombre": "la mitad de un solo bloque",
+      "bloques": [
+        {
+          "area": "lectura",
+          "estado": "parcial",
+          "duracion": 45,
+          "minutos": null,
+          "noHecho": false,
+          "delPlan": true
+        }
+      ],
+      "esperado": {
+        "planeados": 1,
+        "hechos": 0,
+        "parciales": 1,
+        "minutos": 45,
+        "cumplimiento": 50
+      }
+    },
+    {
+      "nombre": "tres a medias de ocho: 18,75 redondea a 19",
+      "bloques": [
+        {
+          "area": "lectura",
+          "estado": "parcial",
+          "duracion": 10,
+          "minutos": null,
+          "noHecho": false,
+          "delPlan": true
+        },
+        {
+          "area": "lectura",
+          "estado": "parcial",
+          "duracion": 10,
+          "minutos": null,
+          "noHecho": false,
+          "delPlan": true
+        },
+        {
+          "area": "lectura",
+          "estado": "parcial",
+          "duracion": 10,
+          "minutos": null,
+          "noHecho": false,
+          "delPlan": true
+        },
+        {
+          "area": "lectura",
+          "estado": "planeado",
+          "duracion": 10,
+          "minutos": null,
+          "noHecho": false,
+          "delPlan": true
+        },
+        {
+          "area": "lectura",
+          "estado": "planeado",
+          "duracion": 10,
+          "minutos": null,
+          "noHecho": false,
+          "delPlan": true
+        },
+        {
+          "area": "lectura",
+          "estado": "planeado",
+          "duracion": 10,
+          "minutos": null,
+          "noHecho": false,
+          "delPlan": true
+        },
+        {
+          "area": "lectura",
+          "estado": "planeado",
+          "duracion": 10,
+          "minutos": null,
+          "noHecho": false,
+          "delPlan": true
+        },
+        {
+          "area": "lectura",
+          "estado": "planeado",
+          "duracion": 10,
+          "minutos": null,
+          "noHecho": false,
+          "delPlan": true
+        }
+      ],
+      "esperado": {
+        "planeados": 8,
+        "hechos": 0,
+        "parciales": 3,
+        "minutos": 30,
+        "cumplimiento": 19
+      }
+    },
+    {
+      "nombre": "lo registrado aparte suma tiempo, no plan",
+      "bloques": [
+        {
+          "area": "lectura",
+          "estado": "hecho",
+          "duracion": 30,
+          "minutos": null,
+          "noHecho": false,
+          "delPlan": true
+        },
+        {
+          "area": "proyectos",
+          "estado": "hecho",
+          "duracion": 50,
+          "minutos": null,
+          "noHecho": false,
+          "delPlan": false
+        }
+      ],
+      "esperado": {
+        "planeados": 1,
+        "hechos": 1,
+        "parciales": 0,
+        "minutos": 80,
+        "cumplimiento": 100
+      }
+    },
+    {
+      "nombre": "solo registrado aparte: día sin plan",
+      "bloques": [
+        {
+          "area": "proyectos",
+          "estado": "hecho",
+          "duracion": 50,
+          "minutos": null,
+          "noHecho": false,
+          "delPlan": false
+        }
+      ],
+      "esperado": {
+        "planeados": 0,
+        "hechos": 0,
+        "parciales": 0,
+        "minutos": 50,
+        "cumplimiento": null
+      }
+    },
+    {
+      "nombre": "la sección midió el tiempo real",
+      "bloques": [
+        {
+          "area": "gimnasio",
+          "estado": "hecho",
+          "duracion": 75,
+          "minutos": 52,
+          "noHecho": false,
+          "delPlan": true
+        }
+      ],
+      "esperado": {
+        "planeados": 1,
+        "hechos": 1,
+        "parciales": 0,
+        "minutos": 52,
+        "cumplimiento": 100
+      }
+    },
+    {
+      "nombre": "sin cerrar cuenta lo planeado en proyectos y aprendizaje",
+      "bloques": [
+        {
+          "area": "proyectos",
+          "estado": "sin_cerrar",
+          "duracion": 90,
+          "minutos": null,
+          "noHecho": false,
+          "delPlan": true
+        },
+        {
+          "area": "aprendizaje",
+          "estado": "sin_cerrar",
+          "duracion": 60,
+          "minutos": null,
+          "noHecho": false,
+          "delPlan": true
+        },
+        {
+          "area": "gimnasio",
+          "estado": "sin_cerrar",
+          "duracion": 75,
+          "minutos": null,
+          "noHecho": false,
+          "delPlan": true
+        },
+        {
+          "area": "lectura",
+          "estado": "sin_cerrar",
+          "duracion": 30,
+          "minutos": null,
+          "noHecho": false,
+          "delPlan": true
+        }
+      ],
+      "esperado": {
+        "planeados": 4,
+        "hechos": 0,
+        "parciales": 0,
+        "minutos": 150,
+        "cumplimiento": 0
+      }
+    },
+    {
+      "nombre": "no lo hice no suma tiempo",
+      "bloques": [
+        {
+          "area": "proyectos",
+          "estado": "sin_cerrar",
+          "duracion": 90,
+          "minutos": null,
+          "noHecho": true,
+          "delPlan": true
+        }
+      ],
+      "esperado": {
+        "planeados": 1,
+        "hechos": 0,
+        "parciales": 0,
+        "minutos": 0,
+        "cumplimiento": 0
+      }
+    },
+    {
+      "nombre": "abiertos todavía no suman",
+      "bloques": [
+        {
+          "area": "proyectos",
+          "estado": "planeado",
+          "duracion": 90,
+          "minutos": null,
+          "noHecho": false,
+          "delPlan": true
+        },
+        {
+          "area": "gimnasio",
+          "estado": "en_curso",
+          "duracion": 75,
+          "minutos": null,
+          "noHecho": false,
+          "delPlan": true
+        }
+      ],
+      "esperado": {
+        "planeados": 2,
+        "hechos": 0,
+        "parciales": 0,
+        "minutos": 0,
+        "cumplimiento": 0
+      }
+    }
+  ]
+}

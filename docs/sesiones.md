@@ -155,7 +155,7 @@ Autenticar los MCP de `expo` y `supabase` con `/mcp` en una sesión interactiva 
 - **Lee:** esas historias, ADR 0020 y el canvas "Hoy" (resumen de noche).
 - **Construye:** cierre con el último bloque o a la hora de cierre; resumen de noche "Descansa" con tarjeta de gimnasio (las demás áreas se suman en sus etapas); sin cerrar a medianoche; migración y escritura de `resumen_dia`.
 - **Salida:** cierre automático probado con reloj simulado; `resumen_dia` se sincroniza.
-- **Traspaso:** —
+- **Traspaso:** `useDiaEnMarcha` (`hoy/application/en-marcha.ts`) cierra el día a su hora, deja `sin_cerrar` lo de días pasados y mantiene `resumen_dia` de los últimos 28 días. `cerrarBloque(id, como, { resumen, detalle, minutos })`: `detalle` sale en la noche y `minutos` es el tiempo real; cada sección nueva los llena. Lo que la app guarda sola usa el cuarto parámetro de `guardarFila` para perder contra la persona. Para la E18: `resumen_dia` ya tiene `planeados`, `hechos`, `parciales` y lo mismo por área; el registro rápido no entra al plan (`delPlan`), los descansos del ciclo no son bloques y solo falta excluir las áreas en pausa. Decisiones provisionales en la spec 017. **Sin probar en un Android.**
 
 ## E18 · Constancia de 28 días [R1.7]
 - **Lee:** ADR 0010, la fórmula de `datos.md` y la decisión A6 (pausa).

@@ -2,6 +2,7 @@ import CircleUser from 'lucide-react-native/icons/circle-user';
 import { useRef, useState, type ReactNode } from 'react';
 import { ScrollView, View, type ScrollViewInstance } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { create } from 'zustand';
 
 import { useAreasActivas } from '@/features/ajustes';
 import { NOMBRE_AREA } from '@/shared/areas/areas';
@@ -12,6 +13,7 @@ import { formatearMinuto } from '@/shared/fechas/hora';
 import { fechaLocal, minutoDelDia } from '@/shared/fechas/momento';
 import { useAhora } from '@/shared/fechas/usar-ahora';
 import {
+  Aviso,
   BotonFlotante,
   BotonIcono,
   COLOR_AREA,
@@ -27,12 +29,15 @@ import { devolverBloque, moverBloque, pasarAOtroDia, quitarBloque } from '../app
 import { useBloquesDelDia, useDia } from '../application/consultas';
 import { estaAbierto, tiempoUtil, ventanaDelDia } from '../domain/dia';
 import { buscarCruces, huecosLibres } from '../domain/huecos';
+import { contar } from '../domain/resumen';
 import { AvisoCruce } from './aviso-cruce';
 import { esValido } from './campos-tramo';
+import { Descansa } from './descansa';
 import { HojaHueco } from './hoja-hueco';
 import { HojaOtroDia } from './hoja-otro-dia';
 import { HojaRegistro } from './hoja-registro';
 import { PanelMover } from './panel-mover';
+import { ResumenDeLaNoche } from './resumen-noche';
 import { useDeshacer } from './usar-deshacer';
 
 /** Cuánto se ve por encima de la hora actual al abrir. */
@@ -50,16 +55,24 @@ const enLinea = (bloque: BloqueDelDia, focoId: string | null): BloqueEnLinea => 
   movible: bloque.estado === 'planeado',
 });
 
+/** Qué cierre del día ya se vio. Vive mientras la app siga abierta; un cierre nuevo se vuelve a mostrar. */
+const useNoche = create<{ readonly vista: string | null }>(() => ({ vista: null }));
+const darPorVista = (cierre: string | null) => useNoche.setState({ vista: cierre });
+
 function ResumenDelDia({ bloques }: { readonly bloques: readonly BloqueDelDia[] }) {
-  const hechos = bloques.filter(({ estado }) => estado === 'hecho' || estado === 'parcial').length;
+  const { planeados, hechos, parciales } = contar(bloques);
   return (
     <Tarjeta className="flex-row items-center justify-between">
-      <Texto variante="secundario">
-        <Texto variante="secundario" peso="negrita" className="text-tinta">
-          {hechos} de {bloques.length}
-        </Texto>{' '}
-        {bloques.length === 1 ? 'bloque hecho' : 'bloques hechos'}
-      </Texto>
+      {planeados > 0 ? (
+        <Texto variante="secundario">
+          <Texto variante="secundario" peso="negrita" className="text-tinta">
+            {hechos + parciales} de {planeados}
+          </Texto>{' '}
+          {planeados === 1 ? 'bloque hecho' : 'bloques hechos'}
+        </Texto>
+      ) : (
+        <Texto variante="secundario">Sin bloques planeados</Texto>
+      )}
       <View className="flex-row gap-2" importantForAccessibility="no-hide-descendants">
         {bloques.map(({ id, area, estado }) => (
           <View
@@ -105,10 +118,47 @@ export function PantallaHoy({ alAbrirBloque, alAbrirPerfil, alQuitar, children }
   const [movimiento, setMovimiento] = useState<Movimiento | null>(null);
   const [hoja, setHoja] = useState<'otro_dia' | 'registro' | null>(null);
   const { ultimo, ofrecer, deshacer } = useDeshacer();
+  const [descansa, setDescansa] = useState(false);
+  const vista = useNoche((estado) => estado.vista);
   const lista = useRef<ScrollViewInstance>(null);
   const yaBajo = useRef(false);
 
   if (!bloques || !dia || !areas) return null;
+
+  const registro =
+    hoja === 'registro' ? (
+      <HojaRegistro
+        fecha={fecha}
+        ahora={ahora}
+        areas={areas}
+        alAbrirBloque={alAbrirBloque}
+        alCerrar={() => setHoja(null)}
+      />
+    ) : null;
+
+  const cerrado = dia.estado === 'cerrado';
+  // Si está moviendo o creando algo, primero termina.
+  if (cerrado && vista !== dia.cerradoEn && !movimiento && !hueco) {
+    const salir = () => {
+      darPorVista(dia.cerradoEn);
+      setDescansa(false);
+    };
+    if (descansa) return <Descansa bloques={bloques} focoId={dia.focoId} alCerrar={salir} />;
+    return (
+      <>
+        <ResumenDeLaNoche
+          fecha={fecha}
+          bloques={bloques}
+          focoId={dia.focoId}
+          alAbrirBloque={alAbrirBloque}
+          alRegistrar={() => setHoja('registro')}
+          alVerElDia={salir}
+          alSeguir={() => setDescansa(true)}
+        />
+        {registro}
+      </>
+    );
+  }
 
   const util = tiempoUtil(dia.despertar, dia.cierre, ahora);
   const ventana = ventanaDelDia(dia.despertar, bloques, ahora);
@@ -191,7 +241,15 @@ export function PantallaHoy({ alAbrirBloque, alAbrirPerfil, alQuitar, children }
             </Texto>
           </Tarjeta>
         ) : (
-          children
+          <>
+            {cerrado ? (
+              <Aviso
+                titulo="Tu día está cerrado"
+                accion={{ texto: 'Ver el resumen', alTocar: () => darPorVista(null) }}
+              />
+            ) : null}
+            {children}
+          </>
         )}
         {cruce && !movimiento ? (
           <AvisoCruce
@@ -259,15 +317,7 @@ export function PantallaHoy({ alAbrirBloque, alAbrirPerfil, alQuitar, children }
           alCerrar={() => setHoja(null)}
         />
       ) : null}
-      {hoja === 'registro' ? (
-        <HojaRegistro
-          fecha={fecha}
-          ahora={ahora}
-          areas={areas}
-          alAbrirBloque={alAbrirBloque}
-          alCerrar={() => setHoja(null)}
-        />
-      ) : null}
+      {registro}
       {hueco ? (
         <HojaHueco fecha={fecha} hueco={hueco} areas={areas} alCerrar={() => setHueco(null)} />
       ) : null}

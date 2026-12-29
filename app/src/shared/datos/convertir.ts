@@ -5,6 +5,7 @@ const JSON_EN_TEXTO: Partial<Record<NombreDeTabla, readonly string[]>> = {
   config_avisos: ['tipos'],
   bloque: ['resultado'],
   ciclo: ['pasos'],
+  resumen_dia: ['areas'],
 };
 const SI_O_NO: Partial<Record<NombreDeTabla, readonly string[]>> = {
   dia: ['idea_aplicada'],

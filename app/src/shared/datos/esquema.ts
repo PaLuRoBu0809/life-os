@@ -195,6 +195,20 @@ const TABLAS_LOCALES = {
     },
     { ...OPCIONES, indexes: { por_sesion: ['sesion_id'], por_ejercicio: ['ejercicio_id'] } },
   ),
+  resumen_dia: new Table(
+    {
+      ...COMUNES,
+      fecha: column.text,
+      planeados: column.integer,
+      hechos: column.integer,
+      parciales: column.integer,
+      cumplimiento: column.integer,
+      minutos: column.integer,
+      areas: column.text,
+      version_formula: column.integer,
+    },
+    { ...OPCIONES, indexes: { por_fecha: ['fecha'] } },
+  ),
 };
 
 export const ESQUEMA = new Schema(TABLAS_LOCALES);

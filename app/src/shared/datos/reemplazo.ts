@@ -15,12 +15,18 @@ type Datos = {
   readonly aceptado: boolean;
 };
 
+/** Lo que la app guarda sola va un milisegundo después de lo que vio (ver `guardarFila`). */
+const esAutomatico = (vista: string | null, mia: string): boolean =>
+  vista !== null && Date.parse(mia) - Date.parse(vista) <= 1;
+
 const mismaHora = (a: string, b: string): boolean => Date.parse(a) === Date.parse(b);
 
 /** ¿Se editó lo mismo en dos teléfonos? Dice qué versión quedó y cuál se reemplazó (HU-AJU-19, criterio 3). */
 export function buscarReemplazo(datos: Datos): Reemplazo | null {
   const { vista, enLaNube, mia, deEsteTelefono, aceptado } = datos;
   if ([mia, ...deEsteTelefono].some((propia) => mismaHora(propia, enLaNube))) return null;
+  // Perder era lo esperado: la persona no cambió nada en este teléfono.
+  if (esAutomatico(vista, mia)) return null;
   if (!aceptado) return { quedo: enLaNube, reemplazado: mia };
   if (vista === null || mismaHora(vista, enLaNube)) return null;
   return { quedo: mia, reemplazado: enLaNube };
@@ -44,6 +50,7 @@ const NOMBRE: Readonly<Record<NombreDeTabla, string>> = {
   sesion_gym: 'un entreno',
   sesion_ejercicio: 'un ejercicio de un entreno',
   serie: 'una serie',
+  resumen_dia: 'el resumen de un día',
 };
 
 const decir = (fecha: string): string => formatearHora(new Date(fecha));

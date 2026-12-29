@@ -1,6 +1,12 @@
 import { versionDe } from './version';
 
-const situacion = { estado: 'pendiente', ahora: 400, limite: 720, conAreas: true } as const;
+const situacion = {
+  estado: 'pendiente',
+  ahora: 400,
+  limite: 720,
+  cierre: 1260,
+  conAreas: true,
+} as const;
 
 it.each([
   ['antes del límite, completa', {}, 'completa'],
@@ -10,6 +16,7 @@ it.each([
   ['ya comenzó el día', { estado: 'en_curso' }, null],
   ['el día ya cerró', { estado: 'cerrado' }, null],
   ['de madrugada', { ahora: 30 }, null],
+  ['a la hora de cierre', { ahora: 1260 }, null],
   ['sin áreas activas', { conAreas: false }, null],
 ] as const)('%s', (_nombre, cambio, esperada) => {
   expect(versionDe({ ...situacion, ...cambio })).toBe(esperada);

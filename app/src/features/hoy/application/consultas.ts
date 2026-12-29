@@ -27,6 +27,7 @@ export type Dia = {
   /** Horas dormidas. `null`: no respondió. */
   readonly sueno: number | null;
   readonly focoId: string | null;
+  readonly cerradoEn: string | null;
   readonly despertar: number | null;
   readonly cierre: number;
   readonly limiteOrganiza: number;
@@ -46,6 +47,7 @@ export function useDia(fecha: string): Dia | null {
     energia: (fila?.energia ?? null) as Dia['energia'],
     sueno: fila?.horas_sueno ?? null,
     focoId: fila?.bloque_foco_id ?? null,
+    cerradoEn: fila?.cerrado_en ?? null,
     despertar: leerHora(fila?.hora_despertar) ?? despertar,
     cierre: leerHora(fila?.hora_cierre) ?? cierre,
     limiteOrganiza: leerHora(fila?.hora_limite_organiza) ?? horario.limiteOrganiza,

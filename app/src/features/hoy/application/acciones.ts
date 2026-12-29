@@ -5,13 +5,14 @@ import { AREAS_CON_BLOQUES, type AreaConBloques } from '@/shared/areas/areas';
 import type { BloqueDelDia } from '@/shared/bloques/proveedor';
 import { guardarFila, idDeDia, nuevoId, usarBase } from '@/shared/datos';
 import { escribirHora } from '@/shared/fechas/hora';
-import { inicioDeFecha, momentoDelDia, sumarDias } from '@/shared/fechas/momento';
+import { fechaLocal, inicioDeFecha, momentoDelDia, sumarDias } from '@/shared/fechas/momento';
+import { ahoraMismo } from '@/shared/fechas/usar-ahora';
 
-import { CIERRES, jornada, NOMBRE_CIERRE, type Cierre } from '../domain/dia';
+import { CIERRES, estaAbierto, jornada, NOMBRE_CIERRE, type Cierre } from '../domain/dia';
 import { huecoParecido } from '../domain/huecos';
+import { cerrarHoy } from './cierre';
 import {
   bloqueDeFila,
-  leerResultado,
   SQL_BLOQUE,
   SQL_BLOQUES_DEL_DIA,
   SQL_ULTIMOS_BLOQUES,
@@ -88,8 +89,9 @@ const EsquemaDeBloque = z.strictObject({
 export async function crearBloque(datos: z.input<typeof EsquemaDeBloque>): Promise<string> {
   const { fecha, tramo, area, titulo, origen, objeto } = EsquemaDeBloque.parse(datos);
   const id = nuevoId();
+  const diaId = await asegurarDia(fecha);
   await guardarFila('bloque', id, {
-    dia_id: await asegurarDia(fecha),
+    dia_id: diaId,
     inicio: instante(fecha, tramo.inicio),
     fin: instante(fecha, tramo.fin),
     area,
@@ -98,7 +100,17 @@ export async function crearBloque(datos: z.input<typeof EsquemaDeBloque>): Promi
     ...(titulo && { titulo }),
     ...(objeto && { objeto_tipo: objeto.tipo, objeto_id: objeto.id }),
   });
+  if (origen !== 'registro_rapido') await reabrirDia(diaId);
   return id;
+}
+
+/** Planear algo más en un día que ya se había cerrado lo pone otra vez en marcha. */
+async function reabrirDia(id: string): Promise<void> {
+  const cerrado = await usarBase().base.getOptional(
+    "select id from dia where id = ? and estado = 'cerrado'",
+    [id],
+  );
+  if (cerrado) await guardarFila('dia', id, { estado: 'en_curso', cerrado_en: null });
 }
 
 export const leerBloquesDelDia = async (fecha: string): Promise<readonly BloqueDelDia[]> =>
@@ -198,18 +210,37 @@ export async function registrarHecho(
 export const ponerEnCurso = (id: string): Promise<void> =>
   guardarFila('bloque', id, { estado: 'en_curso' });
 
-/** Cierra el bloque. `resumen` es lo que muestra Hoy; sin él, solo cómo fue. Repetirlo lo corrige. */
-export async function cerrarBloque(id: string, como: Cierre, resumen?: string): Promise<void> {
+const EsquemaDeResultado = z.strictObject({
+  /** Lo que muestra Hoy. Sin él, solo cómo fue. */
+  resumen: z.string().optional(),
+  /** Lo que muestra el resumen de la noche. */
+  detalle: z.string().optional(),
+  minutos: z.int().min(0).optional(),
+});
+
+/**
+ * Cierra el bloque; repetirlo lo corrige. Si era lo último que quedaba del plan de hoy, también cierra el día
+ * (HU-HOY-13, criterio 1).
+ */
+export async function cerrarBloque(
+  id: string,
+  como: Cierre,
+  resultado: z.input<typeof EsquemaDeResultado> = {},
+): Promise<void> {
   const cierre = z.enum(CIERRES).parse(como);
-  const fila = await usarBase().base.getOptional<FilaDeBloque>(SQL_BLOQUE, [id]);
-  if (!fila) return;
-  const { motivo: _anterior, ...resultado } = leerResultado(fila.resultado);
+  const deLaSeccion = EsquemaDeResultado.parse(resultado);
+  const bloque = await leerBloque(id);
+  if (!bloque) return;
   await guardarFila('bloque', id, {
     estado: cierre === 'no_hecho' ? 'sin_cerrar' : cierre,
     resultado: JSON.stringify({
-      ...resultado,
-      resumen: resumen ?? NOMBRE_CIERRE[cierre],
+      resumen: NOMBRE_CIERRE[cierre],
+      ...deLaSeccion,
       ...(cierre === 'no_hecho' && { motivo: cierre }),
     }),
   });
+  const ahora = ahoraMismo();
+  if (!bloque.delPlan || bloque.fecha !== fechaLocal(ahora)) return;
+  const quedan = (await leerBloquesDelDia(bloque.fecha)).some(({ estado }) => estaAbierto(estado));
+  if (!quedan) await cerrarHoy(idDeDia(usarBase().dueno, bloque.fecha), ahora);
 }

@@ -543,6 +543,55 @@ export type Database = {
         };
         Relationships: [];
       };
+      resumen_dia: {
+        Row: {
+          actualizado_en: string;
+          areas: NonNullable<Json>;
+          borrado_en: string | null;
+          creado_en: string;
+          cumplimiento: number | null;
+          fecha: string;
+          hechos: number;
+          id: string;
+          minutos: number;
+          parciales: number;
+          planeados: number;
+          user_id: string;
+          version_formula: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          actualizado_en?: string;
+          areas?: NonNullable<Json>;
+          borrado_en?: string | null;
+          creado_en?: string;
+          cumplimiento?: number | null;
+          fecha: string;
+          hechos: number;
+          id: string;
+          minutos: number;
+          parciales: number;
+          planeados: number;
+          user_id?: string;
+          version_formula: number;
+        };
+        Update: {
+          actualizado_en?: string;
+          areas?: NonNullable<Json>;
+          borrado_en?: string | null;
+          creado_en?: string;
+          cumplimiento?: number | null;
+          fecha?: string;
+          hechos?: number;
+          id?: string;
+          minutos?: number;
+          parciales?: number;
+          planeados?: number;
+          user_id?: string;
+          version_formula?: number;
+        };
+        Relationships: [];
+      };
       rutina: {
         Row: {
           actualizado_en: string;

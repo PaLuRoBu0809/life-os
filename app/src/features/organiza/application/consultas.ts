@@ -28,6 +28,7 @@ export function useOrganizaPendiente(): Pendiente | null {
     estado: dia.estado,
     ahora: minutoDelDia(momento),
     limite: dia.limiteOrganiza,
+    cierre: dia.cierre,
     conAreas: areas.length > 0,
   });
   return { version, pospuesto };
