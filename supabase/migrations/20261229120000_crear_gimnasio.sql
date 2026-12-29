@@ -150,13 +150,29 @@ alter table public.ciclo_dia enable row level security;
 alter table public.fase_gym enable row level security;
 alter table public.medida_cuerpo enable row level security;
 
+create policy propietario on public.config_gym for all to authenticated
+  using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
+create policy propietario on public.ejercicio for all to authenticated
+  using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
+create policy propietario on public.rutina for all to authenticated
+  using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
+create policy propietario on public.rutina_ejercicio for all to authenticated
+  using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
+create policy propietario on public.ciclo for all to authenticated
+  using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
+create policy propietario on public.ciclo_dia for all to authenticated
+  using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
+create policy propietario on public.fase_gym for all to authenticated
+  using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
+create policy propietario on public.medida_cuerpo for all to authenticated
+  using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
+
 do $$
 declare
   tabla text;
 begin
   foreach tabla in array array['config_gym', 'ejercicio', 'rutina', 'rutina_ejercicio', 'ciclo', 'ciclo_dia', 'fase_gym', 'medida_cuerpo']
   loop
-    execute format('create policy propietario on public.%I for all to authenticated using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()))', tabla);
     execute format('revoke all on public.%I from anon, authenticated', tabla);
     execute format('grant select, insert, update on public.%I to authenticated', tabla);
     execute format('grant all on public.%I to service_role', tabla);
