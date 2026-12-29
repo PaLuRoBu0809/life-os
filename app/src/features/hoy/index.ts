@@ -16,7 +16,13 @@ export {
   quitarBloque,
   type Energia,
 } from './application/acciones';
-export { useBloque, useBloquesDelDia, useDia, type Dia } from './application/consultas';
+export {
+  useBloque,
+  useBloquesDelDia,
+  useDia,
+  useResumenes,
+  type Dia,
+} from './application/consultas';
 export { useDiaEnMarcha } from './application/en-marcha';
 export { recordatoriosDe } from './application/recordatorios';
 export { estaAbierto, tiempoUtil } from './domain/dia';

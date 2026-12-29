@@ -161,7 +161,7 @@ Autenticar los MCP de `expo` y `supabase` con `/mcp` en una sesión interactiva 
 - **Lee:** ADR 0010, la fórmula de `datos.md` y la decisión A6 (pausa).
 - **Construye:** `contracts/vectores-constancia.json` rehecho por bloques (parcial = 0,5; días sin plan y áreas en pausa no cuentan) y `historial/domain/constancia.ts`; la cifra visible en Hoy.
 - **Salida:** vectores en verde y cifra correcta con datos de prueba.
-- **Traspaso:** —
+- **Traspaso:** `calcularConstancia` (`historial/domain/constancia.ts`) recibe los resúmenes de `useResumenes(desde, hasta)` (de `hoy`), las pausas y el período. Hoy entra al cerrar el día. Para la E35: `periodoDeConstancia` y la misma cifra van arriba del mes. Para la E39: filtrando `areas` sale la de cada área. Para la E40: al construir la pausa hay que guardar los períodos pasados; hoy solo se sabe la pausa vigente. Decisiones provisionales en la spec 018. **Sin probar en un Android.**
 
 ## E19 · Metas y progreso de gimnasio [R1.8] · Cierre R1
 - **Historias:** HU-GYM-19..27.

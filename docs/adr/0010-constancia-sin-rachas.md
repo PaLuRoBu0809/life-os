@@ -16,5 +16,5 @@ En el estudio de Lally et al. (2010, UCL), la automaticidad tardó en promedio 6
 
 ## Consecuencias
 
-- Fórmula en `web/src/features/progreso/domain/constancia.ts`, con vectores en `contracts/vectores-constancia.json`.
+- Fórmula en `app/src/features/historial/domain/constancia.ts`, con vectores en `contracts/vectores-constancia.json`.
 - El gate del roadmap usa 66 días por la misma evidencia.

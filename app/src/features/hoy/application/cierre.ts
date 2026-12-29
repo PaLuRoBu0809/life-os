@@ -14,8 +14,8 @@ import { bloqueDeFila, SQL_BLOQUES_DESDE, type FilaDeBloque } from './filas';
  */
 const SIN_ADELANTARSE = 0;
 
-/** Días cuyo resumen se mantiene al corriente: los de la constancia. */
-export const DIAS_AL_CORRIENTE = 28;
+/** Días cuyo resumen se mantiene al corriente: los 28 de la constancia y hoy. */
+export const DIAS_AL_CORRIENTE = 29;
 
 const SQL_ABIERTOS_DE_ANTES = `select bloque.id, bloque.dia_id, bloque.fin from bloque
   join dia on dia.id = bloque.dia_id
@@ -66,8 +66,9 @@ const EsquemaDeArea = z.object({
 });
 /** Postgres devuelve las claves en otro orden. Leerlas con el esquema las deja siempre igual. */
 const EsquemaDeAreas = z.partialRecord(z.enum(AREAS_CON_BLOQUES), EsquemaDeArea);
-const escribirAreas = (areas: unknown): string => {
-  const leidas = EsquemaDeAreas.safeParse(areas).data ?? {};
+export const leerAreas = (texto: string | null): ResumenDelDia['areas'] =>
+  EsquemaDeAreas.safeParse(JSON.parse(texto ?? '{}')).data ?? {};
+const escribirAreas = (leidas: ResumenDelDia['areas']): string => {
   return JSON.stringify(
     Object.fromEntries(
       AREAS_CON_BLOQUES.flatMap((area) => (leidas[area] ? [[area, leidas[area]]] : [])),
@@ -86,7 +87,7 @@ const columnasDe = (resumen: ResumenDelDia) => ({
 });
 
 /**
- * Guarda los números de los últimos 28 días que cambiaron (ADR 0020). Cubre lo que se corrige después y lo que
+ * Guarda los números de los últimos días que cambiaron (ADR 0020). Cubre lo que se corrige después y lo que
  * llega de otro teléfono. Cada resumen lleva la hora de su bloque más reciente: entre dos teléfonos gana el que
  * se calculó con los datos más nuevos.
  */
@@ -110,7 +111,7 @@ export async function guardarResumenes(hoy: string): Promise<void> {
       guardado &&
       Object.entries(nuevo).every(([columna, valor]) =>
         columna === 'areas'
-          ? escribirAreas(JSON.parse(guardado.areas ?? '{}')) === valor
+          ? escribirAreas(leerAreas(guardado.areas)) === valor
           : guardado[columna as keyof typeof nuevo] === valor,
       );
     if (igual) continue;

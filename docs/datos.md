@@ -104,7 +104,7 @@ Las notas de lectura son filas de `nota` con `tipo_lectura` (`cita`, `idea`, `pr
 
 | Tabla | Qué guarda |
 |---|---|
-| `resumen_dia` | Una fila por fecha: `planeados`, `hechos`, `parciales`, `cumplimiento` (%), `minutos`, `areas jsonb` (lo mismo por área y `resultado`, un texto corto) y `version_formula`. Se rehace cuando cambia un bloque de los últimos 28 días |
+| `resumen_dia` | Una fila por fecha: `planeados`, `hechos`, `parciales`, `cumplimiento` (%), `minutos`, `areas jsonb` (lo mismo por área y `resultado`, un texto corto) y `version_formula`. Se rehace cuando cambia un bloque de los últimos 29 días |
 | `resumen_semana` | lo mismo por semana + diagnóstico de una línea + flechas contra la anterior |
 | `estado_meta` | por meta de cualquier sección: `avance`, `esperado_hoy`, `estado` (`a_tiempo` ≥ 90 %, `en_riesgo` 70–90 %, `atrasada` < 70 %) |
 | `proposito` | visión de vida opcional (hasta 3), `meta_enlace` a una meta |
@@ -129,7 +129,7 @@ Las notas de lectura son filas de `nota` con `tipo_lectura` (`cita`, `idea`, `pr
 | Volumen | `Σ peso × reps` de las series | `vectores-fuerza.json` |
 | Serie efectiva | `rir ≤ umbral` (3 por defecto) | `vectores-fuerza.json` |
 | Números del día | `cumplimiento = (hechos + 0,5 × parciales) ÷ planeados`; lo registrado aparte suma tiempo, no plan; sin cerrar cuenta lo planeado en proyectos y aprendizaje | `vectores-dia.json` |
-| Constancia | bloques `hecho` (+ 0,5 × `parcial`) ÷ bloques planeados, últimos 28 días; días sin plan y áreas en pausa no cuentan | `vectores-constancia.json` |
+| Constancia | bloques `hecho` (+ 0,5 × `parcial`) ÷ bloques planeados, últimos 28 días; hoy entra al cerrar el día; días sin plan y áreas en pausa no cuentan | `vectores-constancia.json` |
 | % del OKR | promedio simple del avance de sus resultados clave | `vectores-okr.json` (nuevo) |
 | Estado de meta | avance ÷ esperado a hoy, con umbrales 90 / 70 | `vectores-metas.json` (nuevo) |
 | Páginas necesarias por día | páginas pendientes del periodo ÷ días restantes | `vectores-lectura.json` (nuevo) |

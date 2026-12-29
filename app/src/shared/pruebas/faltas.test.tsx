@@ -110,7 +110,7 @@ describe('faltar a un entreno', () => {
     await tocar('Pasar a otro día o quitar');
     await tocar('Quitarlo de hoy');
     expect(await titulo('Hoy no harás Pierna')).toBeTruthy();
-    expect(await leerBloquesDelDia('2026-12-30')).toHaveLength(1);
+    await waitFor(async () => expect(await leerBloquesDelDia('2026-12-30')).toHaveLength(1));
     // Ese día se llegó con energía baja: se sugiere saltarla, pero decide la persona.
     expect(await radio(/^Saltarla/)).toBeChecked();
     await elegir(/^Hacerla mañana en lugar de un descanso/);
@@ -127,6 +127,6 @@ describe('faltar a un entreno', () => {
         },
       ]),
     );
-    expect(await leerBloquesDelDia('2026-12-30')).toEqual([]);
+    await waitFor(async () => expect(await leerBloquesDelDia('2026-12-30')).toEqual([]));
   });
 });

@@ -82,9 +82,11 @@ describe('la sesión de gimnasio', () => {
     expect(await ver('0 de 2')).toBeTruthy();
     expect(await boton('Press de banca, el que sigue. Sin objetivo')).toBeTruthy();
     expect(await boton('Remo, pendiente. Sin objetivo')).toBeTruthy();
-    expect(await leerBloquesDelDia('2026-12-28')).toMatchObject([
-      { titulo: 'Torso', estado: 'en_curso', inicio: h(18), objetoId: ids.torso },
-    ]);
+    await waitFor(async () =>
+      expect(await leerBloquesDelDia('2026-12-28')).toMatchObject([
+        { titulo: 'Torso', estado: 'en_curso', inicio: h(18), objetoId: ids.torso },
+      ]),
+    );
   });
 
   it('la primera vez no hay nada que precargar, y el RIR es obligatorio (HU-GYM-11 y 12)', async () => {
@@ -144,9 +146,11 @@ describe('la sesión de gimnasio', () => {
     await tocar(/^Serie 2:/);
     await tocar('Borrar serie');
     await waitFor(() => expect(screen.queryByRole('button', { name: /^Serie 2:/ })).toBeNull());
-    expect(await leer('select descanso_seg from serie where borrado_en is null')).toEqual([
-      { descanso_seg: null },
-    ]);
+    await waitFor(async () =>
+      expect(await leer('select descanso_seg from serie where borrado_en is null')).toEqual([
+        { descanso_seg: null },
+      ]),
+    );
   });
 
   it('al terminar un ejercicio propone el próximo objetivo y pasa al siguiente (HU-GYM-14)', async () => {
@@ -191,11 +195,19 @@ describe('la sesión de gimnasio', () => {
     expect(screen.getByText('Próxima: 42,5 × 9 · RIR 1')).toBeTruthy();
     expect(screen.getByText('saltado')).toBeTruthy();
     expect(await screen.findByText(/mañana toca/)).toBeTruthy();
-    expect(await leerBloquesDelDia('2026-12-28')).toMatchObject([
-      { estado: 'hecho', resumen: '2 de 3' },
-    ]);
-    expect(await leer('select estado from ciclo_dia')).toEqual([{ estado: 'hecho' }]);
-    expect(await leer('select id from rutina_ejercicio where borrado_en is null')).toHaveLength(3);
+    await waitFor(async () =>
+      expect(await leerBloquesDelDia('2026-12-28')).toMatchObject([
+        { estado: 'hecho', resumen: '2 de 3' },
+      ]),
+    );
+    await waitFor(async () =>
+      expect(await leer('select estado from ciclo_dia')).toEqual([{ estado: 'hecho' }]),
+    );
+    await waitFor(async () =>
+      expect(await leer('select id from rutina_ejercicio where borrado_en is null')).toHaveLength(
+        3,
+      ),
+    );
     expect(await Notifications.getPresentedNotificationsAsync()).toEqual([]);
   });
 
@@ -235,22 +247,26 @@ describe('la sesión de gimnasio', () => {
     expect(screen.getByText('1RM 58,1 kg · antes 55,3')).toBeTruthy();
     expect(screen.getByText('+1 · récord')).toBeTruthy();
     expect(screen.getByText('+25 %')).toBeTruthy();
-    expect(await leer('select grupo, tipo, texto from aviso')).toEqual([
-      {
-        grupo: 'logros',
-        tipo: 'record',
-        texto: 'Récord en Press de banca: 1RM 58,1 kg, antes 55,3 kg.',
-      },
-    ]);
-    expect(await leerBloquesDelDia('2027-01-01')).toMatchObject([
-      {
-        resumen: '1 de 3 · 1 récord',
-        detalle: expect.stringMatching(
-          /^1 de 3 ejercicios · \d series? · récord en Press de banca, 58,1 kg$/,
-        ),
-        minutos: expect.any(Number),
-      },
-    ]);
+    await waitFor(async () =>
+      expect(await leer('select grupo, tipo, texto from aviso')).toEqual([
+        {
+          grupo: 'logros',
+          tipo: 'record',
+          texto: 'Récord en Press de banca: 1RM 58,1 kg, antes 55,3 kg.',
+        },
+      ]),
+    );
+    await waitFor(async () =>
+      expect(await leerBloquesDelDia('2027-01-01')).toMatchObject([
+        {
+          resumen: '1 de 3 · 1 récord',
+          detalle: expect.stringMatching(
+            /^1 de 3 ejercicios · \d series? · récord en Press de banca, 58,1 kg$/,
+          ),
+          minutos: expect.any(Number),
+        },
+      ]),
+    );
   });
 
   it('corregir una sesión terminada quita el récord que ya no lo es', async () => {
@@ -269,7 +285,9 @@ describe('la sesión de gimnasio', () => {
     await tocar('Terminar y ver resumen');
     await titulo('Torso: 1 de 3');
     expect(await ver('−3')).toBeTruthy();
-    expect(await leer('select id from aviso where borrado_en is null')).toEqual([]);
+    await waitFor(async () =>
+      expect(await leer('select id from aviso where borrado_en is null')).toEqual([]),
+    );
   });
 
   it('salir sin series deja el entreno planeado', async () => {

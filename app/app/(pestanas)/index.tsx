@@ -7,6 +7,7 @@ import {
   TarjetaFalta,
   useQuitarEntreno,
 } from '@/features/gimnasio';
+import { TarjetaConstancia } from '@/features/historial';
 import { PantallaHoy } from '@/features/hoy';
 import { TarjetaOrganiza, useOrganizaPendiente } from '@/features/organiza';
 import { TarjetaPendientes } from '@/features/primer-uso';
@@ -36,6 +37,7 @@ export default function RutaHoy() {
           </>
         ) : null}
         <TarjetaPendientes alTerminar={irAPaso} />
+        <TarjetaConstancia />
       </PantallaHoy>
       {hoja}
     </>
