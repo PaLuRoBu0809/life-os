@@ -94,10 +94,10 @@ Autenticar los MCP de `expo` y `supabase` con `/mcp` en una sesión interactiva 
 - **Traspaso:** cómo leer y escribir está en `arquitectura.md` (Datos en el teléfono). Las pruebas que tocan SQLite piden `@jest-environment ./src/shared/pruebas/entorno-sqlite.js` y usan un SQLite real; las de integración necesitan `node scripts/powersync-local.mjs iniciar`. Pendiente: cuenta de PowerSync, prueba en modo avión en un teléfono y, en la E35, los botones "Usar el anterior" y "Dejar así" del mockup: hoy el aviso dice cuál quedó, pero no guarda el valor reemplazado.
 
 ## E9 · EAS y cliente de desarrollo [R0.7]
-- **Lee:** ADR 0024, `docs/plantillas/eas.json` y `.github/workflows/eas-preview.yml`.
+- **Lee:** ADR 0024, `app/eas.json` y `.github/workflows/eas-preview.yml`.
 - **Construye:** `eas.json` con `development`, `preview` y `production`; build de desarrollo instalado en el Android de Pablo; `eas-preview` comentando el enlace en el PR.
 - **Salida:** la app abre en el teléfono desde el cliente de desarrollo; el PR muestra el enlace de vista previa.
-- **Traspaso:** —
+- **Traspaso:** configurado sin cuenta; los pasos para conectarla están en `integraciones.md` (Expo / EAS). `expo prebuild` genera el proyecto Android sin errores, pero **la compilación nativa no se ha probado**: el primer build es el que confirma `op-sqlite`, Skia y Reanimated juntos. Expo Go no sirve para esta app.
 
 ## E10 · Recordatorios locales [R0.8] · Cierre R0
 - **Historias:** base de HU-HOY-18.
