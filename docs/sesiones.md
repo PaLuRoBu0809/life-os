@@ -91,7 +91,7 @@ Autenticar los MCP de `expo` y `supabase` con `/mcp` en una sesión interactiva 
 - **Lee:** ADR 0017, `docs/arquitectura.md` (reglas de la vista y capas) y el traspaso de E7.
 - **Construye:** `shared/datos` (esquema local espejo de las migraciones y sincronización); patrón `application/acciones.ts` (Zod → dominio → SQLite) documentado con un ejemplo real (`perfil`); conflicto "gana el más reciente" con aviso en `aviso`; marca "pendiente de subir"; uso sin cuenta que se sube al crearla.
 - **Salida:** pruebas de acciones; prueba manual en modo avión.
-- **Traspaso:** —
+- **Traspaso:** cómo leer y escribir está en `arquitectura.md` (Datos en el teléfono). Las pruebas que tocan SQLite piden `@jest-environment ./src/shared/pruebas/entorno-sqlite.js` y usan un SQLite real; las de integración necesitan `node scripts/powersync-local.mjs iniciar`. Pendiente: cuenta de PowerSync, prueba en modo avión en un teléfono y, en la E35, los botones "Usar el anterior" y "Dejar así" del mockup: hoy el aviso dice cuál quedó, pero no guarda el valor reemplazado.
 
 ## E9 · EAS y cliente de desarrollo [R0.7]
 - **Lee:** ADR 0024, `docs/plantillas/eas.json` y `.github/workflows/eas-preview.yml`.

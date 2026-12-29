@@ -17,7 +17,7 @@ flowchart LR
     UI -- lee --> SQL
     ACC --> NOT
   end
-  SYNC["Servicio de sincronización<br/>(ADR 0017)"]
+  SYNC["PowerSync<br/>(ADR 0017)"]
   subgraph Supabase
     AUTH["Auth<br/>Google · correo"]
     PG[("Postgres + RLS<br/>tablas · resúmenes · vistas")]
@@ -85,6 +85,15 @@ Una feature solo importa el `index.ts` de otra. Reglas que verifican el hook y l
 - `presentation/` no importa el cliente de SQLite ni de Supabase: usa `application/`.
 - Nadie fuera de `supabase/functions/_shared/ia/` llama a `openrouter.ai`.
 
+## Datos en el teléfono (`shared/datos/`)
+
+- **Escribir:** `guardarFila(tabla, id, cambios)` desde una acción. Pone dueño y fechas. Modelo: `features/ajustes/application/acciones.ts`.
+- **Leer:** `useFilas(sql)` desde `application/consultas.ts`. La pantalla se actualiza sola.
+- **Solo se guarda lo que se conoce:** una columna sin valor queda vacía y el valor sugerido se pone al leer. Así un teléfono nuevo no pisa en la nube lo que aún no ha bajado.
+- **Un archivo por cuenta**, y otro para quien no tiene. Al entrar, lo registrado sin cuenta pasa a la cuenta. Al salir se borra, salvo que falte algo por subir.
+- **Ids calculados** para `dia` y `area_config` (`idDeDia`, `idDeArea`): dos teléfonos sin internet crean la misma fila.
+- **Conflictos:** gana el más reciente (trigger de Postgres). Quien sube detecta el reemplazo y deja un `aviso` de tipo `cambio_reemplazado`. Un dato que Postgres rechaza deja `cambio_rechazado` y no traba la cola.
+
 ## Contrato entre Hoy y las secciones
 
 Hoy no sabe de series ni de páginas. Cada sección implementa:
@@ -123,7 +132,7 @@ supabase/
 1. `PantallaSesion` → `registrarSerie({ejercicio, pesoKg, reps, rir})` en `gimnasio/application/acciones.ts`.
 2. Zod valida; `calcularUnoRmEstimado` (Epley con reps + RIR) da el 1RM de la serie.
 3. Se escribe en SQLite (`serie`) con UUID del teléfono; la pantalla se actualiza al instante.
-4. El servicio de sincronización sube la fila cuando hay red; Claude la ve después.
+4. La cola de PowerSync sube la fila a Supabase cuando hay red; Claude la ve después.
 
 ### Organiza tu día
 

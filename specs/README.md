@@ -24,6 +24,7 @@ Plantillas en [`_plantillas/`](_plantillas/). Reglas:
 | [005-supabase-nucleo](005-supabase-nucleo/spec.md) | R0 | En construcción: falta aplicarla en la nube |
 | [006-autenticacion](006-autenticacion/spec.md) | R0 | En construcción: falta probar Google y verla en un Android |
 | [007-prueba-local-first](007-prueba-local-first/spec.md) | R0 | Terminada: elige PowerSync |
+| [008-datos-y-acciones](008-datos-y-acciones/spec.md) | R0 | En construcción: falta probarla en un Android |
 
 NNN = número de etapa de [`docs/sesiones.md`](../docs/sesiones.md).
 

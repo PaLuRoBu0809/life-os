@@ -4,7 +4,7 @@ Revisado el 2026-12-26. Decisiones: ADR 0004 (núcleo + tablas por sección), 00
 
 ## Reglas para todas las tablas
 
-- `id uuid primary key` **generado en el teléfono** (sincronización idempotente). Si hay una sola fila por usuario (`perfil`, `config_avisos`), `id = user_id`.
+- `id uuid primary key` **generado en el teléfono** (sincronización idempotente). Si hay una sola fila por usuario (`perfil`, `config_avisos`), `id = user_id`. En `dia` y `area_config` el id se calcula con el usuario y la fecha o el área.
 - `user_id uuid not null references auth.users` + **RLS** con `user_id = auth.uid()` y prueba con dos usuarios.
 - `creado_en timestamptz`, `actualizado_en timestamptz` (lo pone el teléfono; gana el más reciente, con el trigger `conservar_mas_reciente`) y `borrado_en timestamptz null` (borrado lógico para que se sincronice).
 - El cliente puede leer, insertar y actualizar; **no** borrar filas. Sin sesión no hay acceso.
