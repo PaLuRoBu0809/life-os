@@ -6,7 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useAreasActivas } from '@/features/ajustes';
 import { NOMBRE_AREA } from '@/shared/areas/areas';
 import type { BloqueEnLinea, Tramo } from '@/shared/bloques/bloque';
-import type { BloqueDelDia } from '@/shared/bloques/proveedor';
+import { tituloDe, type BloqueDelDia } from '@/shared/bloques/proveedor';
 import { formatearFechaLarga } from '@/shared/fechas/fecha-corta';
 import { formatearMinuto } from '@/shared/fechas/hora';
 import { fechaLocal, minutoDelDia } from '@/shared/fechas/momento';
@@ -37,8 +37,6 @@ import { useDeshacer } from './usar-deshacer';
 
 /** Cuánto se ve por encima de la hora actual al abrir. */
 const AIRE_SOBRE_AHORA = 120;
-
-const tituloDe = ({ titulo, area }: BloqueDelDia): string => titulo ?? NOMBRE_AREA[area];
 
 const enLinea = (bloque: BloqueDelDia, focoId: string | null): BloqueEnLinea => ({
   id: bloque.id,

@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useState } from 'react';
 import { ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -16,19 +16,10 @@ type Props = {
   readonly alCrearCuenta: () => void;
   readonly alEditarPerfil: () => void;
   readonly alVolver: () => void;
-  /** Lo que ponen otras secciones. */
-  readonly children?: ReactNode;
 };
 
 /** Lo que abre el botón de perfil de Hoy. Notas, Metas y Ajustes se suman en sus etapas. Mockup: JdSinCuenta. */
-export function MenuDePerfil({
-  estado,
-  nombre,
-  alCrearCuenta,
-  alEditarPerfil,
-  alVolver,
-  children,
-}: Props) {
+export function MenuDePerfil({ estado, nombre, alCrearCuenta, alEditarPerfil, alVolver }: Props) {
   const { pendientes, ultimo } = useRespaldo();
   const [preguntando, setPreguntando] = useState(false);
   const cuenta = estado.tipo === 'con_cuenta' ? estado.cuenta : null;
@@ -67,7 +58,6 @@ export function MenuDePerfil({
         ) : (
           <Boton texto="Crear mi cuenta" alTocar={alCrearCuenta} />
         )}
-        {children}
       </ScrollView>
       <Dialogo
         visible={preguntando}

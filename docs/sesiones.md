@@ -134,7 +134,7 @@ Autenticar los MCP de `expo` y `supabase` con `/mcp` en una sesión interactiva 
 - **Lee:** esas historias, la decisión 3 de Hoy y el canvas "Hoy" (pasos de Organiza).
 - **Construye:** recorrido de 4 pasos antes de las 12:00 y versión corta después; energía y sueño; revisar plan; sugerencias de huecos usando `ProveedorDeBloques.sugerir` (vacío hasta que existan secciones); foco; Comenzar mi día, que programa los avisos (E10).
 - **Salida:** RNF-01 (Organiza ≤ 2 min); pruebas de la regla de mediodía.
-- **Traspaso:** —
+- **Traspaso:** feature `organiza`; `/` redirige a `/organiza` si toca (`useOrganizaPendiente`). Para que una sección proponga: `sugerir` en su `registrarProveedor`, con `PRIORIDAD`. `useDiaEnMarcha` corre en el layout de las pestañas: fija las horas de `dia` y reprograma cuando cambia un bloque. `programarRecordatorios` recuerda en el teléfono lo programado: con eso cuenta los que ya sonaron y entrega a la bandeja lo que no sonó, la próxima vez que se reprograma. La E35 debe pedir esa entrega al abrir la bandeja. Tocar un recordatorio abre la herramienta del bloque. Marcos de recorrido: `Marco` y `Opcion` en `shared/ui`. En pruebas se simula `usar-ahora` con `useAhora` **y** `ahoraMismo`. Decisiones provisionales en la spec 014. **Sin probar en un Android.**
 
 ## E15 · Gimnasio: configuración [R1.4]
 - **Historias:** HU-GYM-01..09, HU-AJU-07.

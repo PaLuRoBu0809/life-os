@@ -5,32 +5,39 @@ import { fechaLocal, minutoDelDia, momentoDelDia } from '@/shared/fechas/momento
 
 import {
   repartirRecordatorios,
-  type Recordatorio,
   type ReglasDeAvisos,
   type Reparto,
   type TipoDeRecordatorio,
 } from '../domain/programar';
-import type { ServicioDeNotificaciones } from './puertos';
+import type {
+  MemoriaDeAvisos,
+  Programado,
+  RecordatorioDelDia,
+  ServicioDeNotificaciones,
+} from './puertos';
 import { reglasDeFila, SQL_REGLAS, type FilaDeReglas } from './reglas';
 
-const EsquemaDeRecordatorio = z.strictObject({
+export const EsquemaDeRecordatorio = z.strictObject({
   id: z.string().min(1),
-  tipo: z.enum(['bloque', 'repasos', 'lectura', 'prueba'] satisfies TipoDeRecordatorio[]),
+  tipo: z.enum(['bloque', 'repasos', 'lectura'] satisfies TipoDeRecordatorio[]),
   minuto: z.int(),
-  titulo: z.string().trim().min(1).max(100),
+  titulo: z.string().trim().min(1).max(120),
   texto: z.string().trim().min(1).max(300),
 });
-type RecordatorioDelDia = z.infer<typeof EsquemaDeRecordatorio>;
 
-let servicio: ServicioDeNotificaciones | null = null;
+type Conexion = {
+  readonly telefono: ServicioDeNotificaciones;
+  readonly memoria: MemoriaDeAvisos;
+};
+let conexion: Conexion | null = null;
 
-function usarServicio(): ServicioDeNotificaciones {
-  if (!servicio) throw new Error('Falta llamar a prepararAvisos al abrir la app.');
-  return servicio;
+function usarConexion(): Conexion {
+  if (!conexion) throw new Error('Falta llamar a prepararAvisos al abrir la app.');
+  return conexion;
 }
 
-export function iniciarAvisos(nuevo: ServicioDeNotificaciones): void {
-  servicio = nuevo;
+export function iniciarAvisos(nueva: Conexion): void {
+  conexion = nueva;
 }
 
 const leerReglas = async (): Promise<ReglasDeAvisos> =>
@@ -38,72 +45,80 @@ const leerReglas = async (): Promise<ReglasDeAvisos> =>
 
 /** Pregunta por el permiso de Android la primera vez. `false`: los avisos irán a la bandeja (HU-AJU-05). */
 export async function pedirPermisoDeAvisos(): Promise<boolean> {
-  return usarServicio().pedirPermiso();
+  return usarConexion().telefono.pedirPermiso();
 }
 
-/**
- * Programa los recordatorios que faltan del día y reemplaza los que había. Lo que no puede sonar queda
- * en la bandeja (HU-HOY-18). Repetirlo con lo mismo no duplica nada.
- */
-export async function programarRecordatorios(
+/** Lo que no sonó entra a la bandeja cuando le llega la hora, no antes: el plan puede cambiar. */
+async function entregarABandeja(anterior: Programado, yaPaso: (minuto: number) => boolean) {
+  const { dueno } = usarBase();
+  for (const { id, tipo, titulo, texto, minuto } of anterior.aBandeja) {
+    if (!yaPaso(minuto)) continue;
+    await guardarFila('aviso', idDeRecordatorio(dueno, anterior.fecha, id), {
+      grupo: 'para_actuar',
+      tipo: `recordatorio_${tipo}`,
+      texto: `${titulo}. ${texto}`,
+    });
+  }
+}
+
+async function programar(
   recordatorios: readonly RecordatorioDelDia[],
   ahora: Date,
-  yaSonaron = 0,
 ): Promise<Reparto<RecordatorioDelDia>> {
-  const telefono = usarServicio();
+  const { telefono, memoria } = usarConexion();
   const validos = z.array(EsquemaDeRecordatorio).parse(recordatorios);
+  const fecha = fechaLocal(ahora);
+  const minuto = minutoDelDia(ahora);
+
+  const anterior = await memoria.leer();
+  const esDeHoy = anterior?.fecha === fecha;
+  if (anterior) await entregarABandeja(anterior, (suMinuto) => !esDeHoy || suMinuto <= minuto);
+  const yaSonaron = esDeHoy ? anterior.suenan.filter((previo) => previo.minuto <= minuto) : [];
+
   const reparto = repartirRecordatorios(validos, {
     reglas: await leerReglas(),
-    ahora: minutoDelDia(ahora),
-    yaSonaron,
+    ahora: minuto,
+    yaSonaron: yaSonaron.length,
   });
   const permitido = reparto.suenan.length === 0 || (await telefono.pedirPermiso());
   const { suenan, aBandeja } = permitido ? reparto : pasarTodoABandeja(reparto);
 
   await telefono.reemplazar(
-    suenan.map(({ id, titulo, texto, minuto }) => ({
-      id,
-      titulo,
-      texto,
-      momento: momentoDelDia(ahora, minuto),
+    suenan.map(({ minuto: suMinuto, ...aviso }) => ({
+      ...aviso,
+      momento: momentoDelDia(ahora, suMinuto),
     })),
   );
-  const { dueno } = usarBase();
-  for (const { recordatorio } of aBandeja) {
-    await guardarFila('aviso', idDeRecordatorio(dueno, fechaLocal(ahora), recordatorio.id), {
-      grupo: 'para_actuar',
-      tipo: `recordatorio_${recordatorio.tipo}`,
-      texto: recordatorio.texto,
-    });
-  }
+  await memoria.guardar({
+    fecha,
+    suenan: [...yaSonaron, ...suenan.map(({ id, minuto: suMinuto }) => ({ id, minuto: suMinuto }))],
+    aBandeja: aBandeja.map(({ recordatorio }) => recordatorio),
+  });
   return { suenan, aBandeja };
 }
 
-const pasarTodoABandeja = <R extends Recordatorio>({
+let turno: Promise<unknown> = Promise.resolve();
+
+/**
+ * Programa los recordatorios que faltan del día y reemplaza los que había (HU-HOY-18). Recibe el día
+ * completo. Repetirlo con lo mismo no duplica nada; dos llamadas seguidas esperan su turno.
+ */
+export function programarRecordatorios(
+  recordatorios: readonly RecordatorioDelDia[],
+  ahora: Date,
+): Promise<Reparto<RecordatorioDelDia>> {
+  const resultado = turno.then(() => programar(recordatorios, ahora));
+  turno = resultado.catch(() => undefined);
+  return resultado;
+}
+
+const pasarTodoABandeja = ({
   suenan,
   aBandeja,
-}: Reparto<R>): Reparto<R> => ({
+}: Reparto<RecordatorioDelDia>): Reparto<RecordatorioDelDia> => ({
   suenan: [],
   aBandeja: [
     ...suenan.map((recordatorio) => ({ recordatorio, motivo: 'sin_permiso' as const })),
     ...aBandeja,
   ],
 });
-
-/** Entre uno y dos minutos: da tiempo de salir de la app para verlo llegar. */
-const ESPERA_PRUEBA = 2;
-
-/** Provisional: comprueba los recordatorios de punta a punta hasta que haya bloques (E14). */
-export const probarRecordatorio = (ahora: Date): Promise<Reparto<RecordatorioDelDia>> =>
-  programarRecordatorios(
-    [
-      {
-        id: 'prueba',
-        tipo: 'prueba',
-        minuto: minutoDelDia(ahora) + ESPERA_PRUEBA,
-        titulo: 'Recordatorio de prueba',
-        texto: 'Así te avisará Life OS antes de cada bloque.',
-      },
-    ],
-    ahora,
-  );

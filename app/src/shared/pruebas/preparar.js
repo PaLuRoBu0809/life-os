@@ -44,6 +44,14 @@ jest.mock('expo-notifications', () => {
       return pedido.identifier;
     }),
     getAllScheduledNotificationsAsync: async () => [...programadas.values()],
+    // El último recordatorio que se tocó: `global.recordatorioTocado` (id del bloque).
+    useLastNotificationResponse: () => {
+      const id = globalThis.recordatorioTocado;
+      return id
+        ? { notification: { request: { content: { data: { tipo: 'bloque', id } } } } }
+        : null;
+    },
+    clearLastNotificationResponse: () => void (globalThis.recordatorioTocado = undefined),
   };
 });
 

@@ -1,3 +1,19 @@
-export { asegurarDia, crearBloque, leerBloque, moverBloque } from './application/acciones';
+export {
+  asegurarDia,
+  comenzarDia,
+  crearBloque,
+  ENERGIAS,
+  guardarLlegada,
+  leerBloque,
+  moverBloque,
+  pasarAManana,
+  type Energia,
+} from './application/acciones';
+export { useBloquesDelDia, useDia, type Dia } from './application/consultas';
+export { recordatoriosDe, useDiaEnMarcha } from './application/recordatorios';
+export { estaAbierto, tiempoUtil } from './domain/dia';
+export { huecosLibres } from './domain/huecos';
+export { HojaAjustar } from './presentation/hoja-ajustar';
+export { HojaHueco } from './presentation/hoja-hueco';
 export { PantallaBloque } from './presentation/pantalla-bloque';
 export { PantallaHoy } from './presentation/pantalla-hoy';

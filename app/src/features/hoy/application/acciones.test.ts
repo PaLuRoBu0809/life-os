@@ -6,10 +6,13 @@ import { abrirDePrueba } from '@/shared/pruebas/sqlite';
 import {
   asegurarDia,
   cerrarBloque,
+  comenzarDia,
   crearBloque,
   devolverBloque,
+  guardarLlegada,
   leerBloque,
   moverBloque,
+  pasarAManana,
   pasarAOtroDia,
   registrarHecho,
 } from './acciones';
@@ -101,4 +104,22 @@ it('lo que se registra queda hecho a su hora (HU-HOY-12)', async () => {
   const id = await registrarHecho({ fecha: FECHA, tramo: TRAMO, area: 'proyectos' });
   expect(await leerBloque(id)).toMatchObject({ ...TRAMO, estado: 'hecho', resumen: 'Hecho' });
   expect((await fila(id)).origen).toBe('registro_rapido');
+});
+
+it('guarda cómo llega y el foco, y no borra lo que no se respondió (HU-HOY-02, 05 y 06)', async () => {
+  const dia = () => usarBase().base.getOptional('select energia, horas_sueno, estado from dia');
+  await guardarLlegada(FECHA, {});
+  expect(await dia()).toBeNull();
+  await guardarLlegada(FECHA, { energia: 'baja', sueno: 6.5 });
+  await guardarLlegada(FECHA, { energia: 'normal' });
+  await comenzarDia(FECHA, null);
+  expect(await dia()).toEqual({ energia: 'normal', horas_sueno: 6.5, estado: 'en_curso' });
+});
+
+it('pasar a mañana busca el primer rato libre si su hora está ocupada', async () => {
+  await guardarFila('perfil', usarBase().dueno, { hora_despertar: '06:00', hora_cierre: '21:00' });
+  const crear = (fecha: string) => crearBloque({ fecha, tramo: TRAMO, area: 'lectura' });
+  await crear('2026-12-29');
+  const nuevo = (await pasarAManana(await crear(FECHA))) ?? '';
+  expect(await leerBloque(nuevo)).toMatchObject({ fecha: '2026-12-29', inicio: 495, fin: 570 });
 });

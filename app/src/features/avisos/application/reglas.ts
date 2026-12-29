@@ -3,6 +3,8 @@ import { leerHora } from '@/shared/fechas/hora';
 
 import {
   ANTICIPACION_POR_DEFECTO,
+  repartirRecordatorios,
+  type Recordatorio,
   REGLAS_POR_DEFECTO,
   type ReglasDeAvisos,
 } from '../domain/programar';
@@ -27,3 +29,10 @@ export const reglasDeFila = (fila: FilaDeReglas | null | undefined): AjustesDeAv
 /** Las que rigen ahora, para mostrarlas. */
 export const useReglasDeAvisos = (): AjustesDeAvisos =>
   reglasDeFila(useFilas<FilaDeReglas>(SQL_REGLAS)?.[0]);
+
+/** Cuántos de estos van a sonar, para contarlo antes de comenzar el día. */
+export const cuantosSuenan = (
+  recordatorios: readonly Recordatorio[],
+  reglas: ReglasDeAvisos,
+  ahora: number,
+): number => repartirRecordatorios(recordatorios, { reglas, ahora, yaSonaron: 0 }).suenan.length;

@@ -26,6 +26,7 @@ module.exports = {
     'react-native-gesture-handler/jestSetup.js',
     '<rootDir>/src/shared/pruebas/preparar.js',
   ],
+  setupFilesAfterEnv: ['<rootDir>/src/shared/pruebas/esperar.js'],
   moduleNameMapper: {
     // Los estilos los compila Metro; en las pruebas no hacen falta.
     '\\.css$': '<rootDir>/src/shared/pruebas/estilos-vacios.js',
