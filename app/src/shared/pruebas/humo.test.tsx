@@ -53,6 +53,15 @@ describe('arranque de la app', () => {
     expect(screen).toHavePathname('/');
   });
 
+  it('muestra el día de hoy vacío y programa un recordatorio de prueba', async () => {
+    await abrirApp();
+    expect(await screen.findByRole('header', { name: 'Hoy' })).toBeTruthy();
+    expect(screen.getByText('Aún no tienes bloques.')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: 'Probar un recordatorio' }));
+    // Según la hora en que corra la prueba, suena o cae en silencio.
+    expect(await screen.findByText(/^(Sonará a las|No va a sonar)/)).toBeTruthy();
+  });
+
   it('en desarrollo abre la muestra de componentes', async () => {
     await abrirApp('/muestra');
     await waitFor(() => expect(screen.getAllByRole('tab')).toHaveLength(5));

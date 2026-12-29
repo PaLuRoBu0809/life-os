@@ -129,7 +129,7 @@ Las notas de lectura son filas de `nota` con `tipo_lectura` (`cita`, `idea`, `pr
 | % del OKR | promedio simple del avance de sus resultados clave | `vectores-okr.json` (nuevo) |
 | Estado de meta | avance ÷ esperado a hoy, con umbrales 90 / 70 | `vectores-metas.json` (nuevo) |
 | Páginas necesarias por día | páginas pendientes del periodo ÷ días restantes | `vectores-lectura.json` (nuevo) |
-| Límite de avisos | primeros 5 del día fuera de 22–06 suenan; el resto va a la bandeja | `vectores-avisos.json` (nuevo) |
+| Límite de avisos | primeros 5 del día fuera de 22–06 suenan; el resto va a la bandeja | `vectores-avisos.json` |
 | Próximo repaso | FSRS (`ts-fsrs`) con la retención deseada | pruebas de `ts-fsrs` |
 
 Los vectores `vectores-estudio.json` y `vectores-kpis.json` son de la versión anterior y se revisan en R1.

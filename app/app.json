@@ -15,7 +15,8 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "co.lifeos.app"
+      "package": "co.lifeos.app",
+      "permissions": ["android.permission.USE_EXACT_ALARM"]
     },
     "plugins": [
       "expo-router",
@@ -25,6 +26,14 @@
           "backgroundColor": "#F6F5F2",
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 76
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/images/android-icon-monochrome.png",
+          "color": "#17171A",
+          "enableRemoteNotifications": false
         }
       ],
       "expo-secure-store",

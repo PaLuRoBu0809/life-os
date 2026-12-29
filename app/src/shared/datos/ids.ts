@@ -13,6 +13,9 @@ export const nuevoId = (): string => globalThis.crypto.randomUUID();
  */
 export const idDeDia = (dueno: string, fecha: string): string => v5(`dia:${fecha}`, dueno);
 export const idDeArea = (dueno: string, area: string): string => v5(`area_config:${area}`, dueno);
+/** El aviso de un recordatorio que no sonó: volver a programar el día no lo repite. */
+export const idDeRecordatorio = (dueno: string, fecha: string, id: string): string =>
+  v5(`recordatorio:${fecha}:${id}`, dueno);
 
 type FilaSuelta = { readonly id: string } & Readonly<Record<string, unknown>>;
 

@@ -10,10 +10,12 @@ import * as SplashScreen from 'expo-splash-screen';
 import { useCallback, useEffect, useState } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { prepararAvisos } from '@/features/avisos';
 import { prepararCuenta, useEstadoDeCuenta } from '@/features/cuenta';
 import { Aviso } from '@/shared/ui';
 
 SplashScreen.preventAutoHideAsync();
+prepararAvisos();
 
 export default function LayoutRaiz() {
   const [cargadas, error] = useFonts({

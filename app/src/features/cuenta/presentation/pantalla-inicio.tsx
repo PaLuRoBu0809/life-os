@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -15,10 +15,12 @@ type Props = {
   readonly nombre: string | null;
   readonly alCrearCuenta: () => void;
   readonly alEditarPerfil: () => void;
+  /** Lo del día, que ponen otras features. */
+  readonly children?: ReactNode;
 };
 
 /** Provisional: Hoy la reemplaza en la E12 y la cuenta pasa a Ajustes en la E40. Mockup: JdSinCuenta. */
-export function PantallaInicio({ estado, nombre, alCrearCuenta, alEditarPerfil }: Props) {
+export function PantallaInicio({ estado, nombre, alCrearCuenta, alEditarPerfil, children }: Props) {
   const { pendientes, ultimo } = useRespaldo();
   const [preguntando, setPreguntando] = useState(false);
   const cuenta = estado.tipo === 'con_cuenta' ? estado.cuenta : null;
@@ -57,6 +59,7 @@ export function PantallaInicio({ estado, nombre, alCrearCuenta, alEditarPerfil }
         ) : (
           <Boton texto="Crear mi cuenta" alTocar={alCrearCuenta} />
         )}
+        {children}
       </ScrollView>
       <Dialogo
         visible={preguntando}

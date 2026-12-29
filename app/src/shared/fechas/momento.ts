@@ -7,6 +7,13 @@ export function formatearHora(momento: Date): string {
   return `${horas % 12 || 12}:${minutos} ${horas < 12 ? 'am' : 'pm'}`;
 }
 
+export const minutoDelDia = (momento: Date): number =>
+  momento.getHours() * 60 + momento.getMinutes();
+
+/** El momento en que cae un minuto de ese día. Pasado 1440, sigue en el día siguiente. */
+export const momentoDelDia = (dia: Date, minuto: number): Date =>
+  new Date(dia.getFullYear(), dia.getMonth(), dia.getDate(), 0, minuto);
+
 /** Día del calendario del teléfono, `AAAA-MM-DD`. `toISOString` daría el día en UTC. */
 export const fechaLocal = (momento: Date): string =>
   [

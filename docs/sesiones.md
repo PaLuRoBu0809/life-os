@@ -104,7 +104,7 @@ Autenticar los MCP de `expo` y `supabase` con `/mcp` en una sesión interactiva 
 - **Lee:** ADR 0018 y la skill `notificaciones-push` (corregirla si contradice al ADR 0018).
 - **Construye:** `avisos/domain/programar.ts` (límite 5, silencio 22–06, el resto a la bandeja) con `contracts/vectores-avisos.json` generado por código; adaptador con `expo-notifications`.
 - **Salida (cierre R0):** en el Android aparece "Hola, <nombre>" con la línea vacía de hoy y una notificación de prueba programada que respeta el silencio. CI y gate en verde.
-- **Traspaso:** —
+- **Traspaso:** todo recordatorio pasa por `programarRecordatorios` (`features/avisos`), que recibe **el día completo** y reemplaza lo programado. Para la E14: guardar cuántos sonaron ya (`yaSonaron`; hoy vale 0), llamarla al cambiar un bloque, y decidir si el aviso entra a la bandeja al programar (como ahora) o a su hora. Falta también abrir la herramienta del bloque al tocar la notificación. `PantallaInicio`, `LineaDeHoy` y `ProbarRecordatorio` son provisionales (E12 y E14). **Sin probar en un Android**: necesita el build de la E9.
 
 # R1 · Hoy + Gimnasio
 

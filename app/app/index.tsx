@@ -1,7 +1,9 @@
 import { Redirect, router } from 'expo-router';
 
 import { usePerfil } from '@/features/ajustes';
+import { ProbarRecordatorio } from '@/features/avisos';
 import { PantallaInicio, useEstadoDeCuenta } from '@/features/cuenta';
+import { LineaDeHoy } from '@/features/hoy';
 
 export default function RutaInicial() {
   const estado = useEstadoDeCuenta();
@@ -14,6 +16,9 @@ export default function RutaInicial() {
       nombre={perfil?.nombre ?? null}
       alCrearCuenta={() => router.push('/cuenta')}
       alEditarPerfil={() => router.push('/perfil')}
-    />
+    >
+      <ProbarRecordatorio />
+      <LineaDeHoy />
+    </PantallaInicio>
   );
 }
