@@ -38,7 +38,7 @@ jobs:
           node-version: lts/*
           cache: npm
           cache-dependency-path: app/package-lock.json
-      - uses: expo/expo-github-action@v8
+      - uses: expo/expo-github-action@v9
         if: steps.hay.outputs.si == 'true'
         with:
           eas-version: latest
@@ -47,7 +47,7 @@ jobs:
         if: steps.hay.outputs.si == 'true'
       - name: Publicar vista previa y comentar en el PR
         if: steps.hay.outputs.si == 'true'
-        uses: expo/expo-github-action/preview@v8
+        uses: expo/expo-github-action/preview@v9
         with:
           working-directory: app
           # Desde el SDK 55 `--environment` es obligatorio: de ahí salen las variables EXPO_PUBLIC_*.
