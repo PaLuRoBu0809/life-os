@@ -150,6 +150,17 @@ jobs:
           npx supabase@$SUPABASE_CLI gen types typescript --workdir .. > src/shared/supabase/tipos.ts
           npx prettier --write src/shared/supabase/tipos.ts > /dev/null
           git diff --exit-code src/shared/supabase/tipos.ts
+      # Auth arranca con las plantillas de fábrica y carga las nuestras unos segundos después.
+      - name: Esperar la plantilla del correo
+        if: steps.hay.outputs.si == 'true'
+        run: |
+          for _ in $(seq 60); do
+            LISTAS=$(docker logs supabase_auth_life-os 2>&1 | grep -cE 'reloaded template type: (confirmation|magic_link)"' || true)
+            if [ "$LISTAS" -ge 2 ]; then exit 0; fi
+            sleep 1
+          done
+          docker logs supabase_auth_life-os 2>&1 | grep -i template | tail -20
+          echo "Auth no cargó supabase/templates/codigo.html"; exit 1
       - name: Pruebas de integración
         if: steps.hay.outputs.si == 'true'
         working-directory: app
