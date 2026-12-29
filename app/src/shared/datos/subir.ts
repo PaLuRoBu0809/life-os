@@ -9,6 +9,9 @@ import { buscarReemplazo, textoDeRechazo, textoDeReemplazo } from './reemplazo';
 type Version = { readonly actualizado_en: string };
 type Aviso = { readonly clave: string; readonly tipo: string; readonly texto: string };
 
+/** Nadie los edita: los calcula la app, y si dos teléfonos difieren se rehacen. */
+const SIN_AVISO: readonly string[] = ['aviso', 'resumen_dia'];
+
 /** Datos que Postgres nunca aceptará (clases 22 y 23). Reintentar bloquearía para siempre lo que viene detrás. */
 const esRechazoDefinitivo = ({ code }: PostgrestError): boolean => /^2[23]/.test(code ?? '');
 
@@ -113,7 +116,7 @@ export const crearSubida =
         ...(local ? [local.actualizado_en] : []),
       ];
       const aviso = await subirCambio(cliente, dueno, cambio, deEsteTelefono);
-      if (aviso && cambio.table !== 'aviso') await avisar(database, dueno, aviso);
+      if (aviso && !SIN_AVISO.includes(cambio.table)) await avisar(database, dueno, aviso);
     }
     await transaccion.complete();
   };

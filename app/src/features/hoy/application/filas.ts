@@ -19,6 +19,13 @@ export const SQL_ULTIMOS_BLOQUES = `select ${COLUMNAS}
 
 export const SQL_BLOQUE = `select ${COLUMNAS} where bloque.id = ? and bloque.borrado_en is null`;
 
+/** Todos, también los movidos y quitados: que falte uno también cambia el resumen. */
+export const SQL_BLOQUES_DESDE = `select ${COLUMNAS}
+  where dia.fecha between ? and ? and bloque.borrado_en is null order by bloque.inicio, bloque.fin`;
+
+export const SQL_VERSIONES_DESDE = `select bloque.id, bloque.actualizado_en from bloque
+  join dia on dia.id = bloque.dia_id where dia.fecha between ? and ? order by bloque.id`;
+
 export function leerResultado(texto: string | null): Readonly<Record<string, unknown>> {
   if (!texto) return {};
   const leido: unknown = JSON.parse(texto);
@@ -26,7 +33,7 @@ export function leerResultado(texto: string | null): Readonly<Record<string, unk
 }
 
 export function bloqueDeFila(fila: FilaDeBloque): BloqueDelDia {
-  const { resumen } = leerResultado(fila.resultado);
+  const { resumen, detalle, minutos, motivo } = leerResultado(fila.resultado);
   return {
     id: fila.id,
     fecha: fila.fecha,
@@ -39,5 +46,9 @@ export function bloqueDeFila(fila: FilaDeBloque): BloqueDelDia {
     objetoTipo: fila.objeto_tipo,
     objetoId: fila.objeto_id,
     resumen: typeof resumen === 'string' ? resumen : null,
+    detalle: typeof detalle === 'string' ? detalle : null,
+    minutos: typeof minutos === 'number' ? minutos : null,
+    noHecho: motivo === 'no_hecho',
+    delPlan: fila.origen !== 'registro_rapido',
   };
 }

@@ -3,6 +3,8 @@ import { createClient } from '@supabase/supabase-js';
 
 import { abrirDePrueba } from '../pruebas/sqlite';
 import { crearDosUsuarios, type UsuarioDePrueba } from '../pruebas/usuarios';
+import { cerrarDiasPasados, guardarResumenes } from '@/features/hoy/application/cierre';
+
 import { useBaseAbierta, type Base } from './base';
 import { crearConexion } from './conectar';
 import { guardarFila } from './guardar';
@@ -47,6 +49,8 @@ function crearTelefono(usuario: UsuarioDePrueba, token: string) {
       red.hay = false;
       await base.disconnect();
     },
+    /** Las acciones que siguen ocurren en este teléfono. */
+    usar: () => useBaseAbierta.setState({ abierta: { base, dueno: usuario.id } }),
     /** Escribe como lo haría una acción en este teléfono. */
     guardar: async (...datos: Parameters<typeof guardarFila>) => {
       useBaseAbierta.setState({ abierta: { base, dueno: usuario.id } });
@@ -160,6 +164,43 @@ it('editar por turnos en dos teléfonos no avisa nada', async () => {
   await dos.guardar('perfil', a.id, { nombre: 'Segundo' });
   await hasta(async () => (await nombreEn(uno.base)) === 'Segundo');
   expect(await avisosEn(uno.base)).toEqual([]);
+});
+
+it('la medianoche en un teléfono sin red no pisa lo que se cerró en otro (HU-HOY-15)', async () => {
+  const id = nuevoId();
+  const uno = crearTelefono(a, tokenA);
+  const dos = crearTelefono(a, tokenA);
+  await uno.guardar('dia', dia(), { fecha: FECHA });
+  await uno.guardar('bloque', id, { ...bloque(9), estado: 'planeado' });
+  uno.conectar();
+  dos.conectar();
+  await hasta(async () => (await contar(dos.base, 'bloque')) === 1);
+  await dos.cortar();
+
+  uno.usar();
+  await uno.guardar('bloque', id, { estado: 'hecho', resultado: '{"minutos":52}' });
+  await guardarResumenes(FECHA);
+  await subio(uno.base);
+
+  dos.usar();
+  await cerrarDiasPasados(new Date(2026, 11, 29, 0, 5));
+  await guardarResumenes('2026-12-29');
+  dos.conectar();
+  await subio(dos.base);
+
+  for (const { base } of [uno, dos]) {
+    await hasta(async () => {
+      const fila = await base.get<{ estado: string }>('select estado from bloque');
+      const resumen = await base.getOptional<{ hechos: number }>('select hechos from resumen_dia');
+      return fila.estado === 'hecho' && resumen?.hechos === 1;
+    });
+    expect(await avisosEn(base)).toEqual([]);
+  }
+  const { data } = await a.cliente.from('resumen_dia').select('minutos, areas').single();
+  expect(data).toEqual({
+    minutos: 52,
+    areas: { gimnasio: expect.objectContaining({ hechos: 1, minutos: 52 }) },
+  });
 });
 
 it('un dato que la nube no acepta se avisa y no traba lo que sigue', async () => {

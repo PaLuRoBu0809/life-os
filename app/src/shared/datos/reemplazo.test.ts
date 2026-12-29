@@ -32,6 +32,11 @@ describe('buscarReemplazo', () => {
     });
   });
 
+  it('no avisa si perdió algo que la app guardó sola', () => {
+    const mia = '2026-12-28T10:00:00.001Z';
+    expect(buscar({ mia, enLaNube: V2, aceptado: false })).toBeNull();
+  });
+
   it('repetir una subida no parece un cambio de otro teléfono', () => {
     expect(buscar({ enLaNube: V3 })).toBeNull();
     expect(buscar({ mia: V2, enLaNube: V3, aceptado: false, deEsteTelefono: [V2, V3] })).toBeNull();

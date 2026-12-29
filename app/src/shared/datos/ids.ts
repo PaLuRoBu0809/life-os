@@ -12,9 +12,9 @@ export const nuevoId = (): string => globalThis.crypto.randomUUID();
  * internet crean la misma fila en vez de dos que chocan al subir.
  */
 export const idDeDia = (dueno: string, fecha: string): string => v5(`dia:${fecha}`, dueno);
-/** Lo mismo para las tablas de Gimnasio que tienen una fila por fecha. */
+/** Lo mismo para las demás tablas que tienen una fila por fecha. */
 export const idPorFecha = (
-  tabla: 'ciclo_dia' | 'fase_gym' | 'medida_cuerpo',
+  tabla: 'ciclo_dia' | 'fase_gym' | 'medida_cuerpo' | 'resumen_dia',
   dueno: string,
   fecha: string,
 ): string => v5(`${tabla}:${fecha}`, dueno);
@@ -44,6 +44,7 @@ export function idParaDueno(tabla: NombreDeTabla, fila: FilaSuelta, dueno: strin
     case 'ciclo_dia':
     case 'fase_gym':
     case 'medida_cuerpo':
+    case 'resumen_dia':
       return idPorFecha(tabla, dueno, String(fila.fecha));
     case 'area_config':
       return idDeArea(dueno, String((fila as Partial<Fila<'area_config'>>).area));

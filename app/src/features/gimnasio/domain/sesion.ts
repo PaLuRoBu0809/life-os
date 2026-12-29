@@ -60,6 +60,26 @@ export function buscarRecord({ ejercicio, series, marca }: EjercicioEnSesion): R
   return { ejercicioId: ejercicio.id, nombre: ejercicio.nombre, unoRm: mejor.unoRm, antes: marca };
 }
 
+/** La marca del día: el récord que más subió o, sin récords, el 1RM más alto. `null`: nada da 1RM. */
+export function mejorMarca(
+  ejercicios: readonly EjercicioEnSesion[],
+): { readonly nombre: string; readonly unoRm: number; readonly esRecord: boolean } | null {
+  const [record] = ejercicios
+    .map(buscarRecord)
+    .filter((uno) => uno !== null)
+    .sort((a, b) => b.unoRm / b.antes - a.unoRm / a.antes);
+  if (record) return { nombre: record.nombre, unoRm: record.unoRm, esRecord: true };
+  const [mejor] = ejercicios
+    .map(({ ejercicio, series }) => ({
+      nombre: ejercicio.nombre,
+      unoRm: mejorUnoRm(series)?.unoRm ?? 0,
+      esRecord: false,
+    }))
+    .filter(({ unoRm }) => unoRm > 0)
+    .sort((a, b) => b.unoRm - a.unoRm);
+  return mejor ?? null;
+}
+
 export type ResumenDeSesion = {
   readonly hechos: number;
   readonly total: number;

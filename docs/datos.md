@@ -38,7 +38,7 @@ erDiagram
 | `perfil` | Datos de la cuenta | `nombre`, `zona_horaria`, `hora_despertar`, `hora_cierre` (21:00), `horario_fin_semana jsonb`, `hora_limite_organiza` (12:00), `primer_uso jsonb` (pasos hechos y saltados), `unidad_peso`, `formato_hora`, `primer_dia_semana` | HU-AJU-01, 03, 06, 12, 14, 17, HU-HOY-01 |
 | `area_config` | Áreas activas y su color | `area`, `estado` (`activa`, `pausa`, `apagada`), `color`, `pausada_desde` | HU-AJU-02, 13, 16 |
 | `dia` | Un día del usuario | `fecha`, `estado` (`pendiente`, `en_curso`, `cerrado`), `energia` (`baja`, `normal`, `alta`), `horas_sueno`, `bloque_foco_id`, `idea_aplicada bool`, `hora_despertar`, `hora_cierre`, `hora_limite_organiza` (las de ese día; vacías = las del perfil), `cerrado_en` | HU-HOY-01..06, 13..15 |
-| `bloque` | La unidad del calendario | `dia_id`, `inicio`, `fin`, `area`, `titulo` (lo que se ve en Hoy), `objeto_tipo`, `objeto_id`, `estado` (`planeado`, `en_curso`, `hecho`, `parcial`, `sin_cerrar`, `movido`, `quitado`), `resultado jsonb` (`resumen`: el texto que muestra Hoy; `motivo`: `no_hecho` si se marcó "No lo hice"), `origen` (`plan`, `sugerencia`, `registro_rapido`), `id_evento_google` | HU-HOY-03, 07..12 |
+| `bloque` | La unidad del calendario | `dia_id`, `inicio`, `fin`, `area`, `titulo` (lo que se ve en Hoy), `objeto_tipo`, `objeto_id`, `estado` (`planeado`, `en_curso`, `hecho`, `parcial`, `sin_cerrar`, `movido`, `quitado`), `resultado jsonb` (`resumen`: el texto que muestra Hoy; `detalle`: el del resumen de noche; `minutos`: tiempo real, si se midió; `motivo`: `no_hecho` si se marcó "No lo hice"), `origen` (`plan`, `sugerencia`, `registro_rapido`), `id_evento_google` | HU-HOY-03, 07..12 |
 | `evento_externo` | Eventos leídos de Google (solo lectura) | `calendario_id`, `id_google`, `titulo`, `inicio`, `fin`, `actualizado_google` | HU-HOY-21, 22, 24 |
 | `aviso` | Bandeja | `grupo` (`para_actuar`, `logros`), `tipo`, `texto`, `ruta`, `visto_en` (se borra a los 30 días) | HU-HOY-19, HU-AJU-19 |
 | `config_avisos` | Ajustes de avisos | `tipos jsonb`, `anticipacion_min` (5), `limite_diario` (5), `silencio_desde` (22:00), `silencio_hasta` (06:00) | HU-HOY-18, 20 |
@@ -104,7 +104,7 @@ Las notas de lectura son filas de `nota` con `tipo_lectura` (`cita`, `idea`, `pr
 
 | Tabla | Qué guarda |
 |---|---|
-| `resumen_dia` | por área: bloques planeados y cumplidos, horas, resultado clave del día; `version_formula` |
+| `resumen_dia` | Una fila por fecha: `planeados`, `hechos`, `parciales`, `cumplimiento` (%), `minutos`, `areas jsonb` (lo mismo por área y `resultado`, un texto corto) y `version_formula`. Se rehace cuando cambia un bloque de los últimos 28 días |
 | `resumen_semana` | lo mismo por semana + diagnóstico de una línea + flechas contra la anterior |
 | `estado_meta` | por meta de cualquier sección: `avance`, `esperado_hoy`, `estado` (`a_tiempo` ≥ 90 %, `en_riesgo` 70–90 %, `atrasada` < 70 %) |
 | `proposito` | visión de vida opcional (hasta 3), `meta_enlace` a una meta |
@@ -128,6 +128,7 @@ Las notas de lectura son filas de `nota` con `tipo_lectura` (`cita`, `idea`, `pr
 | 1RM estimado | `peso × (1 + (reps + RIR) / 30)`; por ejercicio y día se toma la serie con el mayor; no cuenta si reps + RIR > 12 ni con peso corporal | `vectores-fuerza.json` |
 | Volumen | `Σ peso × reps` de las series | `vectores-fuerza.json` |
 | Serie efectiva | `rir ≤ umbral` (3 por defecto) | `vectores-fuerza.json` |
+| Números del día | `cumplimiento = (hechos + 0,5 × parciales) ÷ planeados`; lo registrado aparte suma tiempo, no plan; sin cerrar cuenta lo planeado en proyectos y aprendizaje | `vectores-dia.json` |
 | Constancia | bloques `hecho` (+ 0,5 × `parcial`) ÷ bloques planeados, últimos 28 días; días sin plan y áreas en pausa no cuentan | `vectores-constancia.json` |
 | % del OKR | promedio simple del avance de sus resultados clave | `vectores-okr.json` (nuevo) |
 | Estado de meta | avance ÷ esperado a hoy, con umbrales 90 / 70 | `vectores-metas.json` (nuevo) |

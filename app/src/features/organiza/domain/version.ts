@@ -9,12 +9,15 @@ type Situacion = {
   readonly ahora: number;
   /** Hasta qué hora sale completa (12:00 de fábrica, editable). */
   readonly limite: number;
+  /** Desde esta hora el día se cierra: ya no se organiza (HU-HOY-13). */
+  readonly cierre: number;
   /** Sin áreas no hay nada que organizar. */
   readonly conAreas: boolean;
 };
 
 /** Qué Organiza tu día toca al abrir la app; `null` si ninguno (HU-HOY-01). */
-export function versionDe({ estado, ahora, limite, conAreas }: Situacion): Version | null {
-  if (!conAreas || estado !== 'pendiente' || ahora < FIN_DE_LA_MADRUGADA) return null;
+export function versionDe({ estado, ahora, limite, cierre, conAreas }: Situacion): Version | null {
+  if (!conAreas || estado !== 'pendiente') return null;
+  if (ahora < FIN_DE_LA_MADRUGADA || ahora >= cierre) return null;
   return ahora < limite ? 'completa' : 'corta';
 }

@@ -242,11 +242,20 @@ describe('la sesión de gimnasio', () => {
         texto: 'Récord en Press de banca: 1RM 58,1 kg, antes 55,3 kg.',
       },
     ]);
-    expect(await leerBloquesDelDia('2027-01-01')).toMatchObject([{ resumen: '1 de 3 · 1 récord' }]);
+    expect(await leerBloquesDelDia('2027-01-01')).toMatchObject([
+      {
+        resumen: '1 de 3 · 1 récord',
+        detalle: expect.stringMatching(
+          /^1 de 3 ejercicios · \d series? · récord en Press de banca, 58,1 kg$/,
+        ),
+        minutos: expect.any(Number),
+      },
+    ]);
   });
 
   it('corregir una sesión terminada quita el récord que ya no lo es', async () => {
     await abrirApp('/');
+    await tocar('Ver el día');
     await tocar(/^Torso, /);
     await tocar('Corregir');
     await tocar(/^Press de banca, hecho/);

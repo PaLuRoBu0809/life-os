@@ -6,6 +6,7 @@ import {
   elQueSigue,
   finDeSesion,
   medirDescanso,
+  mejorMarca,
   precargar,
   resumirSesion,
   type EjercicioEnSesion,
@@ -39,6 +40,18 @@ describe('cuál sigue', () => {
     expect(elQueSigue(conC, 'c')?.ejercicio.id).toBe('b');
     expect(elQueSigue([crear('a', [m(1, 1)])])).toBeNull();
   });
+});
+
+it('la mejor marca es el récord que más subió o, sin récords, el 1RM más alto', () => {
+  const pesado = crear('pierna', [m(100, 5)], { marca: 200 });
+  expect(mejorMarca([crear('curl', [m(10, 8)]), pesado])).toEqual({
+    nombre: 'pierna',
+    unoRm: 120,
+    esRecord: false,
+  });
+  const record = crear('curl', [m(10, 8)], { marca: 12 });
+  expect(mejorMarca([pesado, record])).toMatchObject({ nombre: 'curl', esRecord: true });
+  expect(mejorMarca([crear('fondos', [m(0, 12)])])).toBeNull();
 });
 
 it('precarga el objetivo; si no, lo mejor de la última vez; si no, la serie anterior', () => {

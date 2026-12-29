@@ -10,11 +10,13 @@ export function marcarHora(anterior: string | null, ahora = Date.now()): string 
 /**
  * La única forma de escribir en el teléfono. Crea la fila o cambia solo las columnas recibidas.
  * Lo que no se conoce se deja sin escribir: así no pisa en la nube un valor que aún no ha bajado.
+ * `ahora` es para lo que la app guarda sola: con una hora anterior, pierde contra lo que hizo la persona.
  */
 export async function guardarFila<T extends NombreDeTabla>(
   tabla: T,
   id: string,
   cambios: Cambios<T>,
+  ahora?: number,
 ): Promise<void> {
   const { base, dueno } = usarBase();
   const validas = columnasDe(tabla);
@@ -28,7 +30,7 @@ export async function guardarFila<T extends NombreDeTabla>(
       `select actualizado_en from ${tabla} where id = ?`,
       [id],
     );
-    const hora = marcarHora(actual?.actualizado_en ?? null);
+    const hora = marcarHora(actual?.actualizado_en ?? null, ahora);
     if (actual) {
       const asignar = [...columnas, 'actualizado_en'].map((columna) => `${columna} = ?`).join(', ');
       await tx.execute(`update ${tabla} set ${asignar} where id = ?`, [...valores, hora, id]);

@@ -33,6 +33,7 @@ import {
   buscarRecord,
   finDeSesion,
   medirDescanso,
+  mejorMarca,
   resumirSesion,
   type EjercicioEnSesion,
 } from '../domain/sesion';
@@ -272,6 +273,23 @@ export async function terminarEjercicio(
 
 // —— Terminar ——
 
+const MS_MINUTO = 60_000;
+
+/** "2 de 3 ejercicios · 7 series · récord en Remo, 61,4 kg", para el resumen de la noche (HU-HOY-14). */
+function contarSesion(ejercicios: Sesion['ejercicios']): string {
+  const { hechos, total } = resumirSesion(ejercicios, false);
+  const series = ejercicios.flatMap((uno) => uno.series).length;
+  const mejor = mejorMarca(ejercicios);
+  return [
+    `${hechos} de ${total} ${total === 1 ? 'ejercicio' : 'ejercicios'}`,
+    `${series} ${series === 1 ? 'serie' : 'series'}`,
+    mejor &&
+      `${mejor.esRecord ? 'récord' : 'mejor marca'} en ${mejor.nombre}, ${escribirNumero(mejor.unoRm)} kg`,
+  ]
+    .filter(Boolean)
+    .join(' · ');
+}
+
 /** Deja el día del ciclo como hecho con la rutina que de verdad se hizo. */
 async function marcarEnElCiclo(fecha: string, rutinaId: string | null): Promise<void> {
   const dia = (await leerCiclo(fecha)).dias.at(-1);
@@ -314,15 +332,18 @@ export async function terminarSesion(
     }));
     await guardarRutina({ nombre: sesion.rutina, ejercicios }, sesion.rutinaId);
   }
-  await guardarFila('sesion_gym', sesion.id, {
-    fin: finDeSesion(ultima.hechaEn, ahoraMismo()).toISOString(),
-  });
+  const fin = finDeSesion(ultima.hechaEn, ahoraMismo());
+  await guardarFila('sesion_gym', sesion.id, { fin: fin.toISOString() });
   await avisarRecords(sesion);
   await marcarEnElCiclo(bloque.fecha, sesion.rutinaId);
   const { hechos, total, records } = resumirSesion(sesion.ejercicios, false);
   const logro =
     records.length > 0 ? ` · ${records.length} ${records.length === 1 ? 'récord' : 'récords'}` : '';
-  await cerrarBloque(bloqueId, 'hecho', `${hechos} de ${total}${logro}`);
+  await cerrarBloque(bloqueId, 'hecho', {
+    resumen: `${hechos} de ${total}${logro}`,
+    detalle: contarSesion(sesion.ejercicios),
+    minutos: Math.max(0, Math.round((fin.getTime() - Date.parse(sesion.inicio)) / MS_MINUTO)),
+  });
   quitarDescanso().catch(() => undefined);
 }
 

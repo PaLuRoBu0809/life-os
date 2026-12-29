@@ -46,6 +46,9 @@ describe('Hoy en vivo', () => {
     await abrirApp();
     await fireEvent.press(await boton(/^Leer un libro/));
     await fireEvent.press(await boton('En parte'));
+    // Era el último del día: Hoy pasa al resumen (HU-HOY-13).
+    expect(await screen.findByRole('header', { name: 'Tu día' })).toBeTruthy();
+    await fireEvent.press(await boton('Ver el día'));
     await fireEvent.press(await boton(/^Leer un libro.*En parte, hecho en parte$/));
     expect(await screen.findByText('LO QUE REGISTRASTE')).toBeTruthy();
     await fireEvent.press(await boton('Corregir'));
