@@ -32,7 +32,7 @@ jobs:
       - name: Reglas de Life OS
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then BASE="origin/${{ github.base_ref }}"; else BASE="${{ github.event.before }}"; fi
-          if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then BASE="origin/main"; fi
+          if [ -z "$BASE" ] || ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then BASE="origin/main"; fi
           node scripts/calidad/revisar.mjs "$BASE"
 
   app:
@@ -90,7 +90,7 @@ jobs:
         run: |
           if [ ! -f web/package.json ]; then echo "Sin web/"; exit 0; fi
           if [ "${{ github.event_name }}" = "pull_request" ]; then BASE="origin/${{ github.base_ref }}"; else BASE="${{ github.event.before }}"; fi
-          if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then BASE="origin/main"; fi
+          if [ -z "$BASE" ] || ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then BASE="origin/main"; fi
           if git diff --name-only "$BASE"...HEAD -- web/ | grep -q .; then echo "si=true" >> "$GITHUB_OUTPUT"; else echo "El cambio no toca web/ (congelada): no se prueba"; fi
       - uses: actions/setup-node@v4
         if: steps.hay.outputs.si == 'true'
@@ -115,9 +115,11 @@ jobs:
             echo "Hay un secreto en el bundle"; exit 1
           fi
 
-  # Migraciones desde cero + pruebas de integración (RLS con dos usuarios, triggers, Realtime)
+  # Migraciones desde cero + pruebas de integración (RLS con dos usuarios, triggers)
   datos:
     runs-on: ubuntu-latest
+    env:
+      SUPABASE_CLI: 3.8.0
     steps:
       - uses: actions/checkout@v4
       - name: ¿Hay migraciones?
@@ -128,22 +130,49 @@ jobs:
         with:
           node-version: lts/*
           cache: npm
-          cache-dependency-path: web/package-lock.json
+          cache-dependency-path: app/package-lock.json
       - name: Instalar
         if: steps.hay.outputs.si == 'true'
-        working-directory: web
+        working-directory: app
         run: npm ci
       - name: Supabase local (aplica todas las migraciones)
         if: steps.hay.outputs.si == 'true'
-        working-directory: web
+        working-directory: app
         run: |
-          npx supabase start --workdir .. -x studio,imgproxy,edge-runtime,logflare,vector,supavisor
-          npx supabase status --workdir .. -o env \
-            | sed -n 's/^API_URL=/VITE_SUPABASE_URL=/p; s/^PUBLISHABLE_KEY=/VITE_SUPABASE_ANON_KEY=/p' \
-            | tr -d '"' > .env.local
+          npx --yes supabase@$SUPABASE_CLI start --workdir .. -x studio,imgproxy,edge-runtime,logflare,vector,supavisor,realtime,storage-api
+          npx supabase@$SUPABASE_CLI status --workdir .. -o env \
+            | sed -n 's/^API_URL=/SUPABASE_URL=/p; s/^PUBLISHABLE_KEY=/SUPABASE_PUBLISHABLE_KEY=/p; s/^MAILPIT_URL=/SUPABASE_BUZON=/p' \
+            | tr -d '"' >> "$GITHUB_ENV"
+      - name: Los tipos generados están al día
+        if: steps.hay.outputs.si == 'true'
+        working-directory: app
+        run: |
+          npx supabase@$SUPABASE_CLI gen types typescript --workdir .. > src/shared/supabase/tipos.ts
+          npx prettier --write src/shared/supabase/tipos.ts > /dev/null
+          git diff --exit-code src/shared/supabase/tipos.ts
+      # Auth arranca antes que Kong, no alcanza a leer nuestra plantilla y se queda un rato con la de fábrica.
+      # Se reinicia con Kong ya encendido y se espera a que la cargue.
+      - name: Cargar la plantilla del correo
+        if: steps.hay.outputs.si == 'true'
+        run: |
+          AUTH=supabase_auth_life-os
+          DESDE=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          docker restart "$AUTH" > /dev/null
+          for _ in $(seq 40); do
+            sleep 1
+            REGISTRO=$(docker logs --since "$DESDE" "$AUTH" 2>&1)
+            if echo "$REGISTRO" | grep -q 'templatemailer_template_body_http_error'; then break; fi
+            LISTAS=$(echo "$REGISTRO" | grep -cE 'reloaded template type: (confirmation|magic_link)"' || true)
+            if [ "$LISTAS" -ge 2 ] && curl -sf "$SUPABASE_URL/auth/v1/health" -H "apikey: $SUPABASE_PUBLISHABLE_KEY" > /dev/null; then exit 0; fi
+          done
+          echo "$REGISTRO" | grep -i template | tail -20
+          echo "Auth no cargÃ³ supabase/templates/codigo.html"; exit 1
+      - name: PowerSync local
+        if: steps.hay.outputs.si == 'true'
+        run: echo "POWERSYNC_URL=$(node scripts/powersync-local.mjs iniciar)" >> "$GITHUB_ENV"
       - name: Pruebas de integración
         if: steps.hay.outputs.si == 'true'
-        working-directory: web
+        working-directory: app
         run: npm run test:integracion
 
   funciones:
@@ -211,10 +240,14 @@ jobs:
         id: hay
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-        # Sonar falla si una carpeta de sonar.sources no existe: espera a que exista app/ (R0.2).
+        # Sonar falla si una carpeta de sonar.sources no existe: se pasan solo las que existen.
         run: |
           if [ -z "$SONAR_TOKEN" ]; then echo "::warning::Falta el secreto SONAR_TOKEN (R0.1)"; exit 0; fi
-          if [ ! -d app/src ] || [ ! -d app/app ] || [ ! -d supabase/functions ]; then echo "Sin app/ o funciones todavía: Sonar se activa en R0.2"; exit 0; fi
+          if [ ! -d app/src ] || [ ! -d app/app ]; then echo "Sin app/ todavía: Sonar se activa en R0.2"; exit 0; fi
+          FUENTES="app/src,app/app,scripts,.claude/hooks"; PRUEBAS="app/src"
+          if [ -d supabase/functions ]; then FUENTES="$FUENTES,supabase/functions"; PRUEBAS="$PRUEBAS,supabase/functions"; fi
+          echo "fuentes=$FUENTES" >> "$GITHUB_OUTPUT"
+          echo "pruebas=$PRUEBAS" >> "$GITHUB_OUTPUT"
           echo "si=true" >> "$GITHUB_OUTPUT"
       - name: Análisis de SonarQube Cloud
         if: steps.hay.outputs.si == 'true'
@@ -224,3 +257,5 @@ jobs:
         with:
           args: >
             -Dsonar.qualitygate.wait=true
+            -Dsonar.sources=${{ steps.hay.outputs.fuentes }}
+            -Dsonar.tests=${{ steps.hay.outputs.pruebas }}

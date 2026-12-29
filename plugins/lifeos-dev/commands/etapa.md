@@ -10,7 +10,7 @@ Vas a trabajar la **etapa E$ARGUMENTS** de `docs/sesiones.md`. Una etapa es una 
 1. Ficha E$ARGUMENTS: `Grep` con `^## E$ARGUMENTS ` en `docs/sesiones.md` y lee desde ahí hasta el siguiente `^## `. **No leas el archivo entero.** Lee también la sección "Protocolo de una sesión" (unas 20 líneas al inicio) si no la conoces.
 2. La **nota de traspaso** de la etapa anterior: su ficha, solo la línea "Traspaso".
 3. Las historias de la ficha **por ID**: `Grep` con `^### HU-XXX-NN` en `docs/requisitos/` y lee con `offset`/`limit` solo esas historias, más la tabla "Decisiones" de ese archivo si la ficha la menciona. Nunca leas un archivo de requisitos completo.
-4. Solo los documentos que la ficha lista en **Lee**. Si hay pantalla, solo la página del canvas de su sección (`read_artifact` del enlace de `docs/diseno.md`, buscando el prefijo de archivos de la sección).
+4. Solo los documentos que la ficha lista en **Lee**. Si hay pantalla, sus mockups en `docs/diseno/mockups/<sección>/`: busca la pantalla en el `README.md` de la sección, mira el `.png` y abre el `.html` solo para textos y medidas. No los leas todos. La carpeta no está en git; si falta, pídele a Pablo `life-os-mockups.zip` y, como respaldo, usa el canvas (enlace en `docs/diseno.md`).
 5. Si la ficha depende de algo que no existe todavía, dilo antes de programar.
 
 **Construir:**

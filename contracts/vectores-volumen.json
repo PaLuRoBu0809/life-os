@@ -1,0 +1,337 @@
+{
+  "descripcion": "Series efectivas por músculo en un ciclo (HU-GYM-27): RIR ≤ umbral; 1 al grupo principal y 0,5 al secundario; bajo = menos de la mitad del promedio de los demás.",
+  "casos": [
+    {
+      "nombre": "el secundario suma media",
+      "series": [
+        {
+          "grupo": "pecho",
+          "secundario": "triceps",
+          "rir": 1
+        },
+        {
+          "grupo": "pecho",
+          "secundario": "triceps",
+          "rir": 1
+        },
+        {
+          "grupo": "pecho",
+          "secundario": "triceps",
+          "rir": 1
+        },
+        {
+          "grupo": "espalda",
+          "secundario": "biceps",
+          "rir": 2
+        },
+        {
+          "grupo": "espalda",
+          "secundario": "biceps",
+          "rir": 2
+        },
+        {
+          "grupo": "espalda",
+          "secundario": "biceps",
+          "rir": 2
+        },
+        {
+          "grupo": "espalda",
+          "secundario": "biceps",
+          "rir": 2
+        }
+      ],
+      "umbral": 3,
+      "trabajados": [],
+      "esperado": {
+        "pecho": {
+          "series": 3.0,
+          "bajo": false
+        },
+        "triceps": {
+          "series": 1.5,
+          "bajo": false
+        },
+        "espalda": {
+          "series": 4.0,
+          "bajo": false
+        },
+        "biceps": {
+          "series": 2.0,
+          "bajo": false
+        }
+      }
+    },
+    {
+      "nombre": "RIR 4 no cuenta con umbral 3",
+      "series": [
+        {
+          "grupo": "pecho",
+          "secundario": "triceps",
+          "rir": 4
+        },
+        {
+          "grupo": "pecho",
+          "secundario": "triceps",
+          "rir": 3
+        },
+        {
+          "grupo": "espalda",
+          "secundario": null,
+          "rir": 0
+        }
+      ],
+      "umbral": 3,
+      "trabajados": [],
+      "esperado": {
+        "pecho": {
+          "series": 1.0,
+          "bajo": false
+        },
+        "triceps": {
+          "series": 0.5,
+          "bajo": false
+        },
+        "espalda": {
+          "series": 1.0,
+          "bajo": false
+        }
+      }
+    },
+    {
+      "nombre": "el mismo con umbral 4 sí cuenta",
+      "series": [
+        {
+          "grupo": "pecho",
+          "secundario": "triceps",
+          "rir": 4
+        },
+        {
+          "grupo": "pecho",
+          "secundario": "triceps",
+          "rir": 3
+        },
+        {
+          "grupo": "espalda",
+          "secundario": null,
+          "rir": 0
+        }
+      ],
+      "umbral": 4,
+      "trabajados": [],
+      "esperado": {
+        "pecho": {
+          "series": 2.0,
+          "bajo": false
+        },
+        "triceps": {
+          "series": 1.0,
+          "bajo": false
+        },
+        "espalda": {
+          "series": 1.0,
+          "bajo": false
+        }
+      }
+    },
+    {
+      "nombre": "un grupo de las rutinas sin series sale en cero y va bajo",
+      "series": [
+        {
+          "grupo": "pecho",
+          "secundario": null,
+          "rir": 1
+        },
+        {
+          "grupo": "pecho",
+          "secundario": null,
+          "rir": 1
+        },
+        {
+          "grupo": "pecho",
+          "secundario": null,
+          "rir": 1
+        },
+        {
+          "grupo": "pecho",
+          "secundario": null,
+          "rir": 1
+        },
+        {
+          "grupo": "espalda",
+          "secundario": null,
+          "rir": 1
+        },
+        {
+          "grupo": "espalda",
+          "secundario": null,
+          "rir": 1
+        },
+        {
+          "grupo": "espalda",
+          "secundario": null,
+          "rir": 1
+        },
+        {
+          "grupo": "espalda",
+          "secundario": null,
+          "rir": 1
+        }
+      ],
+      "umbral": 3,
+      "trabajados": ["pecho", "espalda", "hombro"],
+      "esperado": {
+        "pecho": {
+          "series": 4.0,
+          "bajo": false
+        },
+        "espalda": {
+          "series": 4.0,
+          "bajo": false
+        },
+        "hombro": {
+          "series": 0.0,
+          "bajo": true
+        }
+      }
+    },
+    {
+      "nombre": "justo la mitad del promedio no es bajo",
+      "series": [
+        {
+          "grupo": "pecho",
+          "secundario": null,
+          "rir": 1
+        },
+        {
+          "grupo": "pecho",
+          "secundario": null,
+          "rir": 1
+        },
+        {
+          "grupo": "pecho",
+          "secundario": null,
+          "rir": 1
+        },
+        {
+          "grupo": "pecho",
+          "secundario": null,
+          "rir": 1
+        },
+        {
+          "grupo": "pecho",
+          "secundario": null,
+          "rir": 1
+        },
+        {
+          "grupo": "pecho",
+          "secundario": null,
+          "rir": 1
+        },
+        {
+          "grupo": "pecho",
+          "secundario": null,
+          "rir": 1
+        },
+        {
+          "grupo": "pecho",
+          "secundario": null,
+          "rir": 1
+        },
+        {
+          "grupo": "espalda",
+          "secundario": null,
+          "rir": 1
+        },
+        {
+          "grupo": "espalda",
+          "secundario": null,
+          "rir": 1
+        },
+        {
+          "grupo": "espalda",
+          "secundario": null,
+          "rir": 1
+        },
+        {
+          "grupo": "espalda",
+          "secundario": null,
+          "rir": 1
+        },
+        {
+          "grupo": "espalda",
+          "secundario": null,
+          "rir": 1
+        },
+        {
+          "grupo": "espalda",
+          "secundario": null,
+          "rir": 1
+        },
+        {
+          "grupo": "espalda",
+          "secundario": null,
+          "rir": 1
+        },
+        {
+          "grupo": "espalda",
+          "secundario": null,
+          "rir": 1
+        },
+        {
+          "grupo": "hombro",
+          "secundario": null,
+          "rir": 1
+        },
+        {
+          "grupo": "hombro",
+          "secundario": null,
+          "rir": 1
+        },
+        {
+          "grupo": "hombro",
+          "secundario": null,
+          "rir": 1
+        },
+        {
+          "grupo": "hombro",
+          "secundario": null,
+          "rir": 1
+        }
+      ],
+      "umbral": 3,
+      "trabajados": [],
+      "esperado": {
+        "pecho": {
+          "series": 8.0,
+          "bajo": false
+        },
+        "espalda": {
+          "series": 8.0,
+          "bajo": false
+        },
+        "hombro": {
+          "series": 4.0,
+          "bajo": false
+        }
+      }
+    },
+    {
+      "nombre": "uno solo no se compara con nada",
+      "series": [
+        {
+          "grupo": "pecho",
+          "secundario": null,
+          "rir": 1
+        }
+      ],
+      "umbral": 3,
+      "trabajados": [],
+      "esperado": {
+        "pecho": {
+          "series": 1.0,
+          "bajo": false
+        }
+      }
+    }
+  ]
+}

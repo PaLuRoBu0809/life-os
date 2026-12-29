@@ -1,0 +1,27 @@
+# Qué baja a cada teléfono: solo las filas de su dueño (ADR 0017). Es el mismo archivo en local y en PowerSync Cloud.
+# Una tabla sincronizada nueva se agrega aquí, en la publicación `powersync` y en app/src/shared/datos/esquema.ts.
+config:
+  edition: 3
+streams:
+  mis_datos:
+    auto_subscribe: true
+    queries:
+      - SELECT * FROM perfil WHERE user_id = auth.user_id()
+      - SELECT * FROM area_config WHERE user_id = auth.user_id()
+      - SELECT * FROM config_avisos WHERE user_id = auth.user_id()
+      - SELECT * FROM dia WHERE user_id = auth.user_id()
+      - SELECT * FROM bloque WHERE user_id = auth.user_id()
+      - SELECT * FROM aviso WHERE user_id = auth.user_id()
+      - SELECT * FROM config_gym WHERE user_id = auth.user_id()
+      - SELECT * FROM ejercicio WHERE user_id = auth.user_id()
+      - SELECT * FROM rutina WHERE user_id = auth.user_id()
+      - SELECT * FROM rutina_ejercicio WHERE user_id = auth.user_id()
+      - SELECT * FROM ciclo WHERE user_id = auth.user_id()
+      - SELECT * FROM ciclo_dia WHERE user_id = auth.user_id()
+      - SELECT * FROM fase_gym WHERE user_id = auth.user_id()
+      - SELECT * FROM medida_cuerpo WHERE user_id = auth.user_id()
+      - SELECT * FROM meta_gym WHERE user_id = auth.user_id()
+      - SELECT * FROM sesion_gym WHERE user_id = auth.user_id()
+      - SELECT * FROM sesion_ejercicio WHERE user_id = auth.user_id()
+      - SELECT * FROM serie WHERE user_id = auth.user_id()
+      - SELECT * FROM resumen_dia WHERE user_id = auth.user_id()

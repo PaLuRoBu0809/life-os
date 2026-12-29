@@ -1,0 +1,610 @@
+{
+  "descripcion": "Qué recordatorios suenan y cuáles van a la bandeja (HU-HOY-18, ADR 0018). Horas en minutos desde la medianoche. Suenan los primeros del día hasta el límite; lo que cae en silencio no gasta límite; lo que ya pasó se ignora.",
+  "porDefecto": {
+    "limite": 5,
+    "silencioDesde": 1320,
+    "silencioHasta": 360
+  },
+  "casos": [
+    {
+      "nombre": "sin recordatorios",
+      "recordatorios": [],
+      "situacion": {
+        "reglas": {
+          "limite": 5,
+          "silencioDesde": 1320,
+          "silencioHasta": 360
+        },
+        "ahora": 0,
+        "yaSonaron": 0
+      },
+      "esperado": {
+        "suenan": [],
+        "aBandeja": []
+      }
+    },
+    {
+      "nombre": "cinco caben en el límite",
+      "recordatorios": [
+        {
+          "id": "b0",
+          "minuto": 480
+        },
+        {
+          "id": "b1",
+          "minuto": 540
+        },
+        {
+          "id": "b2",
+          "minuto": 600
+        },
+        {
+          "id": "b3",
+          "minuto": 660
+        },
+        {
+          "id": "b4",
+          "minuto": 720
+        }
+      ],
+      "situacion": {
+        "reglas": {
+          "limite": 5,
+          "silencioDesde": 1320,
+          "silencioHasta": 360
+        },
+        "ahora": 0,
+        "yaSonaron": 0
+      },
+      "esperado": {
+        "suenan": ["b0", "b1", "b2", "b3", "b4"],
+        "aBandeja": []
+      }
+    },
+    {
+      "nombre": "del sexto en adelante van a la bandeja",
+      "recordatorios": [
+        {
+          "id": "b0",
+          "minuto": 480
+        },
+        {
+          "id": "b1",
+          "minuto": 540
+        },
+        {
+          "id": "b2",
+          "minuto": 600
+        },
+        {
+          "id": "b3",
+          "minuto": 660
+        },
+        {
+          "id": "b4",
+          "minuto": 720
+        },
+        {
+          "id": "b5",
+          "minuto": 780
+        },
+        {
+          "id": "b6",
+          "minuto": 840
+        }
+      ],
+      "situacion": {
+        "reglas": {
+          "limite": 5,
+          "silencioDesde": 1320,
+          "silencioHasta": 360
+        },
+        "ahora": 0,
+        "yaSonaron": 0
+      },
+      "esperado": {
+        "suenan": ["b0", "b1", "b2", "b3", "b4"],
+        "aBandeja": [
+          {
+            "id": "b5",
+            "motivo": "limite"
+          },
+          {
+            "id": "b6",
+            "motivo": "limite"
+          }
+        ]
+      }
+    },
+    {
+      "nombre": "cuentan en orden de hora, no en el recibido",
+      "recordatorios": [
+        {
+          "id": "b6",
+          "minuto": 840
+        },
+        {
+          "id": "b5",
+          "minuto": 780
+        },
+        {
+          "id": "b4",
+          "minuto": 720
+        },
+        {
+          "id": "b3",
+          "minuto": 660
+        },
+        {
+          "id": "b2",
+          "minuto": 600
+        },
+        {
+          "id": "b1",
+          "minuto": 540
+        },
+        {
+          "id": "b0",
+          "minuto": 480
+        }
+      ],
+      "situacion": {
+        "reglas": {
+          "limite": 5,
+          "silencioDesde": 1320,
+          "silencioHasta": 360
+        },
+        "ahora": 0,
+        "yaSonaron": 0
+      },
+      "esperado": {
+        "suenan": ["b0", "b1", "b2", "b3", "b4"],
+        "aBandeja": [
+          {
+            "id": "b5",
+            "motivo": "limite"
+          },
+          {
+            "id": "b6",
+            "motivo": "limite"
+          }
+        ]
+      }
+    },
+    {
+      "nombre": "los que ya sonaron gastan límite",
+      "recordatorios": [
+        {
+          "id": "b0",
+          "minuto": 480
+        },
+        {
+          "id": "b1",
+          "minuto": 540
+        },
+        {
+          "id": "b2",
+          "minuto": 600
+        },
+        {
+          "id": "b3",
+          "minuto": 660
+        },
+        {
+          "id": "b4",
+          "minuto": 720
+        },
+        {
+          "id": "b5",
+          "minuto": 780
+        },
+        {
+          "id": "b6",
+          "minuto": 840
+        }
+      ],
+      "situacion": {
+        "reglas": {
+          "limite": 5,
+          "silencioDesde": 1320,
+          "silencioHasta": 360
+        },
+        "ahora": 630,
+        "yaSonaron": 3
+      },
+      "esperado": {
+        "suenan": ["b3", "b4"],
+        "aBandeja": [
+          {
+            "id": "b5",
+            "motivo": "limite"
+          },
+          {
+            "id": "b6",
+            "motivo": "limite"
+          }
+        ]
+      }
+    },
+    {
+      "nombre": "si ya sonaron todos, nada más suena",
+      "recordatorios": [
+        {
+          "id": "b4",
+          "minuto": 720
+        },
+        {
+          "id": "b5",
+          "minuto": 780
+        },
+        {
+          "id": "b6",
+          "minuto": 840
+        }
+      ],
+      "situacion": {
+        "reglas": {
+          "limite": 5,
+          "silencioDesde": 1320,
+          "silencioHasta": 360
+        },
+        "ahora": 690,
+        "yaSonaron": 5
+      },
+      "esperado": {
+        "suenan": [],
+        "aBandeja": [
+          {
+            "id": "b4",
+            "motivo": "limite"
+          },
+          {
+            "id": "b5",
+            "motivo": "limite"
+          },
+          {
+            "id": "b6",
+            "motivo": "limite"
+          }
+        ]
+      }
+    },
+    {
+      "nombre": "más sonados que el límite nuevo",
+      "recordatorios": [
+        {
+          "id": "b4",
+          "minuto": 720
+        },
+        {
+          "id": "b5",
+          "minuto": 780
+        },
+        {
+          "id": "b6",
+          "minuto": 840
+        }
+      ],
+      "situacion": {
+        "reglas": {
+          "limite": 2,
+          "silencioDesde": 1320,
+          "silencioHasta": 360
+        },
+        "ahora": 690,
+        "yaSonaron": 4
+      },
+      "esperado": {
+        "suenan": [],
+        "aBandeja": [
+          {
+            "id": "b4",
+            "motivo": "limite"
+          },
+          {
+            "id": "b5",
+            "motivo": "limite"
+          },
+          {
+            "id": "b6",
+            "motivo": "limite"
+          }
+        ]
+      }
+    },
+    {
+      "nombre": "lo que ya pasó no suena ni va a la bandeja",
+      "recordatorios": [
+        {
+          "id": "b0",
+          "minuto": 480
+        },
+        {
+          "id": "b1",
+          "minuto": 540
+        },
+        {
+          "id": "b2",
+          "minuto": 600
+        }
+      ],
+      "situacion": {
+        "reglas": {
+          "limite": 5,
+          "silencioDesde": 1320,
+          "silencioHasta": 360
+        },
+        "ahora": 540,
+        "yaSonaron": 0
+      },
+      "esperado": {
+        "suenan": ["b2"],
+        "aBandeja": []
+      }
+    },
+    {
+      "nombre": "bordes del silencio: 22:00 calla y 06:00 suena",
+      "recordatorios": [
+        {
+          "id": "a",
+          "minuto": 359
+        },
+        {
+          "id": "b",
+          "minuto": 360
+        },
+        {
+          "id": "c",
+          "minuto": 1319
+        },
+        {
+          "id": "d",
+          "minuto": 1320
+        }
+      ],
+      "situacion": {
+        "reglas": {
+          "limite": 5,
+          "silencioDesde": 1320,
+          "silencioHasta": 360
+        },
+        "ahora": 0,
+        "yaSonaron": 0
+      },
+      "esperado": {
+        "suenan": ["b", "c"],
+        "aBandeja": [
+          {
+            "id": "a",
+            "motivo": "silencio"
+          },
+          {
+            "id": "d",
+            "motivo": "silencio"
+          }
+        ]
+      }
+    },
+    {
+      "nombre": "el silencio no gasta límite",
+      "recordatorios": [
+        {
+          "id": "n1",
+          "minuto": 60
+        },
+        {
+          "id": "n2",
+          "minuto": 300
+        },
+        {
+          "id": "b0",
+          "minuto": 480
+        },
+        {
+          "id": "b1",
+          "minuto": 540
+        },
+        {
+          "id": "b2",
+          "minuto": 600
+        },
+        {
+          "id": "b3",
+          "minuto": 660
+        },
+        {
+          "id": "b4",
+          "minuto": 720
+        }
+      ],
+      "situacion": {
+        "reglas": {
+          "limite": 5,
+          "silencioDesde": 1320,
+          "silencioHasta": 360
+        },
+        "ahora": 0,
+        "yaSonaron": 0
+      },
+      "esperado": {
+        "suenan": ["b0", "b1", "b2", "b3", "b4"],
+        "aBandeja": [
+          {
+            "id": "n1",
+            "motivo": "silencio"
+          },
+          {
+            "id": "n2",
+            "motivo": "silencio"
+          }
+        ]
+      }
+    },
+    {
+      "nombre": "silencio que no cruza la medianoche",
+      "recordatorios": [
+        {
+          "id": "a",
+          "minuto": 779
+        },
+        {
+          "id": "b",
+          "minuto": 780
+        },
+        {
+          "id": "c",
+          "minuto": 899
+        },
+        {
+          "id": "d",
+          "minuto": 900
+        },
+        {
+          "id": "e",
+          "minuto": 1380
+        }
+      ],
+      "situacion": {
+        "reglas": {
+          "limite": 5,
+          "silencioDesde": 780,
+          "silencioHasta": 900
+        },
+        "ahora": 0,
+        "yaSonaron": 0
+      },
+      "esperado": {
+        "suenan": ["a", "d", "e"],
+        "aBandeja": [
+          {
+            "id": "b",
+            "motivo": "silencio"
+          },
+          {
+            "id": "c",
+            "motivo": "silencio"
+          }
+        ]
+      }
+    },
+    {
+      "nombre": "inicio y final iguales: sin silencio",
+      "recordatorios": [
+        {
+          "id": "a",
+          "minuto": 30
+        },
+        {
+          "id": "b",
+          "minuto": 1410
+        }
+      ],
+      "situacion": {
+        "reglas": {
+          "limite": 5,
+          "silencioDesde": 0,
+          "silencioHasta": 0
+        },
+        "ahora": 0,
+        "yaSonaron": 0
+      },
+      "esperado": {
+        "suenan": ["a", "b"],
+        "aBandeja": []
+      }
+    },
+    {
+      "nombre": "límite cero: todo a la bandeja",
+      "recordatorios": [
+        {
+          "id": "b0",
+          "minuto": 480
+        },
+        {
+          "id": "b1",
+          "minuto": 540
+        }
+      ],
+      "situacion": {
+        "reglas": {
+          "limite": 0,
+          "silencioDesde": 1320,
+          "silencioHasta": 360
+        },
+        "ahora": 0,
+        "yaSonaron": 0
+      },
+      "esperado": {
+        "suenan": [],
+        "aBandeja": [
+          {
+            "id": "b0",
+            "motivo": "limite"
+          },
+          {
+            "id": "b1",
+            "motivo": "limite"
+          }
+        ]
+      }
+    },
+    {
+      "nombre": "pasada la medianoche sigue en silencio",
+      "recordatorios": [
+        {
+          "id": "a",
+          "minuto": 1441
+        }
+      ],
+      "situacion": {
+        "reglas": {
+          "limite": 5,
+          "silencioDesde": 1320,
+          "silencioHasta": 360
+        },
+        "ahora": 1439,
+        "yaSonaron": 0
+      },
+      "esperado": {
+        "suenan": [],
+        "aBandeja": [
+          {
+            "id": "a",
+            "motivo": "silencio"
+          }
+        ]
+      }
+    },
+    {
+      "nombre": "a la misma hora gana el primero de la lista",
+      "recordatorios": [
+        {
+          "id": "a",
+          "minuto": 540
+        },
+        {
+          "id": "b",
+          "minuto": 540
+        }
+      ],
+      "situacion": {
+        "reglas": {
+          "limite": 1,
+          "silencioDesde": 1320,
+          "silencioHasta": 360
+        },
+        "ahora": 0,
+        "yaSonaron": 0
+      },
+      "esperado": {
+        "suenan": ["a"],
+        "aBandeja": [
+          {
+            "id": "b",
+            "motivo": "limite"
+          }
+        ]
+      }
+    }
+  ]
+}

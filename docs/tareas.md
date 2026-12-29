@@ -4,13 +4,13 @@ Tercera capa del SDD: **qué falta construir y en qué orden**. Rehecho el 2026-
 
 Alcance del MVP: **las 177 historias**, incluidas las "Debería" (decisión de Pablo del 2026-12-26). Una etapa se marca `[x]` cuando su PR se fusiona con CI y quality gate en verde.
 
-**Etapa actual: E1** (CI en verde con `app/` vacía). Release R0.
+**Etapa actual: cierre de R1** (probarla en un Android). R0 y de la E11 a la E19 están construidas en PR encadenados; se marcan al fusionarse y probarse en un Android.
 
 ## Antes de R0
 
 - [x] Confirmar las 26 decisiones de producto y aceptar los ADR 0015–0025 (2026-12-26).
 - [x] Integrar la documentación v2 en `life-os` y archivar la R1 de la PWA (ADR 0026).
-- [ ] Corregir la navegación del canvas (botón Hoy de las otras secciones; entrada a Notas y Metas). Mientras tanto manda `diseno.md` § Navegación.
+- [ ] Corregir la navegación del canvas (botón Hoy de las otras secciones; botón de perfil en Hoy; quitar la pestaña Metas). Decidida el 2026-12-26; mientras tanto manda `diseno.md` § Navegación.
 
 ## R0 · Fundaciones móviles
 
@@ -86,3 +86,21 @@ Alcance del MVP: **las 177 historias**, incluidas las "Debería" (decisión de P
 | 2026-12-14..16 | Pablo + Claude | R1 de la PWA en `web/` (specs 002–015, 10 migraciones); archivada el 26 dic, sus tablas se borran en la E5 (ADR 0026) | — |
 | 2026-12-26 | Isaac + Claude | Documentación v2: 177 historias, ADR 0015–0025, arquitectura, datos, diseño, MCP, calidad; hooks y CI nuevos | Confirmar decisiones; R0 |
 | 2026-12-26 | Pablo + Claude | Etapa 0: v2 integrada en `life-os` (ADR 0026), 26 decisiones y 11 ADR aceptados (N6 y M9 cambiadas), solo Pablo sin revisión obligatoria, MVP con las 177 historias, plan por sesiones (`sesiones.md`) y `/lifeos-dev:etapa` | E1 |
+| 2026-12-26 | Pablo + Claude | P-12 cerrada (Android), mockups en copia local fuera de git, navegación decidida (cinco pestañas y menú de perfil), quality gate pasa a la salida de la E2 | E1 |
+| 2026-12-27 | Pablo + Claude | E1, E2 y E3 construidas en ramas encadenadas (PR #14, #15 y el de la E3). Falta: `SONAR_TOKEN`, fusionar y ver la muestra en un Android | E4 |
+| 2026-12-28 | Pablo + Claude | E4 construida (rama encadenada a la E3): línea de tiempo, hoja, diálogo, deshacer y gráfica | E5 |
+| 2026-12-28 | Pablo + Claude | E5 construida: limpieza de la PWA, seis tablas del núcleo con RLS y pruebas con dos usuarios | E6 |
+| 2026-12-28 | Pablo + Claude | E6 construida: entrar con Google (sin probar) o con código por correo, usar sin cuenta y cerrar sesión | E7 |
+| 2026-12-28 | Pablo + Claude | E7 terminada: PowerSync pasa la prueba sin red y cierra P-09 | E8 |
+| 2026-12-28 | Pablo + Claude | E8 construida: datos en el teléfono con PowerSync, acciones, conflictos con aviso y paso de sin cuenta a cuenta | E9 |
+| 2026-12-28 | Pablo + Claude | E9 configurada: perfiles de EAS, `fingerprint` y vista previa por PR. Falta la cuenta de Expo y el primer build | E10 |
+| 2026-12-28 | Pablo + Claude | E10 construida: recordatorios con límite y silencio, línea vacía de hoy y recordatorio de prueba. R0 queda construida; falta fusionar los PR, las cuentas y probar en un Android | Fusionar y probar R0; luego E11 |
+| 2026-12-29 | Pablo + Claude | R1 empieza de corrido. E11 construida: bienvenida, áreas, horario, permiso de avisos y tarjeta de pasos pendientes | E12 |
+| 2026-12-29 | Pablo + Claude | E12 construida: cinco pestañas, línea de tiempo con bloques reales, huecos, cruces y cierre simple | E13 |
+| 2026-12-29 | Pablo + Claude | E13 construida: mover y estirar bloques, pasar a otro día, deshacer y registro rápido | E14 |
+| 2026-12-29 | Pablo + Claude | E14 construida: Organiza tu día completo y versión corta, foco y recordatorios reales | E15 |
+| 2026-12-29 | Pablo + Claude | E15 construida: asistente, rutinas, ejercicios, ciclo y entreno propuesto en Organiza tu día | E16 |
+| 2026-12-29 | Pablo + Claude | E16 construida: sesión con series y RIR, descanso, objetivos, récords, resumen y faltas | E17 |
+| 2026-12-29 | Pablo + Claude | E17 construida: cierre del día, resumen de noche, Descansa, sin cerrar a medianoche y `resumen_dia` | E18 |
+| 2026-12-29 | Pablo + Claude | E18 construida: constancia de 28 días por bloques, visible en Hoy | E19 |
+| 2026-12-29 | Pablo + Claude | E19 construida: metas con camino, progreso, volumen, constancia del ciclo, físico y avisos a la bandeja. R1 queda construida | Probar R1 en un Android y fusionar; luego E20 |

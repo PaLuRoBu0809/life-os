@@ -4,9 +4,11 @@ Revisado el 2026-12-26. Decisiones: ADR 0004 (núcleo + tablas por sección), 00
 
 ## Reglas para todas las tablas
 
-- `id uuid primary key` **generado en el teléfono** (sincronización idempotente).
+- `id uuid primary key` **generado en el teléfono** (sincronización idempotente). Si hay una sola fila por usuario (`perfil`, `config_avisos`), `id = user_id`. En `dia` y `area_config` el id se calcula con el usuario y la fecha o el área.
 - `user_id uuid not null references auth.users` + **RLS** con `user_id = auth.uid()` y prueba con dos usuarios.
-- `creado_en timestamptz`, `actualizado_en timestamptz` (gana el más reciente en un conflicto) y `borrado_en timestamptz null` (borrado lógico para que se sincronice).
+- `creado_en timestamptz`, `actualizado_en timestamptz` (lo pone el teléfono; gana el más reciente, con el trigger `conservar_mas_reciente`) y `borrado_en timestamptz null` (borrado lógico para que se sincronice).
+- El cliente puede leer, insertar y actualizar; **no** borrar filas. Sin sesión no hay acceso.
+- Una llave foránea a otra tabla del usuario incluye `user_id`, porque RLS no revisa las llaves foráneas.
 - Fechas del día como `date` en la zona horaria del usuario; instantes como `timestamptz`.
 - Estados como `text` con `check (estado in (...))`, espejados en enums de TypeScript.
 - Cada tabla y cada columna no obvia lleva `COMMENT ON` en español: Claude lo lee por MCP (ADR 0021).
@@ -33,10 +35,10 @@ erDiagram
 
 | Tabla | Para qué | Columnas clave | Historias |
 |---|---|---|---|
-| `perfil` | Datos de la cuenta | `nombre`, `zona_horaria`, `hora_despertar`, `hora_cierre` (21:00), `horario_fin_semana jsonb`, `unidad_peso`, `formato_hora`, `primer_dia_semana` | HU-AJU-03, 12, 14, 17 |
+| `perfil` | Datos de la cuenta | `nombre`, `zona_horaria`, `hora_despertar`, `hora_cierre` (21:00), `horario_fin_semana jsonb`, `hora_limite_organiza` (12:00), `primer_uso jsonb` (pasos hechos y saltados), `unidad_peso`, `formato_hora`, `primer_dia_semana` | HU-AJU-01, 03, 06, 12, 14, 17, HU-HOY-01 |
 | `area_config` | Áreas activas y su color | `area`, `estado` (`activa`, `pausa`, `apagada`), `color`, `pausada_desde` | HU-AJU-02, 13, 16 |
-| `dia` | Un día del usuario | `fecha`, `estado`, `energia` (`baja`, `normal`, `alta`), `horas_sueno`, `bloque_foco_id`, `idea_aplicada bool`, `cerrado_en` | HU-HOY-01..06, 13..15 |
-| `bloque` | La unidad del calendario | `dia_id`, `inicio`, `fin`, `area`, `objeto_tipo`, `objeto_id`, `estado` (`planeado`, `en_curso`, `hecho`, `parcial`, `sin_cerrar`, `movido`, `quitado`), `resultado jsonb`, `origen` (`plan`, `sugerencia`, `registro_rapido`), `id_evento_google` | HU-HOY-03, 07..12 |
+| `dia` | Un día del usuario | `fecha`, `estado` (`pendiente`, `en_curso`, `cerrado`), `energia` (`baja`, `normal`, `alta`), `horas_sueno`, `bloque_foco_id`, `idea_aplicada bool`, `hora_despertar`, `hora_cierre`, `hora_limite_organiza` (las de ese día; vacías = las del perfil), `cerrado_en` | HU-HOY-01..06, 13..15 |
+| `bloque` | La unidad del calendario | `dia_id`, `inicio`, `fin`, `area`, `titulo` (lo que se ve en Hoy), `objeto_tipo`, `objeto_id`, `estado` (`planeado`, `en_curso`, `hecho`, `parcial`, `sin_cerrar`, `movido`, `quitado`), `resultado jsonb` (`resumen`: el texto que muestra Hoy; `detalle`: el del resumen de noche; `minutos`: tiempo real, si se midió; `motivo`: `no_hecho` si se marcó "No lo hice"), `origen` (`plan`, `sugerencia`, `registro_rapido`), `id_evento_google` | HU-HOY-03, 07..12 |
 | `evento_externo` | Eventos leídos de Google (solo lectura) | `calendario_id`, `id_google`, `titulo`, `inicio`, `fin`, `actualizado_google` | HU-HOY-21, 22, 24 |
 | `aviso` | Bandeja | `grupo` (`para_actuar`, `logros`), `tipo`, `texto`, `ruta`, `visto_en` (se borra a los 30 días) | HU-HOY-19, HU-AJU-19 |
 | `config_avisos` | Ajustes de avisos | `tipos jsonb`, `anticipacion_min` (5), `limite_diario` (5), `silencio_desde` (22:00), `silencio_hasta` (06:00) | HU-HOY-18, 20 |
@@ -45,14 +47,17 @@ erDiagram
 
 | Tabla | Columnas clave |
 |---|---|
-| `ejercicio` | `nombre`, `grupo_principal`, `grupo_secundario`, `incremento_kg` |
-| `rutina`, `rutina_ejercicio` | nombre, orden, series y rango de reps objetivo |
-| `ciclo`, `ciclo_paso` | orden de rutinas y descansos, paso actual |
-| `sesion_gym` | `bloque_id`, `rutina_id`, `inicio`, `fin`, `notas` |
-| `serie` | `sesion_id`, `ejercicio_id`, `orden`, `peso_kg`, `reps`, `rir` (**obligatorio**, 0–5+), `uno_rm_estimado` |
-| `meta_gym` | tipo (`fuerza`, `constancia`, `fisico`), `ejercicio_id`, `valor`, `fecha`, `incluir_en_total` |
-| `medida_cuerpo` | `fecha`, `peso_kg`, medidas opcionales |
-| `config_gym` | `umbral_serie_efectiva` (RIR ≤ 3) |
+| `ejercicio` | `nombre`, `grupo_principal`, `grupo_secundario`, `descanso_seg` (120), `vibrar_descanso`, `incremento_kg` (2,5). El mismo en todas las rutinas |
+| `rutina`, `rutina_ejercicio` | `nombre` y `color`; `orden` y `series` (3) de cada ejercicio. Sin pesos: salen del historial |
+| `ciclo` | Una fila por usuario: `pasos jsonb`, un elemento por día con el id de la rutina o `null` si es Descanso |
+| `ciclo_dia` | Una fila por `fecha` que la persona fijó: `vuelta`, `orden`, `total`, `rutina_id` (null = Descanso), `estado` (`previsto`, `hecho`, `faltado`, `saltado`), `recupera`. Los demás días se calculan desde el anterior |
+| `fase_gym` | `fecha` desde la que rige y `fase` (`volumen`, `definicion`, `mantenimiento`) |
+| `sesion_gym` | Una por bloque: `bloque_id`, `rutina_id`, `inicio`, `fin` |
+| `sesion_ejercicio` | Copia de la rutina al empezar: `sesion_id`, `ejercicio_id`, `orden`, `series`, `terminado`, y el objetivo de hoy y el de la próxima vez (`objetivo_*`, `proximo_*`: peso, reps y RIR) |
+| `serie` | `sesion_id`, `ejercicio_id`, `hecha_en` (da el orden), `peso_kg` (0 = corporal), `reps`, `rir` (**obligatorio**, 0–5+), `descanso_seg`, `uno_rm_estimado` |
+| `meta_gym` | tipo (`fuerza`, `constancia`, `fisico`), `estado` (`activa`, `pausada`, `cerrada`), `ejercicio_id`, `inicio`, `valor_inicial`, `valor`, `fecha`, `incluir_en_total`, `niveles jsonb` (solo los escritos a mano). El avance se calcula |
+| `medida_cuerpo` | Una fila por `fecha`: `peso_kg`, `cintura_cm`, `cuello_cm`, todas opcionales. El % de grasa se calcula |
+| `config_gym` | `estatura_cm`, `umbral_rir` (serie efectiva: RIR ≤ 3), `asistente_cerrado`, `recordar_medidas` |
 
 ## Proyectos
 
@@ -99,7 +104,7 @@ Las notas de lectura son filas de `nota` con `tipo_lectura` (`cita`, `idea`, `pr
 
 | Tabla | Qué guarda |
 |---|---|
-| `resumen_dia` | por área: bloques planeados y cumplidos, horas, resultado clave del día; `version_formula` |
+| `resumen_dia` | Una fila por fecha: `planeados`, `hechos`, `parciales`, `cumplimiento` (%), `minutos`, `areas jsonb` (lo mismo por área y `resultado`, un texto corto) y `version_formula`. Se rehace cuando cambia un bloque de los últimos 29 días |
 | `resumen_semana` | lo mismo por semana + diagnóstico de una línea + flechas contra la anterior |
 | `estado_meta` | por meta de cualquier sección: `avance`, `esperado_hoy`, `estado` (`a_tiempo` ≥ 90 %, `en_riesgo` 70–90 %, `atrasada` < 70 %) |
 | `proposito` | visión de vida opcional (hasta 3), `meta_enlace` a una meta |
@@ -120,14 +125,18 @@ Las notas de lectura son filas de `nota` con `tipo_lectura` (`cita`, `idea`, `pr
 
 | Fórmula | Definición | Vector |
 |---|---|---|
-| 1RM estimado | `peso × (1 + (reps + RIR) / 30)`; por ejercicio y día se toma la serie con el mayor | `vectores-fuerza.json` |
+| 1RM estimado | `peso × (1 + (reps + RIR) / 30)`; por ejercicio y día se toma la serie con el mayor; no cuenta si reps + RIR > 12 ni con peso corporal | `vectores-fuerza.json` |
 | Volumen | `Σ peso × reps` de las series | `vectores-fuerza.json` |
 | Serie efectiva | `rir ≤ umbral` (3 por defecto) | `vectores-fuerza.json` |
-| Constancia | bloques `hecho` (+ 0,5 × `parcial`) ÷ bloques planeados, últimos 28 días; días sin plan y áreas en pausa no cuentan | `vectores-constancia.json` |
+| Números del día | `cumplimiento = (hechos + 0,5 × parciales) ÷ planeados`; lo registrado aparte suma tiempo, no plan; sin cerrar cuenta lo planeado en proyectos y aprendizaje | `vectores-dia.json` |
+| 1RM actual | el mejor de las últimas 3 sesiones del ejercicio; estancado = 3 sesiones sin superar la mejor marca de 3 meses | — |
+| Meta de gimnasio | esperado hoy = línea recta entre el inicio, los niveles escritos y la meta; estado = avance ÷ esperado (90 / 70); ritmo = lo que falta ÷ meses | `vectores-metas.json` |
+| Series por músculo | efectivas: 1 al grupo principal y 0,5 al secundario; bajo = menos de la mitad del promedio de los demás | `vectores-volumen.json` |
+| Constancia | bloques `hecho` (+ 0,5 × `parcial`) ÷ bloques planeados, últimos 28 días; hoy entra al cerrar el día; días sin plan y áreas en pausa no cuentan | `vectores-constancia.json` |
 | % del OKR | promedio simple del avance de sus resultados clave | `vectores-okr.json` (nuevo) |
 | Estado de meta | avance ÷ esperado a hoy, con umbrales 90 / 70 | `vectores-metas.json` (nuevo) |
 | Páginas necesarias por día | páginas pendientes del periodo ÷ días restantes | `vectores-lectura.json` (nuevo) |
-| Límite de avisos | primeros 5 del día fuera de 22–06 suenan; el resto va a la bandeja | `vectores-avisos.json` (nuevo) |
+| Límite de avisos | primeros 5 del día fuera de 22–06 suenan; el resto va a la bandeja | `vectores-avisos.json` |
 | Próximo repaso | FSRS (`ts-fsrs`) con la retención deseada | pruebas de `ts-fsrs` |
 
 Los vectores `vectores-estudio.json` y `vectores-kpis.json` son de la versión anterior y se revisan en R1.

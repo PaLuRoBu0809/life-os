@@ -1,0 +1,7 @@
+node_modules
+.expo
+coverage
+dist
+dist-ci
+package-lock.json
+expo-env.d.ts

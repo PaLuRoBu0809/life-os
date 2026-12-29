@@ -37,7 +37,7 @@ Es para dos usuarios (cada uno con sus datos). **No trae datos fijos**: todo se 
 
 | Carpeta | Qué es | Tecnología |
 |---|---|---|
-| `app/` | La app móvil | Expo + TypeScript estricto, Expo Router, NativeWind, `expo-sqlite` (local-first), Zustand, React Hook Form + Zod, Reanimated + Gesture Handler, FlashList, victory-native, lucide-react-native, `expo-notifications`, `ts-fsrs`; Jest (`jest-expo`) + Testing Library; ESLint + Prettier |
+| `app/` | La app móvil | Expo + TypeScript estricto, Expo Router, NativeWind, SQLite con PowerSync (local-first, ADR 0017), Zustand, React Hook Form + Zod, Reanimated + Gesture Handler, FlashList, victory-native, lucide-react-native, `expo-notifications`, `ts-fsrs`; Jest (`jest-expo`) + Testing Library; ESLint + Prettier |
 | `supabase/migrations/` | Esquema versionado | SQL (PostgreSQL), RLS y `COMMENT ON` en todas las tablas |
 | `supabase/functions/` | Edge Functions | Deno + TypeScript: `ia`, `google-calendar`, `exportar`, `borrar-cuenta`, `mcp` (fase 2) |
 | `contracts/` | Vectores de prueba de las fórmulas | JSON |
@@ -66,7 +66,7 @@ supabase gen types typescript --local > app/src/shared/supabase/tipos.ts
 
 # EAS (solo lectura o vista previa desde local; producción va por la CI)
 eas build --profile development --platform android
-eas update --branch preview
+eas update --branch preview --environment preview
 
 # Reglas de calidad (lo mismo que la CI)
 node scripts/calidad/revisar.mjs origin/main

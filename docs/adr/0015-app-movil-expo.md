@@ -29,7 +29,7 @@ El repositorio ya tenía la R0 en `web/` (React + Vite, PWA). El equipo conoce R
 | Necesidad | Librería |
 |---|---|
 | Rutas y navegación | Expo Router (pestañas + pilas + hojas inferiores) |
-| Datos locales | `expo-sqlite` con el motor de sincronización del ADR 0017 |
+| Datos locales | SQLite con PowerSync (`@powersync/react-native` y `@op-engineering/op-sqlite`, ADR 0017) |
 | Datos del servidor | `@supabase/supabase-js` (Auth y llamadas a Edge Functions) |
 | Estado de UI | Zustand (lo mínimo; el estado de datos vive en SQLite) |
 | Formularios | React Hook Form + Zod (esquemas compartidos con las Edge Functions) |
@@ -45,10 +45,12 @@ El repositorio ya tenía la R0 en `web/` (React + Vite, PWA). El equipo conoce R
 
 | Paquete | Versión fijada en R0.2 |
 |---|---|
-| expo (SDK) | (pendiente) |
-| react-native | (pendiente) |
-| expo-router | (pendiente) |
-| typescript | (pendiente) |
+| expo (SDK) | 58.1.5 |
+| react-native | 0.88.2 |
+| expo-router | 58.1.2 |
+| typescript | 6.0.3 |
+| @shopify/react-native-skia | 2.14.0 (E4) |
+| victory-native | 42.0.1 (E4; la 43 pide otro paquete de Skia) |
 
 `web/` **no se borra**: queda congelada como referencia de la R0 anterior (auth, RLS y pruebas de integración se reutilizan). No se le agregan funciones nuevas.
 

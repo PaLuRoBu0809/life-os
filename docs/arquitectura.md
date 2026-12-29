@@ -17,7 +17,7 @@ flowchart LR
     UI -- lee --> SQL
     ACC --> NOT
   end
-  SYNC["Servicio de sincronización<br/>(ADR 0017)"]
+  SYNC["PowerSync<br/>(ADR 0017)"]
   subgraph Supabase
     AUTH["Auth<br/>Google · correo"]
     PG[("Postgres + RLS<br/>tablas · resúmenes · vistas")]
@@ -85,19 +85,28 @@ Una feature solo importa el `index.ts` de otra. Reglas que verifican el hook y l
 - `presentation/` no importa el cliente de SQLite ni de Supabase: usa `application/`.
 - Nadie fuera de `supabase/functions/_shared/ia/` llama a `openrouter.ai`.
 
+## Datos en el teléfono (`shared/datos/`)
+
+- **Escribir:** `guardarFila(tabla, id, cambios)` desde una acción. Pone dueño y fechas. Modelo: `features/ajustes/application/acciones.ts`.
+- **Leer:** `useFilas(sql)` desde `application/consultas.ts`. La pantalla se actualiza sola.
+- **Solo se guarda lo que se conoce:** una columna sin valor queda vacía y el valor sugerido se pone al leer. Así un teléfono nuevo no pisa en la nube lo que aún no ha bajado.
+- **Un archivo por cuenta**, y otro para quien no tiene. Al entrar, lo registrado sin cuenta pasa a la cuenta. Al salir se borra, salvo que falte algo por subir.
+- **Ids calculados** para `dia` y `area_config` (`idDeDia`, `idDeArea`): dos teléfonos sin internet crean la misma fila.
+- **Conflictos:** gana el más reciente (trigger de Postgres). Quien sube detecta el reemplazo y deja un `aviso` de tipo `cambio_reemplazado`. Un dato que Postgres rechaza deja `cambio_rechazado` y no traba la cola.
+
 ## Contrato entre Hoy y las secciones
 
 Hoy no sabe de series ni de páginas. Cada sección implementa:
 
 ```ts
 interface ProveedorDeBloques {
-  readonly area: Area;                                        // 'gimnasio' | 'proyectos' | ...
-  sugerir(contexto: ContextoDelDia): readonly Sugerencia[];   // puro: para Organiza tu día y huecos
-  rutaDeHerramienta(bloque: Bloque): string;                  // qué pantalla abre al tocarlo
-  resultado(bloque: Bloque): ResultadoDeBloque | null;        // "6 de 6 series", "14 páginas"
-  alCerrar(bloque: Bloque): Promise<void>;                    // escribe resúmenes (ADR 0020)
+  readonly area: AreaConBloques;                         // 'gimnasio' | 'proyectos' | ...
+  rutaDeHerramienta(bloque: BloqueDelDia): string;       // qué pantalla abre al tocarlo
+  sugerir?(contexto: ContextoDelDia): Promise<readonly Sugerencia[]>; // para Organiza tu día
 }
 ```
+
+Está en `shared/bloques/proveedor.ts`; cada sección se inscribe con `registrarProveedor`. Un área sin proveedor abre `/bloque/<id>`, el cierre simple (Hecho, En parte, No lo hice). El resultado no pasa por el contrato: la herramienta lo guarda en `bloque.resultado.resumen` ("6 de 6 series") y Hoy lo lee de ahí. `sugerir` es asíncrono porque cada sección lee lo suyo del teléfono; devuelve ideas con duración, motivo y prioridad.
 
 Orden de las sugerencias de huecos (HU-HOY-04): tarea con estrella del proyecto atrasado → tema de la habilidad bajo su meta → lectura si no se llegó al objetivo.
 
@@ -123,12 +132,12 @@ supabase/
 1. `PantallaSesion` → `registrarSerie({ejercicio, pesoKg, reps, rir})` en `gimnasio/application/acciones.ts`.
 2. Zod valida; `calcularUnoRmEstimado` (Epley con reps + RIR) da el 1RM de la serie.
 3. Se escribe en SQLite (`serie`) con UUID del teléfono; la pantalla se actualiza al instante.
-4. El servicio de sincronización sube la fila cuando hay red; Claude la ve después.
+4. La cola de PowerSync sube la fila a Supabase cuando hay red; Claude la ve después.
 
 ### Organiza tu día
 
 1. La app lee el plan base (ciclo de gimnasio, bloques programados, eventos de Google guardados).
-2. Cada `ProveedorDeBloques.sugerir` propone; `hoy/domain/huecos.ts` encuentra huecos ≥ 30 min.
+2. Cada `ProveedorDeBloques.sugerir` propone; `hoy/domain/huecos.ts` encuentra huecos ≥ 30 min y `organiza/domain/plan.ts` reparte una idea por hueco.
 3. La persona acepta, mueve o quita; toca "Comenzar mi día".
 4. `avisos/domain/programar.ts` calcula los recordatorios (máximo 5, silencio 22–06) y se programan localmente.
 

@@ -1,127 +1,187 @@
 {
-  "descripcion": "Fuerza: volumen = Σ peso × reps; 1RM estimado = max por serie de Epley peso × (1 + reps/30), redondeado a 1 decimal; sugerencia según el RIR de la última serie: ≥3 SUBIR_CARGA (+2,5 kg), 2 SUMAR_REPETICION, ≤1 REPETIR.",
+  "descripcion": "Fuerza (HU-GYM-15 y 26): 1RM = peso × (1 + (reps + RIR) / 30), 1 decimal, sin contar series con reps + RIR > 12 ni de peso corporal; volumen = Σ peso × reps; serie efectiva = RIR ≤ 3.",
+  "umbralRir": 3,
   "casos": [
     {
-      "nombre": "sentadilla HU-20",
+      "nombre": "ejemplo de la historia: 50 × 8 con RIR 2 cuenta como 10",
       "series": [
         {
-          "pesoKg": 60,
-          "repeticiones": 8,
+          "peso": 50,
+          "reps": 8,
+          "rir": 2
+        }
+      ],
+      "esperado": {
+        "volumen": 400.0,
+        "mejor": {
+          "numero": 1,
+          "unoRm": 66.7
+        },
+        "efectivas": 1
+      }
+    },
+    {
+      "nombre": "50 × 8 al fallo cuenta como 8",
+      "series": [
+        {
+          "peso": 50,
+          "reps": 8,
+          "rir": 0
+        }
+      ],
+      "esperado": {
+        "volumen": 400.0,
+        "mejor": {
+          "numero": 1,
+          "unoRm": 63.3
+        },
+        "efectivas": 1
+      }
+    },
+    {
+      "nombre": "torso: la mejor es la primera, en fresco",
+      "series": [
+        {
+          "peso": 45,
+          "reps": 8,
+          "rir": 1
+        },
+        {
+          "peso": 45,
+          "reps": 7,
+          "rir": 1
+        },
+        {
+          "peso": 45,
+          "reps": 6,
+          "rir": 0
+        }
+      ],
+      "esperado": {
+        "volumen": 945.0,
+        "mejor": {
+          "numero": 1,
+          "unoRm": 58.5
+        },
+        "efectivas": 3
+      }
+    },
+    {
+      "nombre": "la mejor no es la primera",
+      "series": [
+        {
+          "peso": 60,
+          "reps": 8,
           "rir": 3
         },
         {
-          "pesoKg": 62.5,
-          "repeticiones": 8,
+          "peso": 62.5,
+          "reps": 8,
           "rir": 2
         },
         {
-          "pesoKg": 62.5,
-          "repeticiones": 7,
+          "peso": 62.5,
+          "reps": 7,
           "rir": 1
         }
       ],
       "esperado": {
-        "volumenKg": 1417.5,
-        "unoRmEstimadoKg": 79.2,
-        "sugerencia": {
-          "tipo": "REPETIR",
-          "pesoKg": 62.5
-        }
+        "volumen": 1417.5,
+        "mejor": {
+          "numero": 2,
+          "unoRm": 83.3
+        },
+        "efectivas": 3
       }
     },
     {
-      "nombre": "una serie con RIR 3",
+      "nombre": "justo 12 posibles sí cuenta",
       "series": [
         {
-          "pesoKg": 60,
-          "repeticiones": 8,
-          "rir": 3
+          "peso": 40,
+          "reps": 10,
+          "rir": 2
         }
       ],
       "esperado": {
-        "volumenKg": 480.0,
-        "unoRmEstimadoKg": 76.0,
-        "sugerencia": {
-          "tipo": "SUBIR_CARGA",
-          "pesoKg": 62.5
-        }
+        "volumen": 400.0,
+        "mejor": {
+          "numero": 1,
+          "unoRm": 56.0
+        },
+        "efectivas": 1
       }
     },
     {
-      "nombre": "peso corporal 0 kg",
+      "nombre": "más de 12 posibles suma volumen pero no da 1RM",
       "series": [
         {
-          "pesoKg": 0,
-          "repeticiones": 12,
+          "peso": 20,
+          "reps": 15,
           "rir": 2
         },
         {
-          "pesoKg": 0,
-          "repeticiones": 10,
+          "peso": 20,
+          "reps": 12,
           "rir": 1
         }
       ],
       "esperado": {
-        "volumenKg": 0.0,
-        "unoRmEstimadoKg": 0.0,
-        "sugerencia": {
-          "tipo": "REPETIR",
-          "pesoKg": 0
-        }
+        "volumen": 540.0,
+        "mejor": null,
+        "efectivas": 2
       }
     },
     {
-      "nombre": "carga alta pocas reps",
+      "nombre": "peso corporal no da 1RM ni volumen",
       "series": [
         {
-          "pesoKg": 100,
-          "repeticiones": 3,
-          "rir": 3
+          "peso": 0,
+          "reps": 12,
+          "rir": 2
         },
         {
-          "pesoKg": 102.5,
-          "repeticiones": 2,
+          "peso": 0,
+          "reps": 10,
+          "rir": 1
+        }
+      ],
+      "esperado": {
+        "volumen": 0.0,
+        "mejor": null,
+        "efectivas": 2
+      }
+    },
+    {
+      "nombre": "RIR 4 no es efectiva",
+      "series": [
+        {
+          "peso": 100,
+          "reps": 3,
+          "rir": 4
+        },
+        {
+          "peso": 100,
+          "reps": 3,
           "rir": 3
         }
       ],
       "esperado": {
-        "volumenKg": 505.0,
-        "unoRmEstimadoKg": 110.0,
-        "sugerencia": {
-          "tipo": "SUBIR_CARGA",
-          "pesoKg": 105.0
-        }
+        "volumen": 600.0,
+        "mejor": {
+          "numero": 1,
+          "unoRm": 123.3
+        },
+        "efectivas": 1
       }
-    }
-  ],
-  "comparativa": [
-    {
-      "nombre": "1RM sube",
-      "esperado": {
-        "antes": 76.0,
-        "hoy": 79.2,
-        "deltaPct": 4.2
-      },
-      "antes": 76.0,
-      "hoy": 79.2
     },
     {
-      "nombre": "volumen baja",
+      "nombre": "sin series",
+      "series": [],
       "esperado": {
-        "antes": 7430,
-        "hoy": 6840,
-        "deltaPct": -7.9
-      },
-      "antes": 7430,
-      "hoy": 6840
-    },
-    {
-      "nombre": "primera sesión",
-      "antes": null,
-      "hoy": 79.2,
-      "esperado": {
-        "deltaPct": null,
-        "mensaje": "Primera sesión: esta es tu línea base"
+        "volumen": 0.0,
+        "mejor": null,
+        "efectivas": 0
       }
     }
   ]

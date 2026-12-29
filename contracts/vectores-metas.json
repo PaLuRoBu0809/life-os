@@ -1,0 +1,664 @@
+{
+  "descripcion": "Metas de gimnasio (HU-GYM-19 a 23, HU-MET-02): valor esperado en línea recta entre el inicio, los niveles escritos a mano y la fecha límite; estado = avance ÷ esperado con umbrales 90 / 70; 1RM actual = el mejor de las últimas 3 sesiones; ritmo = cambio ÷ meses, en los últimos 3 meses.",
+  "metas": [
+    {
+      "nombre": "banca de 58,5 a 60 el día que se crea",
+      "tipo": "fuerza",
+      "inicio": {
+        "fecha": "2026-12-28",
+        "valor": 58.5
+      },
+      "fijos": [],
+      "fin": {
+        "fecha": "2027-06-30",
+        "valor": 60
+      },
+      "hoy": "2026-12-28",
+      "actual": 58.5,
+      "esperado": {
+        "niveles": [
+          {
+            "nivel": "semestral",
+            "fecha": "2027-06-28",
+            "valor": 60.0
+          },
+          {
+            "nivel": "trimestral",
+            "fecha": "2027-03-28",
+            "valor": 59.2
+          },
+          {
+            "nivel": "mensual",
+            "fecha": "2027-01-28",
+            "valor": 58.8
+          }
+        ],
+        "esperado": 58.5,
+        "comoVa": "recien"
+      }
+    },
+    {
+      "nombre": "un nivel editado: lo de después sale de él y lo de antes llega a él",
+      "tipo": "fuerza",
+      "inicio": {
+        "fecha": "2026-12-28",
+        "valor": 58.5
+      },
+      "fijos": [
+        {
+          "fecha": "2027-03-28",
+          "valor": 59
+        }
+      ],
+      "fin": {
+        "fecha": "2027-12-28",
+        "valor": 70
+      },
+      "hoy": "2026-12-28",
+      "actual": 58.5,
+      "esperado": {
+        "niveles": [
+          {
+            "nivel": "semestral",
+            "fecha": "2027-06-28",
+            "valor": 62.7
+          },
+          {
+            "nivel": "trimestral",
+            "fecha": "2027-03-28",
+            "valor": 59.0
+          },
+          {
+            "nivel": "mensual",
+            "fecha": "2027-01-28",
+            "valor": 58.7
+          }
+        ],
+        "esperado": 58.5,
+        "comoVa": "recien"
+      }
+    },
+    {
+      "nombre": "a mitad de camino y al 90 % justo: a tiempo",
+      "tipo": "fuerza",
+      "inicio": {
+        "fecha": "2027-01-01",
+        "valor": 50
+      },
+      "fijos": [],
+      "fin": {
+        "fecha": "2027-04-11",
+        "valor": 70
+      },
+      "hoy": "2027-02-20",
+      "actual": 59,
+      "esperado": {
+        "niveles": [
+          {
+            "nivel": "trimestral",
+            "fecha": "2027-04-01",
+            "valor": 68.0
+          },
+          {
+            "nivel": "mensual",
+            "fecha": "2027-03-01",
+            "valor": 61.8
+          }
+        ],
+        "esperado": 60.0,
+        "comoVa": "a_tiempo"
+      }
+    },
+    {
+      "nombre": "al 80 %: en riesgo",
+      "tipo": "fuerza",
+      "inicio": {
+        "fecha": "2027-01-01",
+        "valor": 50
+      },
+      "fijos": [],
+      "fin": {
+        "fecha": "2027-04-11",
+        "valor": 70
+      },
+      "hoy": "2027-02-20",
+      "actual": 58,
+      "esperado": {
+        "niveles": [
+          {
+            "nivel": "trimestral",
+            "fecha": "2027-04-01",
+            "valor": 68.0
+          },
+          {
+            "nivel": "mensual",
+            "fecha": "2027-03-01",
+            "valor": 61.8
+          }
+        ],
+        "esperado": 60.0,
+        "comoVa": "en_riesgo"
+      }
+    },
+    {
+      "nombre": "al 70 % justo: en riesgo",
+      "tipo": "fuerza",
+      "inicio": {
+        "fecha": "2027-01-01",
+        "valor": 50
+      },
+      "fijos": [],
+      "fin": {
+        "fecha": "2027-04-11",
+        "valor": 70
+      },
+      "hoy": "2027-02-20",
+      "actual": 57,
+      "esperado": {
+        "niveles": [
+          {
+            "nivel": "trimestral",
+            "fecha": "2027-04-01",
+            "valor": 68.0
+          },
+          {
+            "nivel": "mensual",
+            "fecha": "2027-03-01",
+            "valor": 61.8
+          }
+        ],
+        "esperado": 60.0,
+        "comoVa": "en_riesgo"
+      }
+    },
+    {
+      "nombre": "al 60 %: atrasada",
+      "tipo": "fuerza",
+      "inicio": {
+        "fecha": "2027-01-01",
+        "valor": 50
+      },
+      "fijos": [],
+      "fin": {
+        "fecha": "2027-04-11",
+        "valor": 70
+      },
+      "hoy": "2027-02-20",
+      "actual": 56,
+      "esperado": {
+        "niveles": [
+          {
+            "nivel": "trimestral",
+            "fecha": "2027-04-01",
+            "valor": 68.0
+          },
+          {
+            "nivel": "mensual",
+            "fecha": "2027-03-01",
+            "valor": 61.8
+          }
+        ],
+        "esperado": 60.0,
+        "comoVa": "atrasada"
+      }
+    },
+    {
+      "nombre": "por debajo de donde empezó: atrasada",
+      "tipo": "fuerza",
+      "inicio": {
+        "fecha": "2027-01-01",
+        "valor": 50
+      },
+      "fijos": [],
+      "fin": {
+        "fecha": "2027-04-11",
+        "valor": 70
+      },
+      "hoy": "2027-02-20",
+      "actual": 48,
+      "esperado": {
+        "niveles": [
+          {
+            "nivel": "trimestral",
+            "fecha": "2027-04-01",
+            "valor": 68.0
+          },
+          {
+            "nivel": "mensual",
+            "fecha": "2027-03-01",
+            "valor": 61.8
+          }
+        ],
+        "esperado": 60.0,
+        "comoVa": "atrasada"
+      }
+    },
+    {
+      "nombre": "a los 13 días todavía es pronto",
+      "tipo": "fuerza",
+      "inicio": {
+        "fecha": "2027-01-01",
+        "valor": 50
+      },
+      "fijos": [],
+      "fin": {
+        "fecha": "2027-04-11",
+        "valor": 70
+      },
+      "hoy": "2027-01-14",
+      "actual": 50,
+      "esperado": {
+        "niveles": [
+          {
+            "nivel": "trimestral",
+            "fecha": "2027-04-01",
+            "valor": 68.0
+          },
+          {
+            "nivel": "mensual",
+            "fecha": "2027-02-01",
+            "valor": 56.2
+          }
+        ],
+        "esperado": 52.6,
+        "comoVa": "recien"
+      }
+    },
+    {
+      "nombre": "ya llegó antes de la fecha",
+      "tipo": "fuerza",
+      "inicio": {
+        "fecha": "2027-01-01",
+        "valor": 50
+      },
+      "fijos": [],
+      "fin": {
+        "fecha": "2027-04-11",
+        "valor": 70
+      },
+      "hoy": "2027-02-20",
+      "actual": 70.5,
+      "esperado": {
+        "niveles": [
+          {
+            "nivel": "trimestral",
+            "fecha": "2027-04-01",
+            "valor": 68.0
+          },
+          {
+            "nivel": "mensual",
+            "fecha": "2027-03-01",
+            "valor": 61.8
+          }
+        ],
+        "esperado": 60.0,
+        "comoVa": "cumplida"
+      }
+    },
+    {
+      "nombre": "pasó la fecha sin llegar",
+      "tipo": "fuerza",
+      "inicio": {
+        "fecha": "2027-01-01",
+        "valor": 50
+      },
+      "fijos": [],
+      "fin": {
+        "fecha": "2027-04-11",
+        "valor": 70
+      },
+      "hoy": "2027-04-12",
+      "actual": 69,
+      "esperado": {
+        "niveles": [],
+        "esperado": 70.0,
+        "comoVa": "terminada"
+      }
+    },
+    {
+      "nombre": "bajar de peso, a tiempo",
+      "tipo": "fisico",
+      "inicio": {
+        "fecha": "2027-01-31",
+        "valor": 80
+      },
+      "fijos": [],
+      "fin": {
+        "fecha": "2027-05-11",
+        "valor": 75
+      },
+      "hoy": "2027-03-22",
+      "actual": 77.5,
+      "esperado": {
+        "niveles": [
+          {
+            "nivel": "trimestral",
+            "fecha": "2027-04-30",
+            "valor": 75.6
+          },
+          {
+            "nivel": "mensual",
+            "fecha": "2027-03-31",
+            "valor": 77.1
+          }
+        ],
+        "esperado": 77.5,
+        "comoVa": "a_tiempo"
+      }
+    },
+    {
+      "nombre": "bajar de peso, pero subió",
+      "tipo": "fisico",
+      "inicio": {
+        "fecha": "2027-01-31",
+        "valor": 80
+      },
+      "fijos": [],
+      "fin": {
+        "fecha": "2027-05-11",
+        "valor": 75
+      },
+      "hoy": "2027-03-22",
+      "actual": 81,
+      "esperado": {
+        "niveles": [
+          {
+            "nivel": "trimestral",
+            "fecha": "2027-04-30",
+            "valor": 75.6
+          },
+          {
+            "nivel": "mensual",
+            "fecha": "2027-03-31",
+            "valor": 77.1
+          }
+        ],
+        "esperado": 77.5,
+        "comoVa": "atrasada"
+      }
+    },
+    {
+      "nombre": "bajar de peso, cumplida",
+      "tipo": "fisico",
+      "inicio": {
+        "fecha": "2027-01-31",
+        "valor": 80
+      },
+      "fijos": [],
+      "fin": {
+        "fecha": "2027-05-11",
+        "valor": 75
+      },
+      "hoy": "2027-03-22",
+      "actual": 74.8,
+      "esperado": {
+        "niveles": [
+          {
+            "nivel": "trimestral",
+            "fecha": "2027-04-30",
+            "valor": 75.6
+          },
+          {
+            "nivel": "mensual",
+            "fecha": "2027-03-31",
+            "valor": 77.1
+          }
+        ],
+        "esperado": 77.5,
+        "comoVa": "cumplida"
+      }
+    },
+    {
+      "nombre": "constancia: solo se esperan ciclos enteros",
+      "tipo": "constancia",
+      "inicio": {
+        "fecha": "2027-01-01",
+        "valor": 0
+      },
+      "fijos": [],
+      "fin": {
+        "fecha": "2027-04-11",
+        "valor": 10
+      },
+      "hoy": "2027-02-14",
+      "actual": 4,
+      "esperado": {
+        "niveles": [
+          {
+            "nivel": "trimestral",
+            "fecha": "2027-04-01",
+            "valor": 9
+          },
+          {
+            "nivel": "mensual",
+            "fecha": "2027-03-01",
+            "valor": 5
+          }
+        ],
+        "esperado": 4.0,
+        "comoVa": "a_tiempo"
+      }
+    },
+    {
+      "nombre": "constancia: 2 de 4 esperados",
+      "tipo": "constancia",
+      "inicio": {
+        "fecha": "2027-01-01",
+        "valor": 0
+      },
+      "fijos": [],
+      "fin": {
+        "fecha": "2027-04-11",
+        "valor": 10
+      },
+      "hoy": "2027-02-14",
+      "actual": 2,
+      "esperado": {
+        "niveles": [
+          {
+            "nivel": "trimestral",
+            "fecha": "2027-04-01",
+            "valor": 9
+          },
+          {
+            "nivel": "mensual",
+            "fecha": "2027-03-01",
+            "valor": 5
+          }
+        ],
+        "esperado": 4.0,
+        "comoVa": "atrasada"
+      }
+    },
+    {
+      "nombre": "un año: los tres niveles, ya empezado el camino",
+      "tipo": "fisico",
+      "inicio": {
+        "fecha": "2027-01-15",
+        "valor": 70
+      },
+      "fijos": [],
+      "fin": {
+        "fecha": "2028-01-15",
+        "valor": 76
+      },
+      "hoy": "2027-03-01",
+      "actual": 70.7,
+      "esperado": {
+        "niveles": [
+          {
+            "nivel": "semestral",
+            "fecha": "2027-07-15",
+            "valor": 73.0
+          },
+          {
+            "nivel": "trimestral",
+            "fecha": "2027-04-15",
+            "valor": 71.5
+          },
+          {
+            "nivel": "mensual",
+            "fecha": "2027-03-15",
+            "valor": 71.0
+          }
+        ],
+        "esperado": 70.7,
+        "comoVa": "a_tiempo"
+      }
+    }
+  ],
+  "ritmos": [
+    {
+      "nombre": "una sola sesión: no hay con qué comparar",
+      "sesiones": [
+        {
+          "fecha": "2026-12-20",
+          "valor": 55
+        }
+      ],
+      "hoy": "2026-12-28",
+      "esperado": {
+        "actual": 55,
+        "cambio": null,
+        "ritmo": null,
+        "sinSubir": 0
+      }
+    },
+    {
+      "nombre": "3 sesiones en 10 días: aún no hay ritmo",
+      "sesiones": [
+        {
+          "fecha": "2026-12-18",
+          "valor": 55
+        },
+        {
+          "fecha": "2026-12-22",
+          "valor": 56
+        },
+        {
+          "fecha": "2026-12-27",
+          "valor": 57
+        }
+      ],
+      "hoy": "2026-12-28",
+      "esperado": {
+        "actual": 57,
+        "cambio": 2.0,
+        "ritmo": null,
+        "sinSubir": 0
+      }
+    },
+    {
+      "nombre": "5 semanas subiendo",
+      "sesiones": [
+        {
+          "fecha": "2026-11-23",
+          "valor": 55.3
+        },
+        {
+          "fecha": "2026-12-01",
+          "valor": 55.3
+        },
+        {
+          "fecha": "2026-12-10",
+          "valor": 57
+        },
+        {
+          "fecha": "2026-12-19",
+          "valor": 58.5
+        }
+      ],
+      "hoy": "2026-12-28",
+      "esperado": {
+        "actual": 58.5,
+        "cambio": 3.2,
+        "ritmo": 2.8,
+        "sinSubir": 0
+      }
+    },
+    {
+      "nombre": "más de 3 meses: se compara con hace 3",
+      "sesiones": [
+        {
+          "fecha": "2026-08-01",
+          "valor": 50
+        },
+        {
+          "fecha": "2026-09-15",
+          "valor": 52.2
+        },
+        {
+          "fecha": "2026-10-20",
+          "valor": 55
+        },
+        {
+          "fecha": "2026-12-20",
+          "valor": 58.5
+        }
+      ],
+      "hoy": "2026-12-28",
+      "esperado": {
+        "actual": 58.5,
+        "cambio": 6.3,
+        "ritmo": 2.1,
+        "sinSubir": 0
+      }
+    },
+    {
+      "nombre": "una sesión floja no baja la marca",
+      "sesiones": [
+        {
+          "fecha": "2026-11-23",
+          "valor": 55
+        },
+        {
+          "fecha": "2026-12-10",
+          "valor": 58
+        },
+        {
+          "fecha": "2026-12-19",
+          "valor": 56
+        }
+      ],
+      "hoy": "2026-12-28",
+      "esperado": {
+        "actual": 58,
+        "cambio": 3.0,
+        "ritmo": 2.6,
+        "sinSubir": 1
+      }
+    },
+    {
+      "nombre": "3 sesiones sin subir: estancado",
+      "sesiones": [
+        {
+          "fecha": "2026-11-01",
+          "valor": 60
+        },
+        {
+          "fecha": "2026-11-10",
+          "valor": 64.5
+        },
+        {
+          "fecha": "2026-11-20",
+          "valor": 64
+        },
+        {
+          "fecha": "2026-11-30",
+          "valor": 64.5
+        },
+        {
+          "fecha": "2026-12-10",
+          "valor": 63
+        }
+      ],
+      "hoy": "2026-12-28",
+      "esperado": {
+        "actual": 64.5,
+        "cambio": 4.5,
+        "ritmo": 2.4,
+        "sinSubir": 3
+      }
+    }
+  ]
+}

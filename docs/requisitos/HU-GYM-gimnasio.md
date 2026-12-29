@@ -91,7 +91,7 @@ Tus rutinas rotan en un ciclo (hoy: Torso, Pierna, Descanso, Descanso, Pecho y e
 1. **Dado** la pestaña Rutinas, **cuando** la abro, **entonces** veo la tira del ciclo con el paso actual resaltado y “Hoy toca: \<rutina> · paso N de M”.
 2. **Dado** el ciclo, **cuando** miro el historial o el selector de mes, **entonces** los días futuros aparecen como “previstos” en un tono más claro.
 3. **Dado** un día previsto, **cuando** llega ese día y organizo mi mañana, **entonces** el bloque de gimnasio aparece propuesto con la hora de costumbre y lo puedo ajustar.
-4. **Dado** un día de Descanso, **cuando** llega, **entonces** el bloque dice “Descanso · día X de Y” y cuenta como cumplido.
+4. **Dado** un día de Descanso, **cuando** llega, **entonces** el bloque dice “Descanso · día X de Y” y cuenta como cumplido **en el ciclo**; no entra en la constancia de 28 días (decisión de Pablo, 29 dic 2026).
 
 ### HU-GYM-08 · Cambiar la rutina de un día (Debería)
 

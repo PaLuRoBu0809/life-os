@@ -5,12 +5,12 @@ description: Receta para crear pantallas y features de la app móvil de Life OS 
 
 # Agregar una funcionalidad a la app móvil
 
-Fuentes de verdad: `docs/arquitectura.md`, `docs/datos.md`, `docs/diseno.md`, la historia en `docs/requisitos/` y su mockup en el canvas. Si esta receta contradice a `docs/`, gana `docs/`.
+Fuentes de verdad: `docs/arquitectura.md`, `docs/datos.md`, `docs/diseno.md`, la historia en `docs/requisitos/` y su mockup en `docs/diseno/mockups/` (copia local; respaldo: el canvas). Si esta receta contradice a `docs/`, gana `docs/`.
 
 ## Antes de escribir código
 
 1. La historia (`HU-<SECCIÓN>-NN`) no tiene decisiones **Por confirmar** en `docs/decisiones.md`. Si las tiene, dilo y espera.
-2. Tienes el mockup (`Página › Archivo`) abierto como referencia visual.
+2. Miraste el `.png` del mockup (`Página › Archivo`) y sacaste textos y medidas de su `.html`. No copies el HTML ni sus colores: usa los tokens.
 3. Si hay fórmula, el vector existe en `contracts/` (o lo escribes primero).
 
 ## Orden de trabajo (una rebanada vertical)

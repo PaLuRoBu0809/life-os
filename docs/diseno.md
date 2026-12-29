@@ -8,10 +8,12 @@ Revisado el 2026-12-26. Decisión de librerías: ADR 0016. Los tokens y reglas d
 
 Cada página del canvas es una sección del MVP con sus pantallas definitivas, en filas por épica. Si el canvas y este documento no coinciden, **gana este documento** y se actualiza el canvas.
 
+**Copia local:** `docs/diseno/mockups/<sección>/<Archivo>.png` (imagen) y `.html` (textos y medidas exactas), con un `README.md` por sección y un `indice.json`. Son 213 pantallas exportadas el 2026-12-26. La carpeta está en `.gitignore`: el repositorio es público y los mockups traen datos de ejemplo que no se publican (decisión de Pablo, 2026-12-26). En otro computador hay que extraer ahí `life-os-mockups.zip`. **Se lee primero la copia local**; el canvas es el respaldo.
+
 | Página del canvas | Prefijo de archivos | Pantallas | Historias |
 |---|---|---|---|
 | Hoy · definitivo (abre por defecto) | `Hd*` | 29 | HU-HOY |
-| Gimnasio · definitivo | `Gd*` | ~30 | HU-GYM |
+| Gimnasio · definitivo | `Gd*` | 28 | HU-GYM |
 | Proyectos · definitivo | `Pd*` | 31 | HU-PRO |
 | Aprendizaje · definitivo | `Ad*` | 28 | HU-APR |
 | Lectura · definitivo | `Ld*` | 25 | HU-LEC |
@@ -28,15 +30,17 @@ Fuente única: `app/src/shared/ui/tokens.ts` (ADR 0016). `tailwind.config.js` lo
 
 ### Colores por área
 
-| Área | Color | Fondo suave | Ícono |
-|---|---|---|---|
-| Gimnasio | `#D9480F` | `#FBEDE4` | mancuerna |
-| Proyectos | `#3B5BDB` | `#E8EDFC` | tablero kanban (no el de código) |
-| Aprendizaje | `#7048C8` | `#EFE9FA` | grafo |
-| Lectura | `#2F8A4F` | `#E5F2E9` | libro |
-| Notas | `#B7791F` | `#FBF3E4` | nota |
-| Metas y reportes | `#0F766E` | `#E3F3F1` | diana |
-| Google Calendar (eventos) | `#8A8984` | `#ECEAE4` | calendario, en gris |
+| Área | Color | Fondo suave | Texto | Ícono |
+|---|---|---|---|---|
+| Gimnasio | `#D9480F` | `#FBEDE4` | `#A23A0C` | mancuerna |
+| Proyectos | `#3B5BDB` | `#E8EDFC` | `#2B45B0` | tablero kanban (no el de código) |
+| Aprendizaje | `#7048C8` | `#EFE9FA` | `#5A35A8` | grafo |
+| Lectura | `#2F8A4F` | `#E5F2E9` | `#1F6B3A` | libro |
+| Notas | `#B7791F` | `#FBF3E4` | `#8A5A10` | nota |
+| Metas y reportes | `#0F766E` | `#E3F3F1` | `#0B5A54` | diana |
+| Google Calendar (eventos) | `#8A8984` | `#ECEAE4` | `#4A4945` | calendario, en gris |
+
+El color de un área sirve para barras, íconos y franjas. Para **letra** sobre el fondo suave o sobre blanco se usa la columna Texto, que cumple 4,5:1 (`tokens.test.ts` lo comprueba).
 
 El usuario puede cambiar el color de un área entre 10 colores probados (HU-AJU-16).
 
@@ -51,17 +55,21 @@ El usuario puede cambiar el color de un área entre 10 colores probados (HU-AJU-
 | `superficie` | `#FFFFFF` | Tarjetas y hojas |
 | `borde` | `#E4E2DC` | Bordes |
 | `separador` | `#F1EFEA` | Líneas internas de listas |
+| `relleno` | `#ECEAE4` | Botones secundarios, botones de ícono y fondo de barras de progreso |
+| `inactivo` | `#8A8984` | Íconos sin seleccionar; nunca para letra |
 | `a_tiempo` | `#2F8A4F` | Meta a tiempo, cumplido |
 | `en_riesgo` | `#D97706` | En riesgo, bloques que se cruzan (naranja) |
 | `atrasada` | `#C92A2A` | Atrasada |
+| fondo y texto de estado | `#E6F2EA` `#23693C` · `#FFF1E0` `#8F4700` · `#FBE7E1` `#A23A0C` | Chips y avisos: a tiempo · en riesgo · atrasada |
 | `ahora` | `#E03131` | Marca de "ahora" en la línea de tiempo |
+| `velo` | `rgba(23, 23, 26, 0.3)` | Fondo detrás de hojas y diálogos |
 
 Historial: el mes en **tonos de verde** según cumplimiento; gris si no hubo plan.
 
 ### Tipografía y medidas
 
-- **Inter** (400, 500, 600, 700). Tamaños: 24 título de pantalla, 20 cifra principal, 15 cuerpo, 13 secundario, 11 etiqueta; nada por debajo de 11.
-- Radios: 14 tarjetas, 10 chips y campos, 999 pastillas. Espacios en múltiplos de 4.
+- **Inter** (400, 500, 600, 700). Tamaños: 24 título de pantalla, 20 cifra principal, 15 cuerpo, 13 secundario, 11 etiqueta; nada por debajo de 11 (los textos de 8 a 10 px de los mockups se construyen a 11).
+- Radios: 14 tarjetas, 10 chips y campos, 28 hojas y diálogos, 999 pastillas. Espacios en múltiplos de 4.
 - Objetivos táctiles ≥ 44 × 44 dp.
 
 ## Componentes base (`app/src/shared/ui/`)
@@ -75,14 +83,18 @@ Historial: el mes en **tonos de verde** según cumplimiento; gris si no hubo pla
 | `HojaInferior`, `Dialogo` | Mover bloque, registro rápido, confirmaciones |
 | `Grafica` (línea y barras con ejes, unidades y fechas completas) | Progreso de gimnasio, horas de proyectos, tendencias |
 | `Pasos` ("Paso 2 de 6") | Organiza tu día, primer uso |
+| `Segmentos` (pestañas dentro de una pantalla, sin animación) | Gimnasio, tipo de meta |
+| `ListaOrdenable` (arrastrar o acciones de TalkBack), `Contador` (− / +), `CampoNumero` (número con − / +) | Rutinas, ciclo, series |
 | `Vacio`, `Aviso`, `TarjetaDeshacer` | Estados vacíos, bandeja, acciones reversibles |
+| `Campo` (etiqueta y error), `LogoGoogle` | Formularios, cuenta |
+| `PorSubir` (nube y cantidad) | Hoy, cuenta |
 | `BarraInferior`, `Encabezado`, `BotonFlotante` (+) | Navegación |
 
 ## Navegación
 
-Barra inferior: **Hoy · Gimnasio · Proyectos · Aprendizaje · Lectura**. El botón + (registro rápido) está en Hoy. Notas, Metas, Historial, Avisos y Ajustes se abren desde el encabezado de Hoy (íconos) y desde el menú de perfil.
+Barra inferior: **Hoy · Gimnasio · Proyectos · Aprendizaje · Lectura**. El botón + (registro rápido) está en Hoy. En el encabezado de Hoy van tres botones: Historial, Avisos y **perfil**. El menú de perfil abre Notas, Metas y Ajustes (decisión de Pablo, 2026-12-26).
 
-> Pendiente del canvas: el botón Hoy de las páginas de Gimnasio, Proyectos, Aprendizaje y Lectura todavía apunta a la pantalla vieja (`HoyDia`); y Notas y Metas no tienen entrada fija. Se corrige antes de construir R1.
+> Pendiente del canvas: el botón Hoy de las páginas de Gimnasio, Proyectos, Aprendizaje y Lectura todavía apunta a la pantalla vieja (`HoyDia`); el encabezado de Hoy no muestra el botón de perfil, y el panel de Metas dibuja una sexta pestaña que no se construye. Mientras se corrige, manda esta sección.
 
 ## Reglas
 

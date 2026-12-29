@@ -11,7 +11,7 @@
 | Bandeja | Avisos que no suenan: Para actuar y Logros y resúmenes |
 | Constancia | % de bloques cumplidos sobre planeados en los últimos 28 días; sin rachas (ADR 0010) |
 | Área | Gimnasio, Proyectos, Aprendizaje o Lectura (y Notas, Metas transversales) |
-| Ciclo | Orden de rutinas y descansos de Gimnasio que avanza con cada sesión |
+| Ciclo | Orden de rutinas y descansos de Gimnasio que avanza un paso por día y vuelve a empezar |
 | RIR | Repeticiones en reserva; obligatorio en cada serie (0 = al fallo) |
 | 1RM estimado | Epley con RIR: peso × (1 + (reps + RIR) / 30) |
 | Serie efectiva | Serie con RIR ≤ 3 (configurable) |
