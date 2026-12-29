@@ -15,6 +15,8 @@ const convertir = transformIgnorePatterns.map((patron) =>
 module.exports = {
   rootDir: raiz,
   preset: 'jest-expo',
+  // El primer dibujo de cada archivo carga React Native: en la CI puede pasar de los 5 s de fábrica.
+  testTimeout: 20000,
   transformIgnorePatterns: convertir,
   // Las de integración necesitan Docker: van con jest.integracion.config.js.
   testPathIgnorePatterns: ['/node_modules/', '\\.integracion\\.test\\.ts$'],

@@ -12,5 +12,5 @@ module.exports = {
   transformIgnorePatterns: ['/node_modules/(?!(@powersync|uuid)/)'],
   moduleNameMapper: { '^@/(.*)$': '<rootDir>/src/$1' },
   globalSetup: '<rootDir>/src/shared/pruebas/conectar-supabase.js',
-  testTimeout: 20000,
+  testTimeout: 60000,
 };

@@ -55,12 +55,13 @@ function crearTelefono(usuario: UsuarioDePrueba, token: string) {
   };
 }
 
+/** PowerSync espera 5 s antes de cada reintento: tres respuestas perdidas ya son 15 s. */
 async function hasta(condicion: () => Promise<boolean>): Promise<void> {
-  for (let intento = 0; intento < 150; intento++) {
+  for (let intento = 0; intento < 400; intento++) {
     if (await condicion()) return;
     await new Promise((seguir) => setTimeout(seguir, 100));
   }
-  throw new Error('No se cumplió en 15 s.');
+  throw new Error('No se cumplió en 40 s.');
 }
 
 const contar = async (base: Base, tabla: string) =>
