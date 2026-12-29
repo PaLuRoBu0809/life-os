@@ -251,7 +251,7 @@ jobs:
           echo "si=true" >> "$GITHUB_OUTPUT"
       - name: Análisis de SonarQube Cloud
         if: steps.hay.outputs.si == 'true'
-        uses: SonarSource/sonarqube-scan-action@v8   # fija el SHA al crear el proyecto
+        uses: SonarSource/sonarqube-scan-action@v9   # fija el SHA al crear el proyecto
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         with:
