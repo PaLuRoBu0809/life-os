@@ -21,14 +21,17 @@ jobs:
       run:
         working-directory: app
     steps:
-      - name: ¿Hay EXPO_TOKEN?
+      - uses: actions/checkout@v4
+      - name: ¿Está conectado con Expo?
         id: hay
-        working-directory: .
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
-        run: if [ -n "$EXPO_TOKEN" ]; then echo "si=true" >> "$GITHUB_OUTPUT"; else echo "::warning::Falta el secreto EXPO_TOKEN (R0.1)"; fi
-      - uses: actions/checkout@v4
-        if: steps.hay.outputs.si == 'true'
+        run: |
+          if [ -z "$EXPO_TOKEN" ]; then echo "::warning::Falta el secreto EXPO_TOKEN (E9)"; exit 0; fi
+          if ! node -e "process.exit(require('./app.json').expo.updates?.url ? 0 : 1)"; then
+            echo "::warning::Falta conectar el proyecto: eas init y eas update:configure (E9)"; exit 0
+          fi
+          echo "si=true" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v4
         if: steps.hay.outputs.si == 'true'
         with:
@@ -47,4 +50,5 @@ jobs:
         uses: expo/expo-github-action/preview@v8
         with:
           working-directory: app
-          command: eas update --auto --branch pr-${{ github.event.pull_request.number }}
+          # Desde el SDK 55 `--environment` es obligatorio: de ahí salen las variables EXPO_PUBLIC_*.
+          command: eas update --auto --branch pr-${{ github.event.pull_request.number }} --environment preview

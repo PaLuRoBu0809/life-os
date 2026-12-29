@@ -93,3 +93,4 @@ Alcance del MVP: **las 177 historias**, incluidas las "Debería" (decisión de P
 | 2026-12-28 | Pablo + Claude | E6 construida: entrar con Google (sin probar) o con código por correo, usar sin cuenta y cerrar sesión | E7 |
 | 2026-12-28 | Pablo + Claude | E7 terminada: PowerSync pasa la prueba sin red y cierra P-09 | E8 |
 | 2026-12-28 | Pablo + Claude | E8 construida: datos en el teléfono con PowerSync, acciones, conflictos con aviso y paso de sin cuenta a cuenta | E9 |
+| 2026-12-28 | Pablo + Claude | E9 configurada: perfiles de EAS, `fingerprint` y vista previa por PR. Falta la cuenta de Expo y el primer build | E10 |

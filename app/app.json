@@ -34,6 +34,9 @@
       "typedRoutes": true,
       "reactCompiler": true
     },
-    "platforms": ["android"]
+    "platforms": ["android"],
+    "runtimeVersion": {
+      "policy": "fingerprint"
+    }
   }
 }

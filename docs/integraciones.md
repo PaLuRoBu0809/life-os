@@ -48,7 +48,14 @@ Revisado el 2026-12-26.
 ## Expo / EAS (ADR 0024)
 
 - Cuenta de Expo del equipo; proyecto `life-os`; `EXPO_TOKEN` en los secretos del repo.
-- Perfiles `development`, `preview`, `production`; canales de EAS Update `preview` y `production`.
+- Perfiles `development`, `preview`, `production` en `app/eas.json`; cada uno con su canal de EAS Update y sus variables.
+- Conectar el proyecto (una vez, con la cuenta creada, desde `app/`):
+  1. `npx eas-cli@latest login` y `npx eas-cli@latest init`.
+  2. `npx eas-cli@latest update:configure`: escribe `updates.url` en `app.json`. Conservar `runtimeVersion` con `fingerprint`.
+  3. En expo.dev, crear en `development`, `preview` y `production` las variables `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` y `EXPO_PUBLIC_POWERSYNC_URL`, como texto plano: van dentro de la app.
+  4. `npx eas-cli@latest build --profile development --platform android` e instalar el APK en el teléfono.
+  5. Crear un token en expo.dev y guardarlo en GitHub como `EXPO_TOKEN`.
+- Cambiar una dependencia nativa cambia el `fingerprint`: hay que repetir el paso 4 para seguir recibiendo vistas previas.
 
 ## Google Play (ADR 0024)
 

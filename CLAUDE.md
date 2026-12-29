@@ -66,7 +66,7 @@ supabase gen types typescript --local > app/src/shared/supabase/tipos.ts
 
 # EAS (solo lectura o vista previa desde local; producción va por la CI)
 eas build --profile development --platform android
-eas update --branch preview
+eas update --branch preview --environment preview
 
 # Reglas de calidad (lo mismo que la CI)
 node scripts/calidad/revisar.mjs origin/main
