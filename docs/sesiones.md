@@ -15,7 +15,7 @@ Creado el 2026-12-26. Parte el MVP completo (las 177 historias, incluidas las "D
    - Llenar la **nota de traspaso** de la ficha (máximo 10 líneas: qué quedó, decisiones provisionales, deudas, lo que la siguiente etapa debe saber).
    - Agregar una fila a la bitácora.
    - Commit Conventional, PR, merge por Pablo y `git pull`.
-6. **Ventana nueva** para la siguiente etapa. No se encadenan dos etapas en la misma ventana.
+6. **Ventana nueva** para la siguiente etapa. No se encadenan dos etapas en la misma ventana. Excepción: Pablo pidió construir la R1 de corrido (2026-12-29), con un PR encadenado por etapa y la prueba en Android al final.
 
 Si una etapa no cabe en una sesión, se parte (ENa, ENb) aquí mismo y se sigue en otra ventana. Si se descubre que falta algo de una etapa anterior, se anota en la nota de traspaso y se agrega como primer paso de la siguiente.
 
@@ -113,7 +113,7 @@ Autenticar los MCP de `expo` y `supabase` con `/mcp` en una sesión interactiva 
 - **Lee:** esas historias, decisiones A1–A5 y la página del canvas "Primer uso y Ajustes" (pantallas de bienvenida, áreas, horario y permiso).
 - **Construye:** feature `primer-uso`: bienvenida, áreas (todas apagadas), horario base con fin de semana, permiso de notificaciones y pasos saltados con tarjeta en Hoy.
 - **Salida:** recorrido completo en el teléfono; datos en `perfil` y `area_config`.
-- **Traspaso:** —
+- **Traspaso:** el avance vive en `perfil.primer_uso` y guarda los pasos **hechos**: agregar uno en `PASOS` (`primer-uso/domain/recorrido.ts`) lo deja pendiente a quien ya terminó. Las áreas y el horario son de `features/ajustes` (`useAreasActivas`, `useHorario`, `horasDelDia`). `CampoHora` e `Interruptor` son nuevos en `shared/ui`. "Listo" abre Hoy; en la E14 debe abrir Organiza tu día. El cierre no puede pasar de la medianoche. Corregido de la E8: un perfil sin nombre no subía al crear la cuenta. **Sin probar en un Android.**
 
 ## E12 · Hoy en vivo: línea de tiempo [R1.2a]
 - **Historias:** HU-HOY-07, 08, 09, 11.

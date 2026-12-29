@@ -3,6 +3,11 @@ export const AREAS = ['gimnasio', 'proyectos', 'aprendizaje', 'lectura', 'notas'
 
 export type Area = (typeof AREAS)[number];
 
+/** Las que tienen bloques en el calendario y se activan en el primer uso (HU-AJU-02). */
+export const AREAS_CON_BLOQUES = ['gimnasio', 'proyectos', 'aprendizaje', 'lectura'] as const;
+
+export type AreaConBloques = (typeof AREAS_CON_BLOQUES)[number];
+
 export const NOMBRE_AREA: Readonly<Record<Area, string>> = {
   gimnasio: 'Gimnasio',
   proyectos: 'Proyectos',

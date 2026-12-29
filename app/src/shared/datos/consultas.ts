@@ -59,3 +59,19 @@ export function useRespaldo(): Respaldo {
   const conCuenta = abierta !== null && abierta.dueno !== SIN_CUENTA;
   return { conCuenta, pendientes: conCuenta ? (cola?.[0]?.cantidad ?? 0) : 0, ultimo };
 }
+
+/** ¿Ya bajó de la nube todo lo de esta cuenta alguna vez? Sin cuenta no hay nada que esperar. */
+export function usePrimeraBajada(): boolean {
+  const abierta = useBaseAbierta((estado) => estado.abierta);
+  const [bajo, setBajo] = useState(false);
+
+  useEffect(() => {
+    if (!abierta) return;
+    const { base, dueno } = abierta;
+    const leer = () => setBajo(dueno === SIN_CUENTA || base.currentStatus.hasSynced === true);
+    leer();
+    return base.registerListener({ statusChanged: leer });
+  }, [abierta]);
+
+  return bajo;
+}

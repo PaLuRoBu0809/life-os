@@ -95,6 +95,14 @@ Se confirmaron tal como estaban propuestas, salvo N6 y M9 (cambiadas ese día).
 | A8 | Conflictos sin conexión | Gana el cambio más reciente y se avisa en la bandeja |
 | A9 | Exportar y borrar | JSON o CSV; borrar pide escribir BORRAR y ofrece exportar antes |
 
+### Construcción de R1 (Pablo, 29 dic)
+
+| # | Tema | Decisión |
+|---|---|---|
+| R1-1 | Días de descanso | Cuentan para completar el ciclo de gimnasio, no para la constancia de 28 días (precisa HU-GYM-07.4 y M7) |
+| R1-2 | Áreas sin herramienta todavía | Proyectos, Aprendizaje y Lectura tienen en R1 un bloque con título y cierre simple (Hecho, En parte, No lo hice); R2 y R3 lo cambian por su herramienta |
+| R1-3 | Prueba en Android | Al final de R1, en el emulador; después, en el teléfono de Pablo |
+
 ## Técnicas (ADR aceptadas el 26 dic)
 
 | ADR | Decisión | Qué falta para validarla en la práctica |

@@ -35,7 +35,7 @@ erDiagram
 
 | Tabla | Para qué | Columnas clave | Historias |
 |---|---|---|---|
-| `perfil` | Datos de la cuenta | `nombre`, `zona_horaria`, `hora_despertar`, `hora_cierre` (21:00), `horario_fin_semana jsonb`, `unidad_peso`, `formato_hora`, `primer_dia_semana` | HU-AJU-03, 12, 14, 17 |
+| `perfil` | Datos de la cuenta | `nombre`, `zona_horaria`, `hora_despertar`, `hora_cierre` (21:00), `horario_fin_semana jsonb`, `hora_limite_organiza` (12:00), `primer_uso jsonb` (pasos hechos y saltados), `unidad_peso`, `formato_hora`, `primer_dia_semana` | HU-AJU-01, 03, 06, 12, 14, 17, HU-HOY-01 |
 | `area_config` | Áreas activas y su color | `area`, `estado` (`activa`, `pausa`, `apagada`), `color`, `pausada_desde` | HU-AJU-02, 13, 16 |
 | `dia` | Un día del usuario | `fecha`, `estado` (`pendiente`, `en_curso`, `cerrado`), `energia` (`baja`, `normal`, `alta`), `horas_sueno`, `bloque_foco_id`, `idea_aplicada bool`, `cerrado_en` | HU-HOY-01..06, 13..15 |
 | `bloque` | La unidad del calendario | `dia_id`, `inicio`, `fin`, `area`, `objeto_tipo`, `objeto_id`, `estado` (`planeado`, `en_curso`, `hecho`, `parcial`, `sin_cerrar`, `movido`, `quitado`), `resultado jsonb`, `origen` (`plan`, `sugerencia`, `registro_rapido`), `id_evento_google` | HU-HOY-03, 07..12 |

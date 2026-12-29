@@ -41,3 +41,13 @@ jest.mock('expo-notifications', () => {
 jest.mock('@/shared/datos/abrir-nativa', () => ({
   abrirNativa: (archivo) => require('./sqlite').abrirDePrueba(archivo),
 }));
+
+// El reloj de Android: elige siempre la hora que diga `global.horaElegida` (minutos), o se cierra sin elegir.
+jest.mock('@react-native-community/datetimepicker', () => ({
+  DateTimePickerAndroid: {
+    open: ({ onValueChange }) => {
+      const minuto = globalThis.horaElegida;
+      if (minuto !== undefined) onValueChange({}, new Date(2026, 11, 28, 0, minuto));
+    },
+  },
+}));

@@ -172,6 +172,24 @@ it('un dato que la nube no acepta se avisa y no traba lo que sigue', async () =>
   expect(await avisosEn(uno.base)).toEqual([expect.objectContaining({ tipo: 'cambio_rechazado' })]);
 });
 
+it('lo configurado sin cuenta y sin nombre también sube, con el nombre de la cuenta', async () => {
+  const suelta = abrirDePrueba(`${nuevoId()}.db`);
+  useBaseAbierta.setState({ abierta: { base: suelta, dueno: SIN_CUENTA } });
+  await guardarFila('perfil', SIN_CUENTA, { hora_despertar: '06:30', primer_uso: '{"hechos":[]}' });
+  const { data: antes } = await a.cliente.from('perfil').select('nombre').single();
+
+  const uno = crearTelefono(a, tokenA);
+  await pasarACuenta(suelta, uno.base, a.id);
+  uno.conectar();
+  await subio(uno.base);
+  const { data } = await a.cliente
+    .from('perfil')
+    .select('nombre, hora_despertar, primer_uso')
+    .single();
+  expect(data).toEqual({ ...antes, hora_despertar: '06:30:00', primer_uso: { hechos: [] } });
+  expect(await avisosEn(uno.base)).toEqual([]);
+});
+
 it('lo registrado sin cuenta le gana al perfil automático y sube a la cuenta (HU-AJU-18)', async () => {
   const suelta = abrirDePrueba(`${nuevoId()}.db`);
   useBaseAbierta.setState({ abierta: { base: suelta, dueno: SIN_CUENTA } });

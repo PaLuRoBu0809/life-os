@@ -37,12 +37,14 @@ async function subirCambio(
 
   const esNueva = cambio.op === 'PUT';
   const antes = esNueva ? null : await leerVersion();
-  const { data, error } = esNueva
-    ? await cliente
-        .from(tabla)
-        .upsert({ ...fila, id: cambio.id, user_id: dueno })
-        .select('actualizado_en')
-    : await cliente.from(tabla).update(fila).eq('id', cambio.id).select('actualizado_en');
+  // El perfil nace con la cuenta. Insertarlo exigiría un nombre, y quien no lo escribió perdería lo demás.
+  const { data, error } =
+    esNueva && tabla !== 'perfil'
+      ? await cliente
+          .from(tabla)
+          .upsert({ ...fila, id: cambio.id, user_id: dueno })
+          .select('actualizado_en')
+      : await cliente.from(tabla).update(fila).eq('id', cambio.id).select('actualizado_en');
 
   if (error && esRechazoDefinitivo(error)) {
     return {

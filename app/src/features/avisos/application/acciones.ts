@@ -1,10 +1,9 @@
 import { z } from 'zod';
 
-import { guardarFila, idDeRecordatorio, usarBase, type Fila } from '@/shared/datos';
+import { guardarFila, idDeRecordatorio, usarBase } from '@/shared/datos';
 import { fechaLocal, minutoDelDia, momentoDelDia } from '@/shared/fechas/momento';
 
 import {
-  REGLAS_POR_DEFECTO,
   repartirRecordatorios,
   type Recordatorio,
   type ReglasDeAvisos,
@@ -12,6 +11,7 @@ import {
   type TipoDeRecordatorio,
 } from '../domain/programar';
 import type { ServicioDeNotificaciones } from './puertos';
+import { reglasDeFila, SQL_REGLAS, type FilaDeReglas } from './reglas';
 
 const EsquemaDeRecordatorio = z.strictObject({
   id: z.string().min(1),
@@ -22,28 +22,23 @@ const EsquemaDeRecordatorio = z.strictObject({
 });
 type RecordatorioDelDia = z.infer<typeof EsquemaDeRecordatorio>;
 
-const HORA = /^(\d{2}):(\d{2})/;
-
 let servicio: ServicioDeNotificaciones | null = null;
+
+function usarServicio(): ServicioDeNotificaciones {
+  if (!servicio) throw new Error('Falta llamar a prepararAvisos al abrir la app.');
+  return servicio;
+}
 
 export function iniciarAvisos(nuevo: ServicioDeNotificaciones): void {
   servicio = nuevo;
 }
 
-function leerMinutos(hora: string | null | undefined, porDefecto: number): number {
-  const partes = HORA.exec(hora ?? '');
-  return partes ? Number(partes[1]) * 60 + Number(partes[2]) : porDefecto;
-}
+const leerReglas = async (): Promise<ReglasDeAvisos> =>
+  reglasDeFila(await usarBase().base.getOptional<FilaDeReglas>(SQL_REGLAS));
 
-async function leerReglas(): Promise<ReglasDeAvisos> {
-  const fila = await usarBase().base.getOptional<Fila<'config_avisos'>>(
-    'select limite_diario, silencio_desde, silencio_hasta from config_avisos',
-  );
-  return {
-    limite: fila?.limite_diario ?? REGLAS_POR_DEFECTO.limite,
-    silencioDesde: leerMinutos(fila?.silencio_desde, REGLAS_POR_DEFECTO.silencioDesde),
-    silencioHasta: leerMinutos(fila?.silencio_hasta, REGLAS_POR_DEFECTO.silencioHasta),
-  };
+/** Pregunta por el permiso de Android la primera vez. `false`: los avisos irán a la bandeja (HU-AJU-05). */
+export async function pedirPermisoDeAvisos(): Promise<boolean> {
+  return usarServicio().pedirPermiso();
 }
 
 /**
@@ -55,17 +50,17 @@ export async function programarRecordatorios(
   ahora: Date,
   yaSonaron = 0,
 ): Promise<Reparto<RecordatorioDelDia>> {
-  if (!servicio) throw new Error('Falta llamar a prepararAvisos al abrir la app.');
+  const telefono = usarServicio();
   const validos = z.array(EsquemaDeRecordatorio).parse(recordatorios);
   const reparto = repartirRecordatorios(validos, {
     reglas: await leerReglas(),
     ahora: minutoDelDia(ahora),
     yaSonaron,
   });
-  const permitido = reparto.suenan.length === 0 || (await servicio.pedirPermiso());
+  const permitido = reparto.suenan.length === 0 || (await telefono.pedirPermiso());
   const { suenan, aBandeja } = permitido ? reparto : pasarTodoABandeja(reparto);
 
-  await servicio.reemplazar(
+  await telefono.reemplazar(
     suenan.map(({ id, titulo, texto, minuto }) => ({
       id,
       titulo,

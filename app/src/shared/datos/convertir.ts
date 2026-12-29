@@ -1,7 +1,7 @@
 import type { NombreDeTabla } from './esquema';
 
 const JSON_EN_TEXTO: Partial<Record<NombreDeTabla, readonly string[]>> = {
-  perfil: ['horario_fin_semana'],
+  perfil: ['horario_fin_semana', 'primer_uso'],
   config_avisos: ['tipos'],
   bloque: ['resultado'],
 };
