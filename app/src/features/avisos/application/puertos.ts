@@ -16,8 +16,19 @@ export type Notificacion = Pick<RecordatorioDelDia, 'id' | 'tipo' | 'titulo' | '
 export type ServicioDeNotificaciones = {
   /** Pregunta solo la primera vez. `false`: la persona no quiere notificaciones. */
   readonly pedirPermiso: () => Promise<boolean>;
-  /** Quita todo lo programado y deja solo esto. */
+  /** Quita los recordatorios programados y deja solo estos. No toca el descanso. */
   readonly reemplazar: (notificaciones: readonly Notificacion[]) => Promise<void>;
+  readonly mostrarDescanso: (descanso: Descanso) => Promise<void>;
+  readonly quitarDescanso: () => Promise<void>;
+};
+
+/** El descanso entre series: se ve mientras dura y vibra una vez al cumplirse. */
+export type Descanso = {
+  readonly bloqueId: string;
+  readonly titulo: string;
+  readonly texto: string;
+  /** `null`: no vibra. */
+  readonly alCumplir: { readonly momento: Date; readonly texto: string } | null;
 };
 
 /** Lo último que se programó en este teléfono. Con eso se sabe qué ya sonó y qué va a la bandeja. */

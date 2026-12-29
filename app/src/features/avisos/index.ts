@@ -1,4 +1,9 @@
-export { pedirPermisoDeAvisos, programarRecordatorios } from './application/acciones';
+export {
+  mostrarDescanso,
+  pedirPermisoDeAvisos,
+  programarRecordatorios,
+  quitarDescanso,
+} from './application/acciones';
 export type { RecordatorioDelDia } from './application/puertos';
 export { cuantosSuenan, useReglasDeAvisos } from './application/reglas';
 export { prepararAvisos } from './infrastructure/preparar-avisos';

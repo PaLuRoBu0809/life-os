@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { View } from 'react-native';
 
 import { ENERGIAS, guardarLlegada, pasarAManana, type Dia } from '@/features/hoy';
@@ -20,6 +20,7 @@ type Props = {
   readonly alElegirFoco: (id: string) => void;
   readonly alPosponer: () => void;
   readonly alComenzar: () => void;
+  readonly children?: ReactNode;
 };
 
 /** Un solo paso, después de la hora límite (HU-HOY-01, criterio 2). Mockup: Hoy › HdTarde. */
@@ -32,6 +33,7 @@ export function VersionCorta({
   alElegirFoco,
   alPosponer,
   alComenzar,
+  children,
 }: Props) {
   const [pasando, setPasando] = useState(false);
   const pasarTodos = async () => {
@@ -52,6 +54,7 @@ export function VersionCorta({
       }
       seguir={{ texto: 'Comenzar mi día', alTocar: alComenzar }}
     >
+      {children}
       {bloques.length > 0 ? (
         <Tarjeta>
           {bloques.map((bloque) => (

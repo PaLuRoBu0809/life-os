@@ -46,6 +46,8 @@ export type ProveedorDeBloques = {
   readonly area: AreaConBloques;
   /** Pantalla que abre al tocar el bloque, abierto o cerrado. */
   readonly rutaDeHerramienta: (bloque: BloqueDelDia) => string;
+  /** Lo que se hizo fuera del plan se detalla en su herramienta (HU-HOY-12). */
+  readonly registraEnSuHerramienta?: boolean;
   readonly sugerir?: (contexto: ContextoDelDia) => Promise<readonly Sugerencia[]>;
 };
 
@@ -54,6 +56,9 @@ const proveedores = new Map<AreaConBloques, ProveedorDeBloques>();
 /** Lo llama cada sección al abrir la app. */
 export const registrarProveedor = (proveedor: ProveedorDeBloques): void =>
   void proveedores.set(proveedor.area, proveedor);
+
+export const seRegistraEnSuHerramienta = (area: AreaConBloques): boolean =>
+  proveedores.get(area)?.registraEnSuHerramienta === true;
 
 /** Todo lo que proponen las secciones, en orden de prioridad. */
 export async function pedirSugerencias(contexto: ContextoDelDia): Promise<readonly Sugerencia[]> {

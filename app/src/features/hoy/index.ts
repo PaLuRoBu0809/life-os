@@ -1,8 +1,10 @@
 export {
   asegurarDia,
   cambiarObjeto,
+  cerrarBloque,
   comenzarDia,
   crearBloque,
+  devolverBloque,
   ENERGIAS,
   guardarLlegada,
   leerBloque,
@@ -10,10 +12,11 @@ export {
   leerUltimosBloques,
   moverBloque,
   pasarAManana,
+  ponerEnCurso,
   quitarBloque,
   type Energia,
 } from './application/acciones';
-export { useBloquesDelDia, useDia, type Dia } from './application/consultas';
+export { useBloque, useBloquesDelDia, useDia, type Dia } from './application/consultas';
 export { recordatoriosDe, useDiaEnMarcha } from './application/recordatorios';
 export { estaAbierto, tiempoUtil } from './domain/dia';
 export { huecosLibres } from './domain/huecos';

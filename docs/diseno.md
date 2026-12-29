@@ -83,7 +83,7 @@ Historial: el mes en **tonos de verde** según cumplimiento; gris si no hubo pla
 | `HojaInferior`, `Dialogo` | Mover bloque, registro rápido, confirmaciones |
 | `Grafica` (línea y barras con ejes, unidades y fechas completas) | Progreso de gimnasio, horas de proyectos, tendencias |
 | `Pasos` ("Paso 2 de 6") | Organiza tu día, primer uso |
-| `ListaOrdenable` (arrastrar o acciones de TalkBack), `Contador` (− / +) | Rutinas, ciclo |
+| `ListaOrdenable` (arrastrar o acciones de TalkBack), `Contador` (− / +), `CampoNumero` (número con − / +) | Rutinas, ciclo, series |
 | `Vacio`, `Aviso`, `TarjetaDeshacer` | Estados vacíos, bandeja, acciones reversibles |
 | `Campo` (etiqueta y error), `LogoGoogle` | Formularios, cuenta |
 | `PorSubir` (nube y cantidad) | Hoy, cuenta |

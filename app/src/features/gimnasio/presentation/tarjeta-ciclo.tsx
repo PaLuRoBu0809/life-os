@@ -1,7 +1,7 @@
 import ArrowLeftRight from 'lucide-react-native/icons/arrow-left-right';
 import { Text, View } from 'react-native';
 
-import { BotonIcono, Enlace, Tarjeta, Texto } from '@/shared/ui';
+import { Boton, BotonIcono, Enlace, Tarjeta, Texto, type Accion } from '@/shared/ui';
 
 import type { CicloDeHoy, Rutina } from '../application/consultas';
 import { abreviar, agruparDias, descansoSeguido, type DiaDeCiclo } from '../domain/ciclo';
@@ -14,6 +14,8 @@ type Props = {
   readonly rutinas: readonly Rutina[];
   readonly alEditar: () => void;
   readonly alCambiarHoy: () => void;
+  /** Empezar, seguir o ver el entreno de hoy. */
+  readonly entrenar: Accion;
 };
 
 /** "Descanso · día 1 de 2" o el nombre de la rutina (HU-GYM-07, criterio 4). */
@@ -65,7 +67,7 @@ function Tira({ ciclo: { pasos, hoy }, rutinas }: Pick<Props, 'ciclo' | 'rutinas
 }
 
 /** Dónde va el ciclo, qué toca hoy y qué viene (HU-GYM-07). Mockup: Gimnasio › GdRutinas. */
-export function TarjetaCiclo({ ciclo, rutinas, alEditar, alCambiarHoy }: Props) {
+export function TarjetaCiclo({ ciclo, rutinas, alEditar, alCambiarHoy, entrenar }: Props) {
   const { pasos, hoy, proximos } = ciclo;
   return (
     <Tarjeta className="gap-3">
@@ -107,6 +109,7 @@ export function TarjetaCiclo({ ciclo, rutinas, alEditar, alCambiarHoy }: Props) 
               />
             )}
           </View>
+          {hoy.rutinaId === null || hoy.estado === 'hecho' ? null : <Boton {...entrenar} />}
         </>
       ) : (
         <Texto variante="secundario">Falta decir qué te toca hoy: ábrelo en Editar ciclo.</Texto>

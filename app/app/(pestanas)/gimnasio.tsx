@@ -7,6 +7,7 @@ export default function RutaGimnasio() {
     <PantallaGimnasio
       alAbrirRutina={(id) => router.push(`/gimnasio/rutina/${id ?? 'nueva'}`)}
       alEditarCiclo={() => router.push('/gimnasio/ciclo')}
+      alEntrenar={(bloqueId) => router.push(`/gimnasio/sesion/${bloqueId}`)}
       alAbrirAjustes={() => router.push('/gimnasio/ajustes')}
     />
   );

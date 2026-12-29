@@ -7,6 +7,7 @@ export { Boton } from './boton';
 export { BotonFlotante } from './boton-flotante';
 export { BotonIcono } from './boton-icono';
 export { Campo } from './campo';
+export { CampoNumero } from './campo-numero';
 export { CampoFecha } from './campo-fecha';
 export { CampoElegir } from './campo-elegir';
 export { CampoHora } from './campo-hora';

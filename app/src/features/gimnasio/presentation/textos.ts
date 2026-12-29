@@ -1,10 +1,33 @@
 import { formatearFechaCorta } from '@/shared/fechas/fecha-corta';
+import { escribirNumero } from '@/shared/numeros/numero';
 import { COLOR, COLOR_RUTINA } from '@/shared/ui';
 
 import type { Rutina } from '../application/consultas';
+import { LIMITES, type Marca } from '../domain/calculos';
 import type { Paso } from '../domain/ciclo';
 import { formatearDescanso, type Ejercicio } from '../domain/ejercicio';
-import { escribirNumero } from '@/shared/numeros/numero';
+
+const PESO_CORPORAL = 'PC';
+
+const escribirPeso = (peso: number): string => (peso === 0 ? PESO_CORPORAL : escribirNumero(peso));
+export const escribirRir = (rir: number): string =>
+  rir >= LIMITES.rir.maximo ? '5+' : String(rir);
+
+/** "20 × 9 · RIR 2". */
+export const escribirMarca = ({ peso, reps, rir }: Marca): string =>
+  `${escribirPeso(peso)} × ${reps} · RIR ${escribirRir(rir)}`;
+
+/** "45×8 R1", para listas. */
+export const escribirSerie = ({ peso, reps, rir }: Marca): string =>
+  `${escribirPeso(peso)}×${reps} R${escribirRir(rir)}`;
+
+/** "+2", "−1" o el texto que se dé para el cero. */
+export const conSigno = (valor: number, cero: string): string =>
+  valor === 0 ? cero : `${valor > 0 ? '+' : '−'}${escribirNumero(Math.abs(valor))}`;
+
+/** Verde si va igual o mejor; naranja si quedó por debajo. */
+export const claseDeResultado = (valor: number): string =>
+  valor < 0 ? 'text-gimnasio-texto' : 'text-a_tiempo-texto';
 
 export const DESCANSO = 'Descanso';
 

@@ -8,10 +8,15 @@ import { moverBloque, pasarAOtroDia, quitarBloque } from '../application/accione
 import { CamposTramo, esValido } from './campos-tramo';
 import { HojaOtroDia } from './hoja-otro-dia';
 
-type Props = { readonly bloque: BloqueDelDia; readonly alCerrar: () => void };
+type Props = {
+  readonly bloque: BloqueDelDia;
+  /** Una sección se encarga de quitarlo: `true` si lo hizo. */
+  readonly alQuitar?: (bloque: BloqueDelDia) => boolean;
+  readonly alCerrar: () => void;
+};
 
 /** Mover, acortar o quitar un bloque fuera de la línea de tiempo (HU-HOY-03). */
-export function HojaAjustar({ bloque, alCerrar }: Props) {
+export function HojaAjustar({ bloque, alQuitar, alCerrar }: Props) {
   const [tramo, setTramo] = useState<Tramo>({ inicio: bloque.inicio, fin: bloque.fin });
   const [otroDia, setOtroDia] = useState(false);
 
@@ -22,7 +27,10 @@ export function HojaAjustar({ bloque, alCerrar }: Props) {
         fecha={bloque.fecha}
         tramo={esValido(tramo) ? tramo : bloque}
         alPasar={(fecha, elegido) => void pasarAOtroDia(bloque.id, fecha, elegido).then(alCerrar)}
-        alQuitar={() => void quitarBloque(bloque.id).then(alCerrar)}
+        alQuitar={() => {
+          if (alQuitar?.(bloque)) alCerrar();
+          else void quitarBloque(bloque.id).then(alCerrar);
+        }}
         alCerrar={alCerrar}
       />
     );

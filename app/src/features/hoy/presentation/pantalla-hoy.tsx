@@ -79,6 +79,8 @@ function ResumenDelDia({ bloques }: { readonly bloques: readonly BloqueDelDia[] 
 type Props = {
   readonly alAbrirBloque: (bloque: BloqueDelDia) => void;
   readonly alAbrirPerfil: () => void;
+  /** Una sección se encarga de quitar su bloque: `true` si lo hizo (HU-HOY-10, criterio 3). */
+  readonly alQuitar?: (bloque: BloqueDelDia) => boolean;
   /** Tarjetas que ponen otras secciones encima de la línea. */
   readonly children?: ReactNode;
 };
@@ -90,7 +92,7 @@ type Movimiento = {
 };
 
 /** El día en vivo (HU-HOY-07 y 09 a 12). Mockups: Hoy › HdHoy y HdMover. */
-export function PantallaHoy({ alAbrirBloque, alAbrirPerfil, children }: Props) {
+export function PantallaHoy({ alAbrirBloque, alAbrirPerfil, alQuitar, children }: Props) {
   const momento = useAhora();
   const fecha = fechaLocal(momento);
   const ahora = minutoDelDia(momento);
@@ -155,7 +157,13 @@ export function PantallaHoy({ alAbrirBloque, alAbrirPerfil, children }: Props) {
     }
   };
 
-  const quitar = async ({ id }: BloqueDelDia) => {
+  const quitar = async (bloque: BloqueDelDia) => {
+    const { id } = bloque;
+    if (alQuitar?.(bloque)) {
+      setHoja(null);
+      setMovimiento(null);
+      return;
+    }
     await quitarBloque(id);
     setHoja(null);
     setMovimiento(null);
@@ -252,7 +260,13 @@ export function PantallaHoy({ alAbrirBloque, alAbrirPerfil, children }: Props) {
         />
       ) : null}
       {hoja === 'registro' ? (
-        <HojaRegistro fecha={fecha} ahora={ahora} areas={areas} alCerrar={() => setHoja(null)} />
+        <HojaRegistro
+          fecha={fecha}
+          ahora={ahora}
+          areas={areas}
+          alAbrirBloque={alAbrirBloque}
+          alCerrar={() => setHoja(null)}
+        />
       ) : null}
       {hueco ? (
         <HojaHueco fecha={fecha} hueco={hueco} areas={areas} alCerrar={() => setHueco(null)} />

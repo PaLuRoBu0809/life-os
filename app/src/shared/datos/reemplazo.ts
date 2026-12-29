@@ -41,6 +41,9 @@ const NOMBRE: Readonly<Record<NombreDeTabla, string>> = {
   ciclo_dia: 'un día de tu ciclo',
   fase_gym: 'tu fase de gimnasio',
   medida_cuerpo: 'tus medidas',
+  sesion_gym: 'un entreno',
+  sesion_ejercicio: 'un ejercicio de un entreno',
+  serie: 'una serie',
 };
 
 const decir = (fecha: string): string => formatearHora(new Date(fecha));

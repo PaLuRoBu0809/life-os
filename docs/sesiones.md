@@ -148,7 +148,7 @@ Autenticar los MCP de `expo` y `supabase` con `/mcp` en una sesión interactiva 
 - **Lee:** esas historias y el canvas "Gimnasio" (sesión).
 - **Construye:** `contracts/vectores-fuerza.json` rehecho (Epley con RIR, volumen, serie efectiva) y `gimnasio/domain/calculos.ts`; migraciones `sesion_gym` y `serie`; pantalla de sesión (serie en ≤ 5 s, RNF-01), descanso que cuenta hacia arriba, objetivo de la próxima vez, resumen, faltas y recuperación.
 - **Salida:** registrar una sesión completa sin red en el teléfono; vectores en verde.
-- **Traspaso:** —
+- **Traspaso:** `/gimnasio/sesion/[id]` (el id es el del bloque) muestra la sesión antes, durante o después según `bloque.estado`. Todo sale de `leerSesion`/`useSesion` y los números de `resumirSesion`. Terminar guarda `fin`, los récords (`aviso`, grupo `logros`), el día del ciclo y cierra el bloque con su resumen. Para la E17: una sesión con series cuyo bloque quede `sin_cerrar` se puede terminar después. Para la E18: `marcarSinSeries` y el registro rápido también dejan el bloque `hecho`. Para la E19: `serie.uno_rm_estimado` da el historial de 1RM, `esEfectiva` ya existe, y la constancia del ciclo sale de `ciclo_dia` (`faltado` con otro día `hecho` que lo `recupera` cuenta como hecho). `cerrarBloque` acepta el resumen de la sección; `registraEnSuHerramienta` manda el registro rápido a la herramienta; `alQuitar` deja que una sección se encargue de quitar su bloque. `restaurarFila` deshace `borrarFila`. Los recordatorios ya no cancelan el aviso del descanso. Decisiones provisionales en la spec 016. **Sin probar en un Android:** vibración, notificación fija y RNF-01.
 
 ## E17 · Cierre del día [R1.6]
 - **Historias:** HU-HOY-13..15.

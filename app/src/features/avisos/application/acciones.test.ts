@@ -7,7 +7,7 @@ import { useBaseAbierta } from '@/shared/datos/base';
 import { abrirDePrueba } from '@/shared/pruebas/sqlite';
 
 import { prepararAvisos } from '../infrastructure/preparar-avisos';
-import { programarRecordatorios } from './acciones';
+import { mostrarDescanso, programarRecordatorios, quitarDescanso } from './acciones';
 
 const a = (hora: number, minuto = 0) => new Date(2026, 11, 28, hora, minuto);
 const bloque = (id: string, hora: number) => ({
@@ -98,4 +98,36 @@ it('sin permiso todo va a la bandeja y no vuelve a preguntar (HU-AJU-05)', async
   expect(await programadas()).toEqual([]);
   await programarRecordatorios([], a(9));
   expect(await bandeja()).toHaveLength(1);
+});
+
+describe('el descanso entre series (HU-GYM-13)', () => {
+  const descanso = (momento: Date | null) => ({
+    bloqueId: 'b18',
+    titulo: 'Torso en curso',
+    texto: 'Descansas desde las 6:00 pm',
+    alCumplir: momento && { momento, texto: 'Sigue la serie 2' },
+  });
+  const visibles = async () =>
+    (await Notifications.getPresentedNotificationsAsync()).map(({ request }) => request.identifier);
+
+  it('se ve mientras dura, vibra una vez y no lo borra reprogramar el día', async () => {
+    await mostrarDescanso(descanso(a(18, 2)));
+    await programarRecordatorios([bloque('b20', 20)], a(18));
+    expect(await visibles()).toEqual(['descanso-en-curso']);
+    expect(await programadas()).toEqual(['descanso-cumplido', 'b20']);
+    expect(Notifications.setNotificationChannelAsync).toHaveBeenCalledWith(
+      'descanso',
+      expect.objectContaining({ sound: null, enableVibrate: true }),
+    );
+  });
+
+  it('la siguiente serie lo reemplaza, sin vibrar si así lo pidió, y al terminar se quita', async () => {
+    await programarRecordatorios([], a(18));
+    await mostrarDescanso(descanso(a(18, 2)));
+    await mostrarDescanso(descanso(null));
+    expect(await visibles()).toEqual(['descanso-en-curso']);
+    expect(await programadas()).toEqual([]);
+    await quitarDescanso();
+    expect(await visibles()).toEqual([]);
+  });
 });

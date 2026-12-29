@@ -10,6 +10,7 @@ import {
   type TipoDeRecordatorio,
 } from '../domain/programar';
 import type {
+  Descanso,
   MemoriaDeAvisos,
   Programado,
   RecordatorioDelDia,
@@ -47,6 +48,14 @@ const leerReglas = async (): Promise<ReglasDeAvisos> =>
 export async function pedirPermisoDeAvisos(): Promise<boolean> {
   return usarConexion().telefono.pedirPermiso();
 }
+
+/** Es algo que la persona está haciendo ahora: no gasta el límite de 5 ni respeta el silencio (HU-GYM-13). */
+export async function mostrarDescanso(descanso: Descanso): Promise<void> {
+  const { telefono } = usarConexion();
+  if (await telefono.pedirPermiso()) await telefono.mostrarDescanso(descanso);
+}
+
+export const quitarDescanso = async (): Promise<void> => usarConexion().telefono.quitarDescanso();
 
 /** Lo que no sonó entra a la bandeja cuando le llega la hora, no antes: el plan puede cambiar. */
 async function entregarABandeja(anterior: Programado, yaPaso: (minuto: number) => boolean) {

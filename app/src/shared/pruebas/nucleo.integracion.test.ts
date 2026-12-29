@@ -20,6 +20,9 @@ const TABLAS = [
   'ciclo_dia',
   'fase_gym',
   'medida_cuerpo',
+  'sesion_gym',
+  'sesion_ejercicio',
+  'serie',
 ] as const;
 const PROHIBIDO = '42501';
 const REFERENCIA_INVALIDA = '23503';
@@ -45,9 +48,10 @@ async function crearDia({ cliente }: UsuarioDePrueba): Promise<string> {
 async function llenar(usuario: UsuarioDePrueba): Promise<void> {
   const { cliente, id } = usuario;
   const dia = await crearDia(usuario);
+  const bloque = crypto.randomUUID();
   await cliente
     .from('bloque')
-    .insert({ id: crypto.randomUUID(), dia_id: dia, ...BLOQUE })
+    .insert({ id: bloque, dia_id: dia, ...BLOQUE })
     .throwOnError();
   await cliente
     .from('area_config')
@@ -58,10 +62,10 @@ async function llenar(usuario: UsuarioDePrueba): Promise<void> {
     .insert({ id: crypto.randomUUID(), grupo: 'logros', tipo: 'prueba', texto: 'Hola' })
     .throwOnError();
   await cliente.from('config_avisos').insert({ id }).throwOnError();
-  await llenarGimnasio(usuario);
+  await llenarGimnasio(usuario, bloque);
 }
 
-async function llenarGimnasio({ cliente, id }: UsuarioDePrueba): Promise<void> {
+async function llenarGimnasio({ cliente, id }: UsuarioDePrueba, bloque: string): Promise<void> {
   const [ejercicio, rutina] = [crypto.randomUUID(), crypto.randomUUID()];
   const { fecha } = DIA;
   await cliente
@@ -89,6 +93,27 @@ async function llenarGimnasio({ cliente, id }: UsuarioDePrueba): Promise<void> {
   await cliente
     .from('medida_cuerpo')
     .insert({ id: crypto.randomUUID(), fecha, peso_kg: 74 })
+    .throwOnError();
+  const sesion = crypto.randomUUID();
+  const deEsta = { sesion_id: sesion, ejercicio_id: ejercicio };
+  await cliente
+    .from('sesion_gym')
+    .insert({ id: sesion, bloque_id: bloque, rutina_id: rutina, inicio: BLOQUE.inicio })
+    .throwOnError();
+  await cliente
+    .from('sesion_ejercicio')
+    .insert({ id: crypto.randomUUID(), ...deEsta, orden: 1, series: 3 })
+    .throwOnError();
+  await cliente
+    .from('serie')
+    .insert({
+      id: crypto.randomUUID(),
+      ...deEsta,
+      hecha_en: BLOQUE.inicio,
+      peso_kg: 45,
+      reps: 8,
+      rir: 1,
+    })
     .throwOnError();
 }
 

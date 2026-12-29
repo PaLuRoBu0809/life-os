@@ -15,7 +15,14 @@ import {
 } from '../domain/ciclo';
 import { DESCANSO, GRUPOS, INCREMENTO_MAXIMO, SERIES } from '../domain/ejercicio';
 import { FASES, RANGOS, type Medida } from '../domain/fisico';
-import { leerCiclo, type Ciclo } from './filas';
+import {
+  OPCIONES_DE_FALTA,
+  planearFalta,
+  porDecidir,
+  type CualFalta,
+  type OpcionDeFalta,
+} from '../domain/faltas';
+import { leerCiclo, leerCicloCompleto, type Ciclo } from './filas';
 
 const hoy = (): string => fechaLocal(ahoraMismo());
 
@@ -265,6 +272,28 @@ export async function cambiarLoDeHoy(
   if (como === 'solo_hoy') return fijarHoy({ ...dia, rutinaId });
   const posicion = proximaPosicion(pasos, dia, rutinaId);
   if (posicion) await fijarHoy(diaEn(pasos, fecha, posicion));
+}
+
+/** Aplica lo que se decidió sobre un entreno que no se hizo (HU-GYM-17), o sobre el de hoy al quitarlo. */
+export async function resolverFalta(cual: CualFalta, opcion: OpcionDeFalta): Promise<void> {
+  const fecha = hoy();
+  const { pasos, dias } = await leerCicloCompleto(fecha);
+  const decidir = porDecidir(cual, pasos, dias, fecha);
+  const plan =
+    decidir &&
+    planearFalta(
+      z.enum(OPCIONES_DE_FALTA).parse(opcion),
+      pasos,
+      decidir.faltas,
+      decidir.siguientes,
+    );
+  if (!plan) return;
+  for (const dia of plan.pasados) await fijarDia(dia);
+  for (const dia of plan.fijados) await (dia.fecha === fecha ? fijarHoy(dia) : fijarDia(dia));
+  if (cual === 'antes') return;
+  for (const { id, estado, objetoTipo } of await leerBloquesDelDia(fecha)) {
+    if (estado === 'planeado' && objetoTipo === 'rutina') await quitarBloque(id);
+  }
 }
 
 const EsquemaDePrimerCiclo = z

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { BackHandler } from 'react-native';
 
 import {
@@ -9,6 +9,7 @@ import {
   useBloquesDelDia,
   useDia,
 } from '@/features/hoy';
+import type { BloqueDelDia } from '@/shared/bloques/proveedor';
 import { fechaLocal, minutoDelDia } from '@/shared/fechas/momento';
 import { useAhora } from '@/shared/fechas/usar-ahora';
 
@@ -23,8 +24,16 @@ import { VersionCorta } from './version-corta';
 
 const PASOS = ['llegada', 'plan', 'huecos', 'foco', 'resumen'] as const;
 
+type Props = {
+  readonly alTerminar: () => void;
+  /** Una sección se encarga de quitar su bloque: `true` si lo hizo. */
+  readonly alQuitar?: (bloque: BloqueDelDia) => boolean;
+  /** Lo que otra sección pregunta al ver el plan. */
+  readonly children?: ReactNode;
+};
+
 /** El recorrido de la mañana, o su versión corta (HU-HOY-01 a 06). */
-export function PantallaOrganiza({ alTerminar }: { readonly alTerminar: () => void }) {
+export function PantallaOrganiza({ alTerminar, alQuitar, children }: Props) {
   const momento = useAhora();
   const fecha = fechaLocal(momento);
   const ahora = minutoDelDia(momento);
@@ -76,13 +85,25 @@ export function PantallaOrganiza({ alTerminar }: { readonly alTerminar: () => vo
         alElegirFoco={setElegido}
         alPosponer={posponer}
         alComenzar={() => void comenzar()}
-      />
+      >
+        {children}
+      </VersionCorta>
     );
   }
 
   switch (PASOS[indice]) {
     case 'plan':
-      return <PasoPlan dia={dia} bloques={porHacer} alVolver={alVolver} alSeguir={alSeguir} />;
+      return (
+        <PasoPlan
+          dia={dia}
+          bloques={porHacer}
+          alQuitar={alQuitar}
+          alVolver={alVolver}
+          alSeguir={alSeguir}
+        >
+          {children}
+        </PasoPlan>
+      );
     case 'huecos':
       return (
         <PasoHuecos
