@@ -86,6 +86,7 @@ describe('arranque de la app', () => {
 
   it('desde Hoy se puede crear la cuenta después', async () => {
     await abrirApp();
+    await fireEvent.press(await screen.findByRole('button', { name: 'Perfil' }));
     expect(await screen.findByRole('header', { name: 'Hola' })).toBeTruthy();
     await fireEvent.press(screen.getByRole('button', { name: 'Crear mi cuenta' }));
     expect(screen).toHavePathname('/cuenta');
@@ -93,7 +94,7 @@ describe('arranque de la app', () => {
   });
 
   it('cambiar el nombre se ve al instante, sin red', async () => {
-    await abrirApp();
+    await abrirApp('/perfil');
     await fireEvent.press(await screen.findByRole('button', { name: 'Editar mi nombre' }));
     await fireEvent.changeText(screen.getByLabelText('Nombre'), '   ');
     await fireEvent.press(screen.getByRole('button', { name: 'Guardar' }));
@@ -104,18 +105,18 @@ describe('arranque de la app', () => {
     expect(await screen.findByRole('header', { name: 'Hola, Ana' })).toBeTruthy();
   });
 
-  it('la siguiente vez abre directo y recuerda el nombre', async () => {
-    await abrirApp();
-    expect(await screen.findByText('Solo en este teléfono')).toBeTruthy();
-    expect(await screen.findByRole('header', { name: 'Hola, Ana' })).toBeTruthy();
-    expect(screen).toHavePathname('/');
-  });
-
-  it('muestra el día de hoy vacío y programa un recordatorio de prueba', async () => {
+  it('la siguiente vez abre directo en Hoy y recuerda el nombre', async () => {
     await abrirApp();
     expect(await screen.findByRole('header', { name: 'Hoy' })).toBeTruthy();
-    expect(screen.getByText('Aún no tienes bloques.')).toBeTruthy();
-    await fireEvent.press(screen.getByRole('button', { name: 'Probar un recordatorio' }));
+    expect(screen.getByText(/^Aún no tienes bloques/)).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: 'Perfil' }));
+    expect(await screen.findByRole('header', { name: 'Hola, Ana' })).toBeTruthy();
+    expect(screen.getByText('Solo en este teléfono')).toBeTruthy();
+  });
+
+  it('programa un recordatorio de prueba', async () => {
+    await abrirApp('/perfil');
+    await fireEvent.press(await screen.findByRole('button', { name: 'Probar un recordatorio' }));
     // Según la hora en que corra la prueba, suena o cae en silencio.
     expect(await screen.findByText(/^(Sonará a las|No va a sonar)/)).toBeTruthy();
   });

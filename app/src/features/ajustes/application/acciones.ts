@@ -53,18 +53,20 @@ export async function elegirAreas(activas: readonly AreaConBloques[]): Promise<v
 
 const Minuto = z.int().min(0).max(1439);
 const EsquemaDeHoras = z.strictObject({ despertar: Minuto.nullable(), cierre: Minuto });
-const EsquemaDeHorario = z.strictObject({
+const EsquemaDeHorario = z.object({
   entreSemana: EsquemaDeHoras,
   finDeSemana: EsquemaDeHoras.nullable(),
 });
 
 export type FallaAlGuardarHorario = {
-  readonly parte: keyof Horario;
+  readonly parte: 'entreSemana' | 'finDeSemana';
   readonly falla: FallaDeHorario;
 };
 
 /** Guarda el horario base (HU-AJU-03). Devuelve qué falta, o `null` si quedó guardado. */
-export async function cambiarHorario(horario: Horario): Promise<FallaAlGuardarHorario | null> {
+export async function cambiarHorario(
+  horario: Pick<Horario, 'entreSemana' | 'finDeSemana'>,
+): Promise<FallaAlGuardarHorario | null> {
   const { entreSemana, finDeSemana } = EsquemaDeHorario.parse(horario);
   const deSemana = revisarHoras(entreSemana);
   if (deSemana) return { parte: 'entreSemana', falla: deSemana };

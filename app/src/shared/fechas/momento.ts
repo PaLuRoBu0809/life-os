@@ -28,3 +28,26 @@ export function formatearMomento(momento: Date, ahora: Date): string {
   const cuando = dia === fechaLocal(ahora) ? 'hoy' : formatearFechaCorta(dia);
   return `${cuando}, ${formatearHora(momento)}`;
 }
+
+/** El primer instante de un día `AAAA-MM-DD` en la zona del teléfono. */
+export function inicioDeFecha(fecha: string): Date {
+  const [ano = 0, mes = 1, dia = 1] = fecha.split('-').map(Number);
+  return new Date(ano, mes - 1, dia);
+}
+
+const MINUTOS_DIA = 1440;
+const MS_DIA = 86_400_000;
+
+/** Minutos desde la medianoche de `fecha`. Al día siguiente pasa de 1440, aunque cambie la hora oficial. */
+export function minutoDesde(fecha: string, momento: Date): number {
+  const [desde, hasta] = [inicioDeFecha(fecha), momento].map((dia) =>
+    Date.UTC(dia.getFullYear(), dia.getMonth(), dia.getDate()),
+  ) as [number, number];
+  return Math.round((hasta - desde) / MS_DIA) * MINUTOS_DIA + minutoDelDia(momento);
+}
+
+/** Suma o resta días a una fecha `AAAA-MM-DD`. */
+export function sumarDias(fecha: string, dias: number): string {
+  const dia = inicioDeFecha(fecha);
+  return fechaLocal(new Date(dia.getFullYear(), dia.getMonth(), dia.getDate() + dias));
+}

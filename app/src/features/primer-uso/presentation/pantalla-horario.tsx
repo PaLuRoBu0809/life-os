@@ -67,7 +67,7 @@ export function PantallaHorario({ alSeguir }: { readonly alSeguir: (paso: Paso |
     setFalla(null);
     setEscrito({ ...horario, ...cambios });
   };
-  const errorDe = (parte: keyof Horario) =>
+  const errorDe = (parte: FallaAlGuardarHorario['parte']) =>
     falla?.parte === parte ? MENSAJE_DE_HORARIO[falla.falla] : null;
   const seguir = async () => {
     const fallo = await cambiarHorario(horario);

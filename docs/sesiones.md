@@ -120,7 +120,7 @@ Autenticar los MCP de `expo` y `supabase` con `/mcp` en una sesión interactiva 
 - **Lee:** esas historias, ADR 0019, `arquitectura.md` (contrato `ProveedorDeBloques`) y canvas "Hoy" (HdHoy).
 - **Construye:** `shared/fechas` ("hoy" local, semana desde el lunes, 28 días); `shared/bloques` (contrato); `hoy/domain/huecos.ts` (≥ 30 min) y cruces, con pruebas; acciones de `dia` y `bloque`; pantalla Hoy con línea, marca de ahora, huecos, cruces en naranja y toque que abre la ruta de herramienta.
 - **Salida:** Hoy pinta en ≤ 1 s desde SQLite (RNF-05); pruebas de huecos y cruces.
-- **Traspaso:** —
+- **Traspaso:** un bloque se crea, mueve y cierra solo con las acciones de `features/hoy` (`crearBloque`, `moverBloque`, `cerrarBloque`); el día se crea solo con el primer bloque. `buscarCruces` y `siguienteHueco` están en `hoy/domain/huecos.ts`. `movido` y `quitado` no se dibujan ni cuentan. "No lo hice" se guarda como `sin_cerrar` con `resultado.motivo = 'no_hecho'`. Cuenta, nombre y recordatorio de prueba pasaron a `/perfil`. Historial y Avisos no tienen botón en Hoy hasta la E35. "Dejar así" en un cruce vale mientras la pantalla esté abierta. Pendiente: medir RNF-05. **Sin probar en un Android.**
 
 ## E13 · Mover bloques y registro rápido [R1.2b]
 - **Historias:** HU-HOY-10, 12.

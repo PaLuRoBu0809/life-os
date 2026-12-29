@@ -116,6 +116,7 @@ export type Database = {
           objeto_tipo: string | null;
           origen: string;
           resultado: Json | null;
+          titulo: string | null;
           user_id: string;
         };
         ComputedFields: never;
@@ -134,6 +135,7 @@ export type Database = {
           objeto_tipo?: string | null;
           origen?: string;
           resultado?: Json | null;
+          titulo?: string | null;
           user_id?: string;
         };
         Update: {
@@ -151,6 +153,7 @@ export type Database = {
           objeto_tipo?: string | null;
           origen?: string;
           resultado?: Json | null;
+          titulo?: string | null;
           user_id?: string;
         };
         Relationships: [
@@ -213,6 +216,9 @@ export type Database = {
           energia: string | null;
           estado: string;
           fecha: string;
+          hora_cierre: string | null;
+          hora_despertar: string | null;
+          hora_limite_organiza: string | null;
           horas_sueno: number | null;
           id: string;
           idea_aplicada: boolean | null;
@@ -228,6 +234,9 @@ export type Database = {
           energia?: string | null;
           estado?: string;
           fecha: string;
+          hora_cierre?: string | null;
+          hora_despertar?: string | null;
+          hora_limite_organiza?: string | null;
           horas_sueno?: number | null;
           id: string;
           idea_aplicada?: boolean | null;
@@ -242,6 +251,9 @@ export type Database = {
           energia?: string | null;
           estado?: string;
           fecha?: string;
+          hora_cierre?: string | null;
+          hora_despertar?: string | null;
+          hora_limite_organiza?: string | null;
           horas_sueno?: number | null;
           id?: string;
           idea_aplicada?: boolean | null;
