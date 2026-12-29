@@ -57,25 +57,41 @@ type Decisiones = {
 export type HuecoConIdea = {
   readonly hueco: Tramo;
   readonly idea: Sugerencia | null;
+  /** Dónde quedaría la idea. */
+  readonly tramo: Tramo | null;
   /** Hay más de una idea que cabe. */
   readonly hayOtra: boolean;
 };
 
-/** Una idea por hueco, en orden de prioridad y sin repetir (HU-HOY-04). Las sugerencias llegan ordenadas. */
+const enSuHora = ({ inicio, minutos }: Sugerencia, hueco: Tramo): boolean =>
+  inicio !== undefined && inicio >= hueco.inicio && inicio + minutos <= hueco.fin;
+
+/**
+ * Una idea por hueco, en orden de prioridad y sin repetir (HU-HOY-04). Las sugerencias llegan ordenadas.
+ * La que tiene hora de costumbre espera el hueco donde cabe a esa hora, si lo hay.
+ */
 export function repartirIdeas(
   huecos: readonly Tramo[],
   sugerencias: readonly Sugerencia[],
   { libres, vueltas }: Decisiones,
 ): readonly HuecoConIdea[] {
   const usadas = new Set<string>();
-  return huecos
-    .filter((hueco) => !libres.includes(claveDe(hueco)))
-    .map((hueco) => {
-      const caben = sugerencias.filter(
-        ({ id, minutos }) => !usadas.has(id) && minutos <= duracion(hueco),
-      );
-      const idea = caben[(vueltas[claveDe(hueco)] ?? 0) % Math.max(1, caben.length)] ?? null;
-      if (idea) usadas.add(idea.id);
-      return { hueco, idea, hayOtra: caben.length > 1 };
+  const porLlenar = huecos.filter((hueco) => !libres.includes(claveDe(hueco)));
+  return porLlenar.map((hueco) => {
+    const caben = sugerencias.filter((idea) => {
+      if (usadas.has(idea.id) || idea.minutos > duracion(hueco)) return false;
+      const suHueco = porLlenar.find((otro) => enSuHora(idea, otro));
+      return !suHueco || suHueco === hueco;
     });
+    const idea = caben[(vueltas[claveDe(hueco)] ?? 0) % Math.max(1, caben.length)] ?? null;
+    if (!idea) return { hueco, idea, tramo: null, hayOtra: false };
+    usadas.add(idea.id);
+    const inicio = enSuHora(idea, hueco) ? (idea.inicio ?? hueco.inicio) : hueco.inicio;
+    return {
+      hueco,
+      idea,
+      tramo: { inicio, fin: inicio + idea.minutos },
+      hayOtra: caben.length > 1,
+    };
+  });
 }

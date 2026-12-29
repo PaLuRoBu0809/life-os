@@ -13,6 +13,10 @@ export const SQL_BLOQUES_DEL_DIA = `select ${COLUMNAS}
   where dia.fecha = ? and bloque.borrado_en is null and bloque.estado not in ('movido', 'quitado')
   order by bloque.inicio, bloque.fin`;
 
+export const SQL_ULTIMOS_BLOQUES = `select ${COLUMNAS}
+  where bloque.area = ? and bloque.borrado_en is null and bloque.estado not in ('movido', 'quitado')
+  order by bloque.inicio desc limit ?`;
+
 export const SQL_BLOQUE = `select ${COLUMNAS} where bloque.id = ? and bloque.borrado_en is null`;
 
 export function leerResultado(texto: string | null): Readonly<Record<string, unknown>> {

@@ -75,7 +75,9 @@ describe('Hoy en vivo', () => {
 
   it('las cinco pestañas abren', async () => {
     await abrirApp();
-    for (const nombre of ['Gimnasio', 'Proyectos', 'Aprendizaje', 'Lectura']) {
+    await fireEvent.press(await screen.findByRole('tab', { name: 'Gimnasio' }));
+    expect(await screen.findByRole('header', { name: 'Tus datos de partida' })).toBeTruthy();
+    for (const nombre of ['Proyectos', 'Aprendizaje', 'Lectura']) {
       await fireEvent.press(await screen.findByRole('tab', { name: nombre }));
       expect(await screen.findByRole('header', { name: nombre })).toBeTruthy();
     }

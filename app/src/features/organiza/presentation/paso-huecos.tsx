@@ -15,14 +15,14 @@ import { DE_CUATRO } from './textos';
 
 type TarjetaProps = {
   readonly propuesta: HuecoConIdea;
-  readonly alAceptar: (idea: Sugerencia) => void;
+  readonly alAceptar: (idea: Sugerencia, tramo: Tramo) => void;
   readonly alPedirOtra: () => void;
   readonly alElegir: () => void;
   readonly alDejar: () => void;
 };
 
 function TarjetaDeHueco({
-  propuesta: { hueco, idea, hayOtra },
+  propuesta: { hueco, idea, tramo, hayOtra },
   alAceptar,
   alPedirOtra,
   alElegir,
@@ -33,14 +33,15 @@ function TarjetaDeHueco({
       <Texto variante="secundario">
         {formatearMinuto(hueco.inicio)} · {formatearDuracion(hueco.fin - hueco.inicio)} libres
       </Texto>
-      {idea ? (
+      {idea && tramo ? (
         <>
           <Chip texto={NOMBRE_AREA[idea.area]} tono={idea.area} />
           <Texto peso="negrita">
             {idea.titulo} · {formatearDuracion(idea.minutos)}
+            {tramo.inicio === hueco.inicio ? '' : `, a las ${formatearMinuto(tramo.inicio)}`}
           </Texto>
           <Texto variante="secundario">Por qué: {idea.motivo}</Texto>
-          <Boton texto="Aceptar" alTocar={() => alAceptar(idea)} />
+          <Boton texto="Aceptar" alTocar={() => alAceptar(idea, tramo)} />
         </>
       ) : null}
       <View className="flex-row gap-3">
@@ -76,12 +77,12 @@ export function PasoHuecos({ dia: { fecha }, bloques, huecos, alVolver, alSeguir
   const [llenando, setLlenando] = useState<Tramo | null>(null);
   const propuestas = repartirIdeas(huecos, sugerencias, { libres, vueltas });
 
-  const aceptar = ({ inicio }: Tramo, { area, titulo, minutos, objeto }: Sugerencia) =>
+  const aceptar = ({ area, titulo, objeto }: Sugerencia, tramo: Tramo) =>
     crearBloque({
       fecha,
       area,
       titulo,
-      tramo: { inicio, fin: inicio + minutos },
+      tramo,
       origen: 'sugerencia',
       ...(objeto && { objeto }),
     });
@@ -106,7 +107,7 @@ export function PasoHuecos({ dia: { fecha }, bloques, huecos, alVolver, alSeguir
           <TarjetaDeHueco
             key={clave}
             propuesta={propuesta}
-            alAceptar={(idea) => void aceptar(hueco, idea)}
+            alAceptar={(idea, tramo) => void aceptar(idea, tramo)}
             alPedirOtra={() => setVueltas({ ...vueltas, [clave]: (vueltas[clave] ?? 0) + 1 })}
             alElegir={() => setLlenando(hueco)}
             alDejar={() => setLibres([...libres, clave])}

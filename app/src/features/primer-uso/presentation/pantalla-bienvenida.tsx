@@ -6,8 +6,6 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { AREAS_CON_BLOQUES, NOMBRE_AREA } from '@/shared/areas/areas';
 import { Boton, Chip, COLOR, ICONO_AREA, Tarjeta, Texto } from '@/shared/ui';
 
-import { TOTAL_PASOS } from '../domain/recorrido';
-
 type Props = { readonly alEmpezar: () => void; readonly alExplorar: () => void };
 
 /** HU-AJU-01. Mockup: Primer uso › JdBienvenida. */
@@ -35,7 +33,7 @@ export function PantallaBienvenida({ alEmpezar, alExplorar }: Props) {
           <View className="flex-1">
             <Texto peso="negrita">Configurarla toma unos 3 minutos</Texto>
             <Texto variante="secundario">
-              {TOTAL_PASOS} pasos. Puedes saltar cualquiera y terminar después.
+              Solo pregunta por lo que actives. Puedes saltar cualquier paso y terminar después.
             </Texto>
           </View>
         </Tarjeta>

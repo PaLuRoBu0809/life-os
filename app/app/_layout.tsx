@@ -13,10 +13,13 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { prepararAvisos } from '@/features/avisos';
 import { prepararCuenta, useEstadoDeCuenta } from '@/features/cuenta';
+import { proveedorDeGimnasio } from '@/features/gimnasio';
+import { registrarProveedor } from '@/shared/bloques/proveedor';
 import { Aviso } from '@/shared/ui';
 
 SplashScreen.preventAutoHideAsync();
 prepararAvisos();
+registrarProveedor(proveedorDeGimnasio);
 
 export default function LayoutRaiz() {
   const [cargadas, error] = useFonts({

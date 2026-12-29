@@ -11,6 +11,14 @@ const MISMAS_COLUMNAS: { [T in NombreDeTabla]: Iguales<keyof Fila<T>, keyof Nube
   dia: true,
   bloque: true,
   aviso: true,
+  config_gym: true,
+  ejercicio: true,
+  rutina: true,
+  rutina_ejercicio: true,
+  ciclo: true,
+  ciclo_dia: true,
+  fase_gym: true,
+  medida_cuerpo: true,
 };
 
 it('cada tabla local existe en Postgres con las mismas columnas', () => {

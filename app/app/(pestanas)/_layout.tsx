@@ -56,7 +56,7 @@ export default function LayoutPestanas() {
   if (tipo === 'con_cuenta' && !primerUso.hayPerfil && !yaBajo && !sinEsperar) {
     return <BuscandoDatos alSeguir={() => setSinEsperar(true)} />;
   }
-  const paso = porResponder(primerUso.recorrido);
+  const paso = porResponder(primerUso.recorrido, primerUso.pasos);
   if (!primerUso.recorrido.cerrado && paso) return <Redirect href={`/primer-uso/${paso}`} />;
 
   return (

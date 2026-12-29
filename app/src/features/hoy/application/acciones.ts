@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 import { horasDelDia, leerHorario } from '@/features/ajustes';
-import { AREAS_CON_BLOQUES } from '@/shared/areas/areas';
+import { AREAS_CON_BLOQUES, type AreaConBloques } from '@/shared/areas/areas';
 import type { BloqueDelDia } from '@/shared/bloques/proveedor';
 import { guardarFila, idDeDia, nuevoId, usarBase } from '@/shared/datos';
 import { escribirHora } from '@/shared/fechas/hora';
@@ -14,6 +14,7 @@ import {
   leerResultado,
   SQL_BLOQUE,
   SQL_BLOQUES_DEL_DIA,
+  SQL_ULTIMOS_BLOQUES,
   type FilaDeBloque,
 } from './filas';
 
@@ -70,18 +71,17 @@ export async function comenzarDia(fecha: string, focoId: string | null): Promise
   });
 }
 
+const EsquemaDeObjeto = z.strictObject({
+  tipo: z.enum(['rutina', 'sesion_gym', 'tarea', 'tema', 'libro']),
+  id: z.uuid(),
+});
 const EsquemaDeBloque = z.strictObject({
   fecha: Fecha,
   tramo: EsquemaDeTramo,
   area: z.enum(AREAS_CON_BLOQUES),
   titulo: z.string().trim().max(120).optional(),
   origen: z.enum(['plan', 'sugerencia', 'registro_rapido']).default('plan'),
-  objeto: z
-    .strictObject({
-      tipo: z.enum(['rutina', 'sesion_gym', 'tarea', 'tema', 'libro']),
-      id: z.uuid(),
-    })
-    .optional(),
+  objeto: EsquemaDeObjeto.optional(),
 });
 
 /** Pone un bloque en el calendario. Puede cruzarse con otro: Hoy lo avisa (HU-HOY-11). */
@@ -99,6 +99,27 @@ export async function crearBloque(datos: z.input<typeof EsquemaDeBloque>): Promi
     ...(objeto && { objeto_tipo: objeto.tipo, objeto_id: objeto.id }),
   });
   return id;
+}
+
+export const leerBloquesDelDia = async (fecha: string): Promise<readonly BloqueDelDia[]> =>
+  (await usarBase().base.getAll<FilaDeBloque>(SQL_BLOQUES_DEL_DIA, [fecha])).map(bloqueDeFila);
+
+/** Los últimos que se planearon en un área, para saber a qué hora suele hacerse. */
+export const leerUltimosBloques = async (
+  area: AreaConBloques,
+  cuantos: number,
+): Promise<readonly BloqueDelDia[]> =>
+  (await usarBase().base.getAll<FilaDeBloque>(SQL_ULTIMOS_BLOQUES, [area, cuantos])).map(
+    bloqueDeFila,
+  );
+
+/** Cambia lo que se va a trabajar en un bloque, sin moverlo. */
+export async function cambiarObjeto(
+  id: string,
+  { titulo, ...objeto }: { readonly titulo: string; readonly tipo: string; readonly id: string },
+): Promise<void> {
+  const { tipo, id: objetoId } = EsquemaDeObjeto.parse(objeto);
+  await guardarFila('bloque', id, { titulo, objeto_tipo: tipo, objeto_id: objetoId });
 }
 
 export async function leerBloque(id: string): Promise<BloqueDelDia | null> {
@@ -148,11 +169,9 @@ export async function pasarAManana(id: string): Promise<string | null> {
   const manana = sumarDias(bloque.fecha, 1);
   const horario = await leerHorario();
   const horas = horario && horasDelDia(horario, inicioDeFecha(manana));
-  const ocupados = await usarBase().base.getAll<FilaDeBloque>(SQL_BLOQUES_DEL_DIA, [manana]);
+  const ocupados = await leerBloquesDelDia(manana);
   const tramo = { inicio: bloque.inicio, fin: bloque.fin };
-  const libre =
-    horas &&
-    huecoParecido(ocupados.map(bloqueDeFila), tramo, jornada(horas.despertar, horas.cierre));
+  const libre = horas && huecoParecido(ocupados, tramo, jornada(horas.despertar, horas.cierre));
   return pasarAOtroDia(id, manana, libre ?? tramo);
 }
 

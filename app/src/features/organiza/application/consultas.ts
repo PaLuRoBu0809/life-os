@@ -39,6 +39,7 @@ export function useSugerencias(
   bloques: readonly BloqueDelDia[],
 ): readonly Sugerencia[] {
   const [sugerencias, setSugerencias] = useState<readonly Sugerencia[]>([]);
+  const areas = useAreasActivas();
   const clave = JSON.stringify(bloques);
   useEffect(() => {
     let vigente = true;
@@ -51,5 +52,6 @@ export function useSugerencias(
       vigente = false;
     };
   }, [fecha, clave]);
-  return sugerencias;
+  // Un área apagada o en pausa no propone nada.
+  return sugerencias.filter(({ area }) => areas?.includes(area));
 }

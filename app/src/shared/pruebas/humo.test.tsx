@@ -3,6 +3,8 @@ import { fireEvent, waitFor } from '@testing-library/react-native';
 import * as Notifications from 'expo-notifications';
 import { renderRouter, screen } from 'expo-router/testing-library';
 
+import { usarBase } from '@/shared/datos';
+
 // De madrugada no sale Organiza tu día: tiene su propia prueba.
 jest.mock('@/shared/fechas/usar-ahora', () => ({
   useAhora: () => new Date(2026, 11, 28, 2),
@@ -37,7 +39,7 @@ describe('arranque de la app', () => {
     await fireEvent.press(await screen.findByRole('button', { name: /^Usar sin cuenta/ }));
 
     expect(await screen.findByRole('header', { name: '¿Qué quieres organizar?' })).toBeTruthy();
-    expect(screen.getByLabelText('Paso 2 de 4')).toBeTruthy();
+    expect(await screen.findByLabelText('Paso 2 de 4')).toBeTruthy();
     const areas = screen.getAllByRole('switch');
     expect(areas).toHaveLength(4);
     for (const area of areas) expect(area).not.toBeChecked();
@@ -46,7 +48,36 @@ describe('arranque de la app', () => {
     await fireEvent.press(screen.getByRole('switch', { name: /^Gimnasio/ }));
     expect(screen.queryByText(/^Ninguna activa/)).toBeNull();
     await fireEvent.press(screen.getByRole('button', { name: 'Seguir' }));
+    await waitFor(() => expect(screen).toHavePathname('/primer-uso/gimnasio'));
+  });
+
+  it('con Gimnasio activo pide el ciclo y en cuál empieza (HU-AJU-07)', async () => {
+    await abrirApp();
+    expect(await screen.findByRole('header', { name: 'Arma tu ciclo' })).toBeTruthy();
+    expect(await screen.findByLabelText('Paso 3 de 5')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Seguir' })).toBeDisabled();
+    for (const nombre of ['Torso', 'Pierna']) {
+      await fireEvent.press(screen.getByRole('button', { name: '+ Rutina' }));
+      await fireEvent.changeText(screen.getByLabelText('Nombre de la rutina'), nombre);
+      await fireEvent.press(screen.getByRole('button', { name: 'Agregar rutina' }));
+    }
+    await fireEvent.press(screen.getByRole('button', { name: '+ Descanso' }));
+    await fireEvent.press(screen.getByRole('radio', { name: /^Paso 2, Pierna/ }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Seguir' }));
     await waitFor(() => expect(screen).toHavePathname('/primer-uso/horario'));
+
+    const { base } = usarBase();
+    const rutinas = await base.getAll<{ id: string }>('select id from rutina order by creado_en');
+    expect(await base.get('select pasos from ciclo')).toEqual({
+      pasos: JSON.stringify([...rutinas.map(({ id }) => id), null]),
+    });
+    expect(await base.get('select fecha, vuelta, orden, total, rutina_id from ciclo_dia')).toEqual({
+      fecha: '2026-12-28',
+      vuelta: 1,
+      orden: 2,
+      total: 3,
+      rutina_id: rutinas[1]?.id,
+    });
   });
 
   it('retoma en el horario, que pide la hora de despertar (HU-AJU-03)', async () => {

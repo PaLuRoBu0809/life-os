@@ -1,0 +1,59 @@
+{
+  "descripcion": "% de grasa con el metodo de la Marina de EE. UU. para hombres: 495 / (1,0324 - 0,19077 log10(cintura - cuello) + 0,15456 log10(estatura)) - 450, en cm y con 1 decimal. null: faltan medidas o el resultado no es posible (HU-GYM-02).",
+  "casos": [
+    {
+      "nombre": "medidas del mockup",
+      "medidas": {
+        "estatura": 175,
+        "cintura": 81,
+        "cuello": 38
+      },
+      "esperado": 13.7
+    },
+    {
+      "nombre": "mas cintura, mas grasa",
+      "medidas": {
+        "estatura": 175,
+        "cintura": 95,
+        "cuello": 38
+      },
+      "esperado": 24.1
+    },
+    {
+      "nombre": "persona alta",
+      "medidas": {
+        "estatura": 195,
+        "cintura": 90,
+        "cuello": 41
+      },
+      "esperado": 15.3
+    },
+    {
+      "nombre": "falta el cuello",
+      "medidas": {
+        "estatura": 175,
+        "cintura": 81,
+        "cuello": null
+      },
+      "esperado": null
+    },
+    {
+      "nombre": "cuello mayor que cintura",
+      "medidas": {
+        "estatura": 175,
+        "cintura": 38,
+        "cuello": 81
+      },
+      "esperado": null
+    },
+    {
+      "nombre": "resultado imposible",
+      "medidas": {
+        "estatura": 230,
+        "cintura": 41,
+        "cuello": 40
+      },
+      "esperado": null
+    }
+  ]
+}

@@ -11,6 +11,17 @@ export const COLOR_AREA = {
   metas: { color: '#0F766E', suave: '#E3F3F1', texto: '#0B5A54' },
 } as const;
 
+/** Una por rutina, en este orden. Después de la última se repiten. */
+export const COLOR_RUTINA = [
+  '#D9480F',
+  '#B5306B',
+  '#3B5BDB',
+  '#2F8A4F',
+  '#7048C8',
+  '#0F766E',
+  '#B7791F',
+] as const;
+
 /** Logotipo de Google: colores fijos de su marca, no cambian con el tema. */
 export const COLOR_MARCA_GOOGLE = {
   azul: '#4285F4',

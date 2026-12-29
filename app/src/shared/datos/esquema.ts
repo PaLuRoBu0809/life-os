@@ -14,7 +14,7 @@ const COMUNES = {
 // La versión que la persona tenía delante al editar: con ella se sabe si pisó un cambio que no vio.
 const OPCIONES = { trackPrevious: { columns: ['actualizado_en'] } };
 
-/** En orden de subida: un bloque necesita que su día ya exista. */
+/** En orden de subida: un bloque necesita que su día ya exista; una rutina, sus ejercicios. */
 const TABLAS_LOCALES = {
   perfil: new Table(
     {
@@ -96,6 +96,63 @@ const TABLAS_LOCALES = {
       visto_en: column.text,
     },
     { ...OPCIONES, indexes: { por_fecha: ['creado_en'] } },
+  ),
+  config_gym: new Table(
+    {
+      ...COMUNES,
+      estatura_cm: column.real,
+      umbral_rir: column.integer,
+      asistente_cerrado: column.integer,
+    },
+    OPCIONES,
+  ),
+  ejercicio: new Table(
+    {
+      ...COMUNES,
+      nombre: column.text,
+      grupo_principal: column.text,
+      grupo_secundario: column.text,
+      descanso_seg: column.integer,
+      vibrar_descanso: column.integer,
+      incremento_kg: column.real,
+    },
+    OPCIONES,
+  ),
+  rutina: new Table({ ...COMUNES, nombre: column.text, color: column.integer }, OPCIONES),
+  rutina_ejercicio: new Table(
+    {
+      ...COMUNES,
+      rutina_id: column.text,
+      ejercicio_id: column.text,
+      orden: column.integer,
+      series: column.integer,
+    },
+    { ...OPCIONES, indexes: { por_rutina: ['rutina_id'] } },
+  ),
+  ciclo: new Table({ ...COMUNES, pasos: column.text }, OPCIONES),
+  ciclo_dia: new Table(
+    {
+      ...COMUNES,
+      fecha: column.text,
+      vuelta: column.integer,
+      orden: column.integer,
+      total: column.integer,
+      rutina_id: column.text,
+      estado: column.text,
+      recupera: column.text,
+    },
+    { ...OPCIONES, indexes: { por_fecha: ['fecha'] } },
+  ),
+  fase_gym: new Table({ ...COMUNES, fecha: column.text, fase: column.text }, OPCIONES),
+  medida_cuerpo: new Table(
+    {
+      ...COMUNES,
+      fecha: column.text,
+      peso_kg: column.real,
+      cintura_cm: column.real,
+      cuello_cm: column.real,
+    },
+    { ...OPCIONES, indexes: { por_fecha: ['fecha'] } },
   ),
 };
 
