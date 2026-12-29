@@ -296,6 +296,7 @@ export type Database = {
           creado_en: string;
           estatura_cm: number | null;
           id: string;
+          recordar_medidas: boolean;
           umbral_rir: number;
           user_id: string;
         };
@@ -307,6 +308,7 @@ export type Database = {
           creado_en?: string;
           estatura_cm?: number | null;
           id: string;
+          recordar_medidas?: boolean;
           umbral_rir?: number;
           user_id?: string;
         };
@@ -317,6 +319,7 @@ export type Database = {
           creado_en?: string;
           estatura_cm?: number | null;
           id?: string;
+          recordar_medidas?: boolean;
           umbral_rir?: number;
           user_id?: string;
         };
@@ -487,6 +490,66 @@ export type Database = {
           user_id?: string;
         };
         Relationships: [];
+      };
+      meta_gym: {
+        Row: {
+          actualizado_en: string;
+          borrado_en: string | null;
+          creado_en: string;
+          ejercicio_id: string | null;
+          estado: string;
+          fecha: string;
+          id: string;
+          incluir_en_total: boolean;
+          inicio: string;
+          niveles: NonNullable<Json>;
+          tipo: string;
+          user_id: string;
+          valor: number;
+          valor_inicial: number | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          actualizado_en?: string;
+          borrado_en?: string | null;
+          creado_en?: string;
+          ejercicio_id?: string | null;
+          estado?: string;
+          fecha: string;
+          id: string;
+          incluir_en_total?: boolean;
+          inicio: string;
+          niveles?: NonNullable<Json>;
+          tipo: string;
+          user_id?: string;
+          valor: number;
+          valor_inicial?: number | null;
+        };
+        Update: {
+          actualizado_en?: string;
+          borrado_en?: string | null;
+          creado_en?: string;
+          ejercicio_id?: string | null;
+          estado?: string;
+          fecha?: string;
+          id?: string;
+          incluir_en_total?: boolean;
+          inicio?: string;
+          niveles?: NonNullable<Json>;
+          tipo?: string;
+          user_id?: string;
+          valor?: number;
+          valor_inicial?: number | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'meta_gym_ejercicio_del_mismo_usuario';
+            columns: ['ejercicio_id', 'user_id'];
+            isOneToOne: false;
+            referencedRelation: 'ejercicio';
+            referencedColumns: ['id', 'user_id'];
+          },
+        ];
       };
       perfil: {
         Row: {

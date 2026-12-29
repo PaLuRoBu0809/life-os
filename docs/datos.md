@@ -55,9 +55,9 @@ erDiagram
 | `sesion_gym` | Una por bloque: `bloque_id`, `rutina_id`, `inicio`, `fin` |
 | `sesion_ejercicio` | Copia de la rutina al empezar: `sesion_id`, `ejercicio_id`, `orden`, `series`, `terminado`, y el objetivo de hoy y el de la próxima vez (`objetivo_*`, `proximo_*`: peso, reps y RIR) |
 | `serie` | `sesion_id`, `ejercicio_id`, `hecha_en` (da el orden), `peso_kg` (0 = corporal), `reps`, `rir` (**obligatorio**, 0–5+), `descanso_seg`, `uno_rm_estimado` |
-| `meta_gym` | tipo (`fuerza`, `constancia`, `fisico`), `ejercicio_id`, `valor`, `fecha`, `incluir_en_total` |
+| `meta_gym` | tipo (`fuerza`, `constancia`, `fisico`), `estado` (`activa`, `pausada`, `cerrada`), `ejercicio_id`, `inicio`, `valor_inicial`, `valor`, `fecha`, `incluir_en_total`, `niveles jsonb` (solo los escritos a mano). El avance se calcula |
 | `medida_cuerpo` | Una fila por `fecha`: `peso_kg`, `cintura_cm`, `cuello_cm`, todas opcionales. El % de grasa se calcula |
-| `config_gym` | `estatura_cm`, `umbral_rir` (serie efectiva: RIR ≤ 3), `asistente_cerrado` |
+| `config_gym` | `estatura_cm`, `umbral_rir` (serie efectiva: RIR ≤ 3), `asistente_cerrado`, `recordar_medidas` |
 
 ## Proyectos
 
@@ -129,6 +129,9 @@ Las notas de lectura son filas de `nota` con `tipo_lectura` (`cita`, `idea`, `pr
 | Volumen | `Σ peso × reps` de las series | `vectores-fuerza.json` |
 | Serie efectiva | `rir ≤ umbral` (3 por defecto) | `vectores-fuerza.json` |
 | Números del día | `cumplimiento = (hechos + 0,5 × parciales) ÷ planeados`; lo registrado aparte suma tiempo, no plan; sin cerrar cuenta lo planeado en proyectos y aprendizaje | `vectores-dia.json` |
+| 1RM actual | el mejor de las últimas 3 sesiones del ejercicio; estancado = 3 sesiones sin superar la mejor marca de 3 meses | — |
+| Meta de gimnasio | esperado hoy = línea recta entre el inicio, los niveles escritos y la meta; estado = avance ÷ esperado (90 / 70); ritmo = lo que falta ÷ meses | `vectores-metas.json` |
+| Series por músculo | efectivas: 1 al grupo principal y 0,5 al secundario; bajo = menos de la mitad del promedio de los demás | `vectores-volumen.json` |
 | Constancia | bloques `hecho` (+ 0,5 × `parcial`) ÷ bloques planeados, últimos 28 días; hoy entra al cerrar el día; días sin plan y áreas en pausa no cuentan | `vectores-constancia.json` |
 | % del OKR | promedio simple del avance de sus resultados clave | `vectores-okr.json` (nuevo) |
 | Estado de meta | avance ÷ esperado a hoy, con umbrales 90 / 70 | `vectores-metas.json` (nuevo) |

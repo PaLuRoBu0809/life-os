@@ -104,7 +104,7 @@ describe('configurar Gimnasio', () => {
     await waitFor(async () => expect(await leer('select id from ejercicio')).toHaveLength(1));
   });
 
-  it('arma el ciclo, dice qué toca hoy y termina sin las metas (HU-GYM-01 y 06)', async () => {
+  it('arma el ciclo, dice qué toca hoy y sugiere metas que se pueden quitar (HU-GYM-01 y 06)', async () => {
     await abrirApp();
     await tocar('Saltar');
     await tocar('Siguiente: ciclo');
@@ -115,18 +115,37 @@ describe('configurar Gimnasio', () => {
     expect(await screen.findByText('Hoy, lun 28')).toBeTruthy();
     expect(screen.getByText('Sáb 2')).toBeTruthy();
     await tocar('Siguiente: metas');
+    // 6 ciclos de 4 días, y en volumen 2 kg más en 6 meses.
+    const constancia = await screen.findByRole('checkbox', {
+      name: 'Constancia · 4 ciclos completos. Antes del 21 ene 2027 · no faltar o recuperar',
+    });
+    expect(constancia).toBeChecked();
+    const fisico = /^Físico · subir a 76 kg\. Antes del 28 jun 2027 · fase volumen/;
+    await fireEvent.press(screen.getByRole('checkbox', { name: fisico }));
+    expect(await screen.findByRole('checkbox', { name: fisico })).not.toBeChecked();
     await tocar('Terminar configuración');
 
     expect(await titulo('Gimnasio')).toBeTruthy();
     expect(screen.getByText('HOY TOCA · PASO 1 DE 4')).toBeTruthy();
     expect(screen.getByText(/Próximos: Mar Pierna · Mié–Jue Descanso · Vie Torso/)).toBeTruthy();
+    expect(await leer('select tipo, valor, fecha, inicio, valor_inicial from meta_gym')).toEqual([
+      {
+        tipo: 'constancia',
+        valor: 4,
+        fecha: '2027-01-21',
+        inicio: '2026-12-28',
+        valor_inicial: 0,
+      },
+    ]);
   });
 
   it('el asistente no vuelve y lo pendiente queda en Ajustes (HU-GYM-01)', async () => {
+    await usarBase().base.execute('update config_gym set estatura_cm = null');
     await abrirApp();
     await tocar('Ajustes del gimnasio');
     expect(await screen.findByText('PASOS PENDIENTES DE CONFIGURAR · 1')).toBeTruthy();
-    expect(screen.getByText('metas sugeridas')).toBeTruthy();
+    await usarBase().base.execute('update config_gym set estatura_cm = 175');
+    await waitFor(() => expect(screen.queryByText(/^PASOS PENDIENTES/)).toBeNull());
     await tocar('≤ 2');
     expect(await screen.findByText(/con 2 repeticiones en reserva/)).toBeTruthy();
   });

@@ -248,7 +248,7 @@ describe('la sesión de gimnasio', () => {
     expect(screen.getByText('+1 · récord')).toBeTruthy();
     expect(screen.getByText('+25 %')).toBeTruthy();
     await waitFor(async () =>
-      expect(await leer('select grupo, tipo, texto from aviso')).toEqual([
+      expect(await leer("select grupo, tipo, texto from aviso where tipo = 'record'")).toEqual([
         {
           grupo: 'logros',
           tipo: 'record',
@@ -286,7 +286,9 @@ describe('la sesión de gimnasio', () => {
     await titulo('Torso: 1 de 3');
     expect(await ver('−3')).toBeTruthy();
     await waitFor(async () =>
-      expect(await leer('select id from aviso where borrado_en is null')).toEqual([]),
+      expect(
+        await leer("select id from aviso where borrado_en is null and tipo = 'record'"),
+      ).toEqual([]),
     );
   });
 

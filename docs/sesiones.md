@@ -168,7 +168,7 @@ Autenticar los MCP de `expo` y `supabase` con `/mcp` en una sesión interactiva 
 - **Lee:** esas historias y el canvas "Gimnasio" (metas y progreso).
 - **Construye:** `meta_gym` y `medida_cuerpo`; metas de fuerza, constancia y físico; camino por niveles; gráficas de 1RM y volumen; series efectivas por grupo; entreno en el día; avisos útiles a la bandeja.
 - **Salida (cierre R1):** Pablo planea, entrena y cierra un día real con la app.
-- **Traspaso:** —
+- **Traspaso:** todo lo de metas y progreso sale de `useProgreso`/`leerProgreso` (`gimnasio/application/filas-progreso.ts`). `estadoDeAvance` (`shared/metas/estado.ts`) es el 90 / 70 para las metas de cualquier sección. `detalleDe` en `PantallaHoy` deja que una sección escriba en su bloque mientras no se cierra. Para la E31: `nivelesDeCadaDia` es la plantilla que la IA reemplaza. Para la E35: los avisos nuevos ya tienen `ruta` (`meta_lograda`, `meta_en_riesgo`, `ejercicio_estancado`, `volumen_bajo`); falta la bandeja, elegir cuáles suenan y decidir si el recordatorio de medidas, que hoy es una tarjeta, debe sonar. Para la E38: `meta_gym` guarda la meta y `medirMeta` su estado; falta escribir `estado_meta`. Decisiones provisionales en la spec 019. **Sin probar en un Android:** el cierre de R1 es esa prueba.
 
 # R2 · Proyectos + Lectura
 

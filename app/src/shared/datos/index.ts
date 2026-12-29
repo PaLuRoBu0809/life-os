@@ -4,6 +4,7 @@ export type { Cambios, Fila, NombreDeTabla } from './esquema';
 export { borrarFila, guardarFila, restaurarFila } from './guardar';
 export {
   idDeArea,
+  idDeAviso,
   idDeDia,
   idDeEjercicioDeSesion,
   idDeRecord,

@@ -43,14 +43,14 @@ import { useDeshacer } from './usar-deshacer';
 /** Cuánto se ve por encima de la hora actual al abrir. */
 const AIRE_SOBRE_AHORA = 120;
 
-const enLinea = (bloque: BloqueDelDia, focoId: string | null): BloqueEnLinea => ({
+const enLinea = (bloque: BloqueDelDia, focoId: string | null, detalle?: string): BloqueEnLinea => ({
   id: bloque.id,
   inicio: bloque.inicio,
   fin: bloque.fin,
   area: bloque.area,
   estado: bloque.estado,
   titulo: tituloDe(bloque),
-  detalle: bloque.resumen ?? (bloque.titulo ? NOMBRE_AREA[bloque.area] : undefined),
+  detalle: detalle ?? bloque.resumen ?? (bloque.titulo ? NOMBRE_AREA[bloque.area] : undefined),
   foco: bloque.id === focoId,
   movible: bloque.estado === 'planeado',
 });
@@ -94,6 +94,8 @@ type Props = {
   readonly alAbrirPerfil: () => void;
   /** Una sección se encarga de quitar su bloque: `true` si lo hizo (HU-HOY-10, criterio 3). */
   readonly alQuitar?: (bloque: BloqueDelDia) => boolean;
+  /** Lo que una sección quiere decir de su bloque mientras no se cierra (HU-GYM-25). */
+  readonly detalleDe?: (bloque: BloqueDelDia) => string | undefined;
   /** Tarjetas que ponen otras secciones encima de la línea. */
   readonly children?: ReactNode;
 };
@@ -105,7 +107,13 @@ type Movimiento = {
 };
 
 /** El día en vivo (HU-HOY-07 y 09 a 12). Mockups: Hoy › HdHoy y HdMover. */
-export function PantallaHoy({ alAbrirBloque, alAbrirPerfil, alQuitar, children }: Props) {
+export function PantallaHoy({
+  alAbrirBloque,
+  alAbrirPerfil,
+  alQuitar,
+  detalleDe,
+  children,
+}: Props) {
   const momento = useAhora();
   const fecha = fechaLocal(momento);
   const ahora = minutoDelDia(momento);
@@ -269,7 +277,7 @@ export function PantallaHoy({ alAbrirBloque, alAbrirPerfil, alQuitar, children }
         <View onLayout={({ nativeEvent }) => irAAhora(nativeEvent.layout.y)}>
           <LineaDeTiempo
             ventana={ventana}
-            bloques={bloques.map((bloque) => enLinea(bloque, dia.focoId))}
+            bloques={bloques.map((bloque) => enLinea(bloque, dia.focoId, detalleDe?.(bloque)))}
             huecos={huecosLibres(bloques, util)}
             ahora={ahora}
             alTocarBloque={(id) => {

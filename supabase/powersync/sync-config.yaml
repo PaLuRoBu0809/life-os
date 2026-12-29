@@ -20,6 +20,7 @@ streams:
       - SELECT * FROM ciclo_dia WHERE user_id = auth.user_id()
       - SELECT * FROM fase_gym WHERE user_id = auth.user_id()
       - SELECT * FROM medida_cuerpo WHERE user_id = auth.user_id()
+      - SELECT * FROM meta_gym WHERE user_id = auth.user_id()
       - SELECT * FROM sesion_gym WHERE user_id = auth.user_id()
       - SELECT * FROM sesion_ejercicio WHERE user_id = auth.user_id()
       - SELECT * FROM serie WHERE user_id = auth.user_id()
