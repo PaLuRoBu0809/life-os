@@ -27,7 +27,8 @@ function preparar(guardado: Recuerdo | null = null, cambios: Partial<ServicioDeC
     alTerminarSesion: (avisar) => void (terminar = avisar),
     ...cambios,
   };
-  return { almacen, servicio, leer: () => recuerdo, terminar: () => terminar() };
+  const datos = { usar: jest.fn(async () => undefined), cerrar: jest.fn(async () => undefined) };
+  return { almacen, servicio, datos, leer: () => recuerdo, terminar: () => terminar() };
 }
 
 const estado = () => useEstadoDeCuenta.getState();
@@ -39,14 +40,16 @@ describe('al abrir', () => {
   });
 
   it('recuerda la cuenta sin esperar a la red', async () => {
-    await iniciarCuenta(preparar({ tipo: 'con_cuenta', cuenta: CUENTA }));
+    const puertos = preparar({ tipo: 'con_cuenta', cuenta: CUENTA });
+    await iniciarCuenta(puertos);
     expect(estado()).toEqual({ tipo: 'con_cuenta', cuenta: CUENTA });
+    expect(puertos.datos.usar).toHaveBeenCalledWith(CUENTA.id);
   });
 
   it('si no puede leer lo guardado, vuelve a preguntar', async () => {
-    const { almacen, servicio } = preparar();
+    const { almacen, servicio, datos } = preparar();
     const leer = () => Promise.reject(new Error('dañado'));
-    await iniciarCuenta({ servicio, almacen: { ...almacen, leer } });
+    await iniciarCuenta({ servicio, datos, almacen: { ...almacen, leer } });
     expect(estado()).toEqual({ tipo: 'sin_decidir' });
   });
 });
@@ -95,6 +98,7 @@ describe('sin cuenta y salir', () => {
     await usarSinCuenta();
     expect(estado()).toEqual({ tipo: 'sin_cuenta' });
     expect(puertos.leer()).toEqual({ tipo: 'sin_cuenta' });
+    expect(puertos.datos.usar).toHaveBeenCalledWith(null);
   });
 
   it('cerrar sesión olvida la cuenta', async () => {
@@ -103,6 +107,7 @@ describe('sin cuenta y salir', () => {
     await cerrarSesion();
     expect(estado()).toEqual({ tipo: 'sin_decidir' });
     expect(puertos.leer()).toBeNull();
+    expect(puertos.datos.cerrar).toHaveBeenCalled();
   });
 
   it('si el servidor termina la sesión, solo afecta a quien tiene cuenta', async () => {

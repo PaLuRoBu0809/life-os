@@ -19,6 +19,13 @@ export type ServicioDeCuenta = {
 export type Recuerdo =
   { readonly tipo: 'sin_cuenta' } | { readonly tipo: 'con_cuenta'; readonly cuenta: Cuenta };
 
+/** Los datos del teléfono. Los implementa `shared/datos`. */
+export type DatosDeCuenta = {
+  /** Abre los de una cuenta, o los que no tienen cuenta con `null`. */
+  readonly usar: (cuentaId: string | null) => Promise<void>;
+  readonly cerrar: () => Promise<void>;
+};
+
 export type AlmacenDeCuenta = {
   readonly leer: () => Promise<Recuerdo | null>;
   readonly guardar: (recuerdo: Recuerdo) => Promise<void>;

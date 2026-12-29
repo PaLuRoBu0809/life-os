@@ -167,6 +167,9 @@ jobs:
           done
           echo "$REGISTRO" | grep -i template | tail -20
           echo "Auth no cargÃ³ supabase/templates/codigo.html"; exit 1
+      - name: PowerSync local
+        if: steps.hay.outputs.si == 'true'
+        run: echo "POWERSYNC_URL=$(node scripts/powersync-local.mjs iniciar)" >> "$GITHUB_ENV"
       - name: Pruebas de integración
         if: steps.hay.outputs.si == 'true'
         working-directory: app

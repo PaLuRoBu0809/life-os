@@ -16,3 +16,8 @@ jest.mock('expo-secure-store', () => {
     deleteItemAsync: async (clave) => void guardado.delete(clave),
   };
 });
+
+// SQLite nativo: en las pruebas lo reemplaza el de Node (ver entorno-sqlite.js).
+jest.mock('@/shared/datos/abrir-nativa', () => ({
+  abrirNativa: (archivo) => require('./sqlite').abrirDePrueba(archivo),
+}));

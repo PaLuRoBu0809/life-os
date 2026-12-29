@@ -1,0 +1,18 @@
+# Servicio local para desarrollo y pruebas (scripts/powersync-local.mjs). La nube se configura en el panel de PowerSync.
+replication:
+  connections:
+    - type: postgresql
+      uri: !env PS_ORIGEN
+      sslmode: disable
+storage:
+  type: postgresql
+  uri: !env PS_ALMACEN
+  sslmode: disable
+port: 8080
+sync_config:
+  path: sync-config.yaml
+client_auth:
+  jwks_uri: !env PS_LLAVES
+  audience: ['authenticated']
+telemetry:
+  disable_telemetry_sharing: true
