@@ -51,3 +51,14 @@ export function sumarDias(fecha: string, dias: number): string {
   const dia = inicioDeFecha(fecha);
   return fechaLocal(new Date(dia.getFullYear(), dia.getMonth(), dia.getDate() + dias));
 }
+
+/** Días de una fecha a otra. Negativo si `hasta` es anterior. */
+export const diasEntre = (desde: string, hasta: string): number =>
+  Math.round((Date.parse(hasta) - Date.parse(desde)) / MS_DIA);
+
+/** El mismo día, `meses` después. El 31 de enero más un mes es el último día de febrero. */
+export function sumarMeses(fecha: string, meses: number): string {
+  const [ano = 0, mes = 1, dia = 1] = fecha.split('-').map(Number);
+  const ultimo = new Date(ano, mes + meses, 0).getDate();
+  return fechaLocal(new Date(ano, mes - 1 + meses, Math.min(dia, ultimo)));
+}

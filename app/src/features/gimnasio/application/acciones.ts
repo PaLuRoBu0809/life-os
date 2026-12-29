@@ -22,6 +22,7 @@ import {
   type CualFalta,
   type OpcionDeFalta,
 } from '../domain/faltas';
+import { avisarProgreso } from './avisos-progreso';
 import { leerCiclo, leerCicloCompleto, type Ciclo } from './filas';
 
 const hoy = (): string => fechaLocal(ahoraMismo());
@@ -53,6 +54,8 @@ export async function guardarDatos(datos: z.input<typeof EsquemaDeDatos>): Promi
     });
   }
   if (fase) await guardarFila('fase_gym', idPorFecha('fase_gym', dueno, fecha), { fecha, fase });
+  // Una medida puede cumplir la meta de peso. Si falla, se intenta de nuevo al abrir la app otro día.
+  await avisarProgreso().catch(() => undefined);
 }
 
 export const cerrarAsistente = (): Promise<void> =>

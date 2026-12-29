@@ -103,6 +103,7 @@ const TABLAS_LOCALES = {
       estatura_cm: column.real,
       umbral_rir: column.integer,
       asistente_cerrado: column.integer,
+      recordar_medidas: column.integer,
     },
     OPCIONES,
   ),
@@ -153,6 +154,21 @@ const TABLAS_LOCALES = {
       cuello_cm: column.real,
     },
     { ...OPCIONES, indexes: { por_fecha: ['fecha'] } },
+  ),
+  meta_gym: new Table(
+    {
+      ...COMUNES,
+      tipo: column.text,
+      estado: column.text,
+      ejercicio_id: column.text,
+      inicio: column.text,
+      valor_inicial: column.real,
+      valor: column.real,
+      fecha: column.text,
+      incluir_en_total: column.integer,
+      niveles: column.text,
+    },
+    OPCIONES,
   ),
   sesion_gym: new Table(
     {

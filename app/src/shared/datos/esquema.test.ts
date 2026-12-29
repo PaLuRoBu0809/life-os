@@ -19,6 +19,7 @@ const MISMAS_COLUMNAS: { [T in NombreDeTabla]: Iguales<keyof Fila<T>, keyof Nube
   ciclo_dia: true,
   fase_gym: true,
   medida_cuerpo: true,
+  meta_gym: true,
   sesion_gym: true,
   sesion_ejercicio: true,
   serie: true,

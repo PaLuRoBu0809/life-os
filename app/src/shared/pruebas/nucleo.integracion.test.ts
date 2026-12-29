@@ -20,6 +20,7 @@ const TABLAS = [
   'ciclo_dia',
   'fase_gym',
   'medida_cuerpo',
+  'meta_gym',
   'sesion_gym',
   'sesion_ejercicio',
   'serie',
@@ -107,6 +108,17 @@ async function llenarGimnasio({ cliente, id }: UsuarioDePrueba, bloque: string):
   await cliente
     .from('medida_cuerpo')
     .insert({ id: crypto.randomUUID(), fecha, peso_kg: 74 })
+    .throwOnError();
+  await cliente
+    .from('meta_gym')
+    .insert({
+      id: crypto.randomUUID(),
+      tipo: 'fuerza',
+      ejercicio_id: ejercicio,
+      inicio: fecha,
+      valor: 60,
+      fecha: '2027-06-30',
+    })
     .throwOnError();
   const sesion = crypto.randomUUID();
   const deEsta = { sesion_id: sesion, ejercicio_id: ejercicio };

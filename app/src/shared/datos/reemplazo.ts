@@ -47,6 +47,7 @@ const NOMBRE: Readonly<Record<NombreDeTabla, string>> = {
   ciclo_dia: 'un día de tu ciclo',
   fase_gym: 'tu fase de gimnasio',
   medida_cuerpo: 'tus medidas',
+  meta_gym: 'una meta de gimnasio',
   sesion_gym: 'un entreno',
   sesion_ejercicio: 'un ejercicio de un entreno',
   serie: 'una serie',
