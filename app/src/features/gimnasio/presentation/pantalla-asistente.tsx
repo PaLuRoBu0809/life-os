@@ -1,16 +1,17 @@
 import { useState } from 'react';
-import { View } from 'react-native';
 
 import { fechaLocal } from '@/shared/fechas/momento';
 import { useAhora } from '@/shared/fechas/usar-ahora';
-import { Aviso, Boton, Marco, Texto } from '@/shared/ui';
+import { Boton, Marco } from '@/shared/ui';
 
-import { cerrarAsistente, guardarCiclo } from '../application/acciones';
+import { guardarCiclo } from '../application/acciones';
 import { useCiclo, useRutinas, type CicloDeHoy, type Rutina } from '../application/consultas';
 import { NOMBRE_PASO, PASOS_DEL_ASISTENTE, type PasoDelAsistente } from '../domain/asistente';
+import type { TipoMeta } from '../domain/metas';
 import { EditorDeCiclo, enEdicion } from './editor-de-ciclo';
 import { ElegirPaso } from './elegir-paso';
 import { PantallaDatos } from './pantalla-datos';
+import { PrimerasMetas } from './primeras-metas';
 import { TarjetasDeRutina } from './tarjetas-de-rutina';
 
 type PropsPaso = {
@@ -102,10 +103,11 @@ function PasoInicio({
 type Props = {
   /** `null`: rutina nueva. */
   readonly alAbrirRutina: (id: string | null) => void;
+  readonly alCrearMeta: (tipo: TipoMeta) => void;
 };
 
 /** Los 5 pasos de la primera vez (HU-GYM-01). Mockups: Gimnasio › GdConfig, GdConfig4 y GdConfig5. */
-export function PantallaAsistente({ alAbrirRutina }: Props) {
+export function PantallaAsistente({ alAbrirRutina, alCrearMeta }: Props) {
   const [paso, setPaso] = useState<PasoDelAsistente>('datos');
   const rutinas = useRutinas();
   const ciclo = useCiclo();
@@ -148,21 +150,11 @@ export function PantallaAsistente({ alAbrirRutina }: Props) {
       return <PasoInicio ciclo={ciclo} rutinas={rutinas} {...comunes} />;
     case 'metas':
       return (
-        <Marco
+        <PrimerasMetas
           {...marcoDe(paso)}
-          titulo="Tus primeras metas"
-          descripcion="Las metas de fuerza se afinan con tu historial: necesitan 3 sesiones de cada ejercicio."
           otra={{ texto: 'Atrás', alTocar: () => setPaso('inicio') }}
-          seguir={{ texto: 'Terminar configuración', alTocar: () => void cerrarAsistente() }}
-        >
-          <Aviso
-            titulo="Todavía no hay metas que sugerir"
-            descripcion="Este paso queda pendiente en Gimnasio › Ajustes."
-          />
-          <View>
-            <Texto variante="secundario">Ya puedes ver qué toca hoy y organizar tu día.</Texto>
-          </View>
-        </Marco>
+          alEditar={alCrearMeta}
+        />
       );
   }
 }

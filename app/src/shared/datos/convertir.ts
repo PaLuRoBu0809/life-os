@@ -6,10 +6,12 @@ const JSON_EN_TEXTO: Partial<Record<NombreDeTabla, readonly string[]>> = {
   bloque: ['resultado'],
   ciclo: ['pasos'],
   resumen_dia: ['areas'],
+  meta_gym: ['niveles'],
 };
 const SI_O_NO: Partial<Record<NombreDeTabla, readonly string[]>> = {
   dia: ['idea_aplicada'],
-  config_gym: ['asistente_cerrado'],
+  config_gym: ['asistente_cerrado', 'recordar_medidas'],
+  meta_gym: ['incluir_en_total'],
   ejercicio: ['vibrar_descanso'],
   sesion_ejercicio: ['terminado'],
 };

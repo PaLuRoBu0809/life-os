@@ -7,6 +7,7 @@ const RUTA = {
   rutinas: '/gimnasio/rutina/nueva',
   ciclo: '/gimnasio/ciclo',
   inicio: '/gimnasio/ciclo',
+  metas: '/gimnasio/meta/nueva',
 } as const;
 
 export default function RutaAjustesDeGimnasio() {

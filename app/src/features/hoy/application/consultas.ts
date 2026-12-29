@@ -7,6 +7,8 @@ import { inicioDeFecha } from '@/shared/fechas/momento';
 
 import { jornada } from '../domain/dia';
 import { huecoParecido } from '../domain/huecos';
+import type { ResumenDelDia } from '../domain/resumen';
+import { leerAreas } from './cierre';
 import { bloqueDeFila, SQL_BLOQUE, SQL_BLOQUES_DEL_DIA, type FilaDeBloque } from './filas';
 
 /** En orden de hora. `null` mientras lee el teléfono. */
@@ -52,6 +54,20 @@ export function useDia(fecha: string): Dia | null {
     cierre: leerHora(fila?.hora_cierre) ?? cierre,
     limiteOrganiza: leerHora(fila?.hora_limite_organiza) ?? horario.limiteOrganiza,
   };
+}
+
+/** Los números guardados de cada día, por área. `null` mientras lee. */
+export function useResumenes(
+  desde: string,
+  hasta: string,
+): readonly { readonly fecha: string; readonly areas: ResumenDelDia['areas'] }[] | null {
+  const filas = useFilas<Pick<Fila<'resumen_dia'>, 'fecha' | 'areas'>>(
+    'select fecha, areas from resumen_dia where fecha between ? and ? order by fecha',
+    [desde, hasta],
+  );
+  return (
+    filas?.map(({ fecha, areas }) => ({ fecha: fecha ?? '', areas: leerAreas(areas) })) ?? null
+  );
 }
 
 /** Dónde cabría ese tramo en otro día. `undefined` mientras lee; `null` si no cabe. */

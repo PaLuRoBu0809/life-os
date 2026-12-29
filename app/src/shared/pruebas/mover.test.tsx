@@ -55,7 +55,9 @@ describe('mover y registrar', () => {
     expect(await screen.findByText('3:00 pm a 4:00 pm · 1 h')).toBeTruthy();
     await arrastrar(`estirar-${id}`, 24);
     expect(await screen.findByText('3:00 pm a 4:30 pm · 1 h 30 min')).toBeTruthy();
-    expect(await leerBloque(id)).toMatchObject({ inicio: h(14), fin: h(15) });
+    await waitFor(async () =>
+      expect(await leerBloque(id)).toMatchObject({ inicio: h(14), fin: h(15) }),
+    );
 
     await fireEvent.press(await boton('Listo'));
     expect(await boton(/^Leer.*3 pm – 4:30 pm/)).toBeTruthy();
@@ -73,7 +75,9 @@ describe('mover y registrar', () => {
     expect(await screen.findByText('6:00 pm a 7:00 pm · 1 h')).toBeTruthy();
     await fireEvent.press(await boton('Listo'));
     expect(await screen.findByText('Bloque movido a las 6:00 pm')).toBeTruthy();
-    expect(await leerBloque(id)).toMatchObject({ inicio: h(18), fin: h(19) });
+    await waitFor(async () =>
+      expect(await leerBloque(id)).toMatchObject({ inicio: h(18), fin: h(19) }),
+    );
   });
 
   it('se pasa a otro día, a la misma hora si está libre, y se puede devolver', async () => {
@@ -87,7 +91,7 @@ describe('mover y registrar', () => {
     ).toBeTruthy();
     await fireEvent.press(await boton('Pasar a mañana'));
     expect(await screen.findByText('Pasado al martes 29 de diciembre')).toBeTruthy();
-    expect(await leerBloque(id)).toMatchObject({ estado: 'movido' });
+    await waitFor(async () => expect(await leerBloque(id)).toMatchObject({ estado: 'movido' }));
     await fireEvent.press(await boton('Deshacer'));
     expect(await boton(/^Leer/)).toBeTruthy();
   });
@@ -103,7 +107,7 @@ describe('mover y registrar', () => {
     await fireEvent.press(await boton('Quitarlo de hoy'));
     expect(await screen.findByText('Quitado de hoy')).toBeTruthy();
     await waitFor(() => expect(screen.queryByRole('button', { name: /^Leer/ })).toBeNull());
-    expect(await leerBloque(id)).toMatchObject({ estado: 'quitado' });
+    await waitFor(async () => expect(await leerBloque(id)).toMatchObject({ estado: 'quitado' }));
   });
 
   it('lo que hice fuera del plan queda hecho a su hora (HU-HOY-12)', async () => {

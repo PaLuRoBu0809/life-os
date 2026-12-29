@@ -56,12 +56,16 @@ describe('configurar Gimnasio', () => {
     await tocar('Siguiente: rutinas');
 
     expect(await titulo('Tus rutinas')).toBeTruthy();
-    expect(await leer('select fecha, peso_kg, cintura_cm, cuello_cm from medida_cuerpo')).toEqual([
-      { fecha: '2026-12-28', peso_kg: 74, cintura_cm: 81, cuello_cm: 38 },
-    ]);
-    expect(await leer('select fecha, fase from fase_gym')).toEqual([
-      { fecha: '2026-12-28', fase: 'volumen' },
-    ]);
+    await waitFor(async () =>
+      expect(await leer('select fecha, peso_kg, cintura_cm, cuello_cm from medida_cuerpo')).toEqual(
+        [{ fecha: '2026-12-28', peso_kg: 74, cintura_cm: 81, cuello_cm: 38 }],
+      ),
+    );
+    await waitFor(async () =>
+      expect(await leer('select fecha, fase from fase_gym')).toEqual([
+        { fecha: '2026-12-28', fase: 'volumen' },
+      ]),
+    );
   });
 
   it('crea una rutina con un ejercicio nuevo, solo con su nombre y su grupo (HU-GYM-03 y 04)', async () => {
@@ -97,10 +101,10 @@ describe('configurar Gimnasio', () => {
     await tocar('Agregar Press de banca');
     await tocar('Guardar rutina');
     expect(await boton(/^Pierna\. 1 ejercicio/)).toBeTruthy();
-    expect(await leer('select id from ejercicio')).toHaveLength(1);
+    await waitFor(async () => expect(await leer('select id from ejercicio')).toHaveLength(1));
   });
 
-  it('arma el ciclo, dice qué toca hoy y termina sin las metas (HU-GYM-01 y 06)', async () => {
+  it('arma el ciclo, dice qué toca hoy y sugiere metas que se pueden quitar (HU-GYM-01 y 06)', async () => {
     await abrirApp();
     await tocar('Saltar');
     await tocar('Siguiente: ciclo');
@@ -111,18 +115,37 @@ describe('configurar Gimnasio', () => {
     expect(await screen.findByText('Hoy, lun 28')).toBeTruthy();
     expect(screen.getByText('Sáb 2')).toBeTruthy();
     await tocar('Siguiente: metas');
+    // 6 ciclos de 4 días, y en volumen 2 kg más en 6 meses.
+    const constancia = await screen.findByRole('checkbox', {
+      name: 'Constancia · 4 ciclos completos. Antes del 21 ene 2027 · no faltar o recuperar',
+    });
+    expect(constancia).toBeChecked();
+    const fisico = /^Físico · subir a 76 kg\. Antes del 28 jun 2027 · fase volumen/;
+    await fireEvent.press(screen.getByRole('checkbox', { name: fisico }));
+    expect(await screen.findByRole('checkbox', { name: fisico })).not.toBeChecked();
     await tocar('Terminar configuración');
 
     expect(await titulo('Gimnasio')).toBeTruthy();
     expect(screen.getByText('HOY TOCA · PASO 1 DE 4')).toBeTruthy();
     expect(screen.getByText(/Próximos: Mar Pierna · Mié–Jue Descanso · Vie Torso/)).toBeTruthy();
+    expect(await leer('select tipo, valor, fecha, inicio, valor_inicial from meta_gym')).toEqual([
+      {
+        tipo: 'constancia',
+        valor: 4,
+        fecha: '2027-01-21',
+        inicio: '2026-12-28',
+        valor_inicial: 0,
+      },
+    ]);
   });
 
   it('el asistente no vuelve y lo pendiente queda en Ajustes (HU-GYM-01)', async () => {
+    await usarBase().base.execute('update config_gym set estatura_cm = null');
     await abrirApp();
     await tocar('Ajustes del gimnasio');
     expect(await screen.findByText('PASOS PENDIENTES DE CONFIGURAR · 1')).toBeTruthy();
-    expect(screen.getByText('metas sugeridas')).toBeTruthy();
+    await usarBase().base.execute('update config_gym set estatura_cm = 175');
+    await waitFor(() => expect(screen.queryByText(/^PASOS PENDIENTES/)).toBeNull());
     await tocar('≤ 2');
     expect(await screen.findByText(/con 2 repeticiones en reserva/)).toBeTruthy();
   });
@@ -134,12 +157,14 @@ describe('configurar Gimnasio', () => {
     await tocar('Definición');
     await tocar('Guardar');
     expect(await boton(/^Estatura, medidas y fase: Definición/)).toBeTruthy();
-    expect(await leer('select fecha, fase from fase_gym order by fecha')).toEqual([
-      { fecha: '2026-12-28', fase: 'volumen' },
-      { fecha: '2026-12-29', fase: 'definicion' },
-    ]);
+    await waitFor(async () =>
+      expect(await leer('select fecha, fase from fase_gym order by fecha')).toEqual([
+        { fecha: '2026-12-28', fase: 'volumen' },
+        { fecha: '2026-12-29', fase: 'definicion' },
+      ]),
+    );
     // Las medidas no cambiaron: no hay una nueva de hoy.
-    expect(await leer('select id from medida_cuerpo')).toHaveLength(1);
+    await waitFor(async () => expect(await leer('select id from medida_cuerpo')).toHaveLength(1));
   });
 
   it('al organizar el día propone lo que toca, a la hora de costumbre (HU-GYM-07)', async () => {
@@ -185,7 +210,7 @@ describe('configurar Gimnasio', () => {
     await tocar('Confirmar');
     expect(await screen.findByText('Descanso · día 1 de 2')).toBeTruthy();
     expect(screen.getByText('HOY TOCA · PASO 3 DE 4')).toBeTruthy();
-    expect(await leerBloquesDelDia('2026-12-29')).toEqual([]);
+    await waitFor(async () => expect(await leerBloquesDelDia('2026-12-29')).toEqual([]));
   });
 
   it('editar el ciclo: ordenar, quitar y que hoy siga tocando lo mismo (HU-GYM-06)', async () => {
@@ -202,10 +227,12 @@ describe('configurar Gimnasio', () => {
     await tocar('Guardar ciclo');
     expect(await screen.findByText('HOY TOCA · PASO 1 DE 4')).toBeTruthy();
     // El lunes quedó como fue, y rehacer el ciclo empieza otra vuelta.
-    expect(await leer('select fecha, vuelta, orden from ciclo_dia order by fecha')).toEqual([
-      { fecha: '2026-12-28', vuelta: 1, orden: 1 },
-      { fecha: '2026-12-29', vuelta: 2, orden: 1 },
-    ]);
+    await waitFor(async () =>
+      expect(await leer('select fecha, vuelta, orden from ciclo_dia order by fecha')).toEqual([
+        { fecha: '2026-12-28', vuelta: 1, orden: 1 },
+        { fecha: '2026-12-29', vuelta: 2, orden: 1 },
+      ]),
+    );
   });
 
   it('en Hoy, un día de descanso lo dice (HU-GYM-07)', async () => {
@@ -224,7 +251,9 @@ describe('configurar Gimnasio', () => {
     await tocar('Borrar');
     expect(await screen.findByText('MIS RUTINAS · 1')).toBeTruthy();
     expect(screen.getByText('HOY TOCA · PASO 1 DE 3')).toBeTruthy();
-    expect(await leer('select id from ejercicio where borrado_en is null')).toHaveLength(1);
+    await waitFor(async () =>
+      expect(await leer('select id from ejercicio where borrado_en is null')).toHaveLength(1),
+    );
   });
 
   it('editar una rutina: descanso sin vibrar, orden y quitar ejercicios (HU-GYM-03 y 05)', async () => {

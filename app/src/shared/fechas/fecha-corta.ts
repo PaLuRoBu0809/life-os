@@ -55,3 +55,10 @@ export function formatearFechaLarga(fecha: FechaIso): string {
   const dia = DIAS_LARGOS[valor.getUTCDay()] ?? '';
   return `${dia.charAt(0).toUpperCase()}${dia.slice(1)} ${valor.getUTCDate()} de ${MESES_LARGOS[valor.getUTCMonth()]}`;
 }
+
+/** "30 jun", o "30 jun 2028" si no es el año de `hoy`. Para plazos, donde el día de la semana sobra. */
+export function formatearPlazo(fecha: FechaIso, hoy: FechaIso): string {
+  const [ano, mes, dia] = fecha.split('-').map(Number);
+  const corta = `${dia} ${MESES[(mes ?? 1) - 1]}`;
+  return ano === Number(hoy.slice(0, 4)) ? corta : `${corta} ${ano}`;
+}

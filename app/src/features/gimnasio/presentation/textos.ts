@@ -1,6 +1,8 @@
 import { formatearFechaCorta } from '@/shared/fechas/fecha-corta';
+import { diasEntre } from '@/shared/fechas/momento';
 import { escribirNumero } from '@/shared/numeros/numero';
 import { COLOR, COLOR_RUTINA } from '@/shared/ui';
+import { formatearNumero } from '@/shared/ui/grafica-datos';
 
 import type { Rutina } from '../application/consultas';
 import { LIMITES, type Marca } from '../domain/calculos';
@@ -63,11 +65,21 @@ export function diasDe(desde: string, hasta: string): string {
 export const diaYNumero = (fecha: string): string =>
   mayuscula(formatearFechaCorta(fecha).split(' ').slice(0, 2).join(' '));
 
-const MS_DIA = 86_400_000;
-
 /** "hoy", "ayer" o "hace 9 días". */
 export function haceCuanto(fecha: string, hoy: string): string {
-  const dias = Math.round((Date.parse(hoy) - Date.parse(fecha)) / MS_DIA);
+  const dias = diasEntre(fecha, hoy);
   if (dias <= 0) return 'hoy';
   return dias === 1 ? 'ayer' : `hace ${dias} días`;
 }
+
+/** "11,4 t" o "850 kg". */
+export const escribirVolumen = (kilos: number): string =>
+  kilos >= 1000 ? `${formatearNumero(kilos / 1000)} t` : `${formatearNumero(kilos)} kg`;
+
+/** "+1,1 kg", "−0,2 kg" o "igual". */
+export const cambioEnKilos = (valor: number): string =>
+  valor === 0 ? 'igual' : `${conSigno(valor, '')} kg`;
+
+/** "+6 % vs el anterior". */
+export const cambioDeVolumen = (cambio: number): string =>
+  cambio === 0 ? 'igual que el anterior' : `${conSigno(cambio, '')} % vs el anterior`;

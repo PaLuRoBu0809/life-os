@@ -1,3 +1,5 @@
+import { aUnDecimal } from '@/shared/numeros/numero';
+
 /** Peso, repeticiones y RIR (reps que quedaron en reserva: 0 = al fallo, 5 = cinco o más). Peso 0: peso corporal. */
 export type Marca = { readonly peso: number; readonly reps: number; readonly rir: number };
 
@@ -8,8 +10,6 @@ export const LIMITES = {
 } as const;
 
 const REPS_MAXIMAS_PARA_1RM = 12;
-
-const aUnDecimal = (valor: number): number => Math.round((valor + Number.EPSILON) * 10) / 10;
 
 /** Epley con las repeticiones posibles. `null` si pasan de 12 (pierde precisión) o es peso corporal (HU-GYM-15). */
 export function estimarUnoRm({ peso, reps, rir }: Marca): number | null {
@@ -40,6 +40,9 @@ export const mejorSerie = <T extends Marca>(series: readonly T[]): T | null =>
 
 export const calcularVolumen = (series: readonly Marca[]): number =>
   aUnDecimal(series.reduce((suma, { peso, reps }) => suma + peso * reps, 0));
+
+/** RIR máximo de una serie efectiva, mientras la persona no lo cambie. */
+export const UMBRAL_SUGERIDO = 3;
 
 /** Cuenta para el volumen semanal por músculo (HU-GYM-26). */
 export const esEfectiva = ({ rir }: Marca, umbral: number): boolean => rir <= umbral;

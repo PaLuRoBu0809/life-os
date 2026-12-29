@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useRecordatorioTocado } from '@/features/avisos';
 import { useEstadoDeCuenta } from '@/features/cuenta';
+import { useGimnasioEnMarcha } from '@/features/gimnasio';
 import { leerBloque, useDiaEnMarcha } from '@/features/hoy';
 import { BuscandoDatos, porResponder, useRecorrido } from '@/features/primer-uso';
 import { rutaDeBloque } from '@/shared/bloques/proveedor';
@@ -39,6 +40,7 @@ async function abrirBloque(id: string): Promise<void> {
 /** Lo que corre mientras la app está abierta. No dibuja nada. */
 function EnMarcha() {
   useDiaEnMarcha();
+  useGimnasioEnMarcha();
   useRecordatorioTocado((id) => void abrirBloque(id));
   return null;
 }

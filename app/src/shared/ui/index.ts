@@ -33,6 +33,7 @@ export { Opcion } from './opcion';
 export { Pasos } from './pasos';
 export { PorSubir } from './por-subir';
 export { SeccionPronto } from './seccion-pronto';
+export { Segmentos } from './segmentos';
 export { Tarjeta } from './tarjeta';
 export { TarjetaArea } from './tarjeta-area';
 export { TarjetaDeshacer } from './tarjeta-deshacer';

@@ -71,5 +71,15 @@ export function useAreasActivas(): readonly AreaConBloques[] | null {
   return filas && enOrden(filas);
 }
 
+/** Desde qué día está en pausa cada área que lo está. `null` mientras lee. */
+export function usePausas(): Partial<Readonly<Record<AreaConBloques, string>>> | null {
+  const filas = useFilas<Pick<Fila<'area_config'>, 'area' | 'pausada_desde'>>(
+    "select area, pausada_desde from area_config where estado = 'pausa'",
+  );
+  return (
+    filas && Object.fromEntries(filas.map(({ area, pausada_desde }) => [area, pausada_desde ?? '']))
+  );
+}
+
 export const leerAreasActivas = async (): Promise<readonly AreaConBloques[]> =>
   enOrden(await usarBase().base.getAll<{ area: string }>(SQL_ACTIVAS));

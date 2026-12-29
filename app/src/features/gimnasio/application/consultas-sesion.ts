@@ -21,9 +21,9 @@ import {
 
 export type { Sesion } from './filas-sesion';
 
-/** La sesión de un bloque. `undefined` mientras lee; `null` si no se ha empezado. */
-export function useSesion(bloqueId: string): Sesion | null | undefined {
-  const id = [idDeSesion(bloqueId)];
+/** La sesión de un bloque. `undefined` mientras lee; `null` si no se ha empezado o no hay bloque. */
+export function useSesion(bloqueId: string | null): Sesion | null | undefined {
+  const id = [bloqueId === null ? '' : idDeSesion(bloqueId)];
   const sesion = useFilas<FilaDeSesion>(SQL_SESION, id);
   const ejercicios = useFilas<FilaDeEjercicio>(SQL_EJERCICIOS_DE_SESION, id);
   const series = useFilas<FilaDeSerie>(SQL_SERIES, id);

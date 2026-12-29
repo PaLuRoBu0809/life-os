@@ -2,6 +2,7 @@ import { useFilas, type Fila } from '@/shared/datos';
 import { fechaLocal, sumarDias } from '@/shared/fechas/momento';
 import { useAhora } from '@/shared/fechas/usar-ahora';
 
+import { UMBRAL_SUGERIDO } from '../domain/calculos';
 import type { DiaDeCiclo, Paso } from '../domain/ciclo';
 import { pasosPendientes, type PasoDelAsistente } from '../domain/asistente';
 import type { Ejercicio, EjercicioDeRutina } from '../domain/ejercicio';
@@ -98,8 +99,6 @@ const SQL_DATOS = `select
 
 export const useMisDatos = (): MisDatos | null => useFilas<MisDatos>(SQL_DATOS)?.[0] ?? null;
 
-export const UMBRAL_SUGERIDO = 3;
-
 type Configuracion = {
   readonly asistenteCerrado: boolean;
   readonly umbral: number;
@@ -111,7 +110,8 @@ export function useConfiguracion(): Configuracion | null {
   const datos = useMisDatos();
   const rutinas = useRutinas();
   const ciclo = useCiclo();
-  if (!filas || !datos || !rutinas || !ciclo) return null;
+  const metas = useFilas('select id from meta_gym where borrado_en is null');
+  if (!filas || !datos || !rutinas || !ciclo || !metas) return null;
   return {
     asistenteCerrado: filas[0]?.asistente_cerrado === 1,
     umbral: filas[0]?.umbral_rir ?? UMBRAL_SUGERIDO,
@@ -120,8 +120,7 @@ export function useConfiguracion(): Configuracion | null {
       rutinas: rutinas.length > 0,
       ciclo: ciclo.pasos.length > 0,
       inicio: ciclo.hoy !== null,
-      // Las metas llegan con la E19.
-      metas: false,
+      metas: metas.length > 0,
     }),
   };
 }

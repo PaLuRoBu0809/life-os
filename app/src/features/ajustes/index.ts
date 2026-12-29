@@ -4,6 +4,7 @@ export {
   leerHorario,
   useAreasActivas,
   useHorario,
+  usePausas,
   usePerfil,
 } from './application/consultas';
 export { horasDelDia, MENSAJE_DE_HORARIO, type Horario, type Horas } from './domain/horario';

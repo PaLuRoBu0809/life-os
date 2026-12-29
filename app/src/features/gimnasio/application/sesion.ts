@@ -24,11 +24,12 @@ import {
 } from '@/shared/datos';
 import { fechaLocal, formatearHora, minutoDelDia } from '@/shared/fechas/momento';
 import { ahoraMismo } from '@/shared/fechas/usar-ahora';
-import { escribirNumero } from '@/shared/numeros/numero';
+import { aUnDecimal, escribirNumero } from '@/shared/numeros/numero';
 
 import { estimarUnoRm, LIMITES, type Marca } from '../domain/calculos';
 import { costumbre } from '../domain/costumbre';
 import { formatearDescanso, SERIES } from '../domain/ejercicio';
+import { medirFuerza } from '../domain/fuerza';
 import {
   buscarRecord,
   finDeSesion,
@@ -38,7 +39,9 @@ import {
   type EjercicioEnSesion,
 } from '../domain/sesion';
 import { fijarDia, guardarRutina } from './acciones';
+import { avisarProgreso } from './avisos-progreso';
 import { ENTRENOS_QUE_MIRA, leerCiclo } from './filas';
+import { leerProgreso, type Progreso } from './filas-progreso';
 import { leerSesion, type Sesion } from './filas-sesion';
 
 const EsquemaDeMarca = z.strictObject({
@@ -275,16 +278,35 @@ export async function terminarEjercicio(
 
 const MS_MINUTO = 60_000;
 
+/** "meta de Remo: 61,4 de 70 kg (+1,5)": cuánto avanzó cada meta con esta sesión (HU-GYM-25, criterio 3). */
+function contarMetas({ id, ejercicios }: Sesion, { metas, marcas, hoy }: Progreso) {
+  return metas.flatMap((meta) => {
+    const { tipo, estado, ejercicioId, nombre, actual, valor } = meta;
+    if (estado !== 'activa' || actual === null) return [];
+    if (tipo === 'constancia') return [`${actual} de ${valor} ciclos completos`];
+    if (tipo !== 'fuerza' || !ejercicios.some((uno) => uno.ejercicio.id === ejercicioId)) return [];
+    const sinEsta = (marcas.get(ejercicioId ?? '') ?? []).filter(({ sesionId }) => sesionId !== id);
+    const antes = medirFuerza(sinEsta, hoy)?.actual;
+    const subio = antes === undefined ? 0 : aUnDecimal(actual - antes);
+    return [
+      `meta de ${nombre}: ${escribirNumero(actual)} de ${escribirNumero(valor)} kg${subio > 0 ? ` (+${escribirNumero(subio)})` : ''}`,
+    ];
+  });
+}
+
 /** "2 de 3 ejercicios · 7 series · récord en Remo, 61,4 kg", para el resumen de la noche (HU-HOY-14). */
-function contarSesion(ejercicios: Sesion['ejercicios']): string {
-  const { hechos, total } = resumirSesion(ejercicios, false);
+function contarSesion(sesion: Sesion, progreso: Progreso): string {
+  const { ejercicios } = sesion;
+  const { hechos, total, records } = resumirSesion(ejercicios, false);
   const series = ejercicios.flatMap((uno) => uno.series).length;
   const mejor = mejorMarca(ejercicios);
   return [
     `${hechos} de ${total} ${total === 1 ? 'ejercicio' : 'ejercicios'}`,
     `${series} ${series === 1 ? 'serie' : 'series'}`,
-    mejor &&
-      `${mejor.esRecord ? 'récord' : 'mejor marca'} en ${mejor.nombre}, ${escribirNumero(mejor.unoRm)} kg`,
+    ...(records.length > 0
+      ? records.map(({ nombre, unoRm }) => `récord en ${nombre}, ${escribirNumero(unoRm)} kg`)
+      : [mejor && `mejor marca en ${mejor.nombre}, ${escribirNumero(mejor.unoRm)} kg`]),
+    ...contarMetas(sesion, progreso),
   ]
     .filter(Boolean)
     .join(' · ');
@@ -341,10 +363,12 @@ export async function terminarSesion(
     records.length > 0 ? ` · ${records.length} ${records.length === 1 ? 'récord' : 'récords'}` : '';
   await cerrarBloque(bloqueId, 'hecho', {
     resumen: `${hechos} de ${total}${logro}`,
-    detalle: contarSesion(sesion.ejercicios),
+    detalle: contarSesion(sesion, await leerProgreso(bloque.fecha)),
     minutos: Math.max(0, Math.round((fin.getTime() - Date.parse(sesion.inicio)) / MS_MINUTO)),
   });
   quitarDescanso().catch(() => undefined);
+  // Si falla, se intenta de nuevo al abrir la app otro día.
+  await avisarProgreso().catch(() => undefined);
 }
 
 /** Volver a una sesión terminada para corregir algo. */

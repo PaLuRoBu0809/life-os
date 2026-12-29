@@ -1,152 +1,965 @@
 {
-  "descripcion": "Constancia de 28 días (ADR 0010): solo cuentan los días en que tocaba; HECHO=1, PARCIAL=0,5, NO_HECHO o sin registro (null)=0; porcentaje redondeado a entero. dosFallosSeguidos = los dos días más recientes en que tocaba valen 0. Los días van del más antiguo al más reciente.",
+  "descripcion": "Constancia de 28 días (ADR 0010, HU-MET-12): (hechos + 0,5 × parciales) ÷ planeados, en % sin decimales, con el mismo peso por bloque. Los 28 días terminan hoy si el día ya se cerró; si no, ayer. No cuentan los días sin plan ni un área desde que está en pausa. `null`: nada que medir.",
+  "hoy": "2026-12-28",
   "casos": [
     {
-      "nombre": "HU-39: 12 tocaban, 9 hechos",
-      "dias": [
-        "HECHO",
-        "NO_TOCA",
-        "HECHO",
-        "NO_TOCA",
-        "HECHO",
-        "NO_TOCA",
-        "NO_TOCA",
-        "HECHO",
-        "NO_TOCA",
-        "HECHO",
-        "NO_TOCA",
-        "HECHO",
-        "NO_TOCA",
-        "NO_TOCA",
-        "HECHO",
-        "NO_TOCA",
-        "NO_HECHO",
-        "NO_TOCA",
-        "HECHO",
-        "NO_TOCA",
-        "NO_TOCA",
-        "HECHO",
-        "NO_TOCA",
-        "NO_HECHO",
-        "NO_TOCA",
-        "NO_HECHO",
-        "NO_TOCA",
-        "NO_TOCA"
-      ],
+      "nombre": "sin datos",
+      "hoyCerrado": false,
+      "pausas": {},
+      "dias": [],
       "esperado": {
-        "porcentaje": 75,
-        "dosFallosSeguidos": true
+        "planeados": 0,
+        "cumplidos": 0,
+        "porcentaje": null
       }
     },
     {
-      "nombre": "parciales cuentan 0,5",
+      "nombre": "119 planeados y 97 cumplidos dan 82 %",
+      "hoyCerrado": false,
+      "pausas": {},
       "dias": [
-        "HECHO",
-        "PARCIAL",
-        "HECHO",
-        "PARCIAL",
-        "NO_TOCA",
-        "NO_TOCA",
-        "NO_TOCA",
-        "NO_TOCA",
-        "NO_TOCA",
-        "NO_TOCA",
-        "NO_TOCA",
-        "NO_TOCA",
-        "NO_TOCA",
-        "NO_TOCA",
-        "NO_TOCA",
-        "NO_TOCA",
-        "NO_TOCA",
-        "NO_TOCA",
-        "NO_TOCA",
-        "NO_TOCA",
-        "NO_TOCA",
-        "NO_TOCA",
-        "NO_TOCA",
-        "NO_TOCA",
-        "NO_TOCA",
-        "NO_TOCA",
-        "NO_TOCA",
-        "NO_TOCA"
+        {
+          "fecha": "2026-12-27",
+          "areas": {
+            "gimnasio": {
+              "planeados": 1,
+              "hechos": 1,
+              "parciales": 0
+            },
+            "proyectos": {
+              "planeados": 3,
+              "hechos": 2,
+              "parciales": 0
+            },
+            "lectura": {
+              "planeados": 1,
+              "hechos": 0,
+              "parciales": 0
+            }
+          }
+        },
+        {
+          "fecha": "2026-12-26",
+          "areas": {
+            "gimnasio": {
+              "planeados": 1,
+              "hechos": 1,
+              "parciales": 0
+            },
+            "proyectos": {
+              "planeados": 3,
+              "hechos": 2,
+              "parciales": 0
+            },
+            "lectura": {
+              "planeados": 1,
+              "hechos": 0,
+              "parciales": 0
+            }
+          }
+        },
+        {
+          "fecha": "2026-12-25",
+          "areas": {
+            "gimnasio": {
+              "planeados": 1,
+              "hechos": 1,
+              "parciales": 0
+            },
+            "proyectos": {
+              "planeados": 3,
+              "hechos": 2,
+              "parciales": 0
+            },
+            "lectura": {
+              "planeados": 1,
+              "hechos": 0,
+              "parciales": 0
+            }
+          }
+        },
+        {
+          "fecha": "2026-12-24",
+          "areas": {
+            "gimnasio": {
+              "planeados": 1,
+              "hechos": 1,
+              "parciales": 0
+            },
+            "proyectos": {
+              "planeados": 3,
+              "hechos": 2,
+              "parciales": 0
+            },
+            "lectura": {
+              "planeados": 1,
+              "hechos": 0,
+              "parciales": 0
+            }
+          }
+        },
+        {
+          "fecha": "2026-12-23",
+          "areas": {
+            "gimnasio": {
+              "planeados": 1,
+              "hechos": 1,
+              "parciales": 0
+            },
+            "proyectos": {
+              "planeados": 3,
+              "hechos": 2,
+              "parciales": 0
+            },
+            "lectura": {
+              "planeados": 1,
+              "hechos": 0,
+              "parciales": 0
+            }
+          }
+        },
+        {
+          "fecha": "2026-12-22",
+          "areas": {
+            "gimnasio": {
+              "planeados": 1,
+              "hechos": 1,
+              "parciales": 0
+            },
+            "proyectos": {
+              "planeados": 3,
+              "hechos": 2,
+              "parciales": 0
+            },
+            "lectura": {
+              "planeados": 1,
+              "hechos": 0,
+              "parciales": 0
+            }
+          }
+        },
+        {
+          "fecha": "2026-12-21",
+          "areas": {
+            "gimnasio": {
+              "planeados": 1,
+              "hechos": 1,
+              "parciales": 0
+            },
+            "proyectos": {
+              "planeados": 3,
+              "hechos": 2,
+              "parciales": 0
+            },
+            "lectura": {
+              "planeados": 1,
+              "hechos": 0,
+              "parciales": 0
+            }
+          }
+        },
+        {
+          "fecha": "2026-12-20",
+          "areas": {
+            "gimnasio": {
+              "planeados": 1,
+              "hechos": 1,
+              "parciales": 0
+            },
+            "proyectos": {
+              "planeados": 3,
+              "hechos": 2,
+              "parciales": 0
+            },
+            "lectura": {
+              "planeados": 0,
+              "hechos": 0,
+              "parciales": 0
+            }
+          }
+        },
+        {
+          "fecha": "2026-12-19",
+          "areas": {
+            "gimnasio": {
+              "planeados": 1,
+              "hechos": 1,
+              "parciales": 0
+            },
+            "proyectos": {
+              "planeados": 3,
+              "hechos": 2,
+              "parciales": 0
+            },
+            "lectura": {
+              "planeados": 0,
+              "hechos": 0,
+              "parciales": 0
+            }
+          }
+        },
+        {
+          "fecha": "2026-12-18",
+          "areas": {
+            "gimnasio": {
+              "planeados": 1,
+              "hechos": 1,
+              "parciales": 0
+            },
+            "proyectos": {
+              "planeados": 3,
+              "hechos": 2,
+              "parciales": 0
+            },
+            "lectura": {
+              "planeados": 0,
+              "hechos": 0,
+              "parciales": 0
+            }
+          }
+        },
+        {
+          "fecha": "2026-12-17",
+          "areas": {
+            "gimnasio": {
+              "planeados": 1,
+              "hechos": 1,
+              "parciales": 0
+            },
+            "proyectos": {
+              "planeados": 3,
+              "hechos": 2,
+              "parciales": 0
+            },
+            "lectura": {
+              "planeados": 0,
+              "hechos": 0,
+              "parciales": 0
+            }
+          }
+        },
+        {
+          "fecha": "2026-12-16",
+          "areas": {
+            "gimnasio": {
+              "planeados": 1,
+              "hechos": 1,
+              "parciales": 0
+            },
+            "proyectos": {
+              "planeados": 3,
+              "hechos": 2,
+              "parciales": 0
+            },
+            "lectura": {
+              "planeados": 0,
+              "hechos": 0,
+              "parciales": 0
+            }
+          }
+        },
+        {
+          "fecha": "2026-12-15",
+          "areas": {
+            "gimnasio": {
+              "planeados": 1,
+              "hechos": 1,
+              "parciales": 0
+            },
+            "proyectos": {
+              "planeados": 3,
+              "hechos": 2,
+              "parciales": 0
+            },
+            "lectura": {
+              "planeados": 0,
+              "hechos": 0,
+              "parciales": 0
+            }
+          }
+        },
+        {
+          "fecha": "2026-12-14",
+          "areas": {
+            "gimnasio": {
+              "planeados": 1,
+              "hechos": 1,
+              "parciales": 0
+            },
+            "proyectos": {
+              "planeados": 3,
+              "hechos": 2,
+              "parciales": 0
+            },
+            "lectura": {
+              "planeados": 0,
+              "hechos": 0,
+              "parciales": 0
+            }
+          }
+        },
+        {
+          "fecha": "2026-12-13",
+          "areas": {
+            "gimnasio": {
+              "planeados": 1,
+              "hechos": 1,
+              "parciales": 0
+            },
+            "proyectos": {
+              "planeados": 3,
+              "hechos": 2,
+              "parciales": 0
+            },
+            "lectura": {
+              "planeados": 0,
+              "hechos": 0,
+              "parciales": 0
+            }
+          }
+        },
+        {
+          "fecha": "2026-12-12",
+          "areas": {
+            "gimnasio": {
+              "planeados": 1,
+              "hechos": 1,
+              "parciales": 0
+            },
+            "proyectos": {
+              "planeados": 3,
+              "hechos": 3,
+              "parciales": 0
+            },
+            "lectura": {
+              "planeados": 0,
+              "hechos": 0,
+              "parciales": 0
+            }
+          }
+        },
+        {
+          "fecha": "2026-12-11",
+          "areas": {
+            "gimnasio": {
+              "planeados": 1,
+              "hechos": 1,
+              "parciales": 0
+            },
+            "proyectos": {
+              "planeados": 3,
+              "hechos": 3,
+              "parciales": 0
+            },
+            "lectura": {
+              "planeados": 0,
+              "hechos": 0,
+              "parciales": 0
+            }
+          }
+        },
+        {
+          "fecha": "2026-12-10",
+          "areas": {
+            "gimnasio": {
+              "planeados": 1,
+              "hechos": 1,
+              "parciales": 0
+            },
+            "proyectos": {
+              "planeados": 3,
+              "hechos": 3,
+              "parciales": 0
+            },
+            "lectura": {
+              "planeados": 0,
+              "hechos": 0,
+              "parciales": 0
+            }
+          }
+        },
+        {
+          "fecha": "2026-12-09",
+          "areas": {
+            "gimnasio": {
+              "planeados": 1,
+              "hechos": 1,
+              "parciales": 0
+            },
+            "proyectos": {
+              "planeados": 3,
+              "hechos": 3,
+              "parciales": 0
+            },
+            "lectura": {
+              "planeados": 0,
+              "hechos": 0,
+              "parciales": 0
+            }
+          }
+        },
+        {
+          "fecha": "2026-12-08",
+          "areas": {
+            "gimnasio": {
+              "planeados": 1,
+              "hechos": 1,
+              "parciales": 0
+            },
+            "proyectos": {
+              "planeados": 3,
+              "hechos": 3,
+              "parciales": 0
+            },
+            "lectura": {
+              "planeados": 0,
+              "hechos": 0,
+              "parciales": 0
+            }
+          }
+        },
+        {
+          "fecha": "2026-12-07",
+          "areas": {
+            "gimnasio": {
+              "planeados": 1,
+              "hechos": 1,
+              "parciales": 0
+            },
+            "proyectos": {
+              "planeados": 3,
+              "hechos": 3,
+              "parciales": 0
+            },
+            "lectura": {
+              "planeados": 0,
+              "hechos": 0,
+              "parciales": 0
+            }
+          }
+        },
+        {
+          "fecha": "2026-12-06",
+          "areas": {
+            "gimnasio": {
+              "planeados": 1,
+              "hechos": 1,
+              "parciales": 0
+            },
+            "proyectos": {
+              "planeados": 3,
+              "hechos": 3,
+              "parciales": 0
+            },
+            "lectura": {
+              "planeados": 0,
+              "hechos": 0,
+              "parciales": 0
+            }
+          }
+        },
+        {
+          "fecha": "2026-12-05",
+          "areas": {
+            "gimnasio": {
+              "planeados": 1,
+              "hechos": 1,
+              "parciales": 0
+            },
+            "proyectos": {
+              "planeados": 3,
+              "hechos": 3,
+              "parciales": 0
+            },
+            "lectura": {
+              "planeados": 0,
+              "hechos": 0,
+              "parciales": 0
+            }
+          }
+        },
+        {
+          "fecha": "2026-12-04",
+          "areas": {
+            "gimnasio": {
+              "planeados": 1,
+              "hechos": 1,
+              "parciales": 0
+            },
+            "proyectos": {
+              "planeados": 3,
+              "hechos": 3,
+              "parciales": 0
+            },
+            "lectura": {
+              "planeados": 0,
+              "hechos": 0,
+              "parciales": 0
+            }
+          }
+        },
+        {
+          "fecha": "2026-12-03",
+          "areas": {
+            "gimnasio": {
+              "planeados": 1,
+              "hechos": 1,
+              "parciales": 0
+            },
+            "proyectos": {
+              "planeados": 3,
+              "hechos": 3,
+              "parciales": 0
+            },
+            "lectura": {
+              "planeados": 0,
+              "hechos": 0,
+              "parciales": 0
+            }
+          }
+        },
+        {
+          "fecha": "2026-12-02",
+          "areas": {
+            "gimnasio": {
+              "planeados": 1,
+              "hechos": 1,
+              "parciales": 0
+            },
+            "proyectos": {
+              "planeados": 3,
+              "hechos": 3,
+              "parciales": 0
+            },
+            "lectura": {
+              "planeados": 0,
+              "hechos": 0,
+              "parciales": 0
+            }
+          }
+        },
+        {
+          "fecha": "2026-12-01",
+          "areas": {
+            "gimnasio": {
+              "planeados": 1,
+              "hechos": 1,
+              "parciales": 0
+            },
+            "proyectos": {
+              "planeados": 3,
+              "hechos": 3,
+              "parciales": 0
+            },
+            "lectura": {
+              "planeados": 0,
+              "hechos": 0,
+              "parciales": 0
+            }
+          }
+        },
+        {
+          "fecha": "2026-11-30",
+          "areas": {
+            "gimnasio": {
+              "planeados": 1,
+              "hechos": 1,
+              "parciales": 0
+            },
+            "proyectos": {
+              "planeados": 3,
+              "hechos": 3,
+              "parciales": 0
+            },
+            "lectura": {
+              "planeados": 0,
+              "hechos": 0,
+              "parciales": 0
+            }
+          }
+        }
       ],
       "esperado": {
-        "porcentaje": 75,
-        "dosFallosSeguidos": false
+        "planeados": 119,
+        "cumplidos": 97,
+        "porcentaje": 82
       }
     },
     {
-      "nombre": "nunca tocó",
+      "nombre": "en parte cuenta la mitad",
+      "hoyCerrado": false,
+      "pausas": {},
       "dias": [
-        "NO_TOCA",
-        "NO_TOCA",
-        "NO_TOCA",
-        "NO_TOCA",
-        "NO_TOCA",
-        "NO_TOCA",
-        "NO_TOCA",
-        "NO_TOCA",
-        "NO_TOCA",
-        "NO_TOCA",
-        "NO_TOCA",
-        "NO_TOCA",
-        "NO_TOCA",
-        "NO_TOCA",
-        "NO_TOCA",
-        "NO_TOCA",
-        "NO_TOCA",
-        "NO_TOCA",
-        "NO_TOCA",
-        "NO_TOCA",
-        "NO_TOCA",
-        "NO_TOCA",
-        "NO_TOCA",
-        "NO_TOCA",
-        "NO_TOCA",
-        "NO_TOCA",
-        "NO_TOCA",
-        "NO_TOCA"
+        {
+          "fecha": "2026-12-27",
+          "areas": {
+            "lectura": {
+              "planeados": 2,
+              "hechos": 1,
+              "parciales": 1
+            }
+          }
+        }
       ],
       "esperado": {
-        "porcentaje": null,
-        "dosFallosSeguidos": false
+        "planeados": 2,
+        "cumplidos": 1.5,
+        "porcentaje": 75
       }
     },
     {
-      "nombre": "dos fallos al final",
+      "nombre": "los días sin plan no cuentan",
+      "hoyCerrado": false,
+      "pausas": {},
       "dias": [
-        "HECHO",
-        "HECHO",
-        "HECHO",
-        "HECHO",
-        "HECHO",
-        "HECHO",
-        "HECHO",
-        "HECHO",
-        "HECHO",
-        "HECHO",
-        "HECHO",
-        "HECHO",
-        "HECHO",
-        "HECHO",
-        "HECHO",
-        "HECHO",
-        "HECHO",
-        "HECHO",
-        "HECHO",
-        "HECHO",
-        "HECHO",
-        "HECHO",
-        "HECHO",
-        "HECHO",
-        "HECHO",
-        "HECHO",
-        "NO_HECHO",
-        null
+        {
+          "fecha": "2026-12-27",
+          "areas": {
+            "lectura": {
+              "planeados": 1,
+              "hechos": 1,
+              "parciales": 0
+            }
+          }
+        },
+        {
+          "fecha": "2026-12-25",
+          "areas": {
+            "lectura": {
+              "planeados": 0,
+              "hechos": 0,
+              "parciales": 0
+            }
+          }
+        },
+        {
+          "fecha": "2026-12-19",
+          "areas": {
+            "lectura": {
+              "planeados": 1,
+              "hechos": 1,
+              "parciales": 0
+            }
+          }
+        }
       ],
       "esperado": {
-        "porcentaje": 93,
-        "dosFallosSeguidos": true
+        "planeados": 2,
+        "cumplidos": 2,
+        "porcentaje": 100
+      }
+    },
+    {
+      "nombre": "hoy no cuenta mientras el día siga abierto",
+      "hoyCerrado": false,
+      "pausas": {},
+      "dias": [
+        {
+          "fecha": "2026-12-28",
+          "areas": {
+            "gimnasio": {
+              "planeados": 4,
+              "hechos": 0,
+              "parciales": 0
+            }
+          }
+        },
+        {
+          "fecha": "2026-12-27",
+          "areas": {
+            "gimnasio": {
+              "planeados": 1,
+              "hechos": 1,
+              "parciales": 0
+            }
+          }
+        }
+      ],
+      "esperado": {
+        "planeados": 1,
+        "cumplidos": 1,
+        "porcentaje": 100
+      }
+    },
+    {
+      "nombre": "hoy cuenta con el día cerrado",
+      "hoyCerrado": true,
+      "pausas": {},
+      "dias": [
+        {
+          "fecha": "2026-12-28",
+          "areas": {
+            "gimnasio": {
+              "planeados": 1,
+              "hechos": 0,
+              "parciales": 0
+            }
+          }
+        },
+        {
+          "fecha": "2026-12-27",
+          "areas": {
+            "gimnasio": {
+              "planeados": 1,
+              "hechos": 1,
+              "parciales": 0
+            }
+          }
+        }
+      ],
+      "esperado": {
+        "planeados": 2,
+        "cumplidos": 1,
+        "porcentaje": 50
+      }
+    },
+    {
+      "nombre": "con hoy abierto entra el día 28 hacia atrás, no el 29",
+      "hoyCerrado": false,
+      "pausas": {},
+      "dias": [
+        {
+          "fecha": "2026-11-30",
+          "areas": {
+            "gimnasio": {
+              "planeados": 1,
+              "hechos": 1,
+              "parciales": 0
+            }
+          }
+        },
+        {
+          "fecha": "2026-11-29",
+          "areas": {
+            "gimnasio": {
+              "planeados": 9,
+              "hechos": 0,
+              "parciales": 0
+            }
+          }
+        }
+      ],
+      "esperado": {
+        "planeados": 1,
+        "cumplidos": 1,
+        "porcentaje": 100
+      }
+    },
+    {
+      "nombre": "con hoy cerrado entra el 27, no el 28",
+      "hoyCerrado": true,
+      "pausas": {},
+      "dias": [
+        {
+          "fecha": "2026-12-01",
+          "areas": {
+            "gimnasio": {
+              "planeados": 1,
+              "hechos": 1,
+              "parciales": 0
+            }
+          }
+        },
+        {
+          "fecha": "2026-11-30",
+          "areas": {
+            "gimnasio": {
+              "planeados": 9,
+              "hechos": 0,
+              "parciales": 0
+            }
+          }
+        }
+      ],
+      "esperado": {
+        "planeados": 1,
+        "cumplidos": 1,
+        "porcentaje": 100
+      }
+    },
+    {
+      "nombre": "un área en pausa no cuenta desde ese día, pero sí antes",
+      "hoyCerrado": false,
+      "pausas": {
+        "gimnasio": "2026-12-23"
+      },
+      "dias": [
+        {
+          "fecha": "2026-12-24",
+          "areas": {
+            "gimnasio": {
+              "planeados": 1,
+              "hechos": 0,
+              "parciales": 0
+            },
+            "lectura": {
+              "planeados": 1,
+              "hechos": 1,
+              "parciales": 0
+            }
+          }
+        },
+        {
+          "fecha": "2026-12-23",
+          "areas": {
+            "gimnasio": {
+              "planeados": 1,
+              "hechos": 0,
+              "parciales": 0
+            }
+          }
+        },
+        {
+          "fecha": "2026-12-22",
+          "areas": {
+            "gimnasio": {
+              "planeados": 1,
+              "hechos": 0,
+              "parciales": 0
+            }
+          }
+        }
+      ],
+      "esperado": {
+        "planeados": 2,
+        "cumplidos": 1,
+        "porcentaje": 50
+      }
+    },
+    {
+      "nombre": "un fallo resta una sola vez",
+      "hoyCerrado": false,
+      "pausas": {},
+      "dias": [
+        {
+          "fecha": "2026-12-27",
+          "areas": {
+            "gimnasio": {
+              "planeados": 1,
+              "hechos": 0,
+              "parciales": 0
+            }
+          }
+        },
+        {
+          "fecha": "2026-12-26",
+          "areas": {
+            "gimnasio": {
+              "planeados": 1,
+              "hechos": 1,
+              "parciales": 0
+            }
+          }
+        },
+        {
+          "fecha": "2026-12-25",
+          "areas": {
+            "gimnasio": {
+              "planeados": 1,
+              "hechos": 1,
+              "parciales": 0
+            }
+          }
+        },
+        {
+          "fecha": "2026-12-24",
+          "areas": {
+            "gimnasio": {
+              "planeados": 1,
+              "hechos": 1,
+              "parciales": 0
+            }
+          }
+        },
+        {
+          "fecha": "2026-12-23",
+          "areas": {
+            "gimnasio": {
+              "planeados": 1,
+              "hechos": 1,
+              "parciales": 0
+            }
+          }
+        },
+        {
+          "fecha": "2026-12-22",
+          "areas": {
+            "gimnasio": {
+              "planeados": 1,
+              "hechos": 1,
+              "parciales": 0
+            }
+          }
+        },
+        {
+          "fecha": "2026-12-21",
+          "areas": {
+            "gimnasio": {
+              "planeados": 1,
+              "hechos": 1,
+              "parciales": 0
+            }
+          }
+        },
+        {
+          "fecha": "2026-12-20",
+          "areas": {
+            "gimnasio": {
+              "planeados": 1,
+              "hechos": 1,
+              "parciales": 0
+            }
+          }
+        },
+        {
+          "fecha": "2026-12-19",
+          "areas": {
+            "gimnasio": {
+              "planeados": 1,
+              "hechos": 1,
+              "parciales": 0
+            }
+          }
+        },
+        {
+          "fecha": "2026-12-18",
+          "areas": {
+            "gimnasio": {
+              "planeados": 1,
+              "hechos": 1,
+              "parciales": 0
+            }
+          }
+        }
+      ],
+      "esperado": {
+        "planeados": 10,
+        "cumplidos": 9,
+        "porcentaje": 90
+      }
+    },
+    {
+      "nombre": "todo en pausa: no hay cifra",
+      "hoyCerrado": false,
+      "pausas": {
+        "gimnasio": "2026-12-08"
+      },
+      "dias": [
+        {
+          "fecha": "2026-12-24",
+          "areas": {
+            "gimnasio": {
+              "planeados": 1,
+              "hechos": 1,
+              "parciales": 0
+            }
+          }
+        }
+      ],
+      "esperado": {
+        "planeados": 0,
+        "cumplidos": 0,
+        "porcentaje": null
       }
     }
   ]

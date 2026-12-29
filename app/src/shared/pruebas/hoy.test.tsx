@@ -54,7 +54,7 @@ describe('Hoy en vivo', () => {
     await fireEvent.press(await boton('Corregir'));
     await fireEvent.press(await boton('Hecho'));
     expect(await boton(/^Leer un libro.*Hecho, hecho$/)).toBeTruthy();
-    expect(screen.getByText(/^1 de 1/)).toBeTruthy();
+    expect(screen.getByText(/^1 de 1 bloque hecho/)).toBeTruthy();
   });
 
   it('avisa un cruce, no mueve nada solo y mueve al aceptar (HU-HOY-11)', async () => {

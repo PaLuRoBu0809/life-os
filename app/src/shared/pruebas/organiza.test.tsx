@@ -89,7 +89,7 @@ describe('Organiza tu día', () => {
     await tocar('Siguiente: tu plan');
 
     expect(await screen.findByText('Llegas con energía baja')).toBeTruthy();
-    expect(await leerBloque(leer)).toMatchObject({ estado: 'planeado' });
+    await waitFor(async () => expect(await leerBloque(leer)).toMatchObject({ estado: 'planeado' }));
     await tocar('Acortar Torso a 45 min');
     expect(await boton('7:00 am, Torso, Gimnasio · 45 min. Ajustar')).toBeTruthy();
     expect(screen.queryByText('Llegas con energía baja')).toBeNull();

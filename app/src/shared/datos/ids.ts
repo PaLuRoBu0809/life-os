@@ -25,6 +25,8 @@ export const idDeEjercicioDeSesion = (sesionId: string, ejercicioId: string): st
   v5(`sesion_ejercicio:${ejercicioId}`, sesionId);
 export const idDeRecord = (sesionId: string, ejercicioId: string): string =>
   v5(`record:${ejercicioId}`, sesionId);
+/** Lo que la app avisa una sola vez, por ejemplo que un ejercicio se estancó. `clave`: qué y cuándo. */
+export const idDeAviso = (dueno: string, clave: string): string => v5(`aviso:${clave}`, dueno);
 /** El aviso de un recordatorio que no sonó: volver a programar el día no lo repite. */
 export const idDeRecordatorio = (dueno: string, fecha: string, id: string): string =>
   v5(`recordatorio:${fecha}:${id}`, dueno);

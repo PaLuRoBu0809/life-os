@@ -161,14 +161,14 @@ Autenticar los MCP de `expo` y `supabase` con `/mcp` en una sesión interactiva 
 - **Lee:** ADR 0010, la fórmula de `datos.md` y la decisión A6 (pausa).
 - **Construye:** `contracts/vectores-constancia.json` rehecho por bloques (parcial = 0,5; días sin plan y áreas en pausa no cuentan) y `historial/domain/constancia.ts`; la cifra visible en Hoy.
 - **Salida:** vectores en verde y cifra correcta con datos de prueba.
-- **Traspaso:** —
+- **Traspaso:** `calcularConstancia` (`historial/domain/constancia.ts`) recibe los resúmenes de `useResumenes(desde, hasta)` (de `hoy`), las pausas y el período. Hoy entra al cerrar el día. Para la E35: `periodoDeConstancia` y la misma cifra van arriba del mes. Para la E39: filtrando `areas` sale la de cada área. Para la E40: al construir la pausa hay que guardar los períodos pasados; hoy solo se sabe la pausa vigente. Decisiones provisionales en la spec 018. **Sin probar en un Android.**
 
 ## E19 · Metas y progreso de gimnasio [R1.8] · Cierre R1
 - **Historias:** HU-GYM-19..27.
 - **Lee:** esas historias y el canvas "Gimnasio" (metas y progreso).
 - **Construye:** `meta_gym` y `medida_cuerpo`; metas de fuerza, constancia y físico; camino por niveles; gráficas de 1RM y volumen; series efectivas por grupo; entreno en el día; avisos útiles a la bandeja.
 - **Salida (cierre R1):** Pablo planea, entrena y cierra un día real con la app.
-- **Traspaso:** —
+- **Traspaso:** todo lo de metas y progreso sale de `useProgreso`/`leerProgreso` (`gimnasio/application/filas-progreso.ts`). `estadoDeAvance` (`shared/metas/estado.ts`) es el 90 / 70 para las metas de cualquier sección. `detalleDe` en `PantallaHoy` deja que una sección escriba en su bloque mientras no se cierra. Para la E31: `nivelesDeCadaDia` es la plantilla que la IA reemplaza. Para la E35: los avisos nuevos ya tienen `ruta` (`meta_lograda`, `meta_en_riesgo`, `ejercicio_estancado`, `volumen_bajo`); falta la bandeja, elegir cuáles suenan y decidir si el recordatorio de medidas, que hoy es una tarjeta, debe sonar. Para la E38: `meta_gym` guarda la meta y `medirMeta` su estado; falta escribir `estado_meta`. Decisiones provisionales en la spec 019. **Sin probar en un Android:** el cierre de R1 es esa prueba.
 
 # R2 · Proyectos + Lectura
 
