@@ -19,6 +19,12 @@ export const idPorFecha = (
   fecha: string,
 ): string => v5(`${tabla}:${fecha}`, dueno);
 export const idDeArea = (dueno: string, area: string): string => v5(`area_config:${area}`, dueno);
+/** Un bloque tiene un solo entreno, y cada ejercicio está una vez en él: dos teléfonos no los duplican. */
+export const idDeSesion = (bloqueId: string): string => v5('sesion_gym', bloqueId);
+export const idDeEjercicioDeSesion = (sesionId: string, ejercicioId: string): string =>
+  v5(`sesion_ejercicio:${ejercicioId}`, sesionId);
+export const idDeRecord = (sesionId: string, ejercicioId: string): string =>
+  v5(`record:${ejercicioId}`, sesionId);
 /** El aviso de un recordatorio que no sonó: volver a programar el día no lo repite. */
 export const idDeRecordatorio = (dueno: string, fecha: string, id: string): string =>
   v5(`recordatorio:${fecha}:${id}`, dueno);

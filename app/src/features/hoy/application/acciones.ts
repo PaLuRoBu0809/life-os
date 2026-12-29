@@ -194,8 +194,12 @@ export async function registrarHecho(
   return id;
 }
 
-/** Cierre simple de las áreas que aún no tienen herramienta (decisión R1-2). Repetirlo lo corrige. */
-export async function cerrarBloque(id: string, como: Cierre): Promise<void> {
+/** Se empezó en la herramienta de su sección. */
+export const ponerEnCurso = (id: string): Promise<void> =>
+  guardarFila('bloque', id, { estado: 'en_curso' });
+
+/** Cierra el bloque. `resumen` es lo que muestra Hoy; sin él, solo cómo fue. Repetirlo lo corrige. */
+export async function cerrarBloque(id: string, como: Cierre, resumen?: string): Promise<void> {
   const cierre = z.enum(CIERRES).parse(como);
   const fila = await usarBase().base.getOptional<FilaDeBloque>(SQL_BLOQUE, [id]);
   if (!fila) return;
@@ -204,7 +208,7 @@ export async function cerrarBloque(id: string, como: Cierre): Promise<void> {
     estado: cierre === 'no_hecho' ? 'sin_cerrar' : cierre,
     resultado: JSON.stringify({
       ...resultado,
-      resumen: NOMBRE_CIERRE[cierre],
+      resumen: resumen ?? NOMBRE_CIERRE[cierre],
       ...(cierre === 'no_hecho' && { motivo: cierre }),
     }),
   });

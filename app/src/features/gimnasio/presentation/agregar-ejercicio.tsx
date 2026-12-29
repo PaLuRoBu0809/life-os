@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Modal, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { leerNumero } from '@/shared/numeros/numero';
+import { escribirNumero, leerNumero } from '@/shared/numeros/numero';
 import { Boton, Campo, Encabezado, Tarjeta, Texto } from '@/shared/ui';
 
 import { guardarEjercicio } from '../application/acciones';
@@ -88,6 +88,9 @@ export function AgregarEjercicio({ ejercicios, puestos, alAgregar, alCerrar }: P
                       {ejercicio.rutinas.length > 0
                         ? `En ${ejercicio.rutinas.join(', ')}`
                         : 'En ninguna rutina'}
+                      {ejercicio.marca === null
+                        ? ''
+                        : ` · mejor 1RM ${escribirNumero(ejercicio.marca)} kg`}
                     </Texto>
                   </View>
                   {puestos.includes(ejercicio.id) ? (

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 
 import { HojaAjustar, moverBloque, pasarAManana, type Dia } from '@/features/hoy';
 import { tituloDe, type BloqueDelDia } from '@/shared/bloques/proveedor';
@@ -47,10 +47,12 @@ type Props = {
   readonly bloques: readonly BloqueDelDia[];
   readonly alVolver: () => void;
   readonly alSeguir: () => void;
+  readonly alQuitar?: (bloque: BloqueDelDia) => boolean;
+  readonly children?: ReactNode;
 };
 
 /** HU-HOY-03. Mockups: Hoy › HdPlan y HdEnergiaBaja. */
-export function PasoPlan({ dia, bloques, alVolver, alSeguir }: Props) {
+export function PasoPlan({ dia, bloques, alVolver, alSeguir, alQuitar, children }: Props) {
   const [decidido, setDecidido] = useState(false);
   const [ajustando, setAjustando] = useState<BloqueDelDia | null>(null);
   return (
@@ -66,6 +68,7 @@ export function PasoPlan({ dia, bloques, alVolver, alSeguir }: Props) {
       otra={{ texto: 'Atrás', alTocar: alVolver }}
       seguir={{ texto: 'Siguiente: huecos', alTocar: alSeguir }}
     >
+      {children}
       {dia.energia === 'baja' && !decidido ? (
         <EnergiaBaja bloques={bloques} alDecidir={() => setDecidido(true)} />
       ) : null}
@@ -81,7 +84,9 @@ export function PasoPlan({ dia, bloques, alVolver, alSeguir }: Props) {
           ))}
         </Tarjeta>
       ) : null}
-      {ajustando ? <HojaAjustar bloque={ajustando} alCerrar={() => setAjustando(null)} /> : null}
+      {ajustando ? (
+        <HojaAjustar bloque={ajustando} alQuitar={alQuitar} alCerrar={() => setAjustando(null)} />
+      ) : null}
     </Marco>
   );
 }

@@ -3,6 +3,7 @@ import { AndroidImportance } from 'expo-notifications';
 
 import { iniciarAvisos } from '../application/acciones';
 import type { ServicioDeNotificaciones } from '../application/puertos';
+import { mostrarDescanso, quitarDescanso, TIPO_DESCANSO } from './descanso';
 import { memoriaDeAvisos } from './memoria-de-avisos';
 
 const CANAL = 'recordatorios';
@@ -41,7 +42,14 @@ export function prepararAvisos(): void {
       return (await Notifications.requestPermissionsAsync()).granted;
     },
     reemplazar: async (notificaciones) => {
-      await Notifications.cancelAllScheduledNotificationsAsync();
+      for (const {
+        identifier,
+        content,
+      } of await Notifications.getAllScheduledNotificationsAsync()) {
+        if (content.data?.tipo !== TIPO_DESCANSO) {
+          await Notifications.cancelScheduledNotificationAsync(identifier);
+        }
+      }
       for (const { id, tipo, titulo, texto, momento } of notificaciones) {
         await Notifications.scheduleNotificationAsync({
           identifier: id,
@@ -60,6 +68,8 @@ export function prepararAvisos(): void {
         });
       }
     },
+    mostrarDescanso,
+    quitarDescanso,
   };
   iniciarAvisos({ telefono, memoria: memoriaDeAvisos });
 }

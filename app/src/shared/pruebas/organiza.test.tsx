@@ -131,7 +131,7 @@ describe('Organiza tu día', () => {
     const [primero] = await Notifications.getAllScheduledNotificationsAsync();
     Object.assign(globalThis, { recordatorioTocado: primero?.content.data?.id });
     await abrirApp();
-    expect(await screen.findByText('¿Cómo te fue?')).toBeTruthy();
+    expect(await screen.findByText('Marcar como hecho sin series')).toBeTruthy();
   });
 
   it('después del límite sale la versión corta de un paso', async () => {

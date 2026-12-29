@@ -6,7 +6,7 @@ import type { DiaDeCiclo, Paso } from '../domain/ciclo';
 import { pasosPendientes, type PasoDelAsistente } from '../domain/asistente';
 import type { Ejercicio, EjercicioDeRutina } from '../domain/ejercicio';
 import type { Fase, Medida } from '../domain/fisico';
-import { armarCiclo, ejercicioDeFila, SQL_CICLO, SQL_CICLO_DIA } from './filas';
+import { armarCiclo, DIAS_PREVISTOS, ejercicioDeFila, SQL_CICLO, SQL_CICLO_DIA } from './filas';
 
 // Todas devuelven `null` mientras leen el teléfono.
 
@@ -29,21 +29,27 @@ export const useRutinas = (): readonly Rutina[] | null => useFilas<Rutina>(SQL_R
 export type EjercicioConRutinas = Ejercicio & {
   /** Nombres de las rutinas donde está. */
   readonly rutinas: readonly string[];
+  /** Mejor 1RM estimado. */
+  readonly marca: number | null;
 };
 
 const SQL_EJERCICIOS = `select ejercicio.*, (
     select group_concat(rutina.nombre, char(10)) from rutina_ejercicio
     join rutina on rutina.id = rutina_ejercicio.rutina_id
     where ejercicio_id = ejercicio.id and rutina_ejercicio.borrado_en is null and rutina.borrado_en is null
-  ) as rutinas
+  ) as rutinas,
+  (select max(uno_rm_estimado) from serie where ejercicio_id = ejercicio.id and borrado_en is null) as marca
   from ejercicio where ejercicio.borrado_en is null order by ejercicio.nombre collate nocase`;
 
 export function useEjercicios(): readonly EjercicioConRutinas[] | null {
-  const filas = useFilas<Fila<'ejercicio'> & { readonly rutinas: string | null }>(SQL_EJERCICIOS);
+  const filas = useFilas<
+    Fila<'ejercicio'> & { readonly rutinas: string | null; readonly marca: number | null }
+  >(SQL_EJERCICIOS);
   return (
     filas?.map((fila) => ({
       ...ejercicioDeFila(fila),
       rutinas: fila.rutinas?.split('\n') ?? [],
+      marca: fila.marca,
     })) ?? null
   );
 }
@@ -57,14 +63,13 @@ export function useEjerciciosDeRutina(id: string): readonly EjercicioDeRutina[] 
   return filas?.map((fila) => ({ ejercicio: ejercicioDeFila(fila), series: fila.series })) ?? null;
 }
 
-/** Cuántos días se ven por delante. */
-const DIAS_PREVISTOS = 7;
-
 export type CicloDeHoy = {
   readonly pasos: readonly Paso[];
   /** `null`: no hay ciclo o no se ha dicho dónde empieza. */
   readonly hoy: DiaDeCiclo | null;
   readonly proximos: readonly DiaDeCiclo[];
+  /** Desde el primer día del ciclo hasta el último previsto. */
+  readonly dias: readonly DiaDeCiclo[];
 };
 
 export function useCiclo(): CicloDeHoy | null {
@@ -77,6 +82,7 @@ export function useCiclo(): CicloDeHoy | null {
     pasos,
     hoy: dias.find((dia) => dia.fecha === fecha) ?? null,
     proximos: dias.filter((dia) => dia.fecha > fecha),
+    dias,
   };
 }
 

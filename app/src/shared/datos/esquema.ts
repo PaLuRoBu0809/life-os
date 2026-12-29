@@ -154,6 +154,47 @@ const TABLAS_LOCALES = {
     },
     { ...OPCIONES, indexes: { por_fecha: ['fecha'] } },
   ),
+  sesion_gym: new Table(
+    {
+      ...COMUNES,
+      bloque_id: column.text,
+      rutina_id: column.text,
+      inicio: column.text,
+      fin: column.text,
+    },
+    { ...OPCIONES, indexes: { por_bloque: ['bloque_id'] } },
+  ),
+  sesion_ejercicio: new Table(
+    {
+      ...COMUNES,
+      sesion_id: column.text,
+      ejercicio_id: column.text,
+      orden: column.integer,
+      series: column.integer,
+      terminado: column.integer,
+      objetivo_peso_kg: column.real,
+      objetivo_reps: column.integer,
+      objetivo_rir: column.integer,
+      proximo_peso_kg: column.real,
+      proximo_reps: column.integer,
+      proximo_rir: column.integer,
+    },
+    { ...OPCIONES, indexes: { por_sesion: ['sesion_id'], por_ejercicio: ['ejercicio_id'] } },
+  ),
+  serie: new Table(
+    {
+      ...COMUNES,
+      sesion_id: column.text,
+      ejercicio_id: column.text,
+      hecha_en: column.text,
+      peso_kg: column.real,
+      reps: column.integer,
+      rir: column.integer,
+      descanso_seg: column.integer,
+      uno_rm_estimado: column.real,
+    },
+    { ...OPCIONES, indexes: { por_sesion: ['sesion_id'], por_ejercicio: ['ejercicio_id'] } },
+  ),
 };
 
 export const ESQUEMA = new Schema(TABLAS_LOCALES);

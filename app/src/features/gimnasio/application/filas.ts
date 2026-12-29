@@ -39,6 +39,11 @@ export const diaDeFila = (fila: Fila<'ciclo_dia'>): DiaDeCiclo => ({
   recupera: fila.recupera,
 });
 
+/** Cuántos entrenos pasados dicen la hora y la duración de costumbre. */
+export const ENTRENOS_QUE_MIRA = 10;
+/** Cuántos días del ciclo se ven por delante. */
+export const DIAS_PREVISTOS = 7;
+
 export type Ciclo = {
   readonly pasos: readonly Paso[];
   /** Desde el primer día del ciclo hasta la fecha pedida. */
@@ -53,6 +58,10 @@ export const armarCiclo = (
   const leidos = leerPasos(pasos);
   return { pasos: leidos, dias: recorrerCiclo(leidos, fijados.map(diaDeFila), hasta, sumarDias) };
 };
+
+/** El ciclo con los días que se ven por delante. */
+export const leerCicloCompleto = (hoy: string): Promise<Ciclo> =>
+  leerCiclo(sumarDias(hoy, DIAS_PREVISTOS));
 
 /** Si ya hay un ciclo andando. */
 export async function hayCiclo(): Promise<boolean> {

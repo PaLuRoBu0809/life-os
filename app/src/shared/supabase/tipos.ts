@@ -626,6 +626,195 @@ export type Database = {
           },
         ];
       };
+      serie: {
+        Row: {
+          actualizado_en: string;
+          borrado_en: string | null;
+          creado_en: string;
+          descanso_seg: number | null;
+          ejercicio_id: string;
+          hecha_en: string;
+          id: string;
+          peso_kg: number;
+          reps: number;
+          rir: number;
+          sesion_id: string;
+          uno_rm_estimado: number | null;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          actualizado_en?: string;
+          borrado_en?: string | null;
+          creado_en?: string;
+          descanso_seg?: number | null;
+          ejercicio_id: string;
+          hecha_en: string;
+          id: string;
+          peso_kg: number;
+          reps: number;
+          rir: number;
+          sesion_id: string;
+          uno_rm_estimado?: number | null;
+          user_id?: string;
+        };
+        Update: {
+          actualizado_en?: string;
+          borrado_en?: string | null;
+          creado_en?: string;
+          descanso_seg?: number | null;
+          ejercicio_id?: string;
+          hecha_en?: string;
+          id?: string;
+          peso_kg?: number;
+          reps?: number;
+          rir?: number;
+          sesion_id?: string;
+          uno_rm_estimado?: number | null;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'serie_ejercicio_del_mismo_usuario';
+            columns: ['ejercicio_id', 'user_id'];
+            isOneToOne: false;
+            referencedRelation: 'ejercicio';
+            referencedColumns: ['id', 'user_id'];
+          },
+          {
+            foreignKeyName: 'serie_sesion_del_mismo_usuario';
+            columns: ['sesion_id', 'user_id'];
+            isOneToOne: false;
+            referencedRelation: 'sesion_gym';
+            referencedColumns: ['id', 'user_id'];
+          },
+        ];
+      };
+      sesion_ejercicio: {
+        Row: {
+          actualizado_en: string;
+          borrado_en: string | null;
+          creado_en: string;
+          ejercicio_id: string;
+          id: string;
+          objetivo_peso_kg: number | null;
+          objetivo_reps: number | null;
+          objetivo_rir: number | null;
+          orden: number;
+          proximo_peso_kg: number | null;
+          proximo_reps: number | null;
+          proximo_rir: number | null;
+          series: number;
+          sesion_id: string;
+          terminado: boolean;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          actualizado_en?: string;
+          borrado_en?: string | null;
+          creado_en?: string;
+          ejercicio_id: string;
+          id: string;
+          objetivo_peso_kg?: number | null;
+          objetivo_reps?: number | null;
+          objetivo_rir?: number | null;
+          orden: number;
+          proximo_peso_kg?: number | null;
+          proximo_reps?: number | null;
+          proximo_rir?: number | null;
+          series: number;
+          sesion_id: string;
+          terminado?: boolean;
+          user_id?: string;
+        };
+        Update: {
+          actualizado_en?: string;
+          borrado_en?: string | null;
+          creado_en?: string;
+          ejercicio_id?: string;
+          id?: string;
+          objetivo_peso_kg?: number | null;
+          objetivo_reps?: number | null;
+          objetivo_rir?: number | null;
+          orden?: number;
+          proximo_peso_kg?: number | null;
+          proximo_reps?: number | null;
+          proximo_rir?: number | null;
+          series?: number;
+          sesion_id?: string;
+          terminado?: boolean;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'sesion_ejercicio_ejercicio_del_mismo_usuario';
+            columns: ['ejercicio_id', 'user_id'];
+            isOneToOne: false;
+            referencedRelation: 'ejercicio';
+            referencedColumns: ['id', 'user_id'];
+          },
+          {
+            foreignKeyName: 'sesion_ejercicio_sesion_del_mismo_usuario';
+            columns: ['sesion_id', 'user_id'];
+            isOneToOne: false;
+            referencedRelation: 'sesion_gym';
+            referencedColumns: ['id', 'user_id'];
+          },
+        ];
+      };
+      sesion_gym: {
+        Row: {
+          actualizado_en: string;
+          bloque_id: string;
+          borrado_en: string | null;
+          creado_en: string;
+          fin: string | null;
+          id: string;
+          inicio: string;
+          rutina_id: string | null;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          actualizado_en?: string;
+          bloque_id: string;
+          borrado_en?: string | null;
+          creado_en?: string;
+          fin?: string | null;
+          id: string;
+          inicio: string;
+          rutina_id?: string | null;
+          user_id?: string;
+        };
+        Update: {
+          actualizado_en?: string;
+          bloque_id?: string;
+          borrado_en?: string | null;
+          creado_en?: string;
+          fin?: string | null;
+          id?: string;
+          inicio?: string;
+          rutina_id?: string | null;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'sesion_gym_bloque_del_mismo_usuario';
+            columns: ['bloque_id', 'user_id'];
+            isOneToOne: false;
+            referencedRelation: 'bloque';
+            referencedColumns: ['id', 'user_id'];
+          },
+          {
+            foreignKeyName: 'sesion_gym_rutina_del_mismo_usuario';
+            columns: ['rutina_id', 'user_id'];
+            isOneToOne: false;
+            referencedRelation: 'rutina';
+            referencedColumns: ['id', 'user_id'];
+          },
+        ];
+      };
     };
     Views: {
       [_ in never]: never;

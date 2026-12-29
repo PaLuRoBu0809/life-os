@@ -52,8 +52,9 @@ erDiagram
 | `ciclo` | Una fila por usuario: `pasos jsonb`, un elemento por día con el id de la rutina o `null` si es Descanso |
 | `ciclo_dia` | Una fila por `fecha` que la persona fijó: `vuelta`, `orden`, `total`, `rutina_id` (null = Descanso), `estado` (`previsto`, `hecho`, `faltado`, `saltado`), `recupera`. Los demás días se calculan desde el anterior |
 | `fase_gym` | `fecha` desde la que rige y `fase` (`volumen`, `definicion`, `mantenimiento`) |
-| `sesion_gym` | `bloque_id`, `rutina_id`, `inicio`, `fin`, `notas` |
-| `serie` | `sesion_id`, `ejercicio_id`, `orden`, `peso_kg`, `reps`, `rir` (**obligatorio**, 0–5+), `uno_rm_estimado` |
+| `sesion_gym` | Una por bloque: `bloque_id`, `rutina_id`, `inicio`, `fin` |
+| `sesion_ejercicio` | Copia de la rutina al empezar: `sesion_id`, `ejercicio_id`, `orden`, `series`, `terminado`, y el objetivo de hoy y el de la próxima vez (`objetivo_*`, `proximo_*`: peso, reps y RIR) |
+| `serie` | `sesion_id`, `ejercicio_id`, `hecha_en` (da el orden), `peso_kg` (0 = corporal), `reps`, `rir` (**obligatorio**, 0–5+), `descanso_seg`, `uno_rm_estimado` |
 | `meta_gym` | tipo (`fuerza`, `constancia`, `fisico`), `ejercicio_id`, `valor`, `fecha`, `incluir_en_total` |
 | `medida_cuerpo` | Una fila por `fecha`: `peso_kg`, `cintura_cm`, `cuello_cm`, todas opcionales. El % de grasa se calcula |
 | `config_gym` | `estatura_cm`, `umbral_rir` (serie efectiva: RIR ≤ 3), `asistente_cerrado` |
@@ -124,7 +125,7 @@ Las notas de lectura son filas de `nota` con `tipo_lectura` (`cita`, `idea`, `pr
 
 | Fórmula | Definición | Vector |
 |---|---|---|
-| 1RM estimado | `peso × (1 + (reps + RIR) / 30)`; por ejercicio y día se toma la serie con el mayor | `vectores-fuerza.json` |
+| 1RM estimado | `peso × (1 + (reps + RIR) / 30)`; por ejercicio y día se toma la serie con el mayor; no cuenta si reps + RIR > 12 ni con peso corporal | `vectores-fuerza.json` |
 | Volumen | `Σ peso × reps` de las series | `vectores-fuerza.json` |
 | Serie efectiva | `rir ≤ umbral` (3 por defecto) | `vectores-fuerza.json` |
 | Constancia | bloques `hecho` (+ 0,5 × `parcial`) ÷ bloques planeados, últimos 28 días; días sin plan y áreas en pausa no cuentan | `vectores-constancia.json` |
