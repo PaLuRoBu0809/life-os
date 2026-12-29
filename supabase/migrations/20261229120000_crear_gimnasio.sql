@@ -141,13 +141,21 @@ comment on table public.medida_cuerpo is 'Medidas del cuerpo, una fila por día.
 comment on column public.medida_cuerpo.cintura_cm is 'A la altura del ombligo.';
 comment on column public.medida_cuerpo.cuello_cm is 'Bajo la nuez.';
 
+alter table public.config_gym enable row level security;
+alter table public.ejercicio enable row level security;
+alter table public.rutina enable row level security;
+alter table public.rutina_ejercicio enable row level security;
+alter table public.ciclo enable row level security;
+alter table public.ciclo_dia enable row level security;
+alter table public.fase_gym enable row level security;
+alter table public.medida_cuerpo enable row level security;
+
 do $$
 declare
   tabla text;
 begin
   foreach tabla in array array['config_gym', 'ejercicio', 'rutina', 'rutina_ejercicio', 'ciclo', 'ciclo_dia', 'fase_gym', 'medida_cuerpo']
   loop
-    execute format('alter table public.%I enable row level security', tabla);
     execute format('create policy propietario on public.%I for all to authenticated using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()))', tabla);
     execute format('revoke all on public.%I from anon, authenticated', tabla);
     execute format('grant select, insert, update on public.%I to authenticated', tabla);
