@@ -9,6 +9,8 @@ import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
 
+import { prepararCuenta, useEstadoDeCuenta } from '@/features/cuenta';
+
 SplashScreen.preventAutoHideAsync();
 
 export default function LayoutRaiz() {
@@ -19,7 +21,13 @@ export default function LayoutRaiz() {
     Inter_700Bold,
   });
   // Si Inter falla, la app abre igual con la fuente del sistema.
-  const lista = cargadas || error !== null;
+  const fuenteLista = cargadas || error !== null;
+  const cuentaLista = useEstadoDeCuenta((estado) => estado.tipo !== 'cargando');
+  const lista = fuenteLista && cuentaLista;
+
+  useEffect(() => {
+    void prepararCuenta();
+  }, []);
 
   useEffect(() => {
     if (lista) SplashScreen.hide();

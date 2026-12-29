@@ -77,7 +77,7 @@ Autenticar los MCP de `expo` y `supabase` con `/mcp` en una sesión interactiva 
 - **Lee:** las historias, ADR 0003 y `docs/integraciones.md` (Supabase).
 - **Construye:** cliente Supabase en `shared/supabase`, sesión en `expo-secure-store`, portada con Google y correo (código de 6 dígitos), cerrar sesión y saludo "Hola, <nombre>".
 - **Salida:** iniciar y cerrar sesión en el emulador o el teléfono; pruebas de la capa de cuenta.
-- **Traspaso:** —
+- **Traspaso:** la feature `cuenta` es el modelo de capas (puertos en `application/`, adaptadores en `infrastructure/`, conectados en `preparar-cuenta.ts`). `useEstadoDeCuenta` dice si hay cuenta. `PantallaInicio` es provisional. El código por correo se prueba con el buzón local (`SUPABASE_BUZON`). Pendiente: cliente OAuth de Google, configurar Auth en la nube (`integraciones.md`) y ver las pantallas en un Android.
 
 ## E7 · Prueba de concepto local-first [R0.6a]
 - **Objetivo:** cerrar P-09 (PowerSync o WatermelonDB) con evidencia.

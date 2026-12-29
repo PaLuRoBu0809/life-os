@@ -20,4 +20,5 @@ module.exports = function conectarSupabase() {
   const leer = (nombre) => new RegExp(`^${nombre}="?([^"\\r\\n]+)`, 'm').exec(salida)?.[1];
   process.env.SUPABASE_URL = leer('API_URL');
   process.env.SUPABASE_PUBLISHABLE_KEY = leer('PUBLISHABLE_KEY');
+  process.env.SUPABASE_BUZON = leer('MAILPIT_URL');
 };

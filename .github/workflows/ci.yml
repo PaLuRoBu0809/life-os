@@ -139,9 +139,9 @@ jobs:
         if: steps.hay.outputs.si == 'true'
         working-directory: app
         run: |
-          npx --yes supabase@$SUPABASE_CLI start --workdir .. -x studio,imgproxy,edge-runtime,logflare,vector,supavisor,realtime,storage-api,mailpit
+          npx --yes supabase@$SUPABASE_CLI start --workdir .. -x studio,imgproxy,edge-runtime,logflare,vector,supavisor,realtime,storage-api
           npx supabase@$SUPABASE_CLI status --workdir .. -o env \
-            | sed -n 's/^API_URL=/SUPABASE_URL=/p; s/^PUBLISHABLE_KEY=/SUPABASE_PUBLISHABLE_KEY=/p' \
+            | sed -n 's/^API_URL=/SUPABASE_URL=/p; s/^PUBLISHABLE_KEY=/SUPABASE_PUBLISHABLE_KEY=/p; s/^MAILPIT_URL=/SUPABASE_BUZON=/p' \
             | tr -d '"' >> "$GITHUB_ENV"
       - name: Los tipos generados están al día
         if: steps.hay.outputs.si == 'true'
@@ -150,6 +150,23 @@ jobs:
           npx supabase@$SUPABASE_CLI gen types typescript --workdir .. > src/shared/supabase/tipos.ts
           npx prettier --write src/shared/supabase/tipos.ts > /dev/null
           git diff --exit-code src/shared/supabase/tipos.ts
+      # Auth arranca antes que Kong, no alcanza a leer nuestra plantilla y se queda un rato con la de fábrica.
+      # Se reinicia con Kong ya encendido y se espera a que la cargue.
+      - name: Cargar la plantilla del correo
+        if: steps.hay.outputs.si == 'true'
+        run: |
+          AUTH=supabase_auth_life-os
+          DESDE=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          docker restart "$AUTH" > /dev/null
+          for _ in $(seq 40); do
+            sleep 1
+            REGISTRO=$(docker logs --since "$DESDE" "$AUTH" 2>&1)
+            if echo "$REGISTRO" | grep -q 'templatemailer_template_body_http_error'; then break; fi
+            LISTAS=$(echo "$REGISTRO" | grep -cE 'reloaded template type: (confirmation|magic_link)"' || true)
+            if [ "$LISTAS" -ge 2 ] && curl -sf "$SUPABASE_URL/auth/v1/health" -H "apikey: $SUPABASE_PUBLISHABLE_KEY" > /dev/null; then exit 0; fi
+          done
+          echo "$REGISTRO" | grep -i template | tail -20
+          echo "Auth no cargÃ³ supabase/templates/codigo.html"; exit 1
       - name: Pruebas de integración
         if: steps.hay.outputs.si == 'true'
         working-directory: app

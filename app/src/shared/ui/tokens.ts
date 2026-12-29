@@ -11,6 +11,14 @@ export const COLOR_AREA = {
   metas: { color: '#0F766E', suave: '#E3F3F1', texto: '#0B5A54' },
 } as const;
 
+/** Logotipo de Google: colores fijos de su marca, no cambian con el tema. */
+export const COLOR_MARCA_GOOGLE = {
+  azul: '#4285F4',
+  verde: '#34A853',
+  amarillo: '#FBBC05',
+  rojo: '#EA4335',
+} as const;
+
 /** Eventos leídos de Google Calendar: siempre en gris (DR-04). */
 export const COLOR_GOOGLE = { color: '#8A8984', suave: '#ECEAE4', texto: '#4A4945' } as const;
 

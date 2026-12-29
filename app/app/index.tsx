@@ -1,18 +1,10 @@
-import { router } from 'expo-router';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { Redirect, router } from 'expo-router';
 
-import { Boton, Texto } from '@/shared/ui';
+import { PantallaInicio, useEstadoDeCuenta } from '@/features/cuenta';
 
-// Pantalla provisional: la reemplaza la portada de la E6.
 export default function RutaInicial() {
-  return (
-    <SafeAreaView className="flex-1 items-center justify-center gap-4 bg-fondo">
-      <Texto variante="titulo" accessibilityRole="header">
-        Life OS
-      </Texto>
-      {__DEV__ ? (
-        <Boton tipo="secundario" texto="Ver componentes" alTocar={() => router.push('/muestra')} />
-      ) : null}
-    </SafeAreaView>
-  );
+  const estado = useEstadoDeCuenta();
+  if (estado.tipo === 'cargando') return null;
+  if (estado.tipo === 'sin_decidir') return <Redirect href="/cuenta" />;
+  return <PantallaInicio estado={estado} alCrearCuenta={() => router.push('/cuenta')} />;
 }

@@ -84,6 +84,7 @@ Historial: el mes en **tonos de verde** según cumplimiento; gris si no hubo pla
 | `Grafica` (línea y barras con ejes, unidades y fechas completas) | Progreso de gimnasio, horas de proyectos, tendencias |
 | `Pasos` ("Paso 2 de 6") | Organiza tu día, primer uso |
 | `Vacio`, `Aviso`, `TarjetaDeshacer` | Estados vacíos, bandeja, acciones reversibles |
+| `Campo` (etiqueta y error), `LogoGoogle` | Formularios, cuenta |
 | `BarraInferior`, `Encabezado`, `BotonFlotante` (+) | Navegación |
 
 ## Navegación
