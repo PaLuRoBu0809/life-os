@@ -5,6 +5,7 @@ Casos de entrada y salida esperada de los cálculos de dominio. Las pruebas de J
 | Archivo | Cálculos | Usado por | Estado |
 |---|---|---|---|
 | `vectores-fuerza.json` | Volumen, 1RM estimado, serie efectiva | `app/src/features/gimnasio/domain` | 🔁 rehacer en R1.5: 1RM = peso × (1 + (reps + RIR) / 30), serie efectiva RIR ≤ 3 |
+| `vectores-fisico.json` | % de grasa (método de la Marina de EE. UU.) | `app/src/features/gimnasio/domain` | ✅ E15 |
 | `vectores-constancia.json` | % de bloques cumplidos en 28 días (parcial = 0,5; días sin plan y áreas en pausa no cuentan) | `app/src/features/historial/domain` | 🔁 rehacer en R1.7 (antes era por hábito) |
 | `vectores-avisos.json` | Límite de 5 al día y silencio 22–06; lo demás a la bandeja | `app/src/features/avisos/domain` | ✅ E10 |
 | `vectores-okr.json` | % del OKR = promedio simple de sus KR | `app/src/features/proyectos/domain` | ⬜ R2.1 |

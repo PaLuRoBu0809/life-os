@@ -47,14 +47,16 @@ erDiagram
 
 | Tabla | Columnas clave |
 |---|---|
-| `ejercicio` | `nombre`, `grupo_principal`, `grupo_secundario`, `incremento_kg` |
-| `rutina`, `rutina_ejercicio` | nombre, orden, series y rango de reps objetivo |
-| `ciclo`, `ciclo_paso` | orden de rutinas y descansos, paso actual |
+| `ejercicio` | `nombre`, `grupo_principal`, `grupo_secundario`, `descanso_seg` (120), `vibrar_descanso`, `incremento_kg` (2,5). El mismo en todas las rutinas |
+| `rutina`, `rutina_ejercicio` | `nombre` y `color`; `orden` y `series` (3) de cada ejercicio. Sin pesos: salen del historial |
+| `ciclo` | Una fila por usuario: `pasos jsonb`, un elemento por día con el id de la rutina o `null` si es Descanso |
+| `ciclo_dia` | Una fila por `fecha` que la persona fijó: `vuelta`, `orden`, `total`, `rutina_id` (null = Descanso), `estado` (`previsto`, `hecho`, `faltado`, `saltado`), `recupera`. Los demás días se calculan desde el anterior |
+| `fase_gym` | `fecha` desde la que rige y `fase` (`volumen`, `definicion`, `mantenimiento`) |
 | `sesion_gym` | `bloque_id`, `rutina_id`, `inicio`, `fin`, `notas` |
 | `serie` | `sesion_id`, `ejercicio_id`, `orden`, `peso_kg`, `reps`, `rir` (**obligatorio**, 0–5+), `uno_rm_estimado` |
 | `meta_gym` | tipo (`fuerza`, `constancia`, `fisico`), `ejercicio_id`, `valor`, `fecha`, `incluir_en_total` |
-| `medida_cuerpo` | `fecha`, `peso_kg`, medidas opcionales |
-| `config_gym` | `umbral_serie_efectiva` (RIR ≤ 3) |
+| `medida_cuerpo` | Una fila por `fecha`: `peso_kg`, `cintura_cm`, `cuello_cm`, todas opcionales. El % de grasa se calcula |
+| `config_gym` | `estatura_cm`, `umbral_rir` (serie efectiva: RIR ≤ 3), `asistente_cerrado` |
 
 ## Proyectos
 

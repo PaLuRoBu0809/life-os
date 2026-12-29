@@ -12,6 +12,12 @@ export const nuevoId = (): string => globalThis.crypto.randomUUID();
  * internet crean la misma fila en vez de dos que chocan al subir.
  */
 export const idDeDia = (dueno: string, fecha: string): string => v5(`dia:${fecha}`, dueno);
+/** Lo mismo para las tablas de Gimnasio que tienen una fila por fecha. */
+export const idPorFecha = (
+  tabla: 'ciclo_dia' | 'fase_gym' | 'medida_cuerpo',
+  dueno: string,
+  fecha: string,
+): string => v5(`${tabla}:${fecha}`, dueno);
 export const idDeArea = (dueno: string, area: string): string => v5(`area_config:${area}`, dueno);
 /** El aviso de un recordatorio que no sonó: volver a programar el día no lo repite. */
 export const idDeRecordatorio = (dueno: string, fecha: string, id: string): string =>
@@ -24,9 +30,15 @@ export function idParaDueno(tabla: NombreDeTabla, fila: FilaSuelta, dueno: strin
   switch (tabla) {
     case 'perfil':
     case 'config_avisos':
+    case 'config_gym':
+    case 'ciclo':
       return dueno;
     case 'dia':
       return idDeDia(dueno, String((fila as Partial<Fila<'dia'>>).fecha));
+    case 'ciclo_dia':
+    case 'fase_gym':
+    case 'medida_cuerpo':
+      return idPorFecha(tabla, dueno, String(fila.fecha));
     case 'area_config':
       return idDeArea(dueno, String((fila as Partial<Fila<'area_config'>>).area));
     default:

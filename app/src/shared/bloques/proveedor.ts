@@ -25,6 +25,8 @@ export type Sugerencia = {
   readonly area: AreaConBloques;
   readonly titulo: string;
   readonly minutos: number;
+  /** Hora de costumbre, en minutos. Sin ella, va al comienzo del hueco. */
+  readonly inicio?: number;
   /** Una línea: por qué se propone. */
   readonly motivo: string;
   readonly prioridad: (typeof PRIORIDAD)[keyof typeof PRIORIDAD];

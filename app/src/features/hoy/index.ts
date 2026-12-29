@@ -1,12 +1,16 @@
 export {
   asegurarDia,
+  cambiarObjeto,
   comenzarDia,
   crearBloque,
   ENERGIAS,
   guardarLlegada,
   leerBloque,
+  leerBloquesDelDia,
+  leerUltimosBloques,
   moverBloque,
   pasarAManana,
+  quitarBloque,
   type Energia,
 } from './application/acciones';
 export { useBloquesDelDia, useDia, type Dia } from './application/consultas';

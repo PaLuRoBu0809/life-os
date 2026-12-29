@@ -5,7 +5,22 @@ import {
   type UsuarioDePrueba,
 } from './usuarios';
 
-const TABLAS = ['perfil', 'area_config', 'dia', 'bloque', 'aviso', 'config_avisos'] as const;
+const TABLAS = [
+  'perfil',
+  'area_config',
+  'dia',
+  'bloque',
+  'aviso',
+  'config_avisos',
+  'config_gym',
+  'ejercicio',
+  'rutina',
+  'rutina_ejercicio',
+  'ciclo',
+  'ciclo_dia',
+  'fase_gym',
+  'medida_cuerpo',
+] as const;
 const PROHIBIDO = '42501';
 const REFERENCIA_INVALIDA = '23503';
 const CONDICION_INCUMPLIDA = '23514';
@@ -43,6 +58,38 @@ async function llenar(usuario: UsuarioDePrueba): Promise<void> {
     .insert({ id: crypto.randomUUID(), grupo: 'logros', tipo: 'prueba', texto: 'Hola' })
     .throwOnError();
   await cliente.from('config_avisos').insert({ id }).throwOnError();
+  await llenarGimnasio(usuario);
+}
+
+async function llenarGimnasio({ cliente, id }: UsuarioDePrueba): Promise<void> {
+  const [ejercicio, rutina] = [crypto.randomUUID(), crypto.randomUUID()];
+  const { fecha } = DIA;
+  await cliente
+    .from('ejercicio')
+    .insert({ id: ejercicio, nombre: 'Press de banca', grupo_principal: 'pecho' })
+    .throwOnError();
+  await cliente.from('rutina').insert({ id: rutina, nombre: 'Torso' }).throwOnError();
+  await cliente
+    .from('rutina_ejercicio')
+    .insert({ id: crypto.randomUUID(), rutina_id: rutina, ejercicio_id: ejercicio, orden: 1 })
+    .throwOnError();
+  await cliente
+    .from('ciclo')
+    .insert({ id, pasos: [rutina, null] })
+    .throwOnError();
+  await cliente
+    .from('ciclo_dia')
+    .insert({ id: crypto.randomUUID(), fecha, vuelta: 1, orden: 1, total: 2, rutina_id: rutina })
+    .throwOnError();
+  await cliente.from('config_gym').insert({ id, estatura_cm: 175 }).throwOnError();
+  await cliente
+    .from('fase_gym')
+    .insert({ id: crypto.randomUUID(), fecha, fase: 'volumen' })
+    .throwOnError();
+  await cliente
+    .from('medida_cuerpo')
+    .insert({ id: crypto.randomUUID(), fecha, peso_kg: 74 })
+    .throwOnError();
 }
 
 describe('RLS con dos usuarios', () => {
@@ -93,6 +140,19 @@ describe('RLS con dos usuarios', () => {
     const { error } = await b.cliente
       .from('bloque')
       .insert({ id: crypto.randomUUID(), dia_id: data?.id ?? '', ...BLOQUE });
+    expect(error?.code).toBe(REFERENCIA_INVALIDA);
+  });
+
+  it('B no puede usar un ejercicio de A en su rutina', async () => {
+    const { data } = await a.cliente.from('ejercicio').select('id').single().throwOnError();
+    const rutina = crypto.randomUUID();
+    await b.cliente.from('rutina').insert({ id: rutina, nombre: 'Torso' }).throwOnError();
+    const { error } = await b.cliente.from('rutina_ejercicio').insert({
+      id: crypto.randomUUID(),
+      rutina_id: rutina,
+      ejercicio_id: data?.id ?? '',
+      orden: 1,
+    });
     expect(error?.code).toBe(REFERENCIA_INVALIDA);
   });
 });

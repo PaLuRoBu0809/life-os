@@ -48,6 +48,14 @@ describe('ideas para los huecos', () => {
   it('un hueco que se deja libre no gasta ideas', () => {
     expect(repartir(['600-640'])).toEqual(['tarea']);
   });
+  it('la que tiene hora de costumbre espera el hueco donde cabe a esa hora (HU-GYM-07)', () => {
+    const conHora = { ...idea('torso', 40), inicio: 730 };
+    const repartidas = (libres: string[] = []) =>
+      repartirIdeas(huecos, [conHora], { libres, vueltas: {} }).map(({ tramo }) => tramo);
+    expect(repartidas()).toEqual([null, { inicio: 730, fin: 770 }]);
+    // Si ese hueco se deja libre, va al comienzo de otro donde quepa.
+    expect(repartidas(['700-800'])).toEqual([{ inicio: 600, fin: 640 }]);
+  });
   it('sin ideas que quepan, el hueco sigue ahí', () => {
     expect(repartirIdeas(huecos, [], { libres: [], vueltas: {} })).toHaveLength(2);
   });

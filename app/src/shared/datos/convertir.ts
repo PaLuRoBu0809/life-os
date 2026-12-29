@@ -4,8 +4,13 @@ const JSON_EN_TEXTO: Partial<Record<NombreDeTabla, readonly string[]>> = {
   perfil: ['horario_fin_semana', 'primer_uso'],
   config_avisos: ['tipos'],
   bloque: ['resultado'],
+  ciclo: ['pasos'],
 };
-const SI_O_NO: Partial<Record<NombreDeTabla, readonly string[]>> = { dia: ['idea_aplicada'] };
+const SI_O_NO: Partial<Record<NombreDeTabla, readonly string[]>> = {
+  dia: ['idea_aplicada'],
+  config_gym: ['asistente_cerrado'],
+  ejercicio: ['vibrar_descanso'],
+};
 
 /** De como lo guarda SQLite a como lo espera Postgres. */
 export function convertirParaSubir(

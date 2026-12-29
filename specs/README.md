@@ -31,6 +31,7 @@ Plantillas en [`_plantillas/`](_plantillas/). Reglas:
 | [012-hoy-en-vivo](012-hoy-en-vivo/spec.md) | R1 | En construcción: falta probarla en un Android |
 | [013-mover-bloques](013-mover-bloques/spec.md) | R1 | En construcción: falta probarla en un Android |
 | [014-organiza-tu-dia](014-organiza-tu-dia/spec.md) | R1 | En construcción: falta probarla en un Android |
+| [015-gimnasio-configuracion](015-gimnasio-configuracion/spec.md) | R1 | En construcción: falta probarla en un Android |
 
 NNN = número de etapa de [`docs/sesiones.md`](../docs/sesiones.md).
 

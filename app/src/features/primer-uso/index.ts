@@ -5,5 +5,6 @@ export { BuscandoDatos } from './presentation/buscando-datos';
 export { PantallaAreas } from './presentation/pantalla-areas';
 export { PantallaAvisos } from './presentation/pantalla-avisos';
 export { PantallaBienvenida } from './presentation/pantalla-bienvenida';
+export { PantallaPrimerCiclo } from './presentation/pantalla-gimnasio';
 export { PantallaHorario } from './presentation/pantalla-horario';
 export { TarjetaPendientes } from './presentation/tarjeta-pendientes';

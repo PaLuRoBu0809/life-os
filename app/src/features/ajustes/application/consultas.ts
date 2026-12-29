@@ -61,8 +61,15 @@ export async function leerHorario(): Promise<Horario | null> {
   return fila?.hora_cierre || fila?.hora_despertar ? horarioDeFila(fila) : null;
 }
 
+const SQL_ACTIVAS = "select area from area_config where estado = 'activa'";
+const enOrden = (filas: readonly { area: string }[]): readonly AreaConBloques[] =>
+  AREAS_CON_BLOQUES.filter((area) => filas.some((fila) => fila.area === area));
+
 /** Las áreas que usa ahora, en el orden de siempre. `null` mientras lee el teléfono. */
 export function useAreasActivas(): readonly AreaConBloques[] | null {
-  const filas = useFilas<{ area: string }>("select area from area_config where estado = 'activa'");
-  return filas && AREAS_CON_BLOQUES.filter((area) => filas.some((fila) => fila.area === area));
+  const filas = useFilas<{ area: string }>(SQL_ACTIVAS);
+  return filas && enOrden(filas);
 }
+
+export const leerAreasActivas = async (): Promise<readonly AreaConBloques[]> =>
+  enOrden(await usarBase().base.getAll<{ area: string }>(SQL_ACTIVAS));

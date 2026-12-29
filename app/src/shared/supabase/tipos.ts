@@ -166,6 +166,88 @@ export type Database = {
           },
         ];
       };
+      ciclo: {
+        Row: {
+          actualizado_en: string;
+          borrado_en: string | null;
+          creado_en: string;
+          id: string;
+          pasos: NonNullable<Json>;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          actualizado_en?: string;
+          borrado_en?: string | null;
+          creado_en?: string;
+          id: string;
+          pasos?: NonNullable<Json>;
+          user_id?: string;
+        };
+        Update: {
+          actualizado_en?: string;
+          borrado_en?: string | null;
+          creado_en?: string;
+          id?: string;
+          pasos?: NonNullable<Json>;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
+      ciclo_dia: {
+        Row: {
+          actualizado_en: string;
+          borrado_en: string | null;
+          creado_en: string;
+          estado: string;
+          fecha: string;
+          id: string;
+          orden: number;
+          recupera: string | null;
+          rutina_id: string | null;
+          total: number;
+          user_id: string;
+          vuelta: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          actualizado_en?: string;
+          borrado_en?: string | null;
+          creado_en?: string;
+          estado?: string;
+          fecha: string;
+          id: string;
+          orden: number;
+          recupera?: string | null;
+          rutina_id?: string | null;
+          total: number;
+          user_id?: string;
+          vuelta: number;
+        };
+        Update: {
+          actualizado_en?: string;
+          borrado_en?: string | null;
+          creado_en?: string;
+          estado?: string;
+          fecha?: string;
+          id?: string;
+          orden?: number;
+          recupera?: string | null;
+          rutina_id?: string | null;
+          total?: number;
+          user_id?: string;
+          vuelta?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'ciclo_dia_rutina_del_mismo_usuario';
+            columns: ['rutina_id', 'user_id'];
+            isOneToOne: false;
+            referencedRelation: 'rutina';
+            referencedColumns: ['id', 'user_id'];
+          },
+        ];
+      };
       config_avisos: {
         Row: {
           actualizado_en: string;
@@ -202,6 +284,40 @@ export type Database = {
           silencio_desde?: string;
           silencio_hasta?: string;
           tipos?: NonNullable<Json>;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
+      config_gym: {
+        Row: {
+          actualizado_en: string;
+          asistente_cerrado: boolean;
+          borrado_en: string | null;
+          creado_en: string;
+          estatura_cm: number | null;
+          id: string;
+          umbral_rir: number;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          actualizado_en?: string;
+          asistente_cerrado?: boolean;
+          borrado_en?: string | null;
+          creado_en?: string;
+          estatura_cm?: number | null;
+          id: string;
+          umbral_rir?: number;
+          user_id?: string;
+        };
+        Update: {
+          actualizado_en?: string;
+          asistente_cerrado?: boolean;
+          borrado_en?: string | null;
+          creado_en?: string;
+          estatura_cm?: number | null;
+          id?: string;
+          umbral_rir?: number;
           user_id?: string;
         };
         Relationships: [];
@@ -261,6 +377,117 @@ export type Database = {
         };
         Relationships: [];
       };
+      ejercicio: {
+        Row: {
+          actualizado_en: string;
+          borrado_en: string | null;
+          creado_en: string;
+          descanso_seg: number;
+          grupo_principal: string;
+          grupo_secundario: string | null;
+          id: string;
+          incremento_kg: number;
+          nombre: string;
+          user_id: string;
+          vibrar_descanso: boolean;
+        };
+        ComputedFields: never;
+        Insert: {
+          actualizado_en?: string;
+          borrado_en?: string | null;
+          creado_en?: string;
+          descanso_seg?: number;
+          grupo_principal: string;
+          grupo_secundario?: string | null;
+          id: string;
+          incremento_kg?: number;
+          nombre: string;
+          user_id?: string;
+          vibrar_descanso?: boolean;
+        };
+        Update: {
+          actualizado_en?: string;
+          borrado_en?: string | null;
+          creado_en?: string;
+          descanso_seg?: number;
+          grupo_principal?: string;
+          grupo_secundario?: string | null;
+          id?: string;
+          incremento_kg?: number;
+          nombre?: string;
+          user_id?: string;
+          vibrar_descanso?: boolean;
+        };
+        Relationships: [];
+      };
+      fase_gym: {
+        Row: {
+          actualizado_en: string;
+          borrado_en: string | null;
+          creado_en: string;
+          fase: string;
+          fecha: string;
+          id: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          actualizado_en?: string;
+          borrado_en?: string | null;
+          creado_en?: string;
+          fase: string;
+          fecha: string;
+          id: string;
+          user_id?: string;
+        };
+        Update: {
+          actualizado_en?: string;
+          borrado_en?: string | null;
+          creado_en?: string;
+          fase?: string;
+          fecha?: string;
+          id?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
+      medida_cuerpo: {
+        Row: {
+          actualizado_en: string;
+          borrado_en: string | null;
+          cintura_cm: number | null;
+          creado_en: string;
+          cuello_cm: number | null;
+          fecha: string;
+          id: string;
+          peso_kg: number | null;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          actualizado_en?: string;
+          borrado_en?: string | null;
+          cintura_cm?: number | null;
+          creado_en?: string;
+          cuello_cm?: number | null;
+          fecha: string;
+          id: string;
+          peso_kg?: number | null;
+          user_id?: string;
+        };
+        Update: {
+          actualizado_en?: string;
+          borrado_en?: string | null;
+          cintura_cm?: number | null;
+          creado_en?: string;
+          cuello_cm?: number | null;
+          fecha?: string;
+          id?: string;
+          peso_kg?: number | null;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
       perfil: {
         Row: {
           actualizado_en: string;
@@ -315,6 +542,89 @@ export type Database = {
           zona_horaria?: string | null;
         };
         Relationships: [];
+      };
+      rutina: {
+        Row: {
+          actualizado_en: string;
+          borrado_en: string | null;
+          color: number;
+          creado_en: string;
+          id: string;
+          nombre: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          actualizado_en?: string;
+          borrado_en?: string | null;
+          color?: number;
+          creado_en?: string;
+          id: string;
+          nombre: string;
+          user_id?: string;
+        };
+        Update: {
+          actualizado_en?: string;
+          borrado_en?: string | null;
+          color?: number;
+          creado_en?: string;
+          id?: string;
+          nombre?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
+      rutina_ejercicio: {
+        Row: {
+          actualizado_en: string;
+          borrado_en: string | null;
+          creado_en: string;
+          ejercicio_id: string;
+          id: string;
+          orden: number;
+          rutina_id: string;
+          series: number;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          actualizado_en?: string;
+          borrado_en?: string | null;
+          creado_en?: string;
+          ejercicio_id: string;
+          id: string;
+          orden: number;
+          rutina_id: string;
+          series?: number;
+          user_id?: string;
+        };
+        Update: {
+          actualizado_en?: string;
+          borrado_en?: string | null;
+          creado_en?: string;
+          ejercicio_id?: string;
+          id?: string;
+          orden?: number;
+          rutina_id?: string;
+          series?: number;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'rutina_ejercicio_ejercicio_del_mismo_usuario';
+            columns: ['ejercicio_id', 'user_id'];
+            isOneToOne: false;
+            referencedRelation: 'ejercicio';
+            referencedColumns: ['id', 'user_id'];
+          },
+          {
+            foreignKeyName: 'rutina_ejercicio_rutina_del_mismo_usuario';
+            columns: ['rutina_id', 'user_id'];
+            isOneToOne: false;
+            referencedRelation: 'rutina';
+            referencedColumns: ['id', 'user_id'];
+          },
+        ];
       };
     };
     Views: {

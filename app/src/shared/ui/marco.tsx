@@ -15,7 +15,7 @@ type Props = {
   readonly descripcion?: string;
   /** Botón de la izquierda: saltar o volver atrás. */
   readonly otra?: Accion;
-  readonly seguir: Accion;
+  readonly seguir: Accion & { readonly inactivo?: boolean };
   readonly children?: ReactNode;
 };
 

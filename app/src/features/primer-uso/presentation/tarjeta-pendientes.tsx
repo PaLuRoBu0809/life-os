@@ -10,8 +10,8 @@ import { pendientes, tarjetaDe, type Paso } from '../domain/recorrido';
 /** HU-AJU-06, criterios 2 y 3. Mockup: Primer uso › JdExplorar. */
 export function TarjetaPendientes({ alTerminar }: { readonly alTerminar: (paso: Paso) => void }) {
   const estado = useRecorrido();
-  const tarjeta = estado && tarjetaDe(estado.recorrido);
-  const primero = estado && pendientes(estado.recorrido)[0];
+  const tarjeta = estado && tarjetaDe(estado.recorrido, estado.pasos);
+  const primero = estado && pendientes(estado.recorrido, estado.pasos)[0];
   if (!tarjeta || !primero) return null;
   return (
     <View className="gap-3 rounded-tarjeta bg-tinta p-4">

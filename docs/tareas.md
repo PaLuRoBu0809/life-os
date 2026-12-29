@@ -4,7 +4,7 @@ Tercera capa del SDD: **qué falta construir y en qué orden**. Rehecho el 2026-
 
 Alcance del MVP: **las 177 historias**, incluidas las "Debería" (decisión de Pablo del 2026-12-26). Una etapa se marca `[x]` cuando su PR se fusiona con CI y quality gate en verde.
 
-**Etapa actual: E15** (Gimnasio: configuración). R0 y de la E11 a la E14 están construidas en PR encadenados; se marcan al fusionarse y probarse en un Android.
+**Etapa actual: E16** (Sesión de gimnasio). R0 y de la E11 a la E15 están construidas en PR encadenados; se marcan al fusionarse y probarse en un Android.
 
 ## Antes de R0
 
@@ -99,3 +99,4 @@ Alcance del MVP: **las 177 historias**, incluidas las "Debería" (decisión de P
 | 2026-12-29 | Pablo + Claude | E12 construida: cinco pestañas, línea de tiempo con bloques reales, huecos, cruces y cierre simple | E13 |
 | 2026-12-29 | Pablo + Claude | E13 construida: mover y estirar bloques, pasar a otro día, deshacer y registro rápido | E14 |
 | 2026-12-29 | Pablo + Claude | E14 construida: Organiza tu día completo y versión corta, foco y recordatorios reales | E15 |
+| 2026-12-29 | Pablo + Claude | E15 construida: asistente, rutinas, ejercicios, ciclo y entreno propuesto en Organiza tu día | E16 |

@@ -41,3 +41,21 @@ export async function guardarFila<T extends NombreDeTabla>(
     );
   });
 }
+
+/** Borra para la persona, pero deja la fila: así el borrado también llega a la nube y a sus otros teléfonos. */
+export async function borrarFila(tabla: NombreDeTabla, id: string): Promise<void> {
+  const { base } = usarBase();
+  await base.writeTransaction(async (tx) => {
+    const actual = await tx.getOptional<{ actualizado_en: string | null }>(
+      `select actualizado_en from ${tabla} where id = ? and borrado_en is null`,
+      [id],
+    );
+    if (!actual) return;
+    const hora = marcarHora(actual.actualizado_en);
+    await tx.execute(`update ${tabla} set borrado_en = ?, actualizado_en = ? where id = ?`, [
+      hora,
+      hora,
+      id,
+    ]);
+  });
+}

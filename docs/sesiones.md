@@ -139,9 +139,9 @@ Autenticar los MCP de `expo` y `supabase` con `/mcp` en una sesión interactiva 
 ## E15 · Gimnasio: configuración [R1.4]
 - **Historias:** HU-GYM-01..09, HU-AJU-07.
 - **Lee:** esas historias, decisiones de Gimnasio y canvas "Gimnasio" (configuración, rutinas y ciclo).
-- **Construye:** migraciones `ejercicio`, `rutina`, `rutina_ejercicio`, `ciclo`, `ciclo_paso` y `config_gym` (RLS y dos usuarios) más el esquema local; acciones; pantallas; `ProveedorDeBloques` de gimnasio (sugerir según el ciclo). HU-GYM-09 se completa en E37.
+- **Construye:** migraciones `ejercicio`, `rutina`, `rutina_ejercicio`, `ciclo`, `ciclo_dia`, `fase_gym`, `medida_cuerpo` y `config_gym` (RLS y dos usuarios) más el esquema local; acciones; pantallas; `ProveedorDeBloques` de gimnasio (sugerir según el ciclo). HU-GYM-09 se completa en E37.
 - **Salida:** crear rutina y ciclo; Hoy muestra el bloque de gimnasio del día.
-- **Traspaso:** —
+- **Traspaso:** feature `gimnasio`. El ciclo es una fila (`ciclo.pasos`); `ciclo_dia` guarda solo los días que la persona fijó y `recorrerCiclo` calcula el resto, así que **nada escribe días por su cuenta**. Para la E16: terminar la sesión fija el día con `estado: 'hecho'` (`fijarDia`); un `previsto` pasado con rutina es una falta sin decidir; correr el ciclo es fijar hoy con el `orden` faltado, y recuperar en un descanso es fijar hoy con `recupera`. `proveedorDeGimnasio` todavía abre `/bloque/[id]`: cambiar `rutaDeHerramienta` por la sesión y poner Empezar en `TarjetaCiclo`. `Sugerencia` acepta `inicio` (hora de costumbre). Para la E19: cambiar el paso 5 de `PantallaAsistente` y el `metas: false` de `useConfiguracion`. `borrarFila` (`shared/datos`) borra y lo sincroniza. Los pasos del primer uso dependen de las áreas (`pasosDe`). Área apagada o en pausa: el ciclo sigue corriendo; la E40 debe decidir cómo retomarlo. Decisiones provisionales en la spec 015. **Sin probar en un Android.**
 
 ## E16 · Sesión de gimnasio [R1.5]
 - **Historias:** HU-GYM-10..18.
