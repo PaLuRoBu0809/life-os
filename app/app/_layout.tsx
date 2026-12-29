@@ -7,6 +7,7 @@ import { Inter_700Bold } from '@expo-google-fonts/inter/700Bold';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
+import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useState } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -61,6 +62,8 @@ export default function LayoutRaiz() {
   }
   return (
     <GestureHandlerRootView>
+      {/* La app solo tiene tema claro: iconos oscuros aunque el teléfono esté en oscuro. */}
+      <StatusBar style="dark" />
       <Stack screenOptions={{ headerShown: false }} />
     </GestureHandlerRootView>
   );
